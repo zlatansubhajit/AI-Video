@@ -209,8 +209,9 @@ def estimate(tokens):
 def story_narration(path):
     if not os.path.exists(path):
         return None
-    m = re.search(r"^## Narration[^\n]*\n(.*?)(?=^## |\Z)", read_text(path), re.S | re.M)
-    return re.sub(r"<!--.*?-->", "", m.group(1), flags=re.S).strip() if m else None
+    text = re.sub(r"<!--.*?-->", "", read_text(path), flags=re.S)
+    m = re.search(r"^## Narration[^\n]*\n(.*?)(?=^## |\Z)", text, re.S | re.M)
+    return m.group(1).strip() if m else None
 
 
 def build(slug):
@@ -218,7 +219,7 @@ def build(slug):
     path = os.path.join(folder, "SCRIPT.md")
     if not os.path.exists(path):
         die(f"missing {rel(path)}")
-    text = read_text(path)
+    text = re.sub(r"<!--.*?-->", "", read_text(path), flags=re.S)  # headings inside comments are not sections
     secs = sections(text)
     actions, lights, moves, exprs, sfx_names = engine_names()
     lib = library()
@@ -394,7 +395,7 @@ def build(slug):
     sign = header("sign")
     data = {
         "slug": slug, "title": header("title", slug), "voice": header("voice"), "pace": float(header("pace", str(PACE_WPS))),
-        "captions": header("captions", "single_word"), "music": None if empty(music) else music,
+        "captions": header("captions", "single_word"), "music": None if empty(music) or music.strip().lower() == "auto" else music,
         "sign": None if empty(sign) else sign.replace("|", "\n").strip('"'),
         "narration": narration, "word_count": n, "shots": shots, "cast": cast, "assets": assets,
         "cards": sorted({e["card"] for e in cast.values()} | used_extras), "propsUsed": sorted(props_used),

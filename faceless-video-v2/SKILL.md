@@ -1,6 +1,6 @@
 ---
 name: faceless-video-v2
-description: Produce high-retention vertical 3D cartoon story shorts (35-60s) featuring cel-shaded 3D capsule characters with crisp 2D comic face/outfit textures, stylized low-poly .glb environments with progressive world-state mutations, instanced crowds, deterministic 3D VFX, fast camera grammar (snap-zooms, whip-pans, prop inserts), synced kinetic word captions, and neural voiceover + sound design — rendered deterministically via Three.js + Remotion inside Docker.
+description: "legacy 3D-capsule style; use faceless-video-v3 for new videos. Produce high-retention vertical 3D cartoon story shorts (35-60s) featuring cel-shaded 3D capsule characters with crisp 2D comic face/outfit textures, stylized low-poly .glb environments with progressive world-state mutations, instanced crowds, deterministic 3D VFX, fast camera grammar (snap-zooms, whip-pans, prop inserts), synced kinetic word captions, and neural voiceover + sound design — rendered deterministically via Three.js + Remotion inside Docker."
 ---
 
 # Faceless Video v2 Pipeline (Three.js + Remotion + Docker)

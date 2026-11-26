@@ -1,0 +1,96 @@
+# World
+
+Code: `src/engine/v3/world/`. Soft-shaded `MeshStandardMaterial` (roughness 0.9, no metalness), textures from the
+asset library at real-world scale, one shadow-casting sun plus hemisphere fill, **no ink outlines**.
+
+## Locations and anchor cameras
+
+`location` on a shot picks a set. `porch` and `macro_ground` are the farm set framed differently.
+
+| location | set | hero camera (pos → target, fov) | wide | aerial / other |
+|---|---|---|---|---|
+| farm | farm | [-0.9,1.35,3.0] → [-0.9,1.2,0.45], 32 | [0,1.8,9.4] → [0,0.85,1], 38 | [0,19,21] → [0,0,4], 50 |
+| porch | farm | [7.3,1.45,-1.6] → [7.2,1.15,-5.4], 40 | [3.2,2.3,7] → [6.8,1.1,-4.5], 44 | |
+| macro_ground | farm | [0.22,0.34,1.8] → [0.22,0.34,0.35], 36 | | closer: fov 24 |
+| town_square | town_square | [0,2.0,2.6] → [0,1.75,-2], 32 | [0,1.7,6.4] → [0,1.5,-2], 40 | |
+| macro_tabletop | macro_tabletop | [0,1.5,1.15] → [0,0.82,0], 34 | | |
+
+**Farm layout** (metres; a default camera looks toward -Z, +X is screen right): sign (0,0,0) facing +Z; cottage
+(7.5,0,-9.5) with porch reaching z=-4; front fence at z=-0.3 from x=3.4 to 12 (gap 6.5-7.6); windmill
+(13,0,-15); barn (-13,0,-22); back fence z=-8; trees z=-30 to -45; hills 90-190 m; dig field x -18..18,
+z -2..25.
+
+**Town square:** octagonal gazebo at (0,0,-2), floor 0.5 m, radius 2.2; brick fronts behind; bunting.
+**Macro tabletop:** plank table top at y=0.75.
+
+**Named places** for actors and objects: `sign`, `porch_chair`, `porch_deck`, `porch_steps`, `windmill`,
+`gazebo`, `table`, `hole:<id>`.
+
+**State per shot:** `state: { fieldTilled: 0..1, harvest: true, holesHidden: true }`. Episode level:
+`signText` ("LINE ONE\nLINE TWO") and `priceText` (porch price board).
+
+## Light presets
+
+| `light` | sun | sky (top → horizon) | use |
+|---|---|---|---|
+| day | warm white, high | `#3d8fe0` → `#a9d6f5` | default |
+| sunrise | orange, low, long shadows | `#7fb6ea` → `#ffd9a8` | dawn |
+| golden | warm, low | `#5aa0e6` → `#ffe0b0` | afternoon |
+| overcast_bright | cool, soft | `#9fbfe0` → `#e6eef7` | flat, tired scenes |
+| night | blue moon, stars, glowing windows | `#0b1640` → `#24407a` | night; give actors `lantern: true` |
+| interior_warm | warm key and fill | n/a | indoor locations |
+
+## Holes
+
+```ts
+holes: [ { id: "H1", at: [-1.8, 3.4], r: 0.45, digStart: "w23-2", dur: 102 } ]   // episode level; or digEnd
+```
+
+Growth is a function of the global frame, so a hole continues across cuts and stays until `hideFrom` or
+`state.holesHidden`. For a crowd of holes use `scatterHoles` (see `examples/no_treasure_sign/shots.ts`):
+
+```ts
+scatterHoles("M", 60, { bounds: { x: [-15, 15], z: [-2, 20] }, digStart: [0, 50], duration: 144, seed: 17, avoid: FARM_KEEP_OUT })
+```
+
+## Objects, effects and callouts on a shot
+
+```ts
+objects: [
+  { type: "gold_rock", at: [0.22, 0, 0.35], scale: 1, peelAt: "w117" },     // paint flakes off to grey stone
+  { type: "coin_rain", at: "table", from: "w152-18", count: 40, height: 0.5, spread: 0.22 },
+  { type: "plow", at: [0, 0, 5], with: "farmer", breakAt: "w141", bounce: true },
+  { type: "prop", id: "prop_shovel", at: [1, 0, 2], length: 1.2, turn: 30, flat: true },
+  { type: "lantern", at: [0.5, 0, 1] },
+],
+vfx: [ { kind: "dust", at: "+4", pos: [0, 0, 1], every: 10, count: 3, scale: 1.2 } ],  // nails clods rocks splinters dust sparkle
+callouts: [ { text: "$2", at: "w95" } ],
+```
+
+## Background motion
+
+Only these move on their own, all on the global frame: windmill wheel, clouds, chimney smoke, plant sway,
+bunting, lantern flicker, crowd actions, hole growth. Adding anything else that wiggles reads as a bug.
+
+## Set pieces
+
+Cottage, Porch, Sign, Windmill, Fences, Sunflowers, Corn, Pumpkins, Trees, Hills, Clouds, Smoke, Backdrop,
+TownSquare, Tabletop, Plow, Barn, Ground, DigHoles. `WorldKit.tsx` assembles them into locations.
+
+## Set-builder recipe (new location)
+
+1. Read its concept sheet (`assets_src/v3/<slug>/raw/<location>_concept.png`): layout, palette, key shapes.
+2. Block it out with primitives in metres (a character is 1.8 m tall). Helpers in `materials.ts`: `box`, `rod`,
+   `shadowed`, seeded `rng`; `Piece = { root, update?(ctx) }`.
+3. Texture every surface with library or new textures at real-world scale (`mats.textured(id, tint)`; UVs in
+   metres per repeat). Flat colours (`mats.flat`) only for trim and small parts.
+4. Soft shading only: `MeshStandardMaterial`, no outlines, cast and receive shadows.
+5. Add 2-3 slow background motions driven by `ctx.frame` (the global frame).
+6. Add the location to `WorldKit.tsx` (`LocationId`, `setOf`, `buildLocation`), its named places to
+   `anchors.ts`, its id to `LOCATIONS` in `scripts/v3/script_build.py`, and a row to the table above with hero,
+   wide and aerial cameras. A backdrop is picked up by `buildBackdrop(mats, "<location>_backdrop")`.
+7. Render a test still (copy the pattern in `src/engine/v3/qa/WorldTests.tsx`) and compare it with the concept
+   sheet before writing shots. Commit as `v3-engine: <location>`.
+
+QA compositions: `V3StyleTest` (one frame: sign scene), `V3WorldTest` (frames 0-4: farm, porch, town square,
+night farm, dug-field aerial), `V3PoseTest` (actions and expressions).

@@ -5,7 +5,7 @@ Pace: 3.3
 Captions: single_word
 Locations: farm, porch, town_square, macro_ground, macro_tabletop
 Sign: NO TREASURE|BURIED HERE
-Music: none
+Music: auto
 
 ## Cast
 farmer: farmer

@@ -1,0 +1,56 @@
+# Style: what v3 reproduces, and what it must not do
+
+## Format
+
+| Property | Rule |
+|---|---|
+| Frame | 1080x1920, 30 fps; draft 540x960 |
+| Cuts | hard cuts only, mean 1.5-2.2 s, shortest about 0.45 s on a single punch word |
+| Camera | holds with a slow push, punctuated by snap-ins, quick pans and tilts, a reveal, a fly-through, a crane; no shake |
+| Captions | one word at a time, hard swap, white rounded bold sans, black outline, centred at about 71 % height, punctuation kept |
+| Callouts | big white text with a black outline in the upper third ("$1", "7 DAYS"); no badge, no tilt |
+| Audio | energetic narrator over a light continuous music bed, SFX on actions |
+| Ending | the video ends on the last word |
+
+## World
+
+- Soft-shaded, textured 3D with **no ink outlines**. Only the 2D characters have black outlines.
+- Clean stylised surfaces: grey roof tiles, white plaster, wood planks, red brick, painted signs; soft shadows,
+  ambient occlusion, bright saturated colours, bloom on lit windows and lanterns.
+- Ground: sun-baked cracked earth (tan `#c8a468`, cracks `#7d5a34`) with pale dead-grass tufts. Dug ground is
+  darker, with 3D holes (dark centre, lumpy raised rim, loose clods).
+- Dressing: white cottage with chimney smoke and porch (rocking chair, table, pumpkins), lattice windmill, rail
+  fences, sunflower rows, corn at harvest, red barn, trees, rolling hills, fluffy clouds; town square with gazebo,
+  bunting and brick fronts.
+- Sky: day `#3d8fe0` to `#a9d6f5`; night `#0e1a4a` with stars and moon, warm windows `#ffd27a`, warm lantern pools.
+- Background motion: windmill wheel, chimney smoke, clouds, slight plant sway, crowd actions. Nothing else.
+
+## Characters
+
+Flat 2D stick figures standing in the 3D world, facing the camera, lit by the scene, casting shadows. Details in
+`CHARACTERS.md`.
+
+## Framing
+
+- Character shots: camera height 1.1-1.6 m, long lens; wides 3-6 m high; aerials 14-25 m.
+- A vertical frame is narrow: its width is about `distance x 0.34` at fov 34. Stage groups in depth, not side by
+  side.
+- Keep faces above the caption band (above about 65 % of the height).
+- Mild depth of field only in close-ups, medium close-ups and macro shots; no motion blur.
+
+## Do not
+
+| Do not | Do instead |
+|---|---|
+| use 3D capsule or "pill" people | 2D cutout rigs |
+| put a flat disc hat on top of a head | cards whose hats sit low over the top 25-40 % of the head |
+| reuse 4-5 colour swaps for a crowd | at least 10 different outfits in a crowd shot |
+| hold one face through a whole line | swap expressions on stressed words; blink |
+| draw ink outlines on the world, flat untextured packs | textured soft-shaded materials |
+| fake holes with flat dark discs that pop in | `DigHoles`: rims that grow while someone digs and persist |
+| rotate a model about the wrong origin | rotate a group placed at the hub or joint |
+| restart background motion at each cut | drive it from the global frame |
+| hold a shot for 4 s with nothing new | cut every 1.75 s or so |
+| shake or kick the camera | snap-ins, quick pans, smooth handheld sway for fear |
+| use two-word coloured uppercase captions or badge callouts | one white word; plain big callouts |
+| use a flat robotic voice or noise beds | a lively natural voice; pluck-and-bass music, sparse ambience |

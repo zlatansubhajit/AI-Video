@@ -21,7 +21,7 @@ def main():
     ap.add_argument("story")
     args = ap.parse_args()
 
-    text = read_text(args.story)
+    text = re.sub(r"<!--.*?-->", "", read_text(args.story), flags=re.S)
     narration = story_narration(args.story)
     if not narration:
         die(f"{args.story} has no '## Narration' section with text")
