@@ -37,9 +37,9 @@ function smootherstep(t: number): number {
   return x * x * x * (x * (x * 6 - 15) + 10);
 }
 
-function easeOutBack(t: number): number {
+/** Ease-out with a gentle overshoot (~3 %, was ~10 % with c1 = 1.70158). */
+function easeOutBack(t: number, c1 = 0.75): number {
   const x = Math.max(0, Math.min(1, t));
-  const c1 = 1.70158;
   const c3 = c1 + 1;
   return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
 }
@@ -71,10 +71,13 @@ export function evaluateShotCamera(
 
   switch (config.move) {
     case "snap_zoom": {
-      const snapFrames = config.transitionFrames ?? 6;
+      // 12-frame ease-out burst with a soft settle (6-frame easeOutBack read
+      // as a jolt at 30 fps with no motion blur).
+      const snapFrames = config.transitionFrames ?? 12;
       const snapP = easeOutBack(Math.min(1, localFrame / snapFrames));
-      const creep = localFrame * 0.0018; // Subtle post-snap drift (never frozen)
-      position.lerpVectors(startPos, endPos, Math.min(1.08, snapP));
+      // Slow continuous post-snap drift (never frozen), eased so it starts at 0 velocity.
+      const creep = 0.06 * smootherstep(Math.min(1, localFrame / duration)) * (duration / 120);
+      position.lerpVectors(startPos, endPos, snapP);
       target.lerpVectors(startTarget, endTarget, pSmooth);
       const mult = config.zoomMultiplier ?? 1.35;
       fov = fov / (1 + (mult - 1) * snapP + creep);
@@ -82,13 +85,16 @@ export function evaluateShotCamera(
     }
 
     case "whip_pan": {
-      const whipFrames = config.transitionFrames ?? 7;
+      // 12-frame whip (was 7 frames: ~25 deg per frame at peak, which strobes
+      // at 30 fps without motion blur). Peak per-frame speed is now ~40 % lower.
+      const whipFrames = config.transitionFrames ?? 12;
       const whipP = smootherstep(Math.min(1, localFrame / whipFrames));
       position.lerpVectors(startPos, endPos, whipP);
       target.lerpVectors(startTarget, endTarget, whipP);
-      // Slight subtle forward creep after pan lands
+      // Slight forward creep after the pan lands, ramped in (no velocity step)
       const forward = target.clone().sub(position).normalize();
-      position.addScaledVector(forward, Math.max(0, localFrame - whipFrames) * 0.004);
+      const after = Math.max(0, localFrame - whipFrames);
+      position.addScaledVector(forward, (after * after) / (after + 20) * 0.004);
       break;
     }
 
@@ -117,7 +123,8 @@ export function evaluateShotCamera(
       position.copy(startPos);
       target.copy(startTarget);
       const dir = target.clone().sub(position).normalize();
-      position.addScaledVector(dir, localFrame * 0.008);
+      // eased in/out so the cut into and out of the shot has no velocity pop
+      position.addScaledVector(dir, smootherstep(pLinear) * duration * 0.008);
       break;
     }
 
@@ -131,16 +138,24 @@ export function evaluateShotCamera(
     }
   }
 
-  // Decaying alternating-sign impact kick over 7 frames
+  // Impact kick: a damped ~3.5 Hz shake over 16 frames with a small zoom punch.
+  // The old kick flipped sign EVERY frame (a 15 Hz strobe at 30 fps), which is
+  // what made every punch word look like a dropped/duplicated frame.
   if (config.kick && config.kick > 0) {
     const kickStart = config.kickAt ?? shotStartFrame;
     const kf = episodeFrame - kickStart;
-    if (kf >= 0 && kf < 7) {
-      const decay = 1 - kf / 7;
-      const sign = kf % 2 === 0 ? 1 : -1;
-      const amp = config.kick * decay * 0.14;
-      position.x += sign * amp;
-      position.y += -sign * amp * 0.65;
+    if (kf >= 0 && kf < 16) {
+      const attack = Math.min(1, (kf + 1) / 2); // 2-frame rise, no step
+      const env = attack * Math.exp(-kf / 4.5);
+      const w = (2 * Math.PI) / 8.5; // ~3.5 Hz
+      const amp = config.kick * 0.09 * env;
+      const right = new THREE.Vector3()
+        .subVectors(target, position)
+        .cross(new THREE.Vector3(0, 1, 0))
+        .normalize();
+      position.addScaledVector(right, Math.sin(kf * w) * amp);
+      position.y += Math.sin(kf * w + 1.3) * amp * 0.6;
+      fov /= 1 + config.kick * 0.06 * env;
     }
   }
 

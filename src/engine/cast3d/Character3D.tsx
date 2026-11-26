@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { useCurrentFrame, useVideoConfig } from "remotion";
-import { getToonGradientMap } from "../toon/applyToonPipeline";
+import { getCharacterGradientMap } from "../toon/applyToonPipeline";
+import { NOINK } from "../look/ink";
 
 export type CharacterExpr =
   | "neutral"
@@ -24,17 +25,26 @@ export type CharacterAction =
   | "cheer"
   | "brace_plow"
   | "whisper"
-  | "study_prop";
+  | "study_prop"
+  | "sit";
 
 export type OutfitPreset =
   | "overalls"
   | "mayor"
+  | "baker"
+  | "banker"
   | "villager_red"
   | "villager_green"
   | "villager_blue"
   | "guard";
 
-export type HatPreset = "none" | "straw_hat" | "top_hat" | "cap" | "bonnet";
+export type HatPreset =
+  | "none"
+  | "straw_hat"
+  | "top_hat"
+  | "cap"
+  | "bonnet"
+  | "toque";
 export type PropPreset =
   | "none"
   | "shovel"
@@ -42,7 +52,9 @@ export type PropPreset =
   | "lantern"
   | "megaphone"
   | "coin_bag"
-  | "rock_gold";
+  | "rock_gold"
+  | "plow"
+  | "spoon";
 
 export interface ExprKeyframe {
   frame: number;
@@ -69,6 +81,8 @@ export interface Character3DProps {
   look?: number;
   /** 0..1 trembling intensity for fear/cold/effort. */
   shiver?: number;
+  /** Adds a gold monocle and chain over the right eye. */
+  monocle?: boolean;
   /** Deterministic phase offset for idle breathing / cycles. */
   seed?: number;
 }
@@ -346,6 +360,92 @@ function createOutfitTexture(outfit: OutfitPreset): THREE.CanvasTexture {
     ctx.textBaseline = "middle";
     ctx.fillText("MAYOR", 0, 2);
     ctx.restore();
+  } else if (outfit === "baker") {
+    // Soft blue work shirt under a flour-dusted white apron
+    ctx.fillStyle = "#6f93b8";
+    ctx.fillRect(0, 0, 512, 512);
+    ctx.fillStyle = "rgba(30, 50, 74, 0.18)";
+    for (let i = 0; i < 512; i += 44) {
+      ctx.fillRect(0, i, 512, 6);
+    }
+    // Apron body + bib
+    ctx.fillStyle = "#f7f3ea";
+    ctx.fillRect(0, 250, 512, 262);
+    ctx.fillRect(150, 120, 212, 170);
+    // Apron straps
+    ctx.fillRect(166, 0, 30, 160);
+    ctx.fillRect(316, 0, 30, 160);
+    // Pocket + stitched border
+    ctx.strokeStyle = "#c9bfae";
+    ctx.lineWidth = 7;
+    ctx.strokeRect(190, 300, 132, 90);
+    ctx.strokeRect(14, 258, 484, 240);
+    // Red neckerchief
+    ctx.fillStyle = "#c8443a";
+    ctx.beginPath();
+    ctx.moveTo(190, 88);
+    ctx.lineTo(322, 88);
+    ctx.lineTo(256, 190);
+    ctx.closePath();
+    ctx.fill();
+    // Flour dust specks
+    ctx.fillStyle = "rgba(255,255,255,0.85)";
+    const flour: [number, number][] = [
+      [118, 330],
+      [392, 300],
+      [170, 420],
+      [350, 450],
+      [250, 270],
+    ];
+    for (const [fx, fy] of flour) {
+      ctx.beginPath();
+      ctx.arc(fx, fy, 7, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else if (outfit === "banker") {
+    // Charcoal pinstripe suit with a dark green vest and gold watch chain
+    ctx.fillStyle = "#232a38";
+    ctx.fillRect(0, 0, 512, 512);
+    ctx.fillStyle = "rgba(255,255,255,0.14)";
+    for (let x = 0; x < 512; x += 26) ctx.fillRect(x, 0, 4, 512);
+    // White shirt V + collar
+    ctx.fillStyle = "#f7f7f2";
+    ctx.beginPath();
+    ctx.moveTo(196, 54);
+    ctx.lineTo(316, 54);
+    ctx.lineTo(256, 250);
+    ctx.closePath();
+    ctx.fill();
+    // Dark green vest
+    ctx.fillStyle = "#2f4a3d";
+    ctx.beginPath();
+    ctx.moveTo(150, 120);
+    ctx.lineTo(196, 54);
+    ctx.lineTo(256, 250);
+    ctx.lineTo(316, 54);
+    ctx.lineTo(362, 120);
+    ctx.lineTo(362, 512);
+    ctx.lineTo(150, 512);
+    ctx.closePath();
+    ctx.fill();
+    // Gold watch chain
+    ctx.strokeStyle = "#e6b84c";
+    ctx.lineWidth = 9;
+    ctx.beginPath();
+    ctx.moveTo(188, 330);
+    ctx.quadraticCurveTo(256, 392, 324, 330);
+    ctx.stroke();
+    ctx.fillStyle = "#e6b84c";
+    [176, 256, 336].forEach((bx, i) => {
+      ctx.beginPath();
+      ctx.arc(bx, i === 1 ? 356 : 330, 9, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    // Gold tie pin
+    ctx.fillStyle = "#f0c95a";
+    ctx.beginPath();
+    ctx.arc(256, 150, 9, 0, Math.PI * 2);
+    ctx.fill();
   } else {
     const palette: Record<string, [string, string]> = {
       villager_red: ["#c84b31", "#5a3a28"],
@@ -374,7 +474,9 @@ const OutlineHull: React.FC<{
   geometry: THREE.BufferGeometry;
   thickness?: number;
 }> = ({ geometry, thickness = 1.05 }) => (
-  <mesh geometry={geometry} scale={thickness}>
+  // NOINK: the hull only thickens the character's outer contour in the main
+  // render; the screen-space InkPass still inks the real body underneath.
+  <mesh geometry={geometry} scale={thickness} layers={NOINK}>
     <meshBasicMaterial color={INK_COLOR} side={THREE.BackSide} />
   </mesh>
 );
@@ -469,6 +571,31 @@ const HatSocket: React.FC<{ hat: HatPreset; gradientMap: THREE.DataTexture }> = 
     );
   }
 
+  if (hat === "toque") {
+    return (
+      <group position={[0, 0.23, 0]} rotation={[-0.05, 0, 0.03]}>
+        {/* Band */}
+        <mesh castShadow>
+          <cylinderGeometry args={[0.27, 0.29, 0.22, 18]} />
+          <meshToonMaterial color="#f7f4ec" gradientMap={gradientMap} />
+        </mesh>
+        {/* Puffed crown */}
+        <mesh position={[0, 0.2, 0]} castShadow>
+          <sphereGeometry args={[0.3, 16, 12]} />
+          <meshToonMaterial color="#fffdf6" gradientMap={gradientMap} />
+        </mesh>
+        <mesh position={[0, 0.31, 0]} castShadow>
+          <sphereGeometry args={[0.21, 14, 10]} />
+          <meshToonMaterial color="#fffdf6" gradientMap={gradientMap} />
+        </mesh>
+        <mesh position={[0, 0.05, 0]}>
+          <cylinderGeometry args={[0.292, 0.292, 0.05, 18]} />
+          <meshToonMaterial color="#d8d2c6" gradientMap={gradientMap} />
+        </mesh>
+      </group>
+    );
+  }
+
   return (
     <group position={[0, 0.22, 0]}>
       <mesh castShadow>
@@ -500,6 +627,83 @@ const HandPropSocket: React.FC<{ prop: PropPreset; gradientMap: THREE.DataTextur
         <mesh position={[0, -0.48, 0]} castShadow>
           <boxGeometry args={[0.22, 0.28, 0.04]} />
           <meshToonMaterial color="#8c9ba8" gradientMap={gradientMap} />
+        </mesh>
+      </group>
+    );
+  }
+
+  if (prop === "pickaxe") {
+    return (
+      <group rotation={[Math.PI * 0.42, 0, 0]} position={[0, -0.04, 0.12]}>
+        <mesh position={[0, 0.1, 0]} castShadow>
+          <cylinderGeometry args={[0.025, 0.025, 1.05, 8]} />
+          <meshToonMaterial color="#9c6b3b" gradientMap={gradientMap} />
+        </mesh>
+        {/* Steel pick head */}
+        <mesh position={[0, 0.62, 0]} rotation={[0, 0, 0]} castShadow>
+          <boxGeometry args={[0.62, 0.09, 0.09]} />
+          <meshToonMaterial color="#8c9ba8" gradientMap={gradientMap} />
+        </mesh>
+        <mesh position={[-0.34, 0.62, 0]} rotation={[0, 0, Math.PI * 0.42]} castShadow>
+          <coneGeometry args={[0.07, 0.28, 8]} />
+          <meshToonMaterial color="#7c8b98" gradientMap={gradientMap} />
+        </mesh>
+        <mesh position={[0.34, 0.62, 0]} rotation={[0, 0, -Math.PI * 0.42]} castShadow>
+          <coneGeometry args={[0.07, 0.28, 8]} />
+          <meshToonMaterial color="#7c8b98" gradientMap={gradientMap} />
+        </mesh>
+      </group>
+    );
+  }
+
+  if (prop === "plow") {
+    return (
+      <group rotation={[0.38, 0, 0]} position={[0, -0.06, 0.18]}>
+        {/* Long wooden beam */}
+        <mesh position={[0, 0.18, 0.12]} rotation={[0.42, 0, 0]} castShadow>
+          <cylinderGeometry args={[0.035, 0.045, 1.15, 8]} />
+          <meshToonMaterial color="#8a5d36" gradientMap={gradientMap} />
+        </mesh>
+        {/* Cross handle */}
+        <mesh position={[0, 0.7, 0.35]} rotation={[0, 0, Math.PI / 2]} castShadow>
+          <cylinderGeometry args={[0.03, 0.03, 0.55, 8]} />
+          <meshToonMaterial color="#9c6b3b" gradientMap={gradientMap} />
+        </mesh>
+        {/* Steel share */}
+        <mesh position={[0, -0.3, 0.62]} rotation={[0.62, 0, 0]} castShadow>
+          <boxGeometry args={[0.42, 0.3, 0.05]} />
+          <meshToonMaterial color="#8c9ba8" gradientMap={gradientMap} />
+        </mesh>
+      </group>
+    );
+  }
+
+  if (prop === "spoon") {
+    return (
+      <group rotation={[Math.PI * 0.38, 0, 0]} position={[0, -0.03, 0.14]}>
+        <mesh position={[0, 0.12, 0]} castShadow>
+          <cylinderGeometry args={[0.022, 0.022, 0.95, 8]} />
+          <meshToonMaterial color="#c7b28a" gradientMap={gradientMap} />
+        </mesh>
+        {/* Oversized soup-spoon bowl */}
+        <mesh position={[0, -0.4, 0]} scale={[1, 0.55, 0.85]} castShadow>
+          <sphereGeometry args={[0.18, 14, 12]} />
+          <meshToonMaterial color="#d8c6a0" gradientMap={gradientMap} />
+        </mesh>
+      </group>
+    );
+  }
+
+  if (prop === "megaphone") {
+    return (
+      <group rotation={[-0.45, 0, 0]} position={[0, -0.02, 0.14]}>
+        <mesh rotation={[Math.PI / 2, 0, 0]} castShadow>
+          <coneGeometry args={[0.2, 0.44, 16, 1, true]} />
+          <meshToonMaterial color="#d94b3d" side={THREE.DoubleSide} gradientMap={gradientMap} />
+        </mesh>
+        <mesh position={[0, 0, -0.26]} castShadow>
+          <cylinderGeometry args={[0.06, 0.06, 0.12, 10]} />
+          <meshToonMaterial color="#2b2b33" gradientMap={gradientMap} />
         </mesh>
       </group>
     );
@@ -561,13 +765,14 @@ export const Character3D: React.FC<Character3DProps> = ({
   exprTimeline,
   look = 0,
   shiver = 0,
+  monocle = false,
   seed = 1,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps + seed * 0.37;
 
-  const gradientMap = useMemo(() => getToonGradientMap(3), []);
+  const gradientMap = useMemo(() => getCharacterGradientMap(), []);
   const headGeo = useMemo(() => new THREE.SphereGeometry(0.32, 24, 24), []);
   const torsoGeo = useMemo(() => new THREE.CapsuleGeometry(0.24, 0.42, 10, 20), []);
 
@@ -663,11 +868,26 @@ export const Character3D: React.FC<Character3DProps> = ({
     rArmUpX = -1.1;
     rArmLowX = -1.2;
     rArmUpZ = 0.3;
+  } else if (action === "sit") {
+    // Porch sit: hips drop onto the bench, thighs forward, feet hanging.
+    bodyY = 0.46;
+    torsoPitch = 0.06;
+    lLegUpX = -1.3;
+    lLegLowX = 1.18;
+    rLegUpX = -1.3;
+    rLegLowX = 1.18;
+    lArmUpX = -0.45;
+    lArmLowX = -0.55;
+    lArmUpZ = 0.16;
+    rArmUpX = -0.45;
+    rArmLowX = -0.55;
+    rArmUpZ = -0.16;
   }
 
   // Deterministic shiver micro-jitter
-  const shiverX = shiver > 0 ? Math.sin(frame * 2.7 + seed) * 0.018 * shiver : 0;
-  const shiverZ = shiver > 0 ? Math.cos(frame * 3.1 + seed) * 0.014 * shiver : 0;
+  // (was sin(frame * 2.7): 0.43 cycles per frame = aliased 13 Hz jitter)
+  const shiverX = shiver > 0 ? (Math.sin(t * 23 + seed) * 0.6 + Math.sin(t * 37 + seed * 2) * 0.4) * 0.014 * shiver : 0;
+  const shiverZ = shiver > 0 ? (Math.cos(t * 29 + seed) * 0.6 + Math.sin(t * 17 + seed * 3) * 0.4) * 0.011 * shiver : 0;
 
   return (
     <group
@@ -725,7 +945,7 @@ export const Character3D: React.FC<Character3DProps> = ({
 
         {/* Head Sphere + Comic Face Decal + 3D Hat */}
         <group position={[0, 0.66, 0]} rotation={[headPitch, headYaw, 0]}>
-          <mesh geometry={headGeo} castShadow receiveShadow>
+          <mesh geometry={headGeo} castShadow>
             <meshToonMaterial color={skinColor} gradientMap={gradientMap} />
           </mesh>
           <OutlineHull geometry={headGeo} thickness={1.055} />
@@ -743,6 +963,24 @@ export const Character3D: React.FC<Character3DProps> = ({
               polygonOffsetFactor={-1}
             />
           </mesh>
+
+          {/* Gold monocle + chain over the right eye */}
+          {monocle && (
+            <group position={[0.105, 0.045, 0.3]}>
+              <mesh>
+                <torusGeometry args={[0.083, 0.012, 8, 22]} />
+                <meshToonMaterial color="#e6b84c" gradientMap={gradientMap} />
+              </mesh>
+              <mesh position={[0, 0, -0.004]}>
+                <circleGeometry args={[0.075, 20]} />
+                <meshBasicMaterial color="#dff4ff" transparent opacity={0.2} />
+              </mesh>
+              <mesh position={[0.13, -0.19, -0.03]} rotation={[0.05, 0, 0.55]}>
+                <cylinderGeometry args={[0.006, 0.006, 0.4, 6]} />
+                <meshToonMaterial color="#e6b84c" gradientMap={gradientMap} />
+              </mesh>
+            </group>
+          )}
 
           <HatSocket hat={hat} gradientMap={gradientMap} />
         </group>

@@ -3,6 +3,7 @@
 //   -> colour grade. MSAA at the composer.
 // Plates skip this whole chain (their look is baked); kit/glb scenes use it.
 import React, { useEffect, useMemo } from "react";
+import { getInputProps } from "remotion";
 import * as THREE from "three";
 import { EffectComposer } from "@react-three/postprocessing";
 import { BlendFunction, BloomEffect, ToneMappingEffect, ToneMappingMode } from "postprocessing";
@@ -74,6 +75,9 @@ export const PostChain: React.FC<{
   }, [fx]);
 
   noInkFallback(world);
+  // QA: `--props='{"inkDebug":1}'` shows the ink mask, 2 = world normal buffer
+  const dbg = (getInputProps() as { inkDebug?: number }).inkDebug;
+  if (dbg !== undefined) fx.ink.debug = dbg;
   fx.lens.focus = Math.max(0.3, focus);
   fx.lens.cInf = dof;
   gradeFor(fx.grade, light);

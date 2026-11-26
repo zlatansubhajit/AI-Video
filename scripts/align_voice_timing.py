@@ -117,10 +117,18 @@ def parse_markdown_script(content: str) -> Dict[str, Any]:
                 cam_obj: Dict[str, Any] = {"move": move, "ease": "smoother"}
                 if "->" in parts:
                     idx = parts.index("->")
+                    # Pan directions such as "left -> right" are valid script
+                    # notation; keep the numeric defaults when they are not floats.
                     if idx > 1:
-                        cam_obj["from"] = float(parts[idx - 1])
+                        try:
+                            cam_obj["from"] = float(parts[idx - 1])
+                        except ValueError:
+                            pass
                     if idx + 1 < len(parts):
-                        cam_obj["to"] = float(parts[idx + 1])
+                        try:
+                            cam_obj["to"] = float(parts[idx + 1])
+                        except ValueError:
+                            pass
                 current_shot["camera"] = cam_obj
 
     if current_shot:

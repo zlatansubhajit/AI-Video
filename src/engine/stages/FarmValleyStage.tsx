@@ -16,7 +16,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { applyToonPipeline } from "../toon/applyToonPipeline";
+import { addPaintDetail, applyToonPipeline } from "../toon/applyToonPipeline";
 
 export type TimeOfDay = "day" | "golden" | "overcast" | "night";
 
@@ -61,7 +61,16 @@ export const FARM_MODEL_PATHS = {
   silo: "assets/models/farm/silo.glb",
   tree: "assets/models/farm/tree_stylized.glb",
   fence: "assets/models/farm/fence.glb",
+  chickenCoop: "assets/models/farm/chicken_coop.glb",
 } as const;
+
+/** World-space anchors shared with episode compositions. */
+export const FARM_ANCHORS = {
+  sign: [0.05, 0, 1.2] as [number, number, number],
+  porchSeat: [-4.312, 0.28, -8.084] as [number, number, number],
+  porchTarget: [-4.312, 0.95, -8.084] as [number, number, number],
+  fieldCenter: [0, 0.6, 0.2] as [number, number, number],
+};
 
 /**
  * Call once in Root.tsx (when useProceduralFallback is false) to warm the GLTF cache
@@ -96,66 +105,89 @@ interface LightPreset {
   hemiSky: string;
   hemiGround: string;
   hemiIntensity: number;
+  /** cool back/rim light that separates characters from the background */
+  rimColor: string;
+  rimIntensity: number;
   skyTop: string;
   skyHorizon: string;
   fogColor: string;
   fogNear: number;
   fogFar: number;
+  /** PCF soft-shadow blur radius */
+  shadowRadius: number;
 }
 
+// Re-lit for the reference look (STYLE_BIBLE "Picture"): bright saturated key,
+// cool blue/violet shadow fill from the sky hemisphere, a cool rim from behind,
+// and a night that stays readable (deep blue, not black). Values are tuned for
+// the PostChain (PBR-Neutral tone map + per-light grade), not for ACES.
+// Physically-based light units: lit albedo ~= albedo * (sun + hemi) / PI.
 const LIGHT_PRESETS: Record<TimeOfDay, LightPreset> = {
   day: {
     sunPos: [14, 22, 16],
-    sunColor: "#fff4dc",
-    sunIntensity: 1.55,
-    hemiSky: "#8ec5ff",
-    hemiGround: "#6d5a42",
-    hemiIntensity: 0.72,
-    skyTop: "#367be0",
-    skyHorizon: "#c4def7",
-    fogColor: "#c4def7",
-    fogNear: 24,
-    fogFar: 68,
+    sunColor: "#fff0d6",
+    sunIntensity: 3.1,
+    hemiSky: "#a9c9f4",
+    hemiGround: "#9c8a6c",
+    hemiIntensity: 1.35,
+    rimColor: "#cfe2ff",
+    rimIntensity: 0.9,
+    skyTop: "#2f7fe6",
+    skyHorizon: "#bfe0ff",
+    fogColor: "#c4e1fb",
+    fogNear: 34,
+    fogFar: 110,
+    shadowRadius: 3,
   },
   golden: {
     // Keep sun elevation >= 20 deg so cast shadows do not blanket the whole terrain
     sunPos: [18, 10.5, 14],
-    sunColor: "#ffad5c",
-    sunIntensity: 1.65,
-    hemiSky: "#ffd39c",
-    hemiGround: "#6e4b3c",
-    hemiIntensity: 0.65,
-    skyTop: "#6d5a8c",
-    skyHorizon: "#ffc37a",
-    fogColor: "#f2b880",
-    fogNear: 22,
-    fogFar: 64,
+    sunColor: "#ffd29c",
+    sunIntensity: 3.1,
+    hemiSky: "#a6a8e6",
+    hemiGround: "#86705e",
+    hemiIntensity: 1.35,
+    rimColor: "#ffd2a0",
+    rimIntensity: 1.1,
+    skyTop: "#5a7ad8",
+    skyHorizon: "#ffd6a0",
+    fogColor: "#f6d3b0",
+    fogNear: 32,
+    fogFar: 105,
+    shadowRadius: 3,
   },
   overcast: {
     sunPos: [10, 24, 12],
-    sunColor: "#dbe6f2",
-    sunIntensity: 1.1,
-    hemiSky: "#b8c7d9",
-    hemiGround: "#595c50",
-    hemiIntensity: 0.85,
-    skyTop: "#7f92a6",
-    skyHorizon: "#c6d1dc",
-    fogColor: "#c6d1dc",
-    fogNear: 20,
-    fogFar: 58,
+    sunColor: "#e9f0fa",
+    sunIntensity: 1.7,
+    hemiSky: "#c2d0e2",
+    hemiGround: "#7c7a6c",
+    hemiIntensity: 1.7,
+    rimColor: "#dfe8f4",
+    rimIntensity: 0.5,
+    skyTop: "#7d93b0",
+    skyHorizon: "#d3dde8",
+    fogColor: "#d0dae6",
+    fogNear: 28,
+    fogFar: 95,
+    shadowRadius: 5,
   },
   night: {
+    // Moonlit cartoon night: saturated blue, readable faces, warm practicals.
     sunPos: [-12, 18, 14],
-    sunColor: "#a8c7ff",
-    sunIntensity: 0.65,
-    hemiSky: "#233663",
-    hemiGround: "#141826",
-    hemiIntensity: 0.42,
-    skyTop: "#090f20",
-    skyHorizon: "#1c2c4d",
-    fogColor: "#14203a",
-    fogNear: 18,
-    fogFar: 56,
+    sunColor: "#9fbaff",
+    sunIntensity: 2.0,
+    hemiSky: "#3d5cb8",
+    hemiGround: "#1f2547",
+    hemiIntensity: 1.45,
+    rimColor: "#7fa2ff",
+    rimIntensity: 1.2,
+    skyTop: "#0c1a4a",
+    skyHorizon: "#2f4b94",
+    fogColor: "#24397a",
+    fogNear: 26,
+    fogFar: 90,
+    shadowRadius: 3,
   },
 };
 
@@ -168,7 +200,10 @@ function createFieldGroundTexture(
   cropRatio: number,
   seed: number
 ): THREE.CanvasTexture {
-  const size = 1024;
+  // Hand-painted ground: gouache dabs on the meadow, a soil field with layered
+  // brown dabs, pebbles, short hairline cracks (dry) or furrows (tilled), and a
+  // darker soil rim where the field meets the grass. 2048 px over 52 m.
+  const size = 2048;
   const canvas = document.createElement("canvas");
   canvas.width = size;
   canvas.height = size;
@@ -176,97 +211,156 @@ function createFieldGroundTexture(
 
   if (ctx) {
     const rand = mulberry32(seed + 101);
+    const dab = (x: number, y: number, rx: number, ry: number, rot: number, fill: string, alpha: number) => {
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = fill;
+      ctx.beginPath();
+      ctx.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2);
+      ctx.fill();
+    };
 
-    // Base meadow green around the outer valley
-    ctx.fillStyle = "#5c8c42";
+    // Meadow
+    ctx.fillStyle = "#6aa548";
     ctx.fillRect(0, 0, size, size);
-
-    // Subtle painterly grass strokes
-    for (let i = 0; i < 650; i++) {
+    const greens = ["#7fbf52", "#5a9440", "#8ccf5c", "#4f8a3a", "#9bd36a"];
+    for (let i = 0; i < 2600; i++) {
+      dab(rand() * size, rand() * size, 14 + rand() * 46, 5 + rand() * 13, rand() * Math.PI,
+        greens[Math.floor(rand() * greens.length)], 0.18 + rand() * 0.22);
+    }
+    // grass tufts (tiny strokes)
+    ctx.lineCap = "round";
+    for (let i = 0; i < 2200; i++) {
       const x = rand() * size;
       const y = rand() * size;
-      const w = 18 + rand() * 44;
-      const h = 6 + rand() * 14;
-      ctx.fillStyle = rand() > 0.5 ? "rgba(116, 168, 72, 0.35)" : "rgba(64, 108, 44, 0.3)";
+      ctx.globalAlpha = 0.35;
+      ctx.strokeStyle = rand() > 0.5 ? "#3f7a30" : "#a6dc72";
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.ellipse(x, y, w, h, rand() * Math.PI, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + (rand() - 0.5) * 6, y - 6 - rand() * 8);
+      ctx.stroke();
     }
 
-    // Central farm field patch (interpolates from dry hardpan -> dark tilled soil -> fertile loam)
-    const dryColor = new THREE.Color("#b89566");
-    const tilledColor = new THREE.Color("#6e4b30");
-    const lushColor = new THREE.Color("#563d28");
+    // Field soil (dry hardpan -> tilled -> fertile)
+    const dryColor = new THREE.Color("#d2a66a");
+    const tilledColor = new THREE.Color("#8a5a35");
+    const lushColor = new THREE.Color("#6b4428");
     const fieldColor = dryColor
       .clone()
       .lerp(tilledColor, THREE.MathUtils.clamp(tilledRatio, 0, 1))
       .lerp(lushColor, THREE.MathUtils.clamp(cropRatio * 0.6, 0, 0.6));
-
     const fx = size * 0.22;
     const fy = size * 0.24;
     const fw = size * 0.56;
     const fh = size * 0.54;
 
+    // soft dark rim under the field edge
+    ctx.globalAlpha = 0.55;
+    ctx.fillStyle = "#5b3d22";
+    ctx.beginPath();
+    ctx.roundRect(fx - 14, fy - 14, fw + 28, fh + 28, 80);
+    ctx.fill();
+    ctx.globalAlpha = 1;
     ctx.fillStyle = `#${fieldColor.getHexString()}`;
     ctx.beginPath();
-    ctx.roundRect(fx, fy, fw, fh, 36);
+    ctx.roundRect(fx, fy, fw, fh, 72);
     ctx.fill();
 
-    // Tilled furrow stripes appear as holesCount or cropHeight increase
-    const furrowAlpha = Math.max(tilledRatio * 0.5, cropRatio * 0.7);
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(fx, fy, fw, fh, 72);
+    ctx.clip();
+    const soilDabs = [
+      `#${fieldColor.clone().offsetHSL(0, 0.04, 0.07).getHexString()}`,
+      `#${fieldColor.clone().offsetHSL(0.01, 0.02, -0.07).getHexString()}`,
+      `#${fieldColor.clone().offsetHSL(-0.01, -0.05, 0.03).getHexString()}`,
+      `#${fieldColor.clone().offsetHSL(0.02, 0.08, -0.12).getHexString()}`,
+    ];
+    for (let i = 0; i < 2400; i++) {
+      dab(fx + rand() * fw, fy + rand() * fh, 10 + rand() * 40, 4 + rand() * 12, rand() * Math.PI,
+        soilDabs[Math.floor(rand() * soilDabs.length)], 0.22 + rand() * 0.25);
+    }
+    // pebbles: light top + dark underside (reads as painted, not photographic)
+    for (let i = 0; i < 420; i++) {
+      const x = fx + rand() * fw;
+      const y = fy + rand() * fh;
+      const r = 1.5 + rand() * 3;
+      dab(x + 0.8, y + 1.1, r, r * 0.7, 0, "#5a3a22", 0.4);
+      dab(x, y, r, r * 0.7, 0, `#${fieldColor.clone().offsetHSL(0, -0.05, 0.1).getHexString()}`, 0.7);
+    }
+
+    // Tilled furrows appear as holesCount or cropHeight increase
+    const furrowAlpha = Math.max(tilledRatio * 0.55, cropRatio * 0.7);
     if (furrowAlpha > 0.05) {
-      ctx.strokeStyle = `rgba(54, 34, 20, ${furrowAlpha.toFixed(2)})`;
-      ctx.lineWidth = 10;
-      const rows = 14;
+      const rows = 28;
       for (let r = 0; r < rows; r++) {
-        const ry = fy + 26 + (r / (rows - 1)) * (fh - 52);
+        const ry = fy + 30 + (r / (rows - 1)) * (fh - 60);
+        ctx.globalAlpha = furrowAlpha;
+        ctx.strokeStyle = "#4a2e1a";
+        ctx.lineWidth = 9;
         ctx.beginPath();
-        ctx.moveTo(fx + 22, ry);
-        ctx.lineTo(fx + fw - 22, ry);
+        ctx.moveTo(fx, ry);
+        for (let x = fx; x <= fx + fw; x += 64) ctx.lineTo(x, ry + Math.sin(x * 0.01 + r) * 3);
+        ctx.stroke();
+        ctx.globalAlpha = furrowAlpha * 0.6;
+        ctx.strokeStyle = "#c08a58";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(fx, ry - 9);
+        for (let x = fx; x <= fx + fw; x += 64) ctx.lineTo(x, ry - 9 + Math.sin(x * 0.01 + r) * 3);
         ctx.stroke();
       }
     }
 
-    // Dry hardpan cracks visible early in the story
+    // Dry hardpan: short hairline cracks, branching (not big scribbles)
     const crackAlpha = THREE.MathUtils.clamp(
       soilCrackIntensity * (1 - tilledRatio * 0.85) * (1 - cropRatio),
       0,
       1
     );
     if (crackAlpha > 0.05) {
-      ctx.strokeStyle = `rgba(92, 68, 44, ${(crackAlpha * 0.55).toFixed(2)})`;
-      ctx.lineWidth = 3;
-      for (let c = 0; c < 95; c++) {
-        let cx = fx + 24 + rand() * (fw - 48);
-        let cy = fy + 24 + rand() * (fh - 48);
+      ctx.strokeStyle = "#6b4526";
+      ctx.lineJoin = "round";
+      for (let c = 0; c < 260; c++) {
+        let cx = fx + rand() * fw;
+        let cy = fy + rand() * fh;
+        let ang = rand() * Math.PI * 2;
+        ctx.globalAlpha = crackAlpha * (0.25 + rand() * 0.25);
+        ctx.lineWidth = 1.0 + rand() * 1.0;
         ctx.beginPath();
         ctx.moveTo(cx, cy);
-        const segs = 3 + Math.floor(rand() * 3);
-        for (let s = 0; s < segs; s++) {
-          cx += (rand() - 0.5) * 46;
-          cy += (rand() - 0.5) * 46;
+        const segs = 3 + Math.floor(rand() * 4);
+        for (let k = 0; k < segs; k++) {
+          ang += (rand() - 0.5) * 1.2;
+          const len = 5 + rand() * 9;
+          cx += Math.cos(ang) * len;
+          cy += Math.sin(ang) * len;
           ctx.lineTo(cx, cy);
         }
         ctx.stroke();
       }
     }
+    ctx.restore();
 
     // Soft dirt path leading from the porch toward the foreground
-    ctx.fillStyle = "rgba(180, 146, 102, 0.72)";
-    ctx.beginPath();
-    ctx.ellipse(size * 0.5, size * 0.16, 48, 120, 0.12, 0, Math.PI * 2);
-    ctx.fill();
+    dab(size * 0.5, size * 0.16, 96, 240, 0.12, "#c9a274", 0.75);
+    for (let i = 0; i < 160; i++) {
+      dab(size * 0.5 + (rand() - 0.5) * 150, size * 0.16 + (rand() - 0.5) * 420, 8 + rand() * 20, 4 + rand() * 8,
+        rand() * Math.PI, rand() > 0.5 ? "#d8b688" : "#a88054", 0.35);
+    }
+    ctx.globalAlpha = 1;
   }
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.wrapS = THREE.ClampToEdgeWrapping;
   texture.wrapT = THREE.ClampToEdgeWrapping;
+  texture.anisotropy = 8;
   texture.needsUpdate = true;
   return texture;
 }
 
-function createSignTexture(signText: string): THREE.CanvasTexture {
+export function createSignTexture(signText: string): THREE.CanvasTexture {
   const width = 512;
   const height = 280;
   const canvas = document.createElement("canvas");
@@ -318,17 +412,22 @@ function createSignTexture(signText: string): THREE.CanvasTexture {
 
     // Centered bold comic lettering
     const lines = signText.split("\n").map((l) => l.trim()).filter(Boolean);
-    const fontSize = lines.length > 2 ? 38 : 44;
-    ctx.font = `900 ${fontSize}px "Arial Black", "Impact", sans-serif`;
+    const fontSize = lines.length > 2 ? 38 : 46;
+    ctx.font = `900 ${fontSize}px "Arial Black", "Liberation Sans", "DejaVu Sans", sans-serif`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillStyle = "#1d1421";
+    ctx.lineJoin = "round";
 
     const lineHeight = fontSize * 1.18;
     const totalHeight = lines.length * lineHeight;
     const startY = (height - totalHeight) / 2 + lineHeight / 2;
 
     lines.forEach((line, idx) => {
+      // Cream halo keeps the lettering legible against the wood grain.
+      ctx.strokeStyle = "#f8e7bf";
+      ctx.lineWidth = 7;
+      ctx.strokeText(line, width / 2, startY + idx * lineHeight, width - 64);
+      ctx.fillStyle = "#120c18";
       ctx.fillText(line, width / 2, startY + idx * lineHeight, width - 64);
     });
   }
@@ -414,9 +513,7 @@ const WoodenSignpost: React.FC<{
   useLayoutEffect(() => {
     if (groupRef.current) {
       applyToonPipeline(groupRef.current, {
-        outline: true,
-        outlineThickness: 0.032,
-        outlineColor: "#241726",
+        outline: false,
         castShadow: true,
         receiveShadow: true,
       });
@@ -591,7 +688,13 @@ const FieldCropRows: React.FC<{
         const x = -6.8 + (c / (CROP_COLS - 1)) * 13.6 + (rand() - 0.5) * 0.25;
         const z = -6.2 + (r / (CROP_ROWS - 1)) * 9.8 + (rand() - 0.5) * 0.2;
         // Leave a neat clearing around the foreground signpost
-        if (Math.hypot(x - 0.05, z - 1.2) < 1.15) continue;
+        const clearings = [
+          { x: 0.05, z: 1.2, r: 1.15 },
+          // Keep the hero's marks clear in the harvest/final shots.
+          { x: 1.2, z: 3.2, r: 1.0 },
+          { x: 1.1, z: 2.6, r: 1.0 },
+        ];
+        if (clearings.some((c) => Math.hypot(x - c.x, z - c.z) < c.r)) continue;
         stalks.push({
           x,
           z,
@@ -606,6 +709,8 @@ const FieldCropRows: React.FC<{
       const x = -5.6 + rand() * 11.2;
       const z = -2.2 + rand() * 5.6;
       if (Math.hypot(x - 0.05, z - 1.2) < 1.2) continue;
+      if (Math.hypot(x - 1.2, z - 3.2) < 1.0) continue;
+      if (Math.hypot(x - 1.1, z - 2.6) < 1.0) continue;
       pumpkins.push({
         x,
         z,
@@ -712,6 +817,97 @@ const FieldCropRows: React.FC<{
 // ---------------------------------------------------------------------------
 // Mode A: Stylized GLB Kitbash Set (auto-converted via applyToonPipeline)
 // ---------------------------------------------------------------------------
+/** Procedural porch that reads clearly in the "renting shovels" beat. */
+const FarmhousePorch: React.FC = () => {
+  const rootRef = useRef<THREE.Group>(null);
+
+  useLayoutEffect(() => {
+    if (rootRef.current) {
+      applyToonPipeline(rootRef.current, {
+        outline: false,
+        castShadow: true,
+        receiveShadow: true,
+      });
+    }
+  }, []);
+
+  return (
+    <group ref={rootRef} position={[-4.4, 0, -8.35]} rotation={[0, 0.32, 0]}>
+      {/* Deck */}
+      <mesh position={[0, 0.16, 0]} castShadow receiveShadow>
+        <boxGeometry args={[3.6, 0.32, 1.9]} />
+        <meshLambertMaterial color="#8f5f36" />
+      </mesh>
+      {/* Plank seams */}
+      {[-1.4, -0.7, 0, 0.7, 1.4].map((px, i) => (
+        <mesh key={`seam-${i}`} position={[px, 0.325, 0]} receiveShadow>
+          <boxGeometry args={[0.04, 0.012, 1.86]} />
+          <meshLambertMaterial color="#6d4527" />
+        </mesh>
+      ))}
+
+      {/* Roof posts */}
+      {[
+        [-1.6, -0.75],
+        [-1.6, 0.75],
+        [1.6, -0.75],
+        [1.6, 0.75],
+      ].map(([px, pz], i) => (
+        <mesh key={`post-${i}`} position={[px, 1.35, pz]} castShadow>
+          <cylinderGeometry args={[0.07, 0.08, 2.1, 8]} />
+          <meshLambertMaterial color="#e8decb" />
+        </mesh>
+      ))}
+
+      {/* Pitched porch roof */}
+      <mesh position={[0, 2.45, 0]} rotation={[0.12, 0, 0]} castShadow>
+        <boxGeometry args={[3.95, 0.16, 2.1]} />
+        <meshLambertMaterial color="#7d3229" />
+      </mesh>
+
+      {/* Front railing */}
+      <mesh position={[0, 0.62, 0.92]} castShadow>
+        <boxGeometry args={[3.5, 0.1, 0.1]} />
+        <meshLambertMaterial color="#a6723e" />
+      </mesh>
+      {[-1.55, -0.75, 0.75, 1.55].map((px, i) => (
+        <mesh key={`rail-${i}`} position={[px, 0.46, 0.92]} castShadow>
+          <boxGeometry args={[0.08, 0.42, 0.08]} />
+          <meshLambertMaterial color="#8a5d36" />
+        </mesh>
+      ))}
+
+      {/* Bench */}
+      <group position={[0, 0, 0.28]}>
+        <mesh position={[0, 0.58, 0]} castShadow receiveShadow>
+          <boxGeometry args={[1.6, 0.12, 0.55]} />
+          <meshLambertMaterial color="#a6723e" />
+        </mesh>
+        <mesh position={[0, 0.9, -0.22]} castShadow>
+          <boxGeometry args={[1.6, 0.5, 0.1]} />
+          <meshLambertMaterial color="#9a6638" />
+        </mesh>
+        {[-0.62, 0.62].map((px, i) => (
+          <mesh key={`benchleg-${i}`} position={[px, 0.3, 0]} castShadow>
+            <boxGeometry args={[0.1, 0.6, 0.42]} />
+            <meshLambertMaterial color="#6d4527" />
+          </mesh>
+        ))}
+      </group>
+
+      {/* Steps */}
+      <mesh position={[0, 0.22, 1.12]} castShadow receiveShadow>
+        <boxGeometry args={[2.2, 0.16, 0.55]} />
+        <meshLambertMaterial color="#9a6638" />
+      </mesh>
+      <mesh position={[0, 0.08, 1.42]} castShadow receiveShadow>
+        <boxGeometry args={[2.2, 0.16, 0.55]} />
+        <meshLambertMaterial color="#8a5d36" />
+      </mesh>
+    </group>
+  );
+};
+
 interface FarmGLBModelsProps {
   bladeAngle: number;
   lanternOn: boolean;
@@ -728,6 +924,8 @@ const FarmGLBModels: React.FC<FarmGLBModelsProps> = ({
   const windmillGltf = useGLTF(staticFile(FARM_MODEL_PATHS.windmill));
   const siloGltf = useGLTF(staticFile(FARM_MODEL_PATHS.silo));
   const treeGltf = useGLTF(staticFile(FARM_MODEL_PATHS.tree));
+  const fenceGltf = useGLTF(staticFile(FARM_MODEL_PATHS.fence));
+  const coopGltf = useGLTF(staticFile(FARM_MODEL_PATHS.chickenCoop));
 
   const scenes = useMemo(() => {
     const farmhouse = houseGltf.scene.clone(true);
@@ -736,11 +934,12 @@ const FarmGLBModels: React.FC<FarmGLBModelsProps> = ({
     const silo = siloGltf.scene.clone(true);
     const treeA = treeGltf.scene.clone(true);
     const treeB = treeGltf.scene.clone(true);
+    const treeC = treeGltf.scene.clone(true);
+    const fences = Array.from({ length: 5 }, () => fenceGltf.scene.clone(true));
+    const coop = coopGltf.scene.clone(true);
 
     const heroOpts = {
-      outline: true,
-      outlineThickness: 0.03,
-      outlineColor: "#201628",
+      outline: false,
       castShadow: true,
       receiveShadow: true,
     };
@@ -749,9 +948,14 @@ const FarmGLBModels: React.FC<FarmGLBModelsProps> = ({
     applyToonPipeline(barn, heroOpts);
     applyToonPipeline(windmill, heroOpts);
     applyToonPipeline(silo, heroOpts);
-    // Skip outlines on distant trees so background silhouettes stay clean
+    applyToonPipeline(coop, heroOpts);
+    fences.forEach((segment) =>
+      applyToonPipeline(segment, heroOpts)
+    );
+    // Trees get ink from the screen-space InkPass like everything else
     applyToonPipeline(treeA, { ...heroOpts, outline: false });
     applyToonPipeline(treeB, { ...heroOpts, outline: false });
+    applyToonPipeline(treeC, { ...heroOpts, outline: false });
 
     // Optional warm window emissive toggle on meshes named "*window*"
     farmhouse.traverse((obj) => {
@@ -764,13 +968,37 @@ const FarmGLBModels: React.FC<FarmGLBModelsProps> = ({
       }
     });
 
-    const bladesPivot = windmill.getObjectByName("Blades") ||
-      windmill.getObjectByName("Rotor") ||
-      windmill.getObjectByName("BladesPivot") ||
-      null;
+    // The farm pack names the rotor mesh "TowerWindmill_Blades_Cylinder.006",
+    // so match by substring instead of an exact object name.
+    let bladesPivot: THREE.Object3D | null = null;
+    windmill.traverse((obj) => {
+      if (!bladesPivot && /blade|rotor/i.test(obj.name)) {
+        bladesPivot = obj;
+      }
+    });
 
-    return { farmhouse, barn, windmill, silo, treeA, treeB, bladesPivot };
-  }, [houseGltf, barnGltf, windmillGltf, siloGltf, treeGltf, lanternOn]);
+    return {
+      farmhouse,
+      barn,
+      windmill,
+      silo,
+      treeA,
+      treeB,
+      treeC,
+      fences,
+      coop,
+      bladesPivot,
+    };
+  }, [
+    houseGltf,
+    barnGltf,
+    windmillGltf,
+    siloGltf,
+    treeGltf,
+    fenceGltf,
+    coopGltf,
+    lanternOn,
+  ]);
 
   useLayoutEffect(() => {
     if (scenes.bladesPivot) {
@@ -784,12 +1012,24 @@ const FarmGLBModels: React.FC<FarmGLBModelsProps> = ({
 
   return (
     <group>
-      <primitive object={scenes.farmhouse} position={[-4.6, 0, -9.8]} rotation={[0, 0.35, 0]} scale={1.15} />
-      <primitive object={scenes.barn} position={[5.6, 0, -11.5]} rotation={[0, -0.32, 0]} scale={1.2} />
-      <primitive object={scenes.silo} position={[8.6, 0, -12.2]} scale={1.15} />
-      <primitive object={scenes.windmill} position={[1.8, 0, -13.5]} rotation={[0, -0.15, 0]} scale={1.25} />
-      <primitive object={scenes.treeA} position={[-9.2, 0, -7.8]} scale={1.3} />
-      <primitive object={scenes.treeB} position={[9.8, 0, -6.4]} rotation={[0, 1.4, 0]} scale={1.2} />
+      <FarmhousePorch />
+      <primitive object={scenes.farmhouse} position={[-4.4, 0, -9.8]} rotation={[0, 0.32, 0]} scale={0.45} />
+      <primitive object={scenes.barn} position={[5.2, 0, -10.8]} rotation={[0, -0.28, 0]} scale={0.5} />
+      <primitive object={scenes.silo} position={[8.2, 0, -12.0]} scale={0.5} />
+      <primitive object={scenes.windmill} position={[1.2, 0, -13.6]} rotation={[0, -0.12, 0]} scale={0.45} />
+      <primitive object={scenes.coop} position={[-7.0, 0, -4.9]} rotation={[0, 0.5, 0]} scale={1.0} />
+      <primitive object={scenes.treeA} position={[-9.2, 0, -7.8]} scale={0.0085} />
+      <primitive object={scenes.treeB} position={[9.8, 0, -6.4]} rotation={[0, 1.4, 0]} scale={0.0075} />
+      <primitive object={scenes.treeC} position={[-8.6, 0, -13.0]} scale={0.01} />
+      {/* Fence line, with a gap in front of the porch */}
+      {[-8.1, -1.62, 1.62, 4.86, 8.1].map((fx, i) => (
+        <primitive
+          key={`fence-${i}`}
+          object={scenes.fences[i]}
+          position={[fx, 0, -6.7]}
+          scale={0.55}
+        />
+      ))}
     </group>
   );
 };
@@ -836,9 +1076,7 @@ const ProceduralFarmFallback: React.FC<{
   useLayoutEffect(() => {
     if (rootRef.current) {
       applyToonPipeline(rootRef.current, {
-        outline: true,
-        outlineThickness: 0.03,
-        outlineColor: "#201628",
+        outline: false,
         castShadow: true,
         receiveShadow: true,
       });
@@ -969,6 +1207,77 @@ const ProceduralFarmFallback: React.FC<{
 };
 
 // ---------------------------------------------------------------------------
+// Hill dressing: instanced low-poly trees and bushes on the rolling hills so
+// the backdrop has inked silhouettes and painted detail instead of three bare
+// green domes. Deterministic placement on the hemi-ellipsoid surfaces.
+// ---------------------------------------------------------------------------
+const HILLS: { c: [number, number, number]; s: [number, number, number] }[] = [
+  { c: [-14, 0, 0], s: [15, 5.2, 10] },
+  { c: [4, 0, -4], s: [18, 6.4, 12] },
+  { c: [18, 0, 1], s: [14, 4.6, 9] },
+];
+const HILL_TREES = 64;
+
+const HillTrees: React.FC<{ seed: number }> = ({ seed }) => {
+  const trunkRef = useRef<THREE.InstancedMesh>(null);
+  const crownRef = useRef<THREE.InstancedMesh>(null);
+  const items = useMemo(() => {
+    const rand = mulberry32(seed + 9090);
+    const out: { x: number; y: number; z: number; h: number; r: number; col: THREE.Color; rot: number }[] = [];
+    const greens = ["#3f8a35", "#2f7a3a", "#5a9e3c", "#46913f", "#6aa842"];
+    let guard = 0;
+    while (out.length < HILL_TREES && guard++ < 4000) {
+      const hill = HILLS[Math.floor(rand() * HILLS.length)];
+      // favour the camera-facing half of each hill
+      const u = (rand() * 2 - 1) * 0.92;
+      const v = 0.05 + rand() * 0.85;
+      const k = 1 - u * u - v * v;
+      if (k <= 0.02) continue;
+      const x = hill.c[0] + u * hill.s[0];
+      const z = hill.c[2] + v * hill.s[2];
+      const y = hill.s[1] * Math.sqrt(k) - 0.15;
+      const h = 1.1 + rand() * 1.4;
+      out.push({ x, y, z, h, r: h * (0.42 + rand() * 0.18), col: new THREE.Color(greens[Math.floor(rand() * greens.length)]), rot: rand() * Math.PI });
+    }
+    return out;
+  }, [seed]);
+
+  useLayoutEffect(() => {
+    const d = new THREE.Object3D();
+    items.forEach((it, i) => {
+      d.position.set(it.x, it.y + it.h * 0.25, it.z);
+      d.rotation.set(0, it.rot, 0);
+      d.scale.set(it.h * 0.09, it.h * 0.5, it.h * 0.09);
+      d.updateMatrix();
+      trunkRef.current?.setMatrixAt(i, d.matrix);
+      d.position.set(it.x, it.y + it.h * 0.72, it.z);
+      d.scale.set(it.r, it.r * 1.15, it.r);
+      d.updateMatrix();
+      crownRef.current?.setMatrixAt(i, d.matrix);
+      crownRef.current?.setColorAt(i, it.col);
+    });
+    if (trunkRef.current) trunkRef.current.instanceMatrix.needsUpdate = true;
+    if (crownRef.current) {
+      crownRef.current.instanceMatrix.needsUpdate = true;
+      if (crownRef.current.instanceColor) crownRef.current.instanceColor.needsUpdate = true;
+    }
+  }, [items]);
+
+  return (
+    <group position={[0, -0.4, -24]}>
+      <instancedMesh ref={trunkRef} args={[undefined, undefined, items.length]} castShadow>
+        <cylinderGeometry args={[0.7, 1, 1, 6]} />
+        <meshLambertMaterial color="#7a4e2c" />
+      </instancedMesh>
+      <instancedMesh ref={crownRef} args={[undefined, undefined, items.length]} castShadow receiveShadow>
+        <icosahedronGeometry args={[1, 0]} />
+        <meshLambertMaterial color="#ffffff" />
+      </instancedMesh>
+    </group>
+  );
+};
+
+// ---------------------------------------------------------------------------
 // Main Stage Export: FarmValleyStage
 // ---------------------------------------------------------------------------
 export const FarmValleyStage: React.FC<FarmValleyStageProps> = ({
@@ -1051,8 +1360,27 @@ export const FarmValleyStage: React.FC<FarmValleyStageProps> = ({
     };
   }, [groundTexture]);
 
+  // Painted albedo breakup on every procedural world material (ground, hills,
+  // craters, crops, porch...). Characters/children live outside `worldRef`.
+  const worldRef = useRef<THREE.Group>(null);
+  useLayoutEffect(() => {
+    worldRef.current?.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (!m.isMesh || !m.material) return;
+      const mats = Array.isArray(m.material) ? m.material : [m.material];
+      for (const mat of mats) {
+        const lam = mat as THREE.MeshLambertMaterial;
+        if (!lam.isMeshLambertMaterial && !(mat as THREE.MeshToonMaterial).isMeshToonMaterial) continue;
+        if ((mat.userData as { paintDetail?: boolean }).paintDetail) continue;
+        addPaintDetail(mat, lam.map ? 0.1 : 0.16);
+        mat.needsUpdate = true;
+      }
+    });
+  });
+
   return (
     <group name="FarmValleyStage">
+      <group ref={worldRef} name="FarmWorld">
       <SkyDome topColor={preset.skyTop} horizonColor={preset.skyHorizon} />
 
       {/* Primary Lighting Rig */}
@@ -1074,6 +1402,14 @@ export const FarmValleyStage: React.FC<FarmValleyStageProps> = ({
         shadow-camera-bottom={-18}
         shadow-bias={-0.0005}
         shadow-normalBias={0.03}
+        shadow-radius={preset.shadowRadius}
+      />
+      {/* Cool rim / back light (no shadows): edges of characters and props
+          catch a light line against the background like the reference. */}
+      <directionalLight
+        position={[-preset.sunPos[0] * 0.6, preset.sunPos[1] * 0.7, -Math.abs(preset.sunPos[2]) - 8]}
+        color={preset.rimColor}
+        intensity={preset.rimIntensity}
       />
 
       {/* Warm Porch / Night Lantern Practical Light */}
@@ -1093,19 +1429,20 @@ export const FarmValleyStage: React.FC<FarmValleyStageProps> = ({
         <meshLambertMaterial map={groundTexture} />
       </mesh>
 
-      {/* Rolling Background Hills (Unoutlined so foreground characters pop) */}
+      {/* Rolling Background Hills (inked by the InkPass) + tree dressing */}
+      <HillTrees seed={seed} />
       <group position={[0, -0.4, -24]}>
         <mesh position={[-14, 0, 0]} scale={[15, 5.2, 10]} receiveShadow>
           <sphereGeometry args={[1, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.5]} />
-          <meshLambertMaterial color="#588f45" />
+          <meshLambertMaterial color="#5fa344" />
         </mesh>
         <mesh position={[4, 0, -4]} scale={[18, 6.4, 12]} receiveShadow>
           <sphereGeometry args={[1, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.5]} />
-          <meshLambertMaterial color="#4d8242" />
+          <meshLambertMaterial color="#4f9640" />
         </mesh>
         <mesh position={[18, 0, 1]} scale={[14, 4.6, 9]} receiveShadow>
           <sphereGeometry args={[1, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.5]} />
-          <meshLambertMaterial color="#5d944a" />
+          <meshLambertMaterial color="#6aae4c" />
         </mesh>
       </group>
 
@@ -1137,6 +1474,7 @@ export const FarmValleyStage: React.FC<FarmValleyStageProps> = ({
         </FarmGLBErrorBoundary>
       )}
 
+      </group>
       {/* Episode Cast, InstancedCrowd, and DeterministicVFX */}
       {children}
     </group>

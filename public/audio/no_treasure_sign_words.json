@@ -1,0 +1,1034 @@
+[
+  {
+    "word": "One",
+    "start_s": 0.0955,
+    "end_s": 0.3682,
+    "duration_s": 0.2727
+  },
+  {
+    "word": "farmer",
+    "start_s": 0.3795,
+    "end_s": 0.7318,
+    "duration_s": 0.3523
+  },
+  {
+    "word": "posted",
+    "start_s": 0.7432,
+    "end_s": 1.0841,
+    "duration_s": 0.3409
+  },
+  {
+    "word": "a",
+    "start_s": 1.0955,
+    "end_s": 1.1523,
+    "duration_s": 0.0568
+  },
+  {
+    "word": "sign",
+    "start_s": 1.1636,
+    "end_s": 1.55,
+    "duration_s": 0.3864
+  },
+  {
+    "word": "No",
+    "start_s": 1.8114,
+    "end_s": 2.0159,
+    "duration_s": 0.2045
+  },
+  {
+    "word": "treasure",
+    "start_s": 2.0273,
+    "end_s": 2.425,
+    "duration_s": 0.3977
+  },
+  {
+    "word": "buried",
+    "start_s": 2.4364,
+    "end_s": 2.7432,
+    "duration_s": 0.3068
+  },
+  {
+    "word": "here",
+    "start_s": 2.7545,
+    "end_s": 3.1068,
+    "duration_s": 0.3523
+  },
+  {
+    "word": "It",
+    "start_s": 3.8864,
+    "end_s": 4.0341,
+    "duration_s": 0.1477
+  },
+  {
+    "word": "made",
+    "start_s": 4.0455,
+    "end_s": 4.25,
+    "duration_s": 0.2045
+  },
+  {
+    "word": "him",
+    "start_s": 4.2614,
+    "end_s": 4.3864,
+    "duration_s": 0.125
+  },
+  {
+    "word": "the",
+    "start_s": 4.3977,
+    "end_s": 4.4886,
+    "duration_s": 0.0909
+  },
+  {
+    "word": "richest",
+    "start_s": 4.5,
+    "end_s": 4.8636,
+    "duration_s": 0.3636
+  },
+  {
+    "word": "man",
+    "start_s": 4.875,
+    "end_s": 5.0795,
+    "duration_s": 0.2045
+  },
+  {
+    "word": "around",
+    "start_s": 5.0909,
+    "end_s": 5.5909,
+    "duration_s": 0.5
+  },
+  {
+    "word": "At",
+    "start_s": 6.375,
+    "end_s": 6.5455,
+    "duration_s": 0.1705
+  },
+  {
+    "word": "first",
+    "start_s": 6.5568,
+    "end_s": 7.0,
+    "duration_s": 0.4432
+  },
+  {
+    "word": "nobody",
+    "start_s": 7.1705,
+    "end_s": 7.5341,
+    "duration_s": 0.3636
+  },
+  {
+    "word": "cared",
+    "start_s": 7.5455,
+    "end_s": 8.0,
+    "duration_s": 0.4545
+  },
+  {
+    "word": "Then",
+    "start_s": 8.7841,
+    "end_s": 9.0114,
+    "duration_s": 0.2273
+  },
+  {
+    "word": "a",
+    "start_s": 9.0227,
+    "end_s": 9.0795,
+    "duration_s": 0.0568
+  },
+  {
+    "word": "baker",
+    "start_s": 9.0909,
+    "end_s": 9.4205,
+    "duration_s": 0.3295
+  },
+  {
+    "word": "dug",
+    "start_s": 9.4318,
+    "end_s": 9.7045,
+    "duration_s": 0.2727
+  },
+  {
+    "word": "one",
+    "start_s": 9.7159,
+    "end_s": 9.9545,
+    "duration_s": 0.2386
+  },
+  {
+    "word": "small",
+    "start_s": 9.9659,
+    "end_s": 10.3182,
+    "duration_s": 0.3523
+  },
+  {
+    "word": "hole",
+    "start_s": 10.3295,
+    "end_s": 10.6932,
+    "duration_s": 0.3636
+  },
+  {
+    "word": "just",
+    "start_s": 10.8977,
+    "end_s": 11.1022,
+    "duration_s": 0.2045
+  },
+  {
+    "word": "to",
+    "start_s": 11.1136,
+    "end_s": 11.1818,
+    "duration_s": 0.0682
+  },
+  {
+    "word": "check",
+    "start_s": 11.1932,
+    "end_s": 11.6477,
+    "duration_s": 0.4545
+  },
+  {
+    "word": "Next",
+    "start_s": 12.4318,
+    "end_s": 12.75,
+    "duration_s": 0.3182
+  },
+  {
+    "word": "day",
+    "start_s": 12.7614,
+    "end_s": 13.0455,
+    "duration_s": 0.2841
+  },
+  {
+    "word": "three",
+    "start_s": 13.2841,
+    "end_s": 13.5227,
+    "duration_s": 0.2386
+  },
+  {
+    "word": "neighbors",
+    "start_s": 13.5341,
+    "end_s": 13.9091,
+    "duration_s": 0.375
+  },
+  {
+    "word": "dug",
+    "start_s": 13.9205,
+    "end_s": 14.1818,
+    "duration_s": 0.2614
+  },
+  {
+    "word": "too",
+    "start_s": 14.1932,
+    "end_s": 14.4886,
+    "duration_s": 0.2955
+  },
+  {
+    "word": "just",
+    "start_s": 14.6818,
+    "end_s": 14.8864,
+    "duration_s": 0.2045
+  },
+  {
+    "word": "to",
+    "start_s": 14.8977,
+    "end_s": 14.9659,
+    "duration_s": 0.0682
+  },
+  {
+    "word": "check",
+    "start_s": 14.9773,
+    "end_s": 15.4205,
+    "duration_s": 0.4432
+  },
+  {
+    "word": "The",
+    "start_s": 16.2045,
+    "end_s": 16.3409,
+    "duration_s": 0.1364
+  },
+  {
+    "word": "town",
+    "start_s": 16.3523,
+    "end_s": 16.6705,
+    "duration_s": 0.3182
+  },
+  {
+    "word": "banker",
+    "start_s": 16.6818,
+    "end_s": 17.0227,
+    "duration_s": 0.3409
+  },
+  {
+    "word": "scoffed",
+    "start_s": 17.0341,
+    "end_s": 17.5114,
+    "duration_s": 0.4773
+  },
+  {
+    "word": "Only",
+    "start_s": 17.7045,
+    "end_s": 17.9659,
+    "duration_s": 0.2614
+  },
+  {
+    "word": "a",
+    "start_s": 17.9773,
+    "end_s": 18.0455,
+    "duration_s": 0.0682
+  },
+  {
+    "word": "fool",
+    "start_s": 18.0568,
+    "end_s": 18.3864,
+    "duration_s": 0.3295
+  },
+  {
+    "word": "trusts",
+    "start_s": 18.3977,
+    "end_s": 18.7386,
+    "duration_s": 0.3409
+  },
+  {
+    "word": "a",
+    "start_s": 18.75,
+    "end_s": 18.8182,
+    "duration_s": 0.0682
+  },
+  {
+    "word": "sign",
+    "start_s": 18.8295,
+    "end_s": 19.2955,
+    "duration_s": 0.4659
+  },
+  {
+    "word": "That",
+    "start_s": 20.0795,
+    "end_s": 20.3522,
+    "duration_s": 0.2727
+  },
+  {
+    "word": "night",
+    "start_s": 20.3636,
+    "end_s": 20.6818,
+    "duration_s": 0.3182
+  },
+  {
+    "word": "he",
+    "start_s": 20.9091,
+    "end_s": 21.0114,
+    "duration_s": 0.1023
+  },
+  {
+    "word": "crept",
+    "start_s": 21.0227,
+    "end_s": 21.3522,
+    "duration_s": 0.3295
+  },
+  {
+    "word": "back",
+    "start_s": 21.3636,
+    "end_s": 21.6022,
+    "duration_s": 0.2386
+  },
+  {
+    "word": "with",
+    "start_s": 21.6136,
+    "end_s": 21.7045,
+    "duration_s": 0.0909
+  },
+  {
+    "word": "a",
+    "start_s": 21.7159,
+    "end_s": 21.7614,
+    "duration_s": 0.0455
+  },
+  {
+    "word": "lantern",
+    "start_s": 21.7727,
+    "end_s": 22.2386,
+    "duration_s": 0.4659
+  },
+  {
+    "word": "just",
+    "start_s": 22.4318,
+    "end_s": 22.6364,
+    "duration_s": 0.2045
+  },
+  {
+    "word": "to",
+    "start_s": 22.6477,
+    "end_s": 22.7159,
+    "duration_s": 0.0682
+  },
+  {
+    "word": "check",
+    "start_s": 22.7273,
+    "end_s": 23.1705,
+    "duration_s": 0.4432
+  },
+  {
+    "word": "Then",
+    "start_s": 23.9545,
+    "end_s": 24.2272,
+    "duration_s": 0.2727
+  },
+  {
+    "word": "someone",
+    "start_s": 24.2386,
+    "end_s": 24.5795,
+    "duration_s": 0.3409
+  },
+  {
+    "word": "yelled",
+    "start_s": 24.5909,
+    "end_s": 24.8977,
+    "duration_s": 0.3068
+  },
+  {
+    "word": "in",
+    "start_s": 24.9091,
+    "end_s": 24.9659,
+    "duration_s": 0.0568
+  },
+  {
+    "word": "the",
+    "start_s": 24.9773,
+    "end_s": 25.0682,
+    "duration_s": 0.0909
+  },
+  {
+    "word": "dark",
+    "start_s": 25.0795,
+    "end_s": 25.4432,
+    "duration_s": 0.3636
+  },
+  {
+    "word": "Gold",
+    "start_s": 25.6477,
+    "end_s": 26.1136,
+    "duration_s": 0.4659
+  },
+  {
+    "word": "One",
+    "start_s": 26.8977,
+    "end_s": 27.1932,
+    "duration_s": 0.2955
+  },
+  {
+    "word": "gleaming",
+    "start_s": 27.2045,
+    "end_s": 27.6022,
+    "duration_s": 0.3977
+  },
+  {
+    "word": "stone",
+    "start_s": 27.6136,
+    "end_s": 27.9886,
+    "duration_s": 0.375
+  },
+  {
+    "word": "sat",
+    "start_s": 28.0,
+    "end_s": 28.2841,
+    "duration_s": 0.2841
+  },
+  {
+    "word": "beneath",
+    "start_s": 28.2955,
+    "end_s": 28.5909,
+    "duration_s": 0.2955
+  },
+  {
+    "word": "the",
+    "start_s": 28.6023,
+    "end_s": 28.6932,
+    "duration_s": 0.0909
+  },
+  {
+    "word": "sign",
+    "start_s": 28.7045,
+    "end_s": 29.1705,
+    "duration_s": 0.4659
+  },
+  {
+    "word": "By",
+    "start_s": 29.9545,
+    "end_s": 30.125,
+    "duration_s": 0.1705
+  },
+  {
+    "word": "sunrise",
+    "start_s": 30.1364,
+    "end_s": 30.8295,
+    "duration_s": 0.6932
+  },
+  {
+    "word": "the",
+    "start_s": 30.9773,
+    "end_s": 31.0909,
+    "duration_s": 0.1136
+  },
+  {
+    "word": "whole",
+    "start_s": 31.1023,
+    "end_s": 31.3523,
+    "duration_s": 0.25
+  },
+  {
+    "word": "town",
+    "start_s": 31.3636,
+    "end_s": 31.7045,
+    "duration_s": 0.3409
+  },
+  {
+    "word": "was",
+    "start_s": 31.7159,
+    "end_s": 31.8864,
+    "duration_s": 0.1705
+  },
+  {
+    "word": "digging",
+    "start_s": 31.8977,
+    "end_s": 32.3182,
+    "duration_s": 0.4205
+  },
+  {
+    "word": "Shovels",
+    "start_s": 33.1023,
+    "end_s": 33.7046,
+    "duration_s": 0.6023
+  },
+  {
+    "word": "pickaxes",
+    "start_s": 33.8864,
+    "end_s": 34.5568,
+    "duration_s": 0.6705
+  },
+  {
+    "word": "even",
+    "start_s": 34.7841,
+    "end_s": 35.0341,
+    "duration_s": 0.25
+  },
+  {
+    "word": "soup",
+    "start_s": 35.0455,
+    "end_s": 35.2955,
+    "duration_s": 0.25
+  },
+  {
+    "word": "spoons",
+    "start_s": 35.3068,
+    "end_s": 35.9318,
+    "duration_s": 0.625
+  },
+  {
+    "word": "The",
+    "start_s": 36.7159,
+    "end_s": 36.8523,
+    "duration_s": 0.1364
+  },
+  {
+    "word": "farmer",
+    "start_s": 36.8636,
+    "end_s": 37.2386,
+    "duration_s": 0.375
+  },
+  {
+    "word": "sat",
+    "start_s": 37.25,
+    "end_s": 37.5,
+    "duration_s": 0.25
+  },
+  {
+    "word": "on",
+    "start_s": 37.5114,
+    "end_s": 37.6023,
+    "duration_s": 0.0909
+  },
+  {
+    "word": "his",
+    "start_s": 37.6136,
+    "end_s": 37.7386,
+    "duration_s": 0.125
+  },
+  {
+    "word": "porch",
+    "start_s": 37.75,
+    "end_s": 38.1591,
+    "duration_s": 0.4091
+  },
+  {
+    "word": "renting",
+    "start_s": 38.3636,
+    "end_s": 38.6477,
+    "duration_s": 0.2841
+  },
+  {
+    "word": "shovels",
+    "start_s": 38.6591,
+    "end_s": 39.0795,
+    "duration_s": 0.4205
+  },
+  {
+    "word": "for",
+    "start_s": 39.0909,
+    "end_s": 39.2386,
+    "duration_s": 0.1477
+  },
+  {
+    "word": "two",
+    "start_s": 39.25,
+    "end_s": 39.4545,
+    "duration_s": 0.2045
+  },
+  {
+    "word": "dollars",
+    "start_s": 39.4659,
+    "end_s": 39.8295,
+    "duration_s": 0.3636
+  },
+  {
+    "word": "each",
+    "start_s": 39.8409,
+    "end_s": 40.25,
+    "duration_s": 0.4091
+  },
+  {
+    "word": "For",
+    "start_s": 41.0341,
+    "end_s": 41.2386,
+    "duration_s": 0.2045
+  },
+  {
+    "word": "five",
+    "start_s": 41.25,
+    "end_s": 41.5682,
+    "duration_s": 0.3182
+  },
+  {
+    "word": "days",
+    "start_s": 41.5795,
+    "end_s": 42.0,
+    "duration_s": 0.4205
+  },
+  {
+    "word": "they",
+    "start_s": 42.1818,
+    "end_s": 42.3068,
+    "duration_s": 0.125
+  },
+  {
+    "word": "turned",
+    "start_s": 42.3182,
+    "end_s": 42.6022,
+    "duration_s": 0.2841
+  },
+  {
+    "word": "every",
+    "start_s": 42.6136,
+    "end_s": 42.9091,
+    "duration_s": 0.2955
+  },
+  {
+    "word": "inch",
+    "start_s": 42.9205,
+    "end_s": 43.1023,
+    "duration_s": 0.1818
+  },
+  {
+    "word": "of",
+    "start_s": 43.1136,
+    "end_s": 43.2272,
+    "duration_s": 0.1136
+  },
+  {
+    "word": "dirt",
+    "start_s": 43.2386,
+    "end_s": 43.6136,
+    "duration_s": 0.375
+  },
+  {
+    "word": "Nobody",
+    "start_s": 44.3977,
+    "end_s": 44.8068,
+    "duration_s": 0.4091
+  },
+  {
+    "word": "found",
+    "start_s": 44.8182,
+    "end_s": 45.1136,
+    "duration_s": 0.2955
+  },
+  {
+    "word": "another",
+    "start_s": 45.125,
+    "end_s": 45.4091,
+    "duration_s": 0.2841
+  },
+  {
+    "word": "stone",
+    "start_s": 45.4205,
+    "end_s": 45.8977,
+    "duration_s": 0.4773
+  },
+  {
+    "word": "Because",
+    "start_s": 46.6818,
+    "end_s": 47.0,
+    "duration_s": 0.3182
+  },
+  {
+    "word": "that",
+    "start_s": 47.0114,
+    "end_s": 47.1932,
+    "duration_s": 0.1818
+  },
+  {
+    "word": "stone",
+    "start_s": 47.2045,
+    "end_s": 47.5795,
+    "duration_s": 0.375
+  },
+  {
+    "word": "was",
+    "start_s": 47.5909,
+    "end_s": 47.7386,
+    "duration_s": 0.1477
+  },
+  {
+    "word": "not",
+    "start_s": 47.75,
+    "end_s": 48.0,
+    "duration_s": 0.25
+  },
+  {
+    "word": "gold",
+    "start_s": 48.0114,
+    "end_s": 48.4773,
+    "duration_s": 0.4659
+  },
+  {
+    "word": "It",
+    "start_s": 49.2614,
+    "end_s": 49.3978,
+    "duration_s": 0.1364
+  },
+  {
+    "word": "was",
+    "start_s": 49.4091,
+    "end_s": 49.5568,
+    "duration_s": 0.1477
+  },
+  {
+    "word": "painted",
+    "start_s": 49.5682,
+    "end_s": 49.9205,
+    "duration_s": 0.3523
+  },
+  {
+    "word": "yellow",
+    "start_s": 49.9318,
+    "end_s": 50.3864,
+    "duration_s": 0.4545
+  },
+  {
+    "word": "And",
+    "start_s": 51.1705,
+    "end_s": 51.3182,
+    "duration_s": 0.1477
+  },
+  {
+    "word": "the",
+    "start_s": 51.3295,
+    "end_s": 51.4091,
+    "duration_s": 0.0795
+  },
+  {
+    "word": "voice",
+    "start_s": 51.4205,
+    "end_s": 51.7614,
+    "duration_s": 0.3409
+  },
+  {
+    "word": "that",
+    "start_s": 51.7727,
+    "end_s": 51.9091,
+    "duration_s": 0.1364
+  },
+  {
+    "word": "yelled",
+    "start_s": 51.9205,
+    "end_s": 52.2159,
+    "duration_s": 0.2955
+  },
+  {
+    "word": "Gold",
+    "start_s": 52.3068,
+    "end_s": 52.7841,
+    "duration_s": 0.4773
+  },
+  {
+    "word": "That",
+    "start_s": 53.5682,
+    "end_s": 53.8182,
+    "duration_s": 0.25
+  },
+  {
+    "word": "was",
+    "start_s": 53.8295,
+    "end_s": 53.9545,
+    "duration_s": 0.125
+  },
+  {
+    "word": "the",
+    "start_s": 53.9659,
+    "end_s": 54.0568,
+    "duration_s": 0.0909
+  },
+  {
+    "word": "farmer",
+    "start_s": 54.0682,
+    "end_s": 54.5568,
+    "duration_s": 0.4886
+  },
+  {
+    "word": "His",
+    "start_s": 55.3409,
+    "end_s": 55.5682,
+    "duration_s": 0.2273
+  },
+  {
+    "word": "earth",
+    "start_s": 55.5795,
+    "end_s": 55.8295,
+    "duration_s": 0.25
+  },
+  {
+    "word": "was",
+    "start_s": 55.8409,
+    "end_s": 55.9886,
+    "duration_s": 0.1477
+  },
+  {
+    "word": "baked",
+    "start_s": 56.0,
+    "end_s": 56.2386,
+    "duration_s": 0.2386
+  },
+  {
+    "word": "hard",
+    "start_s": 56.25,
+    "end_s": 56.5,
+    "duration_s": 0.25
+  },
+  {
+    "word": "as",
+    "start_s": 56.5114,
+    "end_s": 56.6364,
+    "duration_s": 0.125
+  },
+  {
+    "word": "stone",
+    "start_s": 56.6477,
+    "end_s": 57.125,
+    "duration_s": 0.4773
+  },
+  {
+    "word": "No",
+    "start_s": 57.9091,
+    "end_s": 58.1591,
+    "duration_s": 0.25
+  },
+  {
+    "word": "plow",
+    "start_s": 58.1705,
+    "end_s": 58.5,
+    "duration_s": 0.3295
+  },
+  {
+    "word": "could",
+    "start_s": 58.5114,
+    "end_s": 58.7045,
+    "duration_s": 0.1932
+  },
+  {
+    "word": "break",
+    "start_s": 58.7159,
+    "end_s": 58.9773,
+    "duration_s": 0.2614
+  },
+  {
+    "word": "it",
+    "start_s": 58.9886,
+    "end_s": 59.1705,
+    "duration_s": 0.1818
+  },
+  {
+    "word": "So",
+    "start_s": 59.9545,
+    "end_s": 60.1705,
+    "duration_s": 0.2159
+  },
+  {
+    "word": "he",
+    "start_s": 60.1818,
+    "end_s": 60.3068,
+    "duration_s": 0.125
+  },
+  {
+    "word": "made",
+    "start_s": 60.3182,
+    "end_s": 60.5341,
+    "duration_s": 0.2159
+  },
+  {
+    "word": "the",
+    "start_s": 60.5455,
+    "end_s": 60.625,
+    "duration_s": 0.0795
+  },
+  {
+    "word": "town",
+    "start_s": 60.6364,
+    "end_s": 60.9318,
+    "duration_s": 0.2955
+  },
+  {
+    "word": "plow",
+    "start_s": 60.9432,
+    "end_s": 61.2613,
+    "duration_s": 0.3182
+  },
+  {
+    "word": "it",
+    "start_s": 61.2727,
+    "end_s": 61.4091,
+    "duration_s": 0.1364
+  },
+  {
+    "word": "and",
+    "start_s": 61.5682,
+    "end_s": 61.6591,
+    "duration_s": 0.0909
+  },
+  {
+    "word": "they",
+    "start_s": 61.6705,
+    "end_s": 61.7614,
+    "duration_s": 0.0909
+  },
+  {
+    "word": "paid",
+    "start_s": 61.7727,
+    "end_s": 62.0341,
+    "duration_s": 0.2614
+  },
+  {
+    "word": "him",
+    "start_s": 62.0455,
+    "end_s": 62.2955,
+    "duration_s": 0.25
+  },
+  {
+    "word": "That",
+    "start_s": 63.0795,
+    "end_s": 63.3409,
+    "duration_s": 0.2614
+  },
+  {
+    "word": "autumn",
+    "start_s": 63.3523,
+    "end_s": 63.7273,
+    "duration_s": 0.375
+  },
+  {
+    "word": "he",
+    "start_s": 63.9318,
+    "end_s": 64.0341,
+    "duration_s": 0.1023
+  },
+  {
+    "word": "grew",
+    "start_s": 64.0455,
+    "end_s": 64.2727,
+    "duration_s": 0.2273
+  },
+  {
+    "word": "the",
+    "start_s": 64.2841,
+    "end_s": 64.3977,
+    "duration_s": 0.1136
+  },
+  {
+    "word": "biggest",
+    "start_s": 64.4091,
+    "end_s": 64.7614,
+    "duration_s": 0.3523
+  },
+  {
+    "word": "harvest",
+    "start_s": 64.7727,
+    "end_s": 65.1704,
+    "duration_s": 0.3977
+  },
+  {
+    "word": "in",
+    "start_s": 65.1818,
+    "end_s": 65.2273,
+    "duration_s": 0.0455
+  },
+  {
+    "word": "the",
+    "start_s": 65.2386,
+    "end_s": 65.2955,
+    "duration_s": 0.0568
+  },
+  {
+    "word": "valley",
+    "start_s": 65.3068,
+    "end_s": 65.7727,
+    "duration_s": 0.4659
+  },
+  {
+    "word": "And",
+    "start_s": 66.5568,
+    "end_s": 66.6818,
+    "duration_s": 0.125
+  },
+  {
+    "word": "the",
+    "start_s": 66.6932,
+    "end_s": 66.7841,
+    "duration_s": 0.0909
+  },
+  {
+    "word": "best",
+    "start_s": 66.7955,
+    "end_s": 67.0568,
+    "duration_s": 0.2614
+  },
+  {
+    "word": "part",
+    "start_s": 67.0682,
+    "end_s": 67.4205,
+    "duration_s": 0.3523
+  },
+  {
+    "word": "The",
+    "start_s": 68.2045,
+    "end_s": 68.3409,
+    "duration_s": 0.1364
+  },
+  {
+    "word": "sign",
+    "start_s": 68.3523,
+    "end_s": 68.7159,
+    "duration_s": 0.3636
+  },
+  {
+    "word": "never",
+    "start_s": 68.7273,
+    "end_s": 68.9659,
+    "duration_s": 0.2386
+  },
+  {
+    "word": "lied",
+    "start_s": 68.9773,
+    "end_s": 69.4318,
+    "duration_s": 0.4545
+  }
+]

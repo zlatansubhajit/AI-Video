@@ -7,10 +7,35 @@ import { EPISODES, PLATES } from "./episodes";
 import { EpisodeVideo } from "./engine/composition/Episode";
 import { PlateCapture, PlateDepth } from "./engine/plate/capture";
 import { PLATE_HEIGHT, PLATE_WIDTH } from "./engine/plate/types";
+import { preloadFarmValleyAssets } from "./engine/stages/FarmValleyStage";
+import {
+  NoTreasureSign,
+  NO_TREASURE_SIGN_FRAMES,
+} from "./episodes/no_treasure_sign";
+
+// Warm the farm .glb cache before Remotion starts rendering frames.
+preloadFarmValleyAssets();
 
 export const Root: React.FC = () => {
   return (
     <>
+      {/* "No Treasure Buried Here" — 17 beats, 70.2s */}
+      <Composition
+        id="no-treasure-sign"
+        component={NoTreasureSign}
+        durationInFrames={NO_TREASURE_SIGN_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="no-treasure-signDraft"
+        component={NoTreasureSign}
+        durationInFrames={NO_TREASURE_SIGN_FRAMES}
+        fps={30}
+        width={540}
+        height={960}
+      />
       {/* 15-second fast edition: 450 frames (~2-5 min render) */}
       <Composition
         id="DancingBridgeFast"

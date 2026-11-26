@@ -155,7 +155,8 @@ To achieve lush, handcrafted cartoon worlds (shingled farmhouses, windmills, bar
 3. Run `applyToonPipeline(clonedScene, options)` from `src/engine/toon/applyToonPipeline.ts` inside `useMemo`:
    - Replaces PBR `MeshStandardMaterial` with 3-band `MeshToonMaterial` using a crisp nearest-neighbor `DataTexture` gradient map.
    - Preserves diffuse textures, vertex colors, and alpha cutouts.
-   - Adds **selective inverted-hull outlines** (`side: THREE.BackSide`, `#1a1220`, scale `1.025–1.04`) to hero architecture and props, while omitting outlines on ground planes, distant hills, and dense foliage (`outline: false` or mesh name tags like `ground`, `terrain`, `leaf`, `grass`).
+   - Adds painted albedo breakup (`addPaintDetail`, world-space value noise) so flat-colour `.glb` packs do not read as plastic.
+   - Outlines come from the screen-space **InkPass** in `PostChain` (constant pixel width on silhouettes, creases and contacts of ALL geometry, characters and world). Inverted hulls are OFF by default (`outline: false`): hulls scaled about a non-centred glb pivot draw offset double lines.
    - Enables `castShadow` and `receiveShadow` cleanly for `PCFSoftShadowMap`.
 
 ### World State Mutations (`worldState`)
@@ -193,10 +194,10 @@ When a beat calls for 20–80 townsfolk digging, cheering, or lining up:
 
 ### Camera Moves (`src/engine/camera/fastCamera.ts`)
 - `push` / `truck` / `orbit` / `creep`: Standard smooth glides (never leave a completely frozen hold; apply minimum `creep`).
-- `snap_zoom`: Fast 5–6 frame ease-out-back punch-in (e.g. `1.0 -> 1.38`) on comedic reactions or shocking reveals.
-- `whip_pan`: Rapid 6-frame horizontal swing from `fromTarget` to `toTarget` linking two characters or beats seamlessly.
+- `snap_zoom`: 12-frame ease-out punch-in with a ~3 % settle (e.g. `1.0 -> 1.38`) on comedic reactions or shocking reveals. Shorter snaps strobe at 30 fps without motion blur.
+- `whip_pan`: 12-frame smootherstep swing from `fromTarget` to `toTarget` (7 frames peaked at ~25 deg/frame and read as dropped frames).
 - `crane_reveal`: Elevated pull-back (`elevation > 25°`) revealing crowd scale across the full vertical frame.
-- `kick` + `kickAt`: High-frequency decaying camera shake triggered at an absolute episode frame.
+- `kick` + `kickAt`: Damped ~3.5 Hz shake + small zoom punch over 16 frames at an absolute episode frame. Never flip the offset sign every frame (a 15 Hz strobe reads as choppy).
 
 ### Deterministic 3D VFX (`src/engine/vfx/DeterministicVFX.tsx`)
 - `SmokePoof`: Stylized toon spheres puffing outward and shrinking cleanly over 18 frames (disguise switches, magical reveals, impact bursts).
@@ -374,12 +375,20 @@ docker compose run --rm remotion ffmpeg -y -i out/<slug>_final.mp4 \
 ```
 Verify `1080x1920`, `30 fps`, zero dropped frames via `ffprobe`, and loudness around `-14 to -15 LUFS / -1.0 dBTP` via `ebur128`.
 
+### 6. Sound design: no continuous noise beds
+Never lay continuous filtered white noise under the whole piece (wind beds, "crowd beds", 16th-note noise shakers): after loudness normalisation it is heard as constant hiss. Build ambience from sparse, gated events (crickets, birds, voiced-grain crowd walla) and use fixed stem gains rather than RMS-normalising a stem that contains beds.
+
 ---
 
 ## 10. Visual Look & Staging Rules (v2 Standards)
 
-### 1. Selective Inverted-Hull Outlines & Shadow Quality
-- **Outlines:** Apply inverted-hull outlines (`#1a1220`) to characters, hats, props, and hero buildings. Disable outlines on ground planes, sky domes, clouds, and dense leaf cards so the image stays clean and readable.
+### 0. Mandatory look chain (`PostChain`)
+- Every v2 composition MUST mount `<PostChain>` (from `src/engine/composition/PostChain.tsx`) inside `<ThreeCanvas>`; see `templates/episode_v2_composition.tsx` (`Post`). It provides the InkPass outlines, PBR-Neutral tone map, emissive bloom, per-light grade and lens blur. Without it the canvas falls back to ACES with no ink: flat, murky, outline-less.
+- Light presets are tuned for that chain (sun ~3.0, hemisphere 1.3-1.7 with a cool sky colour for blue/violet shadows, cool rim light; night = saturated blue, never black). Do not add an HTML vignette over the canvas; the grade has one.
+- QA the ink with `--props='{"inkDebug":1}'` (mask) / `2` (normals). Skip lens blur on slow CPU renders with `--props='{"post":{"lens":false}}'`.
+
+### 1. Outlines & Shadow Quality
+- **Outlines:** Screen-space InkPass on everything; sky domes, smoke cards and decals go on the `NOINK` layer (`noInkFallback` does this automatically for depthWrite:false / basic alpha-tested cards). Character hulls (if any) live on `NOINK` so they only thicken the contour.
 - **Shadows:** Enable `PCFSoftShadowMap` with `shadow-mapSize={[2048, 2048]}` (final) and `[1024, 1024]` (540p Draft). Keep sun elevation $\ge 22^\circ$ for golden hour so terrain shadows never flood the ground plane.
 - **Sky & Atmosphere:** Use vibrant vertical gradient sky domes (rich cerulean `#3892e8` to warm cream horizon `#d8ecff` for day; deep cobalt `#0d1836` with a bright moon disc for night).
 

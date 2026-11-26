@@ -29,6 +29,8 @@ import {
   type PropPreset,
 } from "../../engine/cast3d/Character3D";
 import { InstancedCrowd } from "../../engine/cast3d/InstancedCrowd";
+import { PostChain } from "../../engine/composition/PostChain";
+import type { LightName, Tier } from "../../engine/shot/types";
 import {
   CoinStack,
   DirtBurst,
@@ -224,6 +226,29 @@ const ActiveShot: React.FC<{ shot: ShotDef }> = ({ shot }) => (
   </FarmValleyStage>
 );
 
+/**
+ * REQUIRED look chain. Without it three.js falls back to ACES tone mapping
+ * with no ink lines, which renders flat, murky and outline-less (this is what
+ * went wrong in the first no_treasure_sign draft). Provides constant-pixel
+ * ink on all geometry, PBR-Neutral tone map, emissive bloom, colour grade and
+ * (final tier) lens blur.
+ */
+const Post: React.FC<{ shot: ShotDef; tier: Tier }> = ({ shot, tier }) => {
+  const { scene, camera } = useThree();
+  const cam = camera as THREE.PerspectiveCamera;
+  const light = (shot.state.timeOfDay ?? "day") as LightName;
+  const hero = shot.cast?.[0];
+  const dir = new THREE.Vector3();
+  cam.getWorldDirection(dir);
+  const focus = hero
+    ? Math.max(0.3, new THREE.Vector3(hero.at[0], hero.at[1] + 1.35, hero.at[2]).sub(cam.position).dot(dir))
+    : 8;
+  return (
+    <PostChain scene={scene} camera={cam} light={light} dof={hero && !shot.crowd ? 8 : 0}
+      focus={focus} tier={tier} world={scene} />
+  );
+};
+
 export const CleverFarmer: React.FC = () => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
@@ -240,6 +265,7 @@ export const CleverFarmer: React.FC = () => {
         camera={{ fov: 44, near: 0.2, far: 200 }}
       >
         <ActiveShot shot={shot} />
+        <Post shot={shot} tier={width <= 600 ? "draft" : width <= 900 ? "preview" : "final"} />
       </ThreeCanvas>
 
       <Audio src={staticFile("audio/clever_farmer_voice.mp3")} />

@@ -15,7 +15,7 @@ export interface InstancedCrowdProps {
   /** [minX, maxX, minZ, maxZ] */
   bounds: [number, number, number, number];
   avoidZones?: AvoidZone[];
-  action?: "dig" | "cheer" | "idle";
+  action?: "dig" | "cheer" | "idle" | "exhausted";
 }
 
 /** Deterministic Mulberry32 PRNG (zero Math.random). */
@@ -70,7 +70,38 @@ export const InstancedCrowd: React.FC<InstancedCrowdProps> = ({
   const toolRef = useRef<THREE.InstancedMesh>(null);
 
   const gradientMap = useMemo(() => getToonGradientMap(3), []);
-  const dummy = useMemo(() => new THREE.Object3D(), []);
+  // YXZ: yaw first, then pitch about the member's OWN side axis. With the
+  // default XYZ order a sideways-facing digger rocked sideways (wobble).
+  const dummy = useMemo(() => {
+    const d = new THREE.Object3D();
+    d.rotation.order = "YXZ";
+    return d;
+  }, []);
+  const legRef = useRef<THREE.InstancedMesh>(null);
+  const faceRef = useRef<THREE.InstancedMesh>(null);
+  const faceTex = useMemo(() => {
+    // one simple shared comic face (dot eyes, brows, smile) so crowd heads are
+    // not blank balls; drawn once, deterministic
+    const c = document.createElement("canvas");
+    c.width = 256;
+    c.height = 256;
+    const g = c.getContext("2d")!;
+    g.clearRect(0, 0, 256, 256);
+    g.fillStyle = "#1a1220";
+    g.strokeStyle = "#1a1220";
+    g.lineCap = "round";
+    g.beginPath(); g.ellipse(100, 112, 9, 13, 0, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.ellipse(156, 112, 9, 13, 0, 0, Math.PI * 2); g.fill();
+    g.lineWidth = 7;
+    g.beginPath(); g.moveTo(86, 86); g.lineTo(112, 82); g.stroke();
+    g.beginPath(); g.moveTo(144, 82); g.lineTo(170, 86); g.stroke();
+    g.lineWidth = 8;
+    g.beginPath(); g.arc(128, 140, 26, 0.2 * Math.PI, 0.8 * Math.PI); g.stroke();
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.needsUpdate = true;
+    return tex;
+  }, []);
 
   const [minX, maxX, minZ, maxZ] = bounds;
   // Serialize zones so inline array literals do not invalidate the placement
@@ -133,9 +164,18 @@ export const InstancedCrowd: React.FC<InstancedCrowdProps> = ({
 
     members.forEach((m, i) => {
       const cyc = Math.sin(t * 6.2 + m.phase);
+      const slow = Math.sin(t * 2.1 + m.phase);
       const hop = action === "cheer" ? Math.abs(Math.sin(t * 7.4 + m.phase)) * 0.22 : 0;
-      const pitch = action === "dig" ? 0.22 + cyc * 0.3 : 0;
-      const yOffset = hop + (action === "dig" ? -Math.max(0, cyc) * 0.06 : 0);
+      const pitch =
+        action === "dig"
+          ? 0.22 + cyc * 0.3
+          : action === "exhausted"
+            ? 0.3 + slow * 0.05
+            : 0;
+      const yOffset =
+        hop +
+        (action === "dig" ? -Math.max(0, cyc) * 0.06 : 0) +
+        (action === "exhausted" ? -0.1 + slow * 0.012 : 0);
 
       // Torso
       dummy.position.set(m.x, (0.68 + yOffset) * m.scale, m.z);
@@ -156,6 +196,7 @@ export const InstancedCrowd: React.FC<InstancedCrowdProps> = ({
       dummy.scale.setScalar(m.scale);
       dummy.updateMatrix();
       headRef.current!.setMatrixAt(i, dummy.matrix);
+      faceRef.current?.setMatrixAt(i, dummy.matrix);
 
       // Hat (scaled to 0 if member has no hat)
       dummy.position.y += 0.24 * m.scale;
@@ -163,7 +204,7 @@ export const InstancedCrowd: React.FC<InstancedCrowdProps> = ({
       dummy.updateMatrix();
       hatRef.current!.setMatrixAt(i, dummy.matrix);
 
-      // Shovel / Tool (visible during dig action)
+      // Shovel / Tool (digging swing, or drooping after five days)
       if (action === "dig") {
         const reach = 0.42 * m.scale;
         dummy.position.set(
@@ -173,6 +214,15 @@ export const InstancedCrowd: React.FC<InstancedCrowdProps> = ({
         );
         dummy.rotation.set(0.55 + cyc * 0.55, m.facing, 0);
         dummy.scale.setScalar(m.scale);
+      } else if (action === "exhausted") {
+        const reach = 0.4 * m.scale;
+        dummy.position.set(
+          m.x + Math.sin(m.facing) * reach,
+          (0.58 + yOffset + slow * 0.02) * m.scale,
+          m.z + Math.cos(m.facing) * reach
+        );
+        dummy.rotation.set(0.12 + slow * 0.06, m.facing, 0);
+        dummy.scale.setScalar(m.scale);
       } else {
         dummy.scale.setScalar(0.0001);
       }
@@ -180,6 +230,30 @@ export const InstancedCrowd: React.FC<InstancedCrowdProps> = ({
       toolRef.current!.setMatrixAt(i, dummy.matrix);
     });
 
+    // Stick legs (ink-coloured like the hero characters' limbs), planted;
+    // a small knee bend follows the dig / hop so they never look frozen.
+    if (legRef.current) {
+      members.forEach((m, i) => {
+        const cyc = Math.sin(t * 6.2 + m.phase);
+        const hop = action === "cheer" ? Math.abs(Math.sin(t * 7.4 + m.phase)) * 0.22 : 0;
+        const bend = action === "dig" ? Math.max(0, cyc) * 0.06 : 0;
+        const legLen = (0.34 - bend + hop * 0.2) * m.scale;
+        for (let k = 0; k < 2; k++) {
+          const side = (k === 0 ? -0.1 : 0.1) * m.scale;
+          dummy.position.set(
+            m.x + Math.cos(m.facing) * side,
+            hop * m.scale + legLen / 2,
+            m.z - Math.sin(m.facing) * side
+          );
+          dummy.rotation.set(0, m.facing, 0);
+          dummy.scale.set(m.scale, legLen, m.scale);
+          dummy.updateMatrix();
+          legRef.current!.setMatrixAt(i * 2 + k, dummy.matrix);
+        }
+      });
+      legRef.current.instanceMatrix.needsUpdate = true;
+    }
+    if (faceRef.current) faceRef.current.instanceMatrix.needsUpdate = true;
     bodyRef.current.instanceMatrix.needsUpdate = true;
     headRef.current.instanceMatrix.needsUpdate = true;
     hatRef.current.instanceMatrix.needsUpdate = true;
@@ -206,6 +280,18 @@ export const InstancedCrowd: React.FC<InstancedCrowdProps> = ({
       >
         <sphereGeometry args={[0.29, 12, 12]} />
         <meshToonMaterial color="#f5caa6" gradientMap={gradientMap} />
+      </instancedMesh>
+
+      <instancedMesh ref={faceRef} args={[undefined, undefined, members.length]}>
+        <sphereGeometry
+          args={[0.297, 16, 12, -Math.PI * 0.34 + Math.PI * 0.5, Math.PI * 0.68, Math.PI * 0.16, Math.PI * 0.68]}
+        />
+        <meshBasicMaterial map={faceTex} transparent depthWrite={false} polygonOffset polygonOffsetFactor={-1} />
+      </instancedMesh>
+
+      <instancedMesh ref={legRef} args={[undefined, undefined, members.length * 2]} castShadow>
+        <cylinderGeometry args={[0.035, 0.035, 1, 6]} />
+        <meshBasicMaterial color="#1a1220" />
       </instancedMesh>
 
       <instancedMesh

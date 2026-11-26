@@ -39,6 +39,11 @@ interface WordCaptionsProps {
   highlightColor?: string;
   /** Distance from bottom edge as percentage (22% clears YouTube Shorts UI). */
   bottomPercent?: number;
+  /**
+   * Breaks a caption chunk when the silence before the next word exceeds this
+   * many frames. 0 keeps the legacy fixed-pair grouping.
+   */
+  pauseThresholdFrames?: number;
 }
 
 /**
@@ -83,17 +88,33 @@ function normalizeWords(raw: unknown, fps: number): WordTimestamp[] {
 /**
  * Groups raw word timestamps into punchy 1-2 word kinetic caption chunks.
  */
-function buildChunks(words: WordTimestamp[], maxWords: 1 | 2) {
+function buildChunks(
+  words: WordTimestamp[],
+  maxWords: 1 | 2,
+  pauseThresholdFrames = 0
+) {
   const chunks: { text: string; startFrame: number; endFrame: number }[] = [];
-  for (let i = 0; i < words.length; i += maxWords) {
-    const slice = words.slice(i, i + maxWords);
-    if (slice.length === 0) continue;
+  let current: WordTimestamp[] = [];
+
+  const flush = () => {
+    if (current.length === 0) return;
     chunks.push({
-      text: slice.map((w) => w.word).join(" "),
-      startFrame: slice[0].startFrame,
-      endFrame: slice[slice.length - 1].endFrame,
+      text: current.map((w) => w.word).join(" "),
+      startFrame: current[0].startFrame,
+      endFrame: current[current.length - 1].endFrame,
     });
+    current = [];
+  };
+
+  for (const word of words) {
+    if (current.length > 0 && pauseThresholdFrames > 0) {
+      const gap = word.startFrame - current[current.length - 1].endFrame;
+      if (gap > pauseThresholdFrames) flush();
+    }
+    current.push(word);
+    if (current.length >= maxWords) flush();
   }
+  flush();
   return chunks;
 }
 
@@ -104,6 +125,7 @@ export const WordCaptions: React.FC<WordCaptionsProps> = ({
   highlightWords = [],
   highlightColor = "#ffd83d",
   bottomPercent = 22,
+  pauseThresholdFrames = 0,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -143,8 +165,8 @@ export const WordCaptions: React.FC<WordCaptionsProps> = ({
 
   const source = words ?? loaded ?? [];
   const chunks = useMemo(
-    () => buildChunks(source, maxWordsPerChunk),
-    [source, maxWordsPerChunk]
+    () => buildChunks(source, maxWordsPerChunk, pauseThresholdFrames),
+    [source, maxWordsPerChunk, pauseThresholdFrames]
   );
 
   const active = chunks.find(
