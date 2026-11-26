@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Camera motion check of a rendered video (plan A7).
 
-Phase correlation between consecutive 64x114 grey thumbnails, per quadrant (so a
-push-in, whose global shift is zero, is still measured). Per shot it reports the
+Phase correlation (refined by a gradient fit for sub-pixel motion) between consecutive 64x114 grey
+thumbnails, per quadrant, so a push-in, whose global shift is zero, is still measured. Per shot it reports the
 typical speed in thumbnail px/frame, fast moves ("snaps") with the frame of their
 peak, and direction reversals.
 
@@ -12,11 +12,13 @@ import argparse
 import subprocess
 
 import numpy as np
+from scipy.ndimage import gaussian_filter
 
 from common import audio_path, die, read_json
 
 W, H = 64, 114
-HOLD_RANGE = (0.2, 1.0)
+# the reference holds measure 0.2-1.0 px/f (camera plus background); HOLD_PUSH alone gives 0.05-0.2
+FROZEN, HOLD_RANGE = 0.02, (0.2, 1.0)
 SNAP = 3.0
 
 
@@ -52,6 +54,23 @@ def shift(a, b):
     return np.array([refine(ix, a.shape[1], corr[iy, :]), refine(iy, a.shape[0], corr[:, ix])])
 
 
+def refine_small(a, b, d):
+    """gradient (Lucas-Kanade) solution for sub-pixel motion, where the correlation peak is biased"""
+    if np.abs(d).max() > 1.2:
+        return d
+    a, b = gaussian_filter(a, 1.0), gaussian_filter(b, 1.0)  # smooth, so that differences match gradients
+    gy, gx = np.gradient((a + b) / 2)
+    dt = b - a
+    inner = (slice(2, -2), slice(2, -2))
+    m = np.stack([gx[inner].ravel(), gy[inner].ravel(), np.ones(gx[inner].size)], axis=1)
+    sol = np.linalg.lstsq(m, -dt[inner].ravel(), rcond=None)[0][:2]
+    return sol if np.linalg.norm(sol - d) < 1.0 else d
+
+
+def motion(a, b):
+    return refine_small(a, b, shift(a, b))
+
+
 def quads(f):
     h, w = f.shape[0] // 2, f.shape[1] // 2
     return [f[:h, :w], f[:h, w:], f[h:, :w], f[h:, w:]]
@@ -66,7 +85,7 @@ def main():
     fr = frames(args.video)
     if len(fr) < 2:
         die("the video has fewer than two frames")
-    vec = np.array([[shift(qa, qb) for qa, qb in zip(quads(fr[i]), quads(fr[i + 1]))] for i in range(len(fr) - 1)])
+    vec = np.array([[motion(qa, qb) for qa, qb in zip(quads(fr[i]), quads(fr[i + 1]))] for i in range(len(fr) - 1)])
     speed = np.median(np.linalg.norm(vec, axis=2), axis=1)
 
     if args.slug:
@@ -102,7 +121,8 @@ def main():
             moving = (np.linalg.norm(u, axis=1) > 0.35) & (np.linalg.norm(v, axis=1) > 0.35)
             if np.sum(moving & ((u * v).sum(axis=1) < 0)) >= 3:
                 flips += 1
-        note = "" if HOLD_RANGE[0] <= hold <= HOLD_RANGE[1] else ("  (static)" if hold < HOLD_RANGE[0] else "  (fast)")
+        note = ("  (frozen: add HOLD_PUSH)" if hold < FROZEN else "  (below 0.2: push only)" if hold < HOLD_RANGE[0]
+                else "  (fast)" if hold > HOLD_RANGE[1] else "")
         bad += flips > 0
         print(f"{sid:>6} {a:>5}-{b:<5} {hold:9.2f}  {', '.join(snaps) or '-':<22}  {flips}{note}")
     print(f"\nshots with direction reversals: {bad} (expected 0; handheld and moving actors can cause some)")

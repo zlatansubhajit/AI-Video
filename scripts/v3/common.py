@@ -95,7 +95,7 @@ def norm_word(token):
 
 
 def sentences(text):
-    parts = re.split(r"(?<=[.!?])[\"'”’)]*\s+", text.strip())
+    parts = re.split(r"(?:(?<=[.!?])|(?<=[.!?][\"'”’)]))\s+", text.strip())
     return [p.strip() for p in parts if p.strip()]
 
 

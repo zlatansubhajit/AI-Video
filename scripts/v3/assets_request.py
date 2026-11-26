@@ -136,6 +136,10 @@ def check(md_path):
     md = read_text(md_path)
     paths = re.findall(r"^- \[[ x]\] `([^`]+)`( \(optional\))?", md, re.M)
     if not paths:
+        request = read_json(os.path.join(os.path.dirname(md_path), "request.json"), default={})
+        if request.get("entries") == []:
+            print("OK: no new files were requested.")
+            return 0
         die(f"{rel(md_path)}: no checklist entries found")
     missing, small = [], []
     sizes = {e["path"]: e["size"] for e in read_json(os.path.join(os.path.dirname(md_path), "request.json"), default={"entries": []})["entries"]}
@@ -199,6 +203,12 @@ def main():
     if not entries:
         print(f"No new assets needed for {folder}: everything comes from the library.")
         write_json(os.path.join(out_dir, "request.json"), {"entries": [], "reuse": reuse})
+        have_lib = os.path.exists(os.path.join(ROOT, "public", "assets", "v3", "lib", "manifest.json"))
+        note = ("The shared library is already ingested (public/assets/v3/lib/)." if have_lib else
+                "The shared library has not been ingested yet: generate it from `assets_src/v3/lib/ASSETS_REQUEST.md` first.")
+        write_text(os.path.join(out_dir, "ASSETS_REQUEST.md"),
+                   f"# Assets: {title}\n\nNothing new to generate: every card and prop comes from the shared library.\n{note}\n\n"
+                   "## Already available, no action\n\n" + "".join(f"- {r}\n" for r in reuse))
         return
     write_json(os.path.join(out_dir, "request.json"), {"entries": entries, "reuse": reuse})
     write_text(os.path.join(out_dir, "ASSETS_REQUEST.md"), render_md(title, entries, reuse, cmd))

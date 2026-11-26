@@ -157,7 +157,7 @@ const buildStage = (ep: ResolvedEpisode, assets: V3Assets, atlas: CrowdAtlasData
         inner = buildGoldRock(() => ({ peelAt: o.frame }));
         inner.root.scale.setScalar(def.scale ?? 1);
       } else if (def.type === "coin_rain") {
-        inner = buildCoinRain(mats, () => ({ from: o.frame ?? shot.start, count: def.count, height: def.height }));
+        inner = buildCoinRain(mats, () => ({ from: o.frame ?? shot.start, count: def.count, height: def.height, spread: def.spread }));
       } else if (def.type === "plow") {
         inner = buildPlow(mats, () => ({ breakAt: o.frame, bounce: def.bounce }));
         root.scale.x = def.facing ?? 1;

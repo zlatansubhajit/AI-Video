@@ -15,9 +15,14 @@ import {
 import { V3PoseTest } from "./engine/v3/qa/PoseTest";
 import { V3StyleTest, V3WorldTest } from "./engine/v3/qa/WorldTests";
 import { V3CrowdAtlasBake, crowdBakeMetadata } from "./engine/v3/cutout/CrowdAtlasBake";
+import { EpisodeV3 } from "./engine/v3/episode/EpisodeV3";
+import { V3_EPISODES } from "./engine/v3/episode/registry";
 
 // Warm the farm .glb cache before Remotion starts rendering frames.
 preloadFarmValleyAssets();
+
+// A v3 episode replaces the older composition of the same id.
+const v3Has = (id: string) => V3_EPISODES.some((d) => d.id === id);
 
 export const Root: React.FC = () => {
   return (
@@ -27,23 +32,34 @@ export const Root: React.FC = () => {
       <Composition id="V3WorldTest" component={V3WorldTest} durationInFrames={5} fps={30} width={1080} height={1920} />
       <Composition id="V3PoseTest" component={V3PoseTest} durationInFrames={90} fps={30} width={1080} height={1920} />
       <Composition id="V3CrowdAtlasBake" component={V3CrowdAtlasBake} durationInFrames={1} fps={30} width={2048} height={3456} calculateMetadata={crowdBakeMetadata} />
-      {/* "No Treasure Buried Here" — 17 beats, 70.2s */}
-      <Composition
-        id="no-treasure-sign"
-        component={NoTreasureSign}
-        durationInFrames={NO_TREASURE_SIGN_FRAMES}
-        fps={30}
-        width={1080}
-        height={1920}
-      />
-      <Composition
-        id="no-treasure-signDraft"
-        component={NoTreasureSign}
-        durationInFrames={NO_TREASURE_SIGN_FRAMES}
-        fps={30}
-        width={540}
-        height={960}
-      />
+      {/* v3 episodes (src/engine/v3/episode/registry.ts): final and draft */}
+      {V3_EPISODES.map((def) => (
+        <React.Fragment key={def.id}>
+          <Composition id={def.id} component={EpisodeV3} durationInFrames={def.timeline.total_frames} fps={30} width={1080} height={1920} defaultProps={{ def }} />
+          <Composition id={`${def.id}Draft`} component={EpisodeV3} durationInFrames={def.timeline.total_frames} fps={30} width={540} height={960} defaultProps={{ def }} />
+        </React.Fragment>
+      ))}
+      {/* "No Treasure Buried Here" (faceless-video-v2) — 17 beats, 70.2s */}
+      {v3Has("no-treasure-sign") ? null : (
+        <>
+          <Composition
+            id="no-treasure-sign"
+            component={NoTreasureSign}
+            durationInFrames={NO_TREASURE_SIGN_FRAMES}
+            fps={30}
+            width={1080}
+            height={1920}
+          />
+          <Composition
+            id="no-treasure-signDraft"
+            component={NoTreasureSign}
+            durationInFrames={NO_TREASURE_SIGN_FRAMES}
+            fps={30}
+            width={540}
+            height={960}
+          />
+        </>
+      )}
       {/* 15-second fast edition: 450 frames (~2-5 min render) */}
       <Composition
         id="DancingBridgeFast"

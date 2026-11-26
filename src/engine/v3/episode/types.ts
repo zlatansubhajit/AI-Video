@@ -65,7 +65,7 @@ export type CameraMove = DistributiveOmit<ResolvedMove, "from"> & {
 
 export type ObjectDef =
   | { type: "gold_rock"; at: Place; scale?: number; peelAt?: Anchor }
-  | { type: "coin_rain"; at: Place; from?: Anchor; count?: number; height?: number }
+  | { type: "coin_rain"; at: Place; from?: Anchor; count?: number; height?: number; /** pile radius, metres */ spread?: number }
   | { type: "plow"; at: Place; facing?: -1 | 1; /** follows this actor */ with?: string; breakAt?: Anchor; bounce?: boolean }
   /** a library prop standing or lying in the world; `length` in metres; `turn` degrees */
   | { type: "prop"; id: string; at: Place; length?: number; turn?: number; flat?: boolean }

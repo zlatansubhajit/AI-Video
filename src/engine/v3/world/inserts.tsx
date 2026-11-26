@@ -49,7 +49,7 @@ export const buildGoldRock = (opts: () => RockOpts): Piece => {
   const root = new THREE.Group();
   const R = 0.22;
   const uPeel = { value: 0 };
-  const mat = new THREE.MeshStandardMaterial({ color: "#ffc62e", metalness: 0.75, roughness: 0.28, emissive: "#6a4200", emissiveIntensity: 0.35, flatShading: true });
+  const mat = new THREE.MeshStandardMaterial({ color: "#ffd23a", metalness: 0.6, roughness: 0.28, emissive: "#8a5a00", emissiveIntensity: 0.55, flatShading: true });
   mat.onBeforeCompile = (s) => {
     s.uniforms.uPeel = uPeel;
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vObj;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvObj = position;");
@@ -119,7 +119,7 @@ export const buildCoinRain = (mats: Mats, opts: () => CoinOpts): Piece => {
   const root = new THREE.Group();
   const MAX = 80;
   const geo = new THREE.CylinderGeometry(0.052, 0.052, 0.012, 22);
-  const mesh = new THREE.InstancedMesh(geo, mats.flat("#ffc83a", { metalness: 0.7, roughness: 0.3, emissive: "#5a3a00", emissiveIntensity: 0.4 }), MAX);
+  const mesh = new THREE.InstancedMesh(geo, mats.flat("#ffd04a", { metalness: 0.6, roughness: 0.32, emissive: "#9a6a00", emissiveIntensity: 0.6 }), MAX);
   mesh.castShadow = true;
   mesh.receiveShadow = true;
   mesh.frustumCulled = false;
