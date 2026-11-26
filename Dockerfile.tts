@@ -1,0 +1,33 @@
+# Voice service of faceless-video-v3. Build with the engine you use:
+#   docker compose build --build-arg TTS_ENGINE=elevenlabs tts      (default: small, API based)
+#   docker compose build --build-arg TTS_ENGINE=chatterbox|qwen|kokoro tts
+# Local engines pull CPU PyTorch; model weights are cached in ./.tts_cache.
+FROM python:3.11-slim
+
+ARG TTS_ENGINE=elevenlabs
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ffmpeg ca-certificates \
+    && if [ "$TTS_ENGINE" = "kokoro" ]; then apt-get install -y --no-install-recommends espeak-ng; fi \
+    && if [ "$TTS_ENGINE" = "qwen" ]; then apt-get install -y --no-install-recommends sox libsndfile1; fi \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir requests numpy scipy faster-whisper
+
+RUN set -e; \
+    case "$TTS_ENGINE" in \
+      elevenlabs) ;; \
+      chatterbox) pip install --no-cache-dir torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu; \
+                  pip install --no-cache-dir chatterbox-tts==0.1.7 ;; \
+      qwen)       pip install --no-cache-dir torch torchaudio --index-url https://download.pytorch.org/whl/cpu; \
+                  pip install --no-cache-dir qwen-tts==0.1.1 soundfile ;; \
+      kokoro)     pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu; \
+                  pip install --no-cache-dir kokoro soundfile ;; \
+      *) echo "unknown TTS_ENGINE: $TTS_ENGINE"; exit 1 ;; \
+    esac
+
+ENV HF_HOME=/app/.tts_cache/huggingface \
+    TTS_ENGINE_BUILT=$TTS_ENGINE \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app

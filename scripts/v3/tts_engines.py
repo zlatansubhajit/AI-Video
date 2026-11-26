@@ -1,0 +1,191 @@
+"""The voice engines. Each returns (samples at 48 kHz, characters-or-None) for one chunk of text.
+
+`characters` is a list of [char, start_s, end_s] when the engine reports timings (ElevenLabs, placeholder).
+Heavy packages are imported only by the engine that needs them.
+"""
+import base64
+import os
+import tempfile
+
+import numpy as np
+
+from common import ROOT, die, norm_word, tokenize
+from voice_lib import SR, decode, resample
+
+ENGINES = ("elevenlabs", "chatterbox", "qwen", "kokoro", "placeholder")
+SPEED_CAPABLE = {"elevenlabs", "kokoro", "placeholder"}
+
+
+def env_value(name):
+    """environment variable, falling back to the repo's .env file"""
+    v = os.environ.get(name)
+    if v:
+        return v.strip()
+    path = os.path.join(ROOT, ".env")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                k, sep, val = line.strip().partition("=")
+                if sep and k.strip() == name:
+                    return val.strip().strip("\"'")
+    return None
+
+
+def _repo_path(p):
+    return p if os.path.isabs(p) else os.path.join(ROOT, p)
+
+
+class ElevenLabs:
+    def __init__(self, cfg, speed):
+        import requests
+        self.requests = requests
+        self.key = env_value("ELEVENLABS_API_KEY")
+        if not self.key:
+            die("put ELEVENLABS_API_KEY=... in the .env file at the repo root")
+        self.voice = cfg.get("voice_id")
+        if not self.voice:
+            die('set voice.elevenlabs.voice_id in faceless-video-v3/config.json (or pass --voice); list voices with --list-voices')
+        self.model = cfg.get("model_id") or "eleven_multilingual_v2"
+        self.speed = speed or cfg.get("speed") or 1.08
+        self.name = self.voice
+
+    def say(self, text):
+        url = f"https://api.elevenlabs.io/v1/text-to-speech/{self.voice}/with-timestamps"
+        body = {
+            "text": text,
+            "model_id": self.model,
+            "voice_settings": {"stability": 0.40, "similarity_boost": 0.75, "style": 0.30, "use_speaker_boost": True, "speed": round(self.speed, 3)},
+        }
+        r = self.requests.post(url, params={"output_format": "mp3_44100_128"}, json=body, headers={"xi-api-key": self.key}, timeout=300)
+        if r.status_code != 200:
+            die(f"ElevenLabs answered {r.status_code}: {r.text[:400]}")
+        data = r.json()
+        with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as f:
+            f.write(base64.b64decode(data["audio_base64"]))
+            tmp = f.name
+        x = decode(tmp)
+        os.unlink(tmp)
+        a = data.get("alignment") or {}
+        chars = list(zip(a.get("characters", []), a.get("character_start_times_seconds", []), a.get("character_end_times_seconds", [])))
+        return x, [list(c) for c in chars] or None
+
+
+def list_elevenlabs_voices():
+    import requests
+    key = env_value("ELEVENLABS_API_KEY")
+    if not key:
+        die("put ELEVENLABS_API_KEY=... in .env first")
+    r = requests.get("https://api.elevenlabs.io/v1/voices", headers={"xi-api-key": key}, timeout=60)
+    if r.status_code != 200:
+        die(f"ElevenLabs answered {r.status_code}: {r.text[:300]}")
+    for v in r.json().get("voices", []):
+        labels = v.get("labels") or {}
+        print(f"{v['voice_id']}  {v['name']:<28} " + ", ".join(f"{k}={val}" for k, val in labels.items()))
+
+
+class Chatterbox:
+    def __init__(self, cfg, speed):
+        from chatterbox.tts_turbo import ChatterboxTurboTTS
+        ref = cfg.get("reference")
+        if not ref or not os.path.exists(_repo_path(ref)):
+            die("chatterbox needs voice.chatterbox.reference: a clean recording longer than 5 seconds of a voice you own or licensed")
+        self.ref = _repo_path(ref)
+        self.model = ChatterboxTurboTTS.from_pretrained(device=cfg.get("device", "cpu"))
+        self.name = os.path.basename(ref)
+
+    def say(self, text):
+        wav = self.model.generate(text, audio_prompt_path=self.ref)
+        return resample(wav.squeeze().cpu().numpy(), self.model.sr), None
+
+
+class Qwen:
+    """voice designed once from a description, then cloned from that clip for every chunk"""
+
+    DESIGN = "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign"
+    BASE = "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+    SAMPLE = ("Out past the last fence, where the road gives up, there lived a man who sold nothing but patience. "
+              "You would be surprised how well it paid.")
+
+    def __init__(self, cfg, speed):
+        import soundfile as sf
+        import torch
+        from qwen_tts import Qwen3TTSModel
+        ref = _repo_path(cfg.get("reference") or ".tts_cache/qwen_voice.wav")
+        description = cfg.get("description", "An energetic, warm, young adult American male storyteller. Lively pace, clear diction, a smile in the voice.")
+        kw = {"device_map": cfg.get("device", "cpu"), "dtype": torch.float32}
+        if not os.path.exists(ref):
+            design = Qwen3TTSModel.from_pretrained(self.DESIGN, **kw)
+            wavs, sr = design.generate_voice_design(self.SAMPLE, instruct=description, language="English")
+            os.makedirs(os.path.dirname(ref), exist_ok=True)
+            sf.write(ref, wavs[0], sr)
+            del design
+            print(f"designed a new voice -> {os.path.relpath(ref, ROOT)} (delete it to design another)")
+        audio, sr = sf.read(ref)
+        self.model = Qwen3TTSModel.from_pretrained(self.BASE, **kw)
+        self.prompt = self.model.create_voice_clone_prompt(ref_audio=(audio, sr), ref_text=cfg.get("reference_text", self.SAMPLE))
+        self.name = os.path.basename(ref)
+
+    def say(self, text):
+        wavs, sr = self.model.generate_voice_clone(text, language="English", voice_clone_prompt=self.prompt)
+        return resample(np.asarray(wavs[0], float).reshape(-1), sr), None
+
+
+class Kokoro:
+    def __init__(self, cfg, speed):
+        from kokoro import KPipeline
+        self.voice = cfg.get("voice") or "am_michael"
+        self.speed = speed or cfg.get("speed") or 1.05
+        self.pipe = KPipeline(lang_code="a")
+        self.name = self.voice
+
+    def say(self, text):
+        parts = [np.asarray(audio, float).reshape(-1) for _, _, audio in self.pipe(text, voice=self.voice, speed=self.speed)]
+        return resample(np.concatenate(parts), 24000), None
+
+
+class Placeholder:
+    """Dry-run stand-in: a wordless buzzing "voice" with exact word timings. For pipeline checks only."""
+
+    def __init__(self, cfg, speed):
+        self.speed = speed or 1.0
+        self.name = "placeholder"
+
+    def say(self, text):
+        t = 0.05
+        pieces, chars = [], []
+        for i, token in enumerate(tokenize(text)):
+            word = norm_word(token) or "a"
+            dur = (0.11 + 0.036 * len(word)) / self.speed
+            n = int(dur * SR)
+            u = np.arange(n) / SR
+            f0 = 140 + 35 * np.sin(i * 2.3) + (40 if token.endswith("?") else 0)
+            syl = max(1, len(word) // 3)
+            tone = sum(np.sin(2 * np.pi * f0 * k * u) / k for k in range(1, 9))
+            env = np.sin(np.pi * np.clip(u / dur, 0, 1)) ** 0.4 * (0.65 + 0.35 * np.abs(np.sin(np.pi * syl * u / dur)))
+            pieces.append((t, tone * env * 0.16))
+            step = dur / max(1, len(token))
+            chars += [[c, t + k * step, t + (k + 1) * step] for k, c in enumerate(token)]
+            chars.append([" ", t + dur, t + dur])
+            t += dur + 0.03 / self.speed
+            if token[-1] in ".!?\"”":
+                t += 0.2
+            elif token[-1] in ",:;—":
+                t += 0.1
+        out = np.zeros(int((t + 0.05) * SR))
+        for start, piece in pieces:
+            a = int(start * SR)
+            out[a:a + len(piece)] += piece
+        return out, chars
+
+
+def make_engine(name, config, speed=None, voice=None):
+    cfg = dict((config.get("voice") or {}).get(name) or {})
+    if voice:
+        cfg["voice_id" if name == "elevenlabs" else "reference" if name in ("chatterbox", "qwen") else "voice"] = voice
+    cls = {"elevenlabs": ElevenLabs, "chatterbox": Chatterbox, "qwen": Qwen, "kokoro": Kokoro, "placeholder": Placeholder}.get(name)
+    if not cls:
+        die(f"unknown engine {name!r}; choose one of {', '.join(ENGINES)}")
+    try:
+        return cls(cfg, speed)
+    except ImportError as e:
+        die(f"the {name} engine is not installed ({e}). Build it with: docker compose build --build-arg TTS_ENGINE={name} tts")

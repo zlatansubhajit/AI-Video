@@ -1,0 +1,25 @@
+{
+ "BASE_BRANCH": "u/subhajit/faceless-v3",
+ "engine": null,
+ "fps": 30,
+ "pace": 3.3,
+ "voice": {
+  "elevenlabs": {
+   "voice_id": null,
+   "model_id": "eleven_multilingual_v2",
+   "speed": 1.08
+  },
+  "chatterbox": {
+   "reference": null,
+   "device": "cpu"
+  },
+  "qwen": {
+   "description": "An energetic, warm, young adult American male storyteller. Lively pace, clear diction, a smile in the voice.",
+   "device": "cpu"
+  },
+  "kokoro": {
+   "voice": "am_michael",
+   "speed": 1.08
+  }
+ }
+}

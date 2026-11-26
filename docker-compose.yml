@@ -59,5 +59,23 @@ services:
       - /usr/lib/wsl:/usr/lib/wsl:ro
     working_dir: /app
 
+  # Voice synthesis and word alignment for faceless-video-v3 (see Dockerfile.tts).
+  #   docker compose run --rm tts python scripts/v3/synth_voice.py --slug <slug>
+  tts:
+    build:
+      context: .
+      dockerfile: Dockerfile.tts
+      args:
+        TTS_ENGINE: ${TTS_ENGINE:-elevenlabs}
+    image: faceless-video-v3-tts:latest
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - HF_HOME=/app/.tts_cache/huggingface
+    volumes:
+      - .:/app
+    working_dir: /app
+
 volumes:
   remotion_tmp:
