@@ -1,0 +1,364 @@
+// The 2D cutout rig: a camera-facing stack of planes standing in the 3D world.
+//   bust card (head, hat/hair, torso) + shared face sprites + extras + ink limbs + held props + emotes
+// Layers are separated toward the camera by a few millimetres (and by renderOrder).
+import React, { useMemo } from "react";
+import * as THREE from "three";
+import { asset } from "./manifest";
+import { white, blobTexture, TextureBank } from "./textures";
+import { cardMaterial, cardDepthMaterial, CardMaterial } from "./materials";
+import { Limb } from "./limbs";
+import { handPos, poseFor } from "./poses";
+import type { FaceState } from "./face";
+import { HD, AssetRec, AssetSet, Build, CharacterDef, Pose, RigGeom } from "./types";
+import expressions from "./expressions.json";
+
+const Z = { backLimb: 0, frontLeg: 0.002, card: 0.004, face: 0.006, extra: 0.008, prop: 0.01, propBehind: -0.001, frontArm: 0.012, emote: 0.014 };
+const K: Record<string, number> = { eyes: 0.24, brows: 0.36, mouths: 0.5, emotes: 0.45 };
+const LEG_HD: Record<Build, number> = { adult: 1.4, stout: 1.4, kid: 1.0 };
+const BUILD_SCALE: Record<Build, number> = { adult: 1, stout: 1, kid: 0.8 };
+const PLANE = new THREE.PlaneGeometry(1, 1);
+
+export type RigFrame = {
+  position: THREE.Vector3;
+  /** -1 = faces screen left (mirrored), 1 = screen right, 0 = straight at the camera */
+  facing: -1 | 0 | 1;
+  camera: THREE.Camera;
+  pose: Pose;
+  face: FaceState | null;
+  /** mask is on the head (or being lifted, see pose.maskLift) */
+  masked: boolean;
+  prop?: string | null;
+  /** brightness multiplier, e.g. warm lantern light at night */
+  boost?: [number, number, number] | null;
+  /** eye direction, -1 screen left .. 1 screen right */
+  look: number;
+  /** contact shadow strength */
+  blob: number;
+  renderHeight: number;
+};
+
+/** every texture a character needs (card, extras, mask) */
+export const characterTextures = (def: CharacterDef, set: AssetSet): string[] => {
+  const card = asset(set, def.card);
+  const ids = [def.card, ...(def.extras ?? card.extras ?? [])];
+  if (def.mask) ids.push(def.mask, "sack_mask_hand");
+  return ids;
+};
+export const featureTextures = (set: AssetSet): string[] =>
+  Object.entries(set.assets).filter(([, a]) => a.kind === "feature").map(([id]) => id);
+
+export const geomOf = (card: AssetRec, build: Build): RigGeom => {
+  const h = card.head!, s = card.shoulders!, hip = card.hipY!;
+  const d = 2 * h.r;
+  const legHD = LEG_HD[build];
+  return {
+    shoulderX: Math.max(0.2, Math.min(h.cx - s.left, s.right - h.cx) / d - 0.06),
+    shoulderY: (hip - s.y) / d,
+    headY: (hip - h.cy) / d,
+    headR: 0.5,
+    legSeg: (0.72 * legHD) / 1.4,
+    armSeg: build === "kid" ? 0.45 : 0.55,
+  };
+};
+
+type Sprite = { mesh: THREE.Mesh; mat: CardMaterial };
+
+export class CutoutRig {
+  readonly root = new THREE.Group();
+  readonly geom: RigGeom;
+  readonly build: Build;
+  readonly scale: number;
+  /** standing height in metres, feet to head top (without hat) */
+  readonly height: number;
+  private turn = new THREE.Group();
+  private mirror = new THREE.Group();
+  private rocker = new THREE.Group();
+  private body = new THREE.Group();
+  private upper = new THREE.Group();
+  private head = new THREE.Group();
+  private card: Sprite;
+  private ink: CardMaterial;
+  private limbs: Record<"backArm" | "frontArm" | "backLeg" | "frontLeg", Limb>;
+  private blob: THREE.Mesh;
+  private blobMat: THREE.MeshBasicMaterial;
+  private sprites = new Map<string, Sprite>();
+  private used = new Set<Sprite>();
+  private extras: string[];
+
+  constructor(private def: CharacterDef, private set: AssetSet, private bank: TextureBank) {
+    const card = asset(set, def.card);
+    if (card.kind !== "bust") throw new Error(`"${def.card}" is not a bust card`);
+    this.build = def.build ?? card.build ?? "adult";
+    this.geom = geomOf(card, this.build);
+    this.scale = BUILD_SCALE[this.build] * (def.scale ?? 1);
+    this.extras = def.extras ?? card.extras ?? [];
+    this.height = (LEG_HD[this.build] + this.geom.headY + 0.5) * HD * this.scale;
+
+    const tex = this.texture(def.card);
+    const hd = card.head!;
+    const mat = cardMaterial(tex, {
+      headU: hd.cx / card.w, headV: 1 - hd.cy / card.h, headHW: hd.r / card.w, headHH: hd.r / card.h,
+      bodyHW: (card.shoulders!.right - card.shoulders!.left) / 2 / card.w,
+    });
+    const mpp = HD / (2 * card.head!.r);
+    const mesh = new THREE.Mesh(PLANE, mat);
+    mesh.scale.set(card.w * mpp, card.h * mpp, 1);
+    mesh.position.set((card.w / 2 - card.head!.cx) * mpp, (card.hipY! - card.h / 2) * mpp, Z.card);
+    mesh.customDepthMaterial = cardDepthMaterial(tex);
+    mesh.castShadow = true;
+    mesh.renderOrder = 4;
+    mesh.onBeforeRender = (r) => {
+      const rt = r.getRenderTarget();
+      mat.userData.uPx.value = (rt ? rt.height : r.domElement.height) / 1920;
+    };
+    this.card = { mesh, mat };
+
+    this.ink = cardMaterial(white());
+    this.ink.color.set("#121212");
+    const depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide });
+    this.ink.side = THREE.DoubleSide;
+    this.limbs = {
+      backArm: new Limb(this.ink, depth),
+      backLeg: new Limb(this.ink, depth),
+      frontLeg: new Limb(this.ink, depth),
+      frontArm: new Limb(this.ink, depth),
+    };
+    this.limbs.backArm.mesh.renderOrder = 0;
+    this.limbs.backLeg.mesh.renderOrder = 1;
+    this.limbs.frontLeg.mesh.renderOrder = 2;
+    this.limbs.frontArm.mesh.renderOrder = 12;
+
+    this.blobMat = new THREE.MeshBasicMaterial({ map: blobTexture(), color: "#000000", transparent: true, depthWrite: false, opacity: 0.35 });
+    this.blob = new THREE.Mesh(PLANE, this.blobMat);
+    this.blob.rotation.x = -Math.PI / 2;
+    this.blob.position.y = 0.006;
+    this.blob.scale.set(1.0 * HD, 0.34 * HD, 1);
+
+    this.head.position.set(0, this.geom.headY * HD, 0);
+    this.upper.add(this.card.mesh, this.head, this.limbs.backArm.mesh, this.limbs.frontArm.mesh);
+    this.body.add(this.upper, this.limbs.backLeg.mesh, this.limbs.frontLeg.mesh);
+    this.rocker.add(this.body);
+    this.mirror.add(this.rocker);
+    this.turn.add(this.mirror, this.blob);
+    this.turn.scale.setScalar(this.scale);
+    this.root.add(this.turn);
+  }
+
+  private texture(id: string): THREE.Texture {
+    const t = this.bank.get(id);
+    if (!t) throw new Error(`texture "${id}" was not preloaded`);
+    return t;
+  }
+
+  /** a reusable textured plane (one per sprite and slot), parented on demand */
+  private sprite(key: string, id: string, parent: THREE.Object3D, order: number): Sprite {
+    let s = this.sprites.get(key);
+    if (!s) {
+      const mat = cardMaterial(this.texture(id));
+      const mesh = new THREE.Mesh(PLANE, mat);
+      mesh.renderOrder = order;
+      mesh.frustumCulled = false;
+      s = { mesh, mat };
+      this.sprites.set(key, s);
+    }
+    if (s.mesh.parent !== parent) parent.add(s.mesh);
+    const t = this.texture(id);
+    if (s.mat.map !== t) {
+      s.mat.map = t;
+      s.mat.needsUpdate = true;
+    }
+    s.mesh.visible = true;
+    s.mesh.rotation.set(0, 0, 0);
+    this.used.add(s);
+    return s;
+  }
+
+  /** feature sprite on the head, offsets in head radii (+y up) */
+  private feature(slot: string, id: string, x: number, y: number, mirror: boolean, size = 1, z = Z.face) {
+    const a = this.set.assets[id];
+    if (!a || id === "brow_none") return;
+    const r = HD / 2;
+    const per = (r * K[a.sheet!] * (size || 0)) / this.set.refSize[a.sheet!];
+    const s = this.sprite(slot + ":" + id, id, this.head, z === Z.emote ? 14 : 6);
+    s.mesh.position.set(x * r, y * r, z);
+    s.mesh.scale.set(a.w * per * (mirror ? -1 : 1), a.h * per, 1);
+  }
+
+  private extraSprite(id: string, x: number, y: number, z: number, widthR?: number, rot = 0, parent: THREE.Object3D = this.head) {
+    const a = this.set.assets[id];
+    if (!a) return;
+    const r = HD / 2;
+    const w = (widthR ?? a.widthFrac ?? 1) * r;
+    const s = this.sprite("x:" + id, id, parent, 8);
+    s.mesh.position.set(x * r, y * r, z);
+    s.mesh.rotation.z = rot;
+    s.mesh.scale.set(w, (w * a.h) / a.w, 1);
+  }
+
+  private propSprite(id: string, hx: number, hy: number, angle: number, behind: boolean, mirrored: boolean) {
+    const a = asset(this.set, id);
+    if (a.kind !== "prop") return;
+    const mpp = ((a.lengthHD ?? 1) * HD) / (a.lengthPx ?? a.w);
+    const key = "p:" + id;
+    let s = this.sprites.get(key);
+    if (!s) {
+      s = this.sprite(key, id, this.upper, 10);
+      const pivot = new THREE.Group();
+      this.upper.add(pivot);
+      pivot.add(s.mesh);
+      s.mesh.userData.pivot = pivot;
+      s.mesh.castShadow = true;
+      s.mesh.customDepthMaterial = cardDepthMaterial(this.texture(id));
+    }
+    const pivot = s.mesh.userData.pivot as THREE.Group;
+    s.mesh.visible = true;
+    this.used.add(s);
+    pivot.position.set(hx, hy, behind ? Z.propBehind : Z.prop);
+    pivot.rotation.z = angle - ((a.axisDeg ?? 0) * Math.PI) / 180;
+    s.mesh.position.set((a.w / 2 - a.grip!.x) * mpp, (a.grip!.y - a.h / 2) * mpp, 0);
+    s.mesh.scale.set(a.w * mpp * (a.noMirror && mirrored ? -1 : 1), a.h * mpp, 1);
+  }
+
+  update(f: RigFrame) {
+    const { pose } = f;
+    const geom = this.geom;
+    const mirrored = f.facing === -1;
+    this.root.position.copy(f.position);
+    // cylindrical billboard: turn about world Y towards the camera
+    const cam = f.camera.position;
+    this.turn.rotation.y = Math.atan2(cam.x - f.position.x, cam.z - f.position.z);
+    this.mirror.scale.x = mirrored ? -1 : 1;
+
+    // legs: keep the lowest foot on the ground, or use the seat height
+    const L = geom.legSeg;
+    const hipX = 0.16;
+    const foot = (a: [number, number]) => -(L * Math.cos(a[0]) + L * Math.cos(a[0] - a[1]));
+    const hipH = pose.seatHip ?? -Math.min(foot(pose.leg.back), foot(pose.leg.front));
+    this.body.position.set(pose.rootDx * HD, (hipH + pose.rootDy) * HD, 0);
+    this.rocker.rotation.z = pose.rock;
+    this.upper.position.y = pose.bob * HD;
+    this.upper.rotation.z = -pose.lean;
+
+    const leg = (limb: Limb, x: number, a: [number, number], z: number) => {
+      const kx = x + L * Math.sin(a[0]), ky = -L * Math.cos(a[0]);
+      const ex = kx + L * Math.sin(a[0] - a[1]), ey = ky - L * Math.cos(a[0] - a[1]);
+      limb.set(x * HD, pose.bob * HD * 0.3, kx * HD, ky * HD, ex * HD, ey * HD, 0.052 * HD, 0.042 * HD, z);
+    };
+    leg(this.limbs.backLeg, -hipX, pose.leg.back, Z.backLimb);
+    leg(this.limbs.frontLeg, hipX, pose.leg.front, Z.frontLeg);
+
+    const A = geom.armSeg;
+    const arm = (limb: Limb, x: number, a: [number, number], z: number): [number, number] => {
+      const sy = geom.shoulderY;
+      const ex = x + A * Math.sin(a[0]), ey = sy - A * Math.cos(a[0]);
+      const [hx, hy] = handPos(x, sy, a, A);
+      limb.set(x * HD, sy * HD, ex * HD, ey * HD, hx * HD, hy * HD, 0.047 * HD, 0.064 * HD, z);
+      return [hx * HD, hy * HD];
+    };
+    const handBack = arm(this.limbs.backArm, -geom.shoulderX, pose.arm.back, Z.backLimb);
+    const handFront = arm(this.limbs.frontArm, geom.shoulderX, pose.arm.front, Z.frontArm);
+
+    for (const s of this.sprites.values()) s.mesh.visible = false;
+    this.used.clear();
+
+    // face
+    const card = asset(this.set, this.def.card);
+    const face = card.face;
+    this.head.rotation.z = pose.headTilt;
+    const maskOn = f.masked && !!this.def.mask && pose.maskLift < 0.55;
+    if (face && f.face && !maskOn) {
+      const fs = f.face;
+      const sc = face.featureScale;
+      const shift = f.facing === 0 ? 0 : 0.1;
+      const look = 0.05 * f.look * (mirrored ? -1 : 1);
+      const eyeY = -face.eyesY, browY = -face.browsY, mouthY = -face.mouthY;
+      this.feature("eyeL", fs.eyeL, shift - fs.eyeSpread + look, eyeY, false, sc);
+      this.feature("eyeR", fs.eyeR, shift + fs.eyeSpread + look, eyeY, fs.mirrorEyeR, sc);
+      this.feature("browL", fs.browL, shift - fs.eyeSpread, browY, false, sc);
+      this.feature("browR", fs.browR, shift + fs.eyeSpread, browY, fs.mirrorBrowR, sc);
+      this.feature("mouth", fs.mouth, shift, mouthY, false, sc);
+      for (const id of this.extras) {
+        const x = this.set.assets[id];
+        if (!x) continue;
+        if (x.slot === "glasses") this.extraSprite(id, shift, eyeY, Z.extra);
+        else if (x.slot === "beard") this.extraSprite(id, shift * 0.5, -0.95, Z.extra);
+        else this.extraSprite(id, shift, -(face.mouthY - 0.17), Z.extra);
+      }
+      this.emotes(fs);
+    }
+
+    // head mask: on the head, following the lifting hand, then crumpled in the hand
+    if (f.masked && this.def.mask) {
+      const r = HD / 2;
+      if (pose.maskLift < 0.55) {
+        const start = poseFor("unmask", 0, 0, geom);
+        const [x0, y0] = handPos(geom.shoulderX, geom.shoulderY, start.arm.front, A);
+        const dx = pose.maskLift > 0 ? handFront[0] - x0 * HD : 0;
+        const dy = pose.maskLift > 0 ? handFront[1] - y0 * HD : 0;
+        this.extraSprite(this.def.mask, dx / r, 0.04 + dy / r, Z.extra + 0.001, undefined, -0.5 * pose.maskLift);
+      } else {
+        this.extraSprite("sack_mask_hand", handFront[0] / r, handFront[1] / r - 0.9, Z.frontArm - 0.001, undefined, 0.15, this.upper);
+      }
+    }
+
+    // held prop
+    if (f.prop) {
+      const a = asset(this.set, f.prop);
+      const hold = pose.prop ?? { hand: "front" as const, angle: a.axis === "upright_top" ? -Math.PI / 2 : a.axis === "center" ? 0 : -1.05 };
+      const [hx, hy] = hold.hand === "front" ? handFront : handBack;
+      this.propSprite(f.prop, hx, hy, hold.angle, !!hold.behind, mirrored);
+    }
+
+    const boost = f.boost ?? [1, 1, 1];
+    this.card.mat.color.setRGB(boost[0], boost[1], boost[2]);
+    for (const s of this.used) s.mat.color.setRGB(boost[0], boost[1], boost[2]);
+    this.blobMat.opacity = f.blob;
+  }
+
+  private emotes(fs: FaceState) {
+    const t = fs.emoteT;
+    const e = fs.emote;
+    if (!e) return;
+    if (e === "sweat_drop") {
+      this.feature("em", e, 0.92, 0.55 - 0.12 * ((t % 20) / 20), false, 1, Z.emote);
+    } else if (e === "steam_puff") {
+      const u = t % 20;
+      const s = u < 14 ? Math.sin((Math.PI * (u + 1)) / 15) : 0;
+      if (s > 0.05) {
+        const id = Math.floor(t / 20) % 2 ? "steam_puff_2" : "steam_puff";
+        this.feature("emL", id, -1.35 - 0.2 * (u / 14), 0.15 + 0.2 * (u / 14), true, s, Z.emote);
+        this.feature("emR", id, 1.35 + 0.2 * (u / 14), 0.15 + 0.2 * (u / 14), false, s, Z.emote);
+      }
+    } else if (e === "tear_stream") {
+      const pulse = 1 + 0.08 * Math.sin(t * 0.9);
+      this.feature("emL", e, -0.36, -0.42, false, pulse, Z.emote);
+      this.feature("emR", e, 0.36, -0.42, true, pulse, Z.emote);
+      const u = (t % 12) / 12;
+      this.feature("emD", "tear_drop", (Math.floor(t / 12) % 2 ? 1 : -1) * (0.55 + 0.25 * u), -0.55 - 0.7 * u, false, 0.8, Z.emote);
+    } else {
+      this.feature("em", e, 0.95, 1.05, false, Math.min(1, (t + 2) / 4), Z.emote);
+    }
+  }
+
+  /** world position of the head centre (after update) */
+  headWorld(out = new THREE.Vector3()) {
+    this.root.updateMatrixWorld(true);
+    return this.head.getWorldPosition(out);
+  }
+}
+
+/** world feet-to-head height for camera framing before any rig exists */
+export const heightOf = (def: CharacterDef, set: AssetSet) => {
+  const card = asset(set, def.card);
+  const build = def.build ?? card.build ?? "adult";
+  return (LEG_HD[build] + geomOf(card, build).headY + 0.5) * HD * BUILD_SCALE[build] * (def.scale ?? 1);
+};
+
+export const allExpressionNames = Object.keys(expressions.expressions);
+
+/** declarative wrapper for simple one-off scenes (style test, atlas bake) */
+export const Cutout2D: React.FC<{ def: CharacterDef; set: AssetSet; bank: TextureBank; frame: RigFrame }> = ({ def, set, bank, frame }) => {
+  const rig = useMemo(() => new CutoutRig(def, set, bank), [def, set, bank]);
+  rig.update(frame);
+  return <primitive object={rig.root} dispose={null} />;
+};

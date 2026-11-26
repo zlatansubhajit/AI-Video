@@ -1,0 +1,118 @@
+// Shared types of the v3 cutout rig. All pose coordinates are in head diameters (HD), x = "forward"
+// (the side the character faces), y = up. Limb angles: 0 = hanging down, positive = swings forward / up.
+
+/** metres per head diameter for an adult (1.80 m = 3.65 HD) */
+export const HD = 0.493;
+
+export type Build = "adult" | "stout" | "kid";
+
+export type CharacterDef = {
+  /** asset id of the bust card, e.g. "farmer" */
+  card: string;
+  /** overrides the build recorded on the card */
+  build?: Build;
+  /** extras drawn on top (defaults to the card's own list), e.g. ["mst_farmer_red"] */
+  extras?: string[];
+  /** head mask worn until a shot removes it, e.g. "sack_mask_head" */
+  mask?: string;
+  /** extra uniform scale on top of the build */
+  scale?: number;
+};
+
+export type ActionName =
+  | "idle" | "walk" | "sneak" | "dig" | "swing_pick" | "spoon_dig" | "hammer" | "shrug" | "megaphone_yell"
+  | "lantern_hold" | "tremble" | "sit_rock" | "count_coins" | "plow_push" | "unmask" | "point" | "wave"
+  | "cheer" | "peek" | "crouch" | "hands_back" | "carry";
+
+export type PoseParams = {
+  /** point: arm angle in degrees (90 = level) */
+  angle?: number;
+  /** megaphone_yell: local frames on which the free arm pumps */
+  pumps?: number[];
+  /** sit_rock / count_coins: false keeps the character standing */
+  seated?: boolean;
+  /** lean added on top of the action, degrees, positive = forward */
+  lean?: number;
+  /** tremble on top of any action */
+  tremble?: boolean;
+  /** upward hop in HD for 4 frames starting at this local frame */
+  hopAt?: number;
+};
+
+export type PropHold = {
+  /** which hand carries the grip */
+  hand: "front" | "back";
+  /** world angle of the prop axis in the rig plane, radians counter-clockwise from "forward" */
+  angle: number;
+  behind?: boolean;
+};
+
+export type Pose = {
+  rootDx: number;
+  rootDy: number;
+  /** radians, positive = leaning forward */
+  lean: number;
+  /** breathing / hop offset of the upper body, HD */
+  bob: number;
+  arm: { back: [number, number]; front: [number, number] };
+  leg: { back: [number, number]; front: [number, number] };
+  prop: PropHold | null;
+  headTilt: number;
+  /** whole-rig rocking angle (rocking chair) */
+  rock: number;
+  /** hip height in HD when seated, otherwise null (lowest foot stays on the ground) */
+  seatHip: number | null;
+  /** 0..1 progress of lifting the mask off */
+  maskLift: number;
+};
+
+/** Per-character proportions derived from the bust card, in HD. Origin = hip point. */
+export type RigGeom = {
+  shoulderX: number;
+  shoulderY: number;
+  headY: number;
+  headR: number;
+  /** length of each leg segment */
+  legSeg: number;
+  /** length of each arm segment */
+  armSeg: number;
+};
+
+export type AssetRec = {
+  file: string;
+  w: number;
+  h: number;
+  kind: "bust" | "extra" | "prop" | "feature" | "texture";
+  url: string;
+  // bust
+  build?: Build;
+  headwear?: string;
+  head?: { cx: number; cy: number; r: number };
+  shoulders?: { y: number; left: number; right: number };
+  hipY?: number;
+  face?: { eyesY: number; browsY: number; mouthY: number; featureScale: number } | null;
+  extras?: string[];
+  // extra
+  slot?: "moustache" | "glasses" | "beard" | "mask" | "hand";
+  widthFrac?: number;
+  // prop
+  axis?: "diagonal" | "upright_top" | "center";
+  grip?: { x: number; y: number };
+  axisDeg?: number;
+  lengthPx?: number;
+  lengthHD?: number;
+  noMirror?: boolean;
+  // feature
+  sheet?: "eyes" | "brows" | "mouths" | "emotes";
+  cx?: number;
+  cy?: number;
+  // texture
+  tile?: boolean;
+};
+
+export type AssetSet = {
+  assets: Record<string, AssetRec>;
+  refSize: Record<string, number>;
+  /** true when the real library is missing and stand-in art is used */
+  placeholder: boolean;
+};
