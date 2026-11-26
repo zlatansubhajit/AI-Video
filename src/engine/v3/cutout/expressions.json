@@ -1,0 +1,30 @@
+{
+  "noFlipEyes": ["eye_side", "eye_sly", "eye_scared", "eye_spiral", "eye_star", "eye_x"],
+  "closedEyes": ["eye_closed_line", "eye_happy_arc", "eye_sad_arc", "eye_squeeze"],
+  "blink": ["eye_half", "eye_closed_line", "eye_half"],
+  "flap": {
+    "angry_yell": ["mouth_yell", "mouth_gritted_small"],
+    "yell_happy": ["mouth_laugh", "mouth_dash"],
+    "default": ["mouth_talk_a", "mouth_dash"]
+  },
+  "expressions": {
+    "neutral": { "eyeL": "eye_dot", "eyeR": null, "browL": "brow_short", "browR": null, "mouth": "mouth_smile", "emote": null },
+    "smug": { "eyeL": "eye_lidded", "eyeR": null, "browL": "brow_flat", "browR": null, "mouth": "mouth_smirk", "emote": null },
+    "determined": { "eyeL": "eye_lidded_angry", "eyeR": null, "browL": "brow_angry", "browR": null, "mouth": "mouth_dash", "emote": null },
+    "grin_teeth": { "eyeL": "eye_lidded", "eyeR": null, "browL": "brow_raised", "browR": null, "mouth": "mouth_grin_teeth", "emote": null },
+    "happy_closed": { "eyeL": "eye_happy_arc", "eyeR": null, "browL": "brow_raised", "browR": null, "mouth": "mouth_open_happy", "emote": null },
+    "wink": { "eyeL": "eye_happy_arc", "eyeR": "eye_dot", "browL": "brow_flat", "browR": "brow_raised", "mouth": "mouth_smile_wide", "emote": null },
+    "calm_closed": { "eyeL": "eye_closed_line", "eyeR": null, "browL": "brow_flat", "browR": null, "mouth": "mouth_smile", "emote": null },
+    "skeptical": { "eyeL": "eye_side", "eyeR": null, "browL": "brow_flat", "browR": "brow_skeptical", "mouth": "mouth_dash", "emote": null },
+    "small_surprise": { "eyeL": "eye_dot", "eyeR": null, "browL": "brow_raised", "browR": null, "mouth": "mouth_o_small", "emote": null },
+    "shock": { "eyeL": "eye_shock", "eyeR": null, "browL": "brow_high_arc", "browR": null, "mouth": "mouth_O_big", "emote": null },
+    "scared": { "eyeL": "eye_shock_small_pupil", "eyeR": null, "browL": "brow_worried", "browR": null, "mouth": "mouth_grin_teeth", "emote": "sweat_drop" },
+    "angry_yell": { "eyeL": "eye_lidded_angry", "eyeR": null, "browL": "brow_thick_angry", "browR": null, "mouth": "mouth_yell", "emote": "steam_puff" },
+    "sad_cry": { "eyeL": "eye_sad_arc", "eyeR": null, "browL": "brow_worried", "browR": null, "mouth": "mouth_sad_open", "emote": "tear_stream" },
+    "tired": { "eyeL": "eye_lidded_tired", "eyeR": null, "browL": "brow_droop", "browR": null, "mouth": "mouth_wavy", "emote": "sweat_drop" },
+    "effort": { "eyeL": "eye_squeeze", "eyeR": null, "browL": "brow_angry", "browR": null, "mouth": "mouth_gritted_small", "emote": "steam_puff" },
+    "yell_happy": { "eyeL": "eye_wide_dot", "eyeR": null, "browL": "brow_high_arc", "browR": null, "mouth": "mouth_laugh", "emote": null },
+    "scheming": { "eyeL": "eye_sly", "eyeR": null, "browL": "brow_flat", "browR": "brow_skeptical", "mouth": "mouth_closed_smile_wide", "emote": null },
+    "dizzy": { "eyeL": "eye_spiral", "eyeR": null, "browL": "brow_worried", "browR": null, "mouth": "mouth_wavy", "emote": null }
+  }
+}

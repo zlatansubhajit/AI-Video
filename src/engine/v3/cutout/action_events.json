@@ -1,0 +1,11 @@
+{
+  "_comment": "Cycle length and event frames (inside one cycle) per action, shared by poses.ts (VFX) and scripts/v3/build_audio.py (SFX). The first event of an action started at frame F is F + impact.",
+  "hammer": { "period": 14, "impact": 10 },
+  "dig": { "period": 24, "impact": 9, "clod": 19 },
+  "spoon_dig": { "period": 14, "impact": 5, "clod": 9 },
+  "swing_pick": { "period": 26, "impact": 14, "clod": 15 },
+  "plow_push": { "period": 30, "impact": 14 },
+  "count_coins": { "period": 20, "impact": 10 },
+  "walk": { "period": 22, "impact": 0 },
+  "sneak": { "period": 36, "impact": 0 }
+}

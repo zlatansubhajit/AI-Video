@@ -1,0 +1,846 @@
+{
+ "version": 1,
+ "characters": [
+  {
+   "id": "farmer",
+   "headwear": "low_hat",
+   "build": "adult",
+   "bg": "magenta",
+   "extras": [
+    "mst_farmer_red"
+   ],
+   "text": "CHARACTER: middle-aged farmer. HAT: straw hat with a red band and a dented crown, sitting low, covering the top third of the head, wide brim, straw weave lines. TORSO: blue denim overalls with a bib pocket, two yellow buttons, an orange square patch with dashed white stitching on the lower left and a small red patch on the right, blue-and-white vertical striped shirt visible at the shoulders, red bandana with white polka dots knotted at the neck."
+  },
+  {
+   "id": "baker",
+   "headwear": "low_hat",
+   "build": "adult",
+   "bg": "magenta",
+   "extras": [
+    "mst_baker_brown"
+   ],
+   "text": "CHARACTER: village baker. HAT: tall puffy white chef's toque with a pleated band, sitting low and snug on the head (covers the top third), the puff leaning slightly to one side, dashed seam line on the band. TORSO: light blue shirt with a rolled collar, long white apron with a front pocket and a few flour smudges, apron strings tied at the waist."
+  },
+  {
+   "id": "banker",
+   "headwear": "low_hat",
+   "build": "stout",
+   "bg": "magenta",
+   "extras": [
+    "mst_banker_grey"
+   ],
+   "text": "CHARACTER: rich town banker. HAT: tall black silk top hat with a red band and a subtle highlight stripe, sitting low on the head (covers the top quarter), brim slightly curved. TORSO: black pinstripe three-piece suit with lapels, white shirt collar, red tie, white folded pocket square, a gold pocket-watch chain across a dark waistcoat, slightly round belly."
+  },
+  {
+   "id": "hooded",
+   "headwear": "sack",
+   "build": "adult",
+   "bg": "magenta",
+   "extras": [],
+   "text": "CHARACTER: mysterious hooded figure at night. HEAD: covered by a brown burlap sack tied at the neck with rope, coarse weave lines, two stitched dark eye holes and a stitched crooked mouth line, the sack top folded and floppy. TORSO: long black hooded cloak falling straight to the bottom of the torso, deep folds drawn with thin lines. (For this asset ignore the blank-white-head rule: the whole head is the sack.)"
+  },
+  {
+   "id": "neighbor_redcap",
+   "headwear": "low_hat",
+   "build": "adult",
+   "bg": "magenta",
+   "extras": [],
+   "text": "CHARACTER: young farmhand. HAT: red baseball-style cap with a short brim, sitting low, curly ginger hair sticking out at both sides. TORSO: yellow shirt under blue denim overalls with one white button on each strap and a bib pocket."
+  },
+  {
+   "id": "neighbor_greencap",
+   "headwear": "low_hat",
+   "build": "adult",
+   "bg": "magenta",
+   "extras": [
+    "mst_greencap_brown"
+   ],
+   "text": "CHARACTER: neighbour farmer. HAT: dark green flat-brim cap sitting low with a button on top. TORSO: mustard-yellow shirt, dark green overalls with a large square bib pocket outlined with stitching."
+  },
+  {
+   "id": "bowler_man",
+   "headwear": "low_hat",
+   "build": "adult",
+   "bg": "magenta",
+   "extras": [
+    "mst_bowler_red"
+   ],
+   "text": "CHARACTER: town handyman. HAT: brown bowler hat with a red band and a small grey feather tucked in the band, sitting low. TORSO: cream shirt, bright green vest with four small buttons and two little pockets."
+  },
+  {
+   "id": "grandma",
+   "headwear": "hair",
+   "build": "adult",
+   "bg": "green",
+   "extras": [
+    "glasses_round"
+   ],
+   "text": "CHARACTER: feisty grandmother. HAIR: grey hair pulled up into a round bun on top, an orange headband across the hair. TORSO: purple long dress with puffed shoulders, a pearl necklace at the neckline, a pink belt at the waist, darker purple skirt folds."
+  },
+  {
+   "id": "lady_red",
+   "headwear": "hair",
+   "build": "adult",
+   "bg": "magenta",
+   "extras": [],
+   "text": "CHARACTER: elegant town lady. HAIR: dark red hair in a neat bun on top, smooth fringe. TORSO: long red dress with a white trim band at the waist and white cuffs at the shoulders, flared skirt at the bottom of the torso."
+  },
+  {
+   "id": "boater_gent",
+   "headwear": "low_hat",
+   "build": "adult",
+   "bg": "magenta",
+   "extras": [],
+   "text": "CHARACTER: town gentleman. HAT: flat straw boater hat with a blue band, sitting low. TORSO: teal jacket with lapels, white shirt, red tie."
+  },
+  {
+   "id": "redcoat_townsman",
+   "headwear": "low_hat",
+   "build": "adult",
+   "bg": "magenta",
+   "extras": [],
+   "text": "CHARACTER: townsman in a red coat. HAT: red flat cap with a short brim. TORSO: red coat with white trim along the front edge, a row of white buttons, white cuffs."
+  },
+  {
+   "id": "bonnet_woman",
+   "headwear": "low_hat",
+   "build": "adult",
+   "bg": "magenta",
+   "extras": [],
+   "text": "CHARACTER: farm woman. HEADWEAR: teal bonnet framing the head, tied with a ribbon under the chin, sitting low. TORSO: blue long dress with a white apron and a small collar."
+  },
+  {
+   "id": "kid_ginger",
+   "headwear": "hair",
+   "build": "kid",
+   "bg": "magenta",
+   "extras": [],
+   "text": "CHARACTER: small kid (child proportions: torso 0.9 units tall). HAIR: messy curly orange hair. TORSO: red t-shirt with a white star, blue shorts visible at the bottom."
+  },
+  {
+   "id": "oldman_bald",
+   "headwear": "hair",
+   "build": "adult",
+   "bg": "magenta",
+   "extras": [
+    "mst_white_walrus"
+   ],
+   "text": "CHARACTER: old farmer. HAIR: bald top with white side tufts at both sides of the circle. TORSO: brown waistcoat over a white shirt with rolled sleeves, a red neckerchief."
+  },
+  {
+   "id": "kerchief_woman",
+   "headwear": "low_hat",
+   "build": "adult",
+   "bg": "magenta",
+   "extras": [],
+   "text": "CHARACTER: market woman. HEADWEAR: yellow headscarf tied at the back with a knot, covering the top third of the head. TORSO: orange dress with a brown laced bodice, a white blouse collar."
+  },
+  {
+   "id": "flatcap_man",
+   "headwear": "low_hat",
+   "build": "adult",
+   "bg": "magenta",
+   "extras": [
+    "mst_black_handlebar"
+   ],
+   "text": "CHARACTER: labourer. HAT: grey tweed flat cap, sitting low. TORSO: white shirt with rolled sleeves, brown trousers top visible, dark brown suspenders."
+  },
+  {
+   "id": "blacksmith",
+   "headwear": "hair",
+   "build": "stout",
+   "bg": "magenta",
+   "extras": [
+    "mst_black_handlebar"
+   ],
+   "text": "CHARACTER: blacksmith. HAIR: short spiky black hair. TORSO: grey shirt, thick brown leather apron with rivets and a hammer loop."
+  },
+  {
+   "id": "girl_pigtails",
+   "headwear": "hair",
+   "build": "kid",
+   "bg": "magenta",
+   "extras": [],
+   "text": "CHARACTER: small girl (child proportions). HAIR: two brown pigtails with green ribbons. TORSO: green dress with a white collar and three white buttons."
+  }
+ ],
+ "extras": [
+  {
+   "id": "mst_farmer_red",
+   "slot": "moustache",
+   "widthFrac": 1.3,
+   "bg": "magenta",
+   "text": "bushy handlebar moustache, dark red with lighter red hair strokes, ends curling up slightly"
+  },
+  {
+   "id": "mst_banker_grey",
+   "slot": "moustache",
+   "widthFrac": 1.5,
+   "bg": "magenta",
+   "text": "huge bushy walrus-handlebar moustache, grey-brown with lighter strokes, wider than tall"
+  },
+  {
+   "id": "mst_baker_brown",
+   "slot": "moustache",
+   "widthFrac": 0.7,
+   "bg": "magenta",
+   "text": "small neat brown moustache, two rounded halves"
+  },
+  {
+   "id": "mst_bowler_red",
+   "slot": "moustache",
+   "widthFrac": 0.75,
+   "bg": "magenta",
+   "text": "thin red chevron moustache"
+  },
+  {
+   "id": "mst_greencap_brown",
+   "slot": "moustache",
+   "widthFrac": 0.6,
+   "bg": "magenta",
+   "text": "small thin brown moustache"
+  },
+  {
+   "id": "mst_white_walrus",
+   "slot": "moustache",
+   "widthFrac": 1.1,
+   "bg": "magenta",
+   "text": "white droopy walrus moustache"
+  },
+  {
+   "id": "mst_black_handlebar",
+   "slot": "moustache",
+   "widthFrac": 1.2,
+   "bg": "magenta",
+   "text": "black handlebar moustache with curled tips"
+  },
+  {
+   "id": "glasses_round",
+   "slot": "glasses",
+   "widthFrac": 1.15,
+   "bg": "green",
+   "text": "round wire glasses, two black circles with a bridge, lenses left as background colour"
+  },
+  {
+   "id": "beard_white",
+   "slot": "beard",
+   "widthFrac": 1.2,
+   "bg": "magenta",
+   "text": "white fluffy chin beard shaped to hang below a circle"
+  },
+  {
+   "id": "sack_mask_head",
+   "slot": "mask",
+   "widthFrac": 2.3,
+   "bg": "magenta",
+   "text": "brown burlap sack shaped to fit over a round head, rope tie at the bottom, stitched eye holes and stitched crooked mouth, floppy top"
+  },
+  {
+   "id": "sack_mask_hand",
+   "slot": "hand",
+   "widthFrac": 1.6,
+   "bg": "magenta",
+   "text": "the same burlap sack crumpled, held up by its top corner"
+  }
+ ],
+ "sheets": [
+  {
+   "id": "features_eyes",
+   "sheet": "eyes",
+   "rows": 4,
+   "cols": 5,
+   "K": 0.24,
+   "ref": "eye_dot",
+   "refDim": "h",
+   "items": [
+    {
+     "id": "eye_dot",
+     "text": "black vertical oval"
+    },
+    {
+     "id": "eye_dot_small",
+     "text": ""
+    },
+    {
+     "id": "eye_lidded",
+     "text": "straight lid line over a black half-oval"
+    },
+    {
+     "id": "eye_lidded_angry",
+     "text": "lid slanted down toward the nose"
+    },
+    {
+     "id": "eye_lidded_tired",
+     "text": "droopy curved lid over a small half-oval"
+    },
+    {
+     "id": "eye_half",
+     "text": "dot cut by a lid line (blink in-between)"
+    },
+    {
+     "id": "eye_closed_line",
+     "text": "short straight line"
+    },
+    {
+     "id": "eye_happy_arc",
+     "text": "upside-down U"
+    },
+    {
+     "id": "eye_sad_arc",
+     "text": "downward U"
+    },
+    {
+     "id": "eye_squeeze",
+     "text": "> chevron"
+    },
+    {
+     "id": "eye_shock",
+     "text": "white circle, black outline, small centred pupil (2x dot height)"
+    },
+    {
+     "id": "eye_shock_small_pupil",
+     "text": "same with a tiny pupil"
+    },
+    {
+     "id": "eye_scared",
+     "text": "white circle, small pupil near the top"
+    },
+    {
+     "id": "eye_side",
+     "text": "white eye with the pupil pushed to one side"
+    },
+    {
+     "id": "eye_spiral",
+     "text": ""
+    },
+    {
+     "id": "eye_star",
+     "text": ""
+    },
+    {
+     "id": "eye_heart",
+     "text": ""
+    },
+    {
+     "id": "eye_x",
+     "text": ""
+    },
+    {
+     "id": "eye_wide_dot",
+     "text": "larger round dot"
+    },
+    {
+     "id": "eye_sly",
+     "text": "lid line with the half-oval pushed to one side"
+    }
+   ],
+   "note": "single LEFT eyes only (the right eye is mirrored in code)"
+  },
+  {
+   "id": "features_brows",
+   "sheet": "brows",
+   "rows": 3,
+   "cols": 4,
+   "K": 0.36,
+   "ref": "brow_flat",
+   "refDim": "w",
+   "items": [
+    {
+     "id": "brow_flat",
+     "text": ""
+    },
+    {
+     "id": "brow_raised",
+     "text": ""
+    },
+    {
+     "id": "brow_angry",
+     "text": "(slanted down to the inside)"
+    },
+    {
+     "id": "brow_worried",
+     "text": "(slanted up to the inside)"
+    },
+    {
+     "id": "brow_high_arc",
+     "text": ""
+    },
+    {
+     "id": "brow_skeptical",
+     "text": "(raised hook)"
+    },
+    {
+     "id": "brow_thick_flat",
+     "text": ""
+    },
+    {
+     "id": "brow_thick_angry",
+     "text": ""
+    },
+    {
+     "id": "brow_short",
+     "text": ""
+    },
+    {
+     "id": "brow_wavy",
+     "text": ""
+    },
+    {
+     "id": "brow_droop",
+     "text": ""
+    }
+   ],
+   "note": "single LEFT brows only; leave the last cell of the grid empty"
+  },
+  {
+   "id": "features_mouths",
+   "sheet": "mouths",
+   "rows": 4,
+   "cols": 6,
+   "K": 0.5,
+   "ref": "mouth_smile",
+   "refDim": "w",
+   "items": [
+    {
+     "id": "mouth_smile",
+     "text": ""
+    },
+    {
+     "id": "mouth_smile_wide",
+     "text": ""
+    },
+    {
+     "id": "mouth_smirk",
+     "text": ""
+    },
+    {
+     "id": "mouth_dash",
+     "text": ""
+    },
+    {
+     "id": "mouth_frown",
+     "text": ""
+    },
+    {
+     "id": "mouth_wavy",
+     "text": ""
+    },
+    {
+     "id": "mouth_o_small",
+     "text": ""
+    },
+    {
+     "id": "mouth_O_big",
+     "text": ""
+    },
+    {
+     "id": "mouth_open_happy",
+     "text": "(D shape, white top-teeth band, tongue)"
+    },
+    {
+     "id": "mouth_grin_teeth",
+     "text": "(wide rounded rectangle, white teeth grid)"
+    },
+    {
+     "id": "mouth_gritted_small",
+     "text": ""
+    },
+    {
+     "id": "mouth_yell",
+     "text": "(big trapezoid, top teeth, tongue)"
+    },
+    {
+     "id": "mouth_yell_small",
+     "text": ""
+    },
+    {
+     "id": "mouth_laugh",
+     "text": ""
+    },
+    {
+     "id": "mouth_sad_open",
+     "text": ""
+    },
+    {
+     "id": "mouth_tongue_out",
+     "text": ""
+    },
+    {
+     "id": "mouth_whistle",
+     "text": ""
+    },
+    {
+     "id": "mouth_closed_smile_wide",
+     "text": ""
+    },
+    {
+     "id": "mouth_talk_a",
+     "text": ""
+    },
+    {
+     "id": "mouth_talk_e",
+     "text": ""
+    },
+    {
+     "id": "mouth_talk_o",
+     "text": ""
+    },
+    {
+     "id": "mouth_chew",
+     "text": ""
+    },
+    {
+     "id": "mouth_gasp",
+     "text": ""
+    },
+    {
+     "id": "mouth_flat_long",
+     "text": ""
+    }
+   ],
+   "note": "outlines black, interior dark red #5c222b, teeth white, tongue pink #e86e78"
+  },
+  {
+   "id": "features_emotes",
+   "sheet": "emotes",
+   "rows": 3,
+   "cols": 4,
+   "K": 0.45,
+   "ref": "sweat_drop",
+   "refDim": "h",
+   "items": [
+    {
+     "id": "sweat_drop",
+     "text": "(light blue, outlined, white highlight)"
+    },
+    {
+     "id": "steam_puff",
+     "text": ""
+    },
+    {
+     "id": "steam_puff_2",
+     "text": ""
+    },
+    {
+     "id": "tear_stream",
+     "text": ""
+    },
+    {
+     "id": "tear_drop",
+     "text": ""
+    },
+    {
+     "id": "sparkle_4pt",
+     "text": "(white four-point twinkle)"
+    },
+    {
+     "id": "sparkle_small",
+     "text": ""
+    },
+    {
+     "id": "anger_mark",
+     "text": "(red)"
+    },
+    {
+     "id": "question_mark",
+     "text": ""
+    },
+    {
+     "id": "exclaim_mark",
+     "text": ""
+    },
+    {
+     "id": "dust_puff",
+     "text": "(beige)"
+    },
+    {
+     "id": "zzz",
+     "text": ""
+    }
+   ],
+   "note": ""
+  }
+ ],
+ "props": [
+  {
+   "id": "prop_shovel",
+   "lengthHD": 2.2,
+   "axis": "diagonal",
+   "noMirror": false,
+   "bg": "magenta",
+   "text": "wooden handle, grey blade, D-grip"
+  },
+  {
+   "id": "prop_pickaxe",
+   "lengthHD": 2.0,
+   "axis": "diagonal",
+   "noMirror": false,
+   "bg": "magenta",
+   "text": "a pickaxe with a wooden handle and a grey steel head"
+  },
+  {
+   "id": "prop_spoon",
+   "lengthHD": 1.1,
+   "axis": "diagonal",
+   "noMirror": false,
+   "bg": "magenta",
+   "text": "large silver soup spoon"
+  },
+  {
+   "id": "prop_hammer",
+   "lengthHD": 0.95,
+   "axis": "diagonal",
+   "noMirror": false,
+   "bg": "magenta",
+   "text": "a claw hammer with a wooden handle"
+  },
+  {
+   "id": "prop_lantern",
+   "lengthHD": 0.85,
+   "axis": "upright_top",
+   "noMirror": false,
+   "bg": "magenta",
+   "text": "old orange oil lantern, upright, with a wire handle on top"
+  },
+  {
+   "id": "prop_megaphone",
+   "lengthHD": 1.0,
+   "axis": "diagonal",
+   "noMirror": false,
+   "bg": "magenta",
+   "text": "brass cone megaphone"
+  },
+  {
+   "id": "prop_paintbrush_yellow",
+   "lengthHD": 0.9,
+   "axis": "diagonal",
+   "noMirror": false,
+   "bg": "magenta",
+   "text": "paintbrush with yellow paint and a drip"
+  },
+  {
+   "id": "prop_cane",
+   "lengthHD": 1.8,
+   "axis": "diagonal",
+   "noMirror": false,
+   "bg": "magenta",
+   "text": "a gentleman's walking cane"
+  },
+  {
+   "id": "prop_coin",
+   "lengthHD": 0.28,
+   "axis": "center",
+   "noMirror": false,
+   "bg": "magenta",
+   "text": "a gold coin seen from the front"
+  },
+  {
+   "id": "prop_coin_side",
+   "lengthHD": 0.28,
+   "axis": "center",
+   "noMirror": false,
+   "bg": "magenta",
+   "text": "a gold coin seen from the side"
+  },
+  {
+   "id": "prop_cashbox",
+   "lengthHD": 0.8,
+   "axis": "center",
+   "noMirror": false,
+   "bg": "magenta",
+   "text": "small green open cash box with coins"
+  },
+  {
+   "id": "prop_moneybag",
+   "lengthHD": 0.8,
+   "axis": "upright_top",
+   "noMirror": true,
+   "bg": "magenta",
+   "text": "burlap money bag with a $ sign"
+  },
+  {
+   "id": "prop_nail",
+   "lengthHD": 0.3,
+   "axis": "diagonal",
+   "noMirror": false,
+   "bg": "magenta",
+   "text": "a single iron nail"
+  },
+  {
+   "id": "prop_woodchip",
+   "lengthHD": 0.25,
+   "axis": "diagonal",
+   "noMirror": false,
+   "bg": "magenta",
+   "text": "a small splinter of wood"
+  },
+  {
+   "id": "prop_rake",
+   "lengthHD": 2.3,
+   "axis": "diagonal",
+   "noMirror": false,
+   "bg": "magenta",
+   "text": "a garden rake with a wooden handle"
+  },
+  {
+   "id": "prop_bucket",
+   "lengthHD": 0.8,
+   "axis": "upright_top",
+   "noMirror": false,
+   "bg": "magenta",
+   "text": "a metal bucket with a wire handle"
+  }
+ ],
+ "textures": [
+  {
+   "id": "tex_cracked_earth",
+   "text": "sun-baked tan-ochre clay plates 10-30 cm with dark brown polygonal cracks, few pebbles",
+   "tile": true,
+   "size": [
+    2048,
+    2048
+   ],
+   "bg": null
+  },
+  {
+   "id": "tex_tilled_soil",
+   "text": "crumbly brown soil, darker moist patches, small stones",
+   "tile": true,
+   "size": [
+    2048,
+    2048
+   ],
+   "bg": null
+  },
+  {
+   "id": "tex_grass",
+   "text": "lush short green grass",
+   "tile": true,
+   "size": [
+    2048,
+    2048
+   ],
+   "bg": null
+  },
+  {
+   "id": "tex_roof_tiles_grey",
+   "text": "grey roof tiles in rows",
+   "tile": true,
+   "size": [
+    2048,
+    2048
+   ],
+   "bg": null
+  },
+  {
+   "id": "tex_plaster_white",
+   "text": "white painted plaster",
+   "tile": true,
+   "size": [
+    2048,
+    2048
+   ],
+   "bg": null
+  },
+  {
+   "id": "tex_wood_planks",
+   "text": "honey-brown floor planks",
+   "tile": true,
+   "size": [
+    2048,
+    2048
+   ],
+   "bg": null
+  },
+  {
+   "id": "tex_red_brick",
+   "text": "red brick wall with light mortar",
+   "tile": true,
+   "size": [
+    2048,
+    2048
+   ],
+   "bg": null
+  },
+  {
+   "id": "tex_barn_boards_red",
+   "text": "vertical red boards, white-washed wear",
+   "tile": true,
+   "size": [
+    2048,
+    2048
+   ],
+   "bg": null
+  },
+  {
+   "id": "tex_cobblestone",
+   "text": "rounded grey cobblestones",
+   "tile": true,
+   "size": [
+    2048,
+    2048
+   ],
+   "bg": null
+  },
+  {
+   "id": "tex_dirt_path",
+   "text": "packed tan dirt path",
+   "tile": true,
+   "size": [
+    2048,
+    2048
+   ],
+   "bg": null
+  },
+  {
+   "id": "tex_sign_wood_blank",
+   "text": "dark weathered 3-plank board with frame and 4 nail heads, no text",
+   "tile": false,
+   "size": [
+    2048,
+    1280
+   ],
+   "bg": null
+  },
+  {
+   "id": "tex_sunflower_head",
+   "text": "a single sunflower head seen from the front",
+   "tile": false,
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta"
+  },
+  {
+   "id": "tex_leaf",
+   "text": "a single broad green leaf",
+   "tile": false,
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta"
+  },
+  {
+   "id": "tex_grass_tuft",
+   "text": "a single tuft of green grass, side view, sprite",
+   "tile": false,
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta"
+  },
+  {
+   "id": "tex_dead_grass_tuft",
+   "text": "a single tuft of white-ish dry grass, side view, sprite",
+   "tile": false,
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta"
+  }
+ ]
+}

@@ -1,0 +1,901 @@
+# Asset request: shared v3 library
+
+65 required images. Reply **"assets placed"** when they are saved.
+
+## Rules (read first)
+1. Generate the style master first, approve it, and attach `assets_src/v3/lib/raw/style_master.png` as the style/character reference to every other generation. Keep the same model, aspect ratio and seed if the tool has one.
+2. Transparent PNG if the tool supports it. Otherwise use a perfectly flat background: magenta #FF00FF by default, green #00FF00 when the entry says so (purple, pink or magenta assets).
+3. Sizes: characters 1024x1536; face sheets, props and extras 1024x1024; tileable textures 2048x2048.
+4. Generate 4 candidates and pick the one closest to the master in line weight, white circle head, flat colours and thin limbs.
+5. Save with the exact file name shown. PNG only.
+
+Common failures: if a bust card comes back with arms, legs or a face, move the "NO ..." sentence to the top of the prompt and regenerate.
+
+## Already available
+- none
+
+## Check
+```
+docker compose run --rm remotion python3 scripts/v3/assets_request.py --check assets_src/v3/lib/ASSETS_REQUEST.md
+```
+
+## Checklist
+- [ ] `assets_src/v3/lib/raw/style_master.png`
+- [ ] `assets_src/v3/lib/raw/ref_expressions.png` (optional)
+- [ ] `assets_src/v3/lib/raw/features_eyes.png`
+- [ ] `assets_src/v3/lib/raw/features_brows.png`
+- [ ] `assets_src/v3/lib/raw/features_mouths.png`
+- [ ] `assets_src/v3/lib/raw/features_emotes.png`
+- [ ] `assets_src/v3/lib/raw/farmer.png`
+- [ ] `assets_src/v3/lib/raw/baker.png`
+- [ ] `assets_src/v3/lib/raw/banker.png`
+- [ ] `assets_src/v3/lib/raw/hooded.png`
+- [ ] `assets_src/v3/lib/raw/neighbor_redcap.png`
+- [ ] `assets_src/v3/lib/raw/neighbor_greencap.png`
+- [ ] `assets_src/v3/lib/raw/bowler_man.png`
+- [ ] `assets_src/v3/lib/raw/grandma.png`
+- [ ] `assets_src/v3/lib/raw/lady_red.png`
+- [ ] `assets_src/v3/lib/raw/boater_gent.png`
+- [ ] `assets_src/v3/lib/raw/redcoat_townsman.png`
+- [ ] `assets_src/v3/lib/raw/bonnet_woman.png`
+- [ ] `assets_src/v3/lib/raw/kid_ginger.png`
+- [ ] `assets_src/v3/lib/raw/oldman_bald.png`
+- [ ] `assets_src/v3/lib/raw/kerchief_woman.png`
+- [ ] `assets_src/v3/lib/raw/flatcap_man.png`
+- [ ] `assets_src/v3/lib/raw/blacksmith.png`
+- [ ] `assets_src/v3/lib/raw/girl_pigtails.png`
+- [ ] `assets_src/v3/lib/raw/mst_farmer_red.png`
+- [ ] `assets_src/v3/lib/raw/mst_banker_grey.png`
+- [ ] `assets_src/v3/lib/raw/mst_baker_brown.png`
+- [ ] `assets_src/v3/lib/raw/mst_bowler_red.png`
+- [ ] `assets_src/v3/lib/raw/mst_greencap_brown.png`
+- [ ] `assets_src/v3/lib/raw/mst_white_walrus.png`
+- [ ] `assets_src/v3/lib/raw/mst_black_handlebar.png`
+- [ ] `assets_src/v3/lib/raw/glasses_round.png`
+- [ ] `assets_src/v3/lib/raw/beard_white.png`
+- [ ] `assets_src/v3/lib/raw/sack_mask_head.png`
+- [ ] `assets_src/v3/lib/raw/sack_mask_hand.png`
+- [ ] `assets_src/v3/lib/raw/prop_shovel.png`
+- [ ] `assets_src/v3/lib/raw/prop_pickaxe.png`
+- [ ] `assets_src/v3/lib/raw/prop_spoon.png`
+- [ ] `assets_src/v3/lib/raw/prop_hammer.png`
+- [ ] `assets_src/v3/lib/raw/prop_lantern.png`
+- [ ] `assets_src/v3/lib/raw/prop_megaphone.png`
+- [ ] `assets_src/v3/lib/raw/prop_paintbrush_yellow.png`
+- [ ] `assets_src/v3/lib/raw/prop_cane.png`
+- [ ] `assets_src/v3/lib/raw/prop_coin.png`
+- [ ] `assets_src/v3/lib/raw/prop_coin_side.png`
+- [ ] `assets_src/v3/lib/raw/prop_cashbox.png`
+- [ ] `assets_src/v3/lib/raw/prop_moneybag.png`
+- [ ] `assets_src/v3/lib/raw/prop_nail.png`
+- [ ] `assets_src/v3/lib/raw/prop_woodchip.png`
+- [ ] `assets_src/v3/lib/raw/prop_rake.png`
+- [ ] `assets_src/v3/lib/raw/prop_bucket.png`
+- [ ] `assets_src/v3/lib/raw/tex_cracked_earth.png`
+- [ ] `assets_src/v3/lib/raw/tex_tilled_soil.png`
+- [ ] `assets_src/v3/lib/raw/tex_grass.png`
+- [ ] `assets_src/v3/lib/raw/tex_roof_tiles_grey.png`
+- [ ] `assets_src/v3/lib/raw/tex_plaster_white.png`
+- [ ] `assets_src/v3/lib/raw/tex_wood_planks.png`
+- [ ] `assets_src/v3/lib/raw/tex_red_brick.png`
+- [ ] `assets_src/v3/lib/raw/tex_barn_boards_red.png`
+- [ ] `assets_src/v3/lib/raw/tex_cobblestone.png`
+- [ ] `assets_src/v3/lib/raw/tex_dirt_path.png`
+- [ ] `assets_src/v3/lib/raw/tex_sign_wood_blank.png`
+- [ ] `assets_src/v3/lib/raw/tex_sunflower_head.png`
+- [ ] `assets_src/v3/lib/raw/tex_leaf.png`
+- [ ] `assets_src/v3/lib/raw/tex_grass_tuft.png`
+- [ ] `assets_src/v3/lib/raw/tex_dead_grass_tuft.png`
+
+## Prompts
+
+### style_master
+- Type: reference
+- Size: 1024x1536
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/style_master.png`
+
+```
+2D flat vector cartoon, children's animated-story style. A farmer stick figure standing straight, full body, front view, centred.
+HEAD: a perfectly round plain white circle (#f4f4f2) with a bold black outline; no nose, no ears, no cheeks, no blush.
+FACE: two small black half-lidded eyes (a straight lid line over a black half-oval), a bushy red handlebar moustache, a small smile under it.
+HAT: a straw hat with a red band and a slightly dented crown, sitting LOW on the head and covering the top third of the head, brim wider than the head, straw weave drawn with thin lines.
+BODY: a rounded bean-shaped torso slightly narrower at the top, wearing blue denim overalls with two yellow buttons, a bib pocket, an orange square patch with dashed stitching and a small red patch, a blue-and-white vertically striped shirt, a red bandana with white polka dots knotted at the neck.
+LIMBS: arms and legs are thin straight black lines (stick figure), arms hanging slightly away from the body ending in small solid black dot hands, legs long thin black lines with no shoes.
+PROPORTIONS: head 1 unit wide, torso 1.25 units tall and 0.9 units wide, legs 1.4 units long. The head slightly overlaps the top of the torso, no neck.
+LINE: uniform bold black outline (about 4 % of the head width) on head, hat and torso; thinner inner detail lines; flat saturated colours with one soft shading tone on the right side.
+BACKGROUND: perfectly flat solid magenta #FF00FF, no shadow, no ground, no text, no gradient.
+```
+
+### ref_expressions
+- Type: reference (optional)
+- Size: 2048x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/ref_expressions.png`
+
+```
+Same art style as the attached reference image. 18 plain white heads in a 3 x 6 grid, each showing one expression (smug, determined, grin with teeth, happy closed eyes, wink, calm closed eyes, neutral, skeptical, small surprise, shock, scared, angry yell, sad crying, tired, effort, happy yell, scheming, dizzy with spiral eyes); flat solid magenta #FF00FF background; no text.
+```
+
+### features_eyes
+- Type: sheet
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/features_eyes.png`
+
+```
+Same art style as the attached reference image. A sprite sheet of isolated cartoon face features for a plain white round head, drawn in solid black (and white where stated) with the same bold line weight as the reference. Arrange the items in a clean grid of 4 rows and 5 columns with LARGE empty space between items (at least half an item size), every item at the same scale as it would appear on the same head, each item a separate shape that does not touch any other. Flat solid magenta #FF00FF background, no text, no labels, no numbers, no shadows, no face circle.
+Items, left to right and top to bottom: single LEFT eyes only (the right eye is mirrored in code). 1) dot (black vertical oval); 2) dot small; 3) lidded (straight lid line over a black half-oval); 4) lidded angry (lid slanted down toward the nose); 5) lidded tired (droopy curved lid over a small half-oval); 6) half (dot cut by a lid line (blink in-between)); 7) closed line (short straight line); 8) happy arc (upside-down U); 9) sad arc (downward U); 10) squeeze (> chevron); 11) shock (white circle, black outline, small centred pupil (2x dot height)); 12) shock small pupil (same with a tiny pupil); 13) scared (white circle, small pupil near the top); 14) side (white eye with the pupil pushed to one side); 15) spiral; 16) star; 17) heart; 18) x; 19) wide dot (larger round dot); 20) sly (lid line with the half-oval pushed to one side).
+```
+
+### features_brows
+- Type: sheet
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/features_brows.png`
+
+```
+Same art style as the attached reference image. A sprite sheet of isolated cartoon face features for a plain white round head, drawn in solid black (and white where stated) with the same bold line weight as the reference. Arrange the items in a clean grid of 3 rows and 4 columns with LARGE empty space between items (at least half an item size), every item at the same scale as it would appear on the same head, each item a separate shape that does not touch any other. Flat solid magenta #FF00FF background, no text, no labels, no numbers, no shadows, no face circle.
+Items, left to right and top to bottom: single LEFT brows only; leave the last cell of the grid empty. 1) flat; 2) raised; 3) angry (slanted down to the inside); 4) worried (slanted up to the inside); 5) high arc; 6) skeptical (raised hook); 7) thick flat; 8) thick angry; 9) short; 10) wavy; 11) droop.
+```
+
+### features_mouths
+- Type: sheet
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/features_mouths.png`
+
+```
+Same art style as the attached reference image. A sprite sheet of isolated cartoon face features for a plain white round head, drawn in solid black (and white where stated) with the same bold line weight as the reference. Arrange the items in a clean grid of 4 rows and 6 columns with LARGE empty space between items (at least half an item size), every item at the same scale as it would appear on the same head, each item a separate shape that does not touch any other. Flat solid magenta #FF00FF background, no text, no labels, no numbers, no shadows, no face circle.
+Items, left to right and top to bottom: outlines black, interior dark red #5c222b, teeth white, tongue pink #e86e78. 1) smile; 2) smile wide; 3) smirk; 4) dash; 5) frown; 6) wavy; 7) o small; 8) O big; 9) open happy (D shape, white top-teeth band, tongue); 10) grin teeth (wide rounded rectangle, white teeth grid); 11) gritted small; 12) yell (big trapezoid, top teeth, tongue); 13) yell small; 14) laugh; 15) sad open; 16) tongue out; 17) whistle; 18) closed smile wide; 19) talk a; 20) talk e; 21) talk o; 22) chew; 23) gasp; 24) flat long.
+```
+
+### features_emotes
+- Type: sheet
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/features_emotes.png`
+
+```
+Same art style as the attached reference image. A sprite sheet of isolated cartoon face features for a plain white round head, drawn in solid black (and white where stated) with the same bold line weight as the reference. Arrange the items in a clean grid of 3 rows and 4 columns with LARGE empty space between items (at least half an item size), every item at the same scale as it would appear on the same head, each item a separate shape that does not touch any other. Flat solid magenta #FF00FF background, no text, no labels, no numbers, no shadows, no face circle.
+Items, left to right and top to bottom: 1) sweat drop (light blue, outlined, white highlight); 2) steam puff; 3) steam puff 2; 4) tear stream; 5) tear drop; 6) sparkle 4pt (white four-point twinkle); 7) sparkle small; 8) anger mark (red); 9) question mark; 10) exclaim mark; 11) dust puff (beige); 12) zzz.
+```
+
+### farmer
+- Type: character
+- Size: 1024x1536
+- Background: magenta #FF00FF
+- headwear: low_hat | build: adult | extras: mst_farmer_red
+- Save as: `assets_src/v3/lib/raw/farmer.png`
+
+```
+Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
+Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
+HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
+Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
+Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+CHARACTER: middle-aged farmer. HAT: straw hat with a red band and a dented crown, sitting low, covering the top third of the head, wide brim, straw weave lines. TORSO: blue denim overalls with a bib pocket, two yellow buttons, an orange square patch with dashed white stitching on the lower left and a small red patch on the right, blue-and-white vertical striped shirt visible at the shoulders, red bandana with white polka dots knotted at the neck.
+BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
+```
+
+### baker
+- Type: character
+- Size: 1024x1536
+- Background: magenta #FF00FF
+- headwear: low_hat | build: adult | extras: mst_baker_brown
+- Save as: `assets_src/v3/lib/raw/baker.png`
+
+```
+Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
+Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
+HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
+Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
+Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+CHARACTER: village baker. HAT: tall puffy white chef's toque with a pleated band, sitting low and snug on the head (covers the top third), the puff leaning slightly to one side, dashed seam line on the band. TORSO: light blue shirt with a rolled collar, long white apron with a front pocket and a few flour smudges, apron strings tied at the waist.
+BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
+```
+
+### banker
+- Type: character
+- Size: 1024x1536
+- Background: magenta #FF00FF
+- headwear: low_hat | build: stout | extras: mst_banker_grey
+- Save as: `assets_src/v3/lib/raw/banker.png`
+
+```
+Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
+Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
+HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
+Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
+Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+CHARACTER: rich town banker. HAT: tall black silk top hat with a red band and a subtle highlight stripe, sitting low on the head (covers the top quarter), brim slightly curved. TORSO: black pinstripe three-piece suit with lapels, white shirt collar, red tie, white folded pocket square, a gold pocket-watch chain across a dark waistcoat, slightly round belly.
+BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
+```
+
+### hooded
+- Type: character
+- Size: 1024x1536
+- Background: magenta #FF00FF
+- headwear: sack | build: adult | extras: none
+- Save as: `assets_src/v3/lib/raw/hooded.png`
+
+```
+Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
+Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
+HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
+Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
+Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+CHARACTER: mysterious hooded figure at night. HEAD: covered by a brown burlap sack tied at the neck with rope, coarse weave lines, two stitched dark eye holes and a stitched crooked mouth line, the sack top folded and floppy. TORSO: long black hooded cloak falling straight to the bottom of the torso, deep folds drawn with thin lines. (For this asset ignore the blank-white-head rule: the whole head is the sack.)
+BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
+(For this asset ignore the blank-white-head rule: the whole head is the sack.)
+```
+
+### neighbor_redcap
+- Type: character
+- Size: 1024x1536
+- Background: magenta #FF00FF
+- headwear: low_hat | build: adult | extras: none
+- Save as: `assets_src/v3/lib/raw/neighbor_redcap.png`
+
+```
+Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
+Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
+HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
+Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
+Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+CHARACTER: young farmhand. HAT: red baseball-style cap with a short brim, sitting low, curly ginger hair sticking out at both sides. TORSO: yellow shirt under blue denim overalls with one white button on each strap and a bib pocket.
+BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
+```
+
+### neighbor_greencap
+- Type: character
+- Size: 1024x1536
+- Background: magenta #FF00FF
+- headwear: low_hat | build: adult | extras: mst_greencap_brown
+- Save as: `assets_src/v3/lib/raw/neighbor_greencap.png`
+
+```
+Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
+Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
+HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
+Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
+Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+CHARACTER: neighbour farmer. HAT: dark green flat-brim cap sitting low with a button on top. TORSO: mustard-yellow shirt, dark green overalls with a large square bib pocket outlined with stitching.
+BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
+```
+
+### bowler_man
+- Type: character
+- Size: 1024x1536
+- Background: magenta #FF00FF
+- headwear: low_hat | build: adult | extras: mst_bowler_red
+- Save as: `assets_src/v3/lib/raw/bowler_man.png`
+
+```
+Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
+Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
+HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
+Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
+Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+CHARACTER: town handyman. HAT: brown bowler hat with a red band and a small grey feather tucked in the band, sitting low. TORSO: cream shirt, bright green vest with four small buttons and two little pockets.
+BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
+```
+
+### grandma
+- Type: character
+- Size: 1024x1536
+- Background: green #00FF00
+- headwear: hair | build: adult | extras: glasses_round
+- Save as: `assets_src/v3/lib/raw/grandma.png`
+
+```
+Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
+Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
+HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
+Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
+Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+CHARACTER: feisty grandmother. HAIR: grey hair pulled up into a round bun on top, an orange headband across the hair. TORSO: purple long dress with puffed shoulders, a pearl necklace at the neckline, a pink belt at the waist, darker purple skirt folds.
+BACKGROUND: perfectly flat solid green #00FF00 with nothing else; no shadow, no ground, no text, no watermark.
+```
+
+### lady_red
+- Type: character
+- Size: 1024x1536
+- Background: magenta #FF00FF
+- headwear: hair | build: adult | extras: none
+- Save as: `assets_src/v3/lib/raw/lady_red.png`
+
+```
+Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
+Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
+HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
+Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
+Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+CHARACTER: elegant town lady. HAIR: dark red hair in a neat bun on top, smooth fringe. TORSO: long red dress with a white trim band at the waist and white cuffs at the shoulders, flared skirt at the bottom of the torso.
+BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
+```
+
+### boater_gent
+- Type: character
+- Size: 1024x1536
+- Background: magenta #FF00FF
+- headwear: low_hat | build: adult | extras: none
+- Save as: `assets_src/v3/lib/raw/boater_gent.png`
+
+```
+Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
+Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
+HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
+Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
+Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+CHARACTER: town gentleman. HAT: flat straw boater hat with a blue band, sitting low. TORSO: teal jacket with lapels, white shirt, red tie.
+BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
+```
+
+### redcoat_townsman
+- Type: character
+- Size: 1024x1536
+- Background: magenta #FF00FF
+- headwear: low_hat | build: adult | extras: none
+- Save as: `assets_src/v3/lib/raw/redcoat_townsman.png`
+
+```
+Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
+Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
+HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
+Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
+Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+CHARACTER: townsman in a red coat. HAT: red flat cap with a short brim. TORSO: red coat with white trim along the front edge, a row of white buttons, white cuffs.
+BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
+```
+
+### bonnet_woman
+- Type: character
+- Size: 1024x1536
+- Background: magenta #FF00FF
+- headwear: low_hat | build: adult | extras: none
+- Save as: `assets_src/v3/lib/raw/bonnet_woman.png`
+
+```
+Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
+Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
+HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
+Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
+Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+CHARACTER: farm woman. HEADWEAR: teal bonnet framing the head, tied with a ribbon under the chin, sitting low. TORSO: blue long dress with a white apron and a small collar.
+BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
+```
+
+### kid_ginger
+- Type: character
+- Size: 1024x1536
+- Background: magenta #FF00FF
+- headwear: hair | build: kid | extras: none
+- Save as: `assets_src/v3/lib/raw/kid_ginger.png`
+
+```
+Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
+Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
+HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
+Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
+Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+CHARACTER: small kid (child proportions: torso 0.9 units tall). HAIR: messy curly orange hair. TORSO: red t-shirt with a white star, blue shorts visible at the bottom.
+BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
+```
+
+### oldman_bald
+- Type: character
+- Size: 1024x1536
+- Background: magenta #FF00FF
+- headwear: hair | build: adult | extras: mst_white_walrus
+- Save as: `assets_src/v3/lib/raw/oldman_bald.png`
+
+```
+Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
+Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
+HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
+Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
+Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+CHARACTER: old farmer. HAIR: bald top with white side tufts at both sides of the circle. TORSO: brown waistcoat over a white shirt with rolled sleeves, a red neckerchief.
+BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
+```
+
+### kerchief_woman
+- Type: character
+- Size: 1024x1536
+- Background: magenta #FF00FF
+- headwear: low_hat | build: adult | extras: none
+- Save as: `assets_src/v3/lib/raw/kerchief_woman.png`
+
+```
+Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
+Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
+HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
+Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
+Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+CHARACTER: market woman. HEADWEAR: yellow headscarf tied at the back with a knot, covering the top third of the head. TORSO: orange dress with a brown laced bodice, a white blouse collar.
+BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
+```
+
+### flatcap_man
+- Type: character
+- Size: 1024x1536
+- Background: magenta #FF00FF
+- headwear: low_hat | build: adult | extras: mst_black_handlebar
+- Save as: `assets_src/v3/lib/raw/flatcap_man.png`
+
+```
+Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
+Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
+HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
+Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
+Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+CHARACTER: labourer. HAT: grey tweed flat cap, sitting low. TORSO: white shirt with rolled sleeves, brown trousers top visible, dark brown suspenders.
+BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
+```
+
+### blacksmith
+- Type: character
+- Size: 1024x1536
+- Background: magenta #FF00FF
+- headwear: hair | build: stout | extras: mst_black_handlebar
+- Save as: `assets_src/v3/lib/raw/blacksmith.png`
+
+```
+Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
+Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
+HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
+Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
+Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+CHARACTER: blacksmith. HAIR: short spiky black hair. TORSO: grey shirt, thick brown leather apron with rivets and a hammer loop.
+BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
+```
+
+### girl_pigtails
+- Type: character
+- Size: 1024x1536
+- Background: magenta #FF00FF
+- headwear: hair | build: kid | extras: none
+- Save as: `assets_src/v3/lib/raw/girl_pigtails.png`
+
+```
+Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
+Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
+HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
+Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
+Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+CHARACTER: small girl (child proportions). HAIR: two brown pigtails with green ribbons. TORSO: green dress with a white collar and three white buttons.
+BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
+```
+
+### mst_farmer_red
+- Type: extra
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/mst_farmer_red.png`
+
+```
+Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
+bushy handlebar moustache, dark red with lighter red hair strokes, ends curling up slightly
+```
+
+### mst_banker_grey
+- Type: extra
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/mst_banker_grey.png`
+
+```
+Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
+huge bushy walrus-handlebar moustache, grey-brown with lighter strokes, wider than tall
+```
+
+### mst_baker_brown
+- Type: extra
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/mst_baker_brown.png`
+
+```
+Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
+small neat brown moustache, two rounded halves
+```
+
+### mst_bowler_red
+- Type: extra
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/mst_bowler_red.png`
+
+```
+Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
+thin red chevron moustache
+```
+
+### mst_greencap_brown
+- Type: extra
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/mst_greencap_brown.png`
+
+```
+Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
+small thin brown moustache
+```
+
+### mst_white_walrus
+- Type: extra
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/mst_white_walrus.png`
+
+```
+Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
+white droopy walrus moustache
+```
+
+### mst_black_handlebar
+- Type: extra
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/mst_black_handlebar.png`
+
+```
+Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
+black handlebar moustache with curled tips
+```
+
+### glasses_round
+- Type: extra
+- Size: 1024x1024
+- Background: green #00FF00
+- Save as: `assets_src/v3/lib/raw/glasses_round.png`
+
+```
+Same art style as the attached reference. A single isolated element, centred, flat solid green #00FF00 background, no shadow, bold black outline, 1024x1024.
+round wire glasses, two black circles with a bridge, lenses left as background colour
+```
+
+### beard_white
+- Type: extra
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/beard_white.png`
+
+```
+Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
+white fluffy chin beard shaped to hang below a circle
+```
+
+### sack_mask_head
+- Type: extra
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/sack_mask_head.png`
+
+```
+Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
+brown burlap sack shaped to fit over a round head, rope tie at the bottom, stitched eye holes and stitched crooked mouth, floppy top
+```
+
+### sack_mask_hand
+- Type: extra
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/sack_mask_hand.png`
+
+```
+Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
+the same burlap sack crumpled, held up by its top corner
+```
+
+### prop_shovel
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/prop_shovel.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. wooden handle, grey blade, D-grip
+```
+
+### prop_pickaxe
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/prop_pickaxe.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a pickaxe with a wooden handle and a grey steel head
+```
+
+### prop_spoon
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/prop_spoon.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. large silver soup spoon
+```
+
+### prop_hammer
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/prop_hammer.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a claw hammer with a wooden handle
+```
+
+### prop_lantern
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/prop_lantern.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. old orange oil lantern, upright, with a wire handle on top
+```
+
+### prop_megaphone
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/prop_megaphone.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. brass cone megaphone
+```
+
+### prop_paintbrush_yellow
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/prop_paintbrush_yellow.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. paintbrush with yellow paint and a drip
+```
+
+### prop_cane
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/prop_cane.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a gentleman's walking cane
+```
+
+### prop_coin
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/prop_coin.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a gold coin seen from the front
+```
+
+### prop_coin_side
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/prop_coin_side.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a gold coin seen from the side
+```
+
+### prop_cashbox
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/prop_cashbox.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. small green open cash box with coins
+```
+
+### prop_moneybag
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/prop_moneybag.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. burlap money bag with a $ sign
+```
+
+### prop_nail
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/prop_nail.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a single iron nail
+```
+
+### prop_woodchip
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/prop_woodchip.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a small splinter of wood
+```
+
+### prop_rake
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/prop_rake.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a garden rake with a wooden handle
+```
+
+### prop_bucket
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/prop_bucket.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a metal bucket with a wire handle
+```
+
+### tex_cracked_earth
+- Type: texture
+- Size: 2048x2048
+- Background: none (full image)
+- Save as: `assets_src/v3/lib/raw/tex_cracked_earth.png`
+
+```
+Seamless tileable texture, top-down orthographic, evenly lit, no object shadows, no perspective, stylised hand-painted look for a bright cartoon 3D animation, saturated but natural colours, crisp, 2048x2048. sun-baked tan-ochre clay plates 10-30 cm with dark brown polygonal cracks, few pebbles
+```
+
+### tex_tilled_soil
+- Type: texture
+- Size: 2048x2048
+- Background: none (full image)
+- Save as: `assets_src/v3/lib/raw/tex_tilled_soil.png`
+
+```
+Seamless tileable texture, top-down orthographic, evenly lit, no object shadows, no perspective, stylised hand-painted look for a bright cartoon 3D animation, saturated but natural colours, crisp, 2048x2048. crumbly brown soil, darker moist patches, small stones
+```
+
+### tex_grass
+- Type: texture
+- Size: 2048x2048
+- Background: none (full image)
+- Save as: `assets_src/v3/lib/raw/tex_grass.png`
+
+```
+Seamless tileable texture, top-down orthographic, evenly lit, no object shadows, no perspective, stylised hand-painted look for a bright cartoon 3D animation, saturated but natural colours, crisp, 2048x2048. lush short green grass
+```
+
+### tex_roof_tiles_grey
+- Type: texture
+- Size: 2048x2048
+- Background: none (full image)
+- Save as: `assets_src/v3/lib/raw/tex_roof_tiles_grey.png`
+
+```
+Seamless tileable texture, top-down orthographic, evenly lit, no object shadows, no perspective, stylised hand-painted look for a bright cartoon 3D animation, saturated but natural colours, crisp, 2048x2048. grey roof tiles in rows
+```
+
+### tex_plaster_white
+- Type: texture
+- Size: 2048x2048
+- Background: none (full image)
+- Save as: `assets_src/v3/lib/raw/tex_plaster_white.png`
+
+```
+Seamless tileable texture, top-down orthographic, evenly lit, no object shadows, no perspective, stylised hand-painted look for a bright cartoon 3D animation, saturated but natural colours, crisp, 2048x2048. white painted plaster
+```
+
+### tex_wood_planks
+- Type: texture
+- Size: 2048x2048
+- Background: none (full image)
+- Save as: `assets_src/v3/lib/raw/tex_wood_planks.png`
+
+```
+Seamless tileable texture, top-down orthographic, evenly lit, no object shadows, no perspective, stylised hand-painted look for a bright cartoon 3D animation, saturated but natural colours, crisp, 2048x2048. honey-brown floor planks
+```
+
+### tex_red_brick
+- Type: texture
+- Size: 2048x2048
+- Background: none (full image)
+- Save as: `assets_src/v3/lib/raw/tex_red_brick.png`
+
+```
+Seamless tileable texture, top-down orthographic, evenly lit, no object shadows, no perspective, stylised hand-painted look for a bright cartoon 3D animation, saturated but natural colours, crisp, 2048x2048. red brick wall with light mortar
+```
+
+### tex_barn_boards_red
+- Type: texture
+- Size: 2048x2048
+- Background: none (full image)
+- Save as: `assets_src/v3/lib/raw/tex_barn_boards_red.png`
+
+```
+Seamless tileable texture, top-down orthographic, evenly lit, no object shadows, no perspective, stylised hand-painted look for a bright cartoon 3D animation, saturated but natural colours, crisp, 2048x2048. vertical red boards, white-washed wear
+```
+
+### tex_cobblestone
+- Type: texture
+- Size: 2048x2048
+- Background: none (full image)
+- Save as: `assets_src/v3/lib/raw/tex_cobblestone.png`
+
+```
+Seamless tileable texture, top-down orthographic, evenly lit, no object shadows, no perspective, stylised hand-painted look for a bright cartoon 3D animation, saturated but natural colours, crisp, 2048x2048. rounded grey cobblestones
+```
+
+### tex_dirt_path
+- Type: texture
+- Size: 2048x2048
+- Background: none (full image)
+- Save as: `assets_src/v3/lib/raw/tex_dirt_path.png`
+
+```
+Seamless tileable texture, top-down orthographic, evenly lit, no object shadows, no perspective, stylised hand-painted look for a bright cartoon 3D animation, saturated but natural colours, crisp, 2048x2048. packed tan dirt path
+```
+
+### tex_sign_wood_blank
+- Type: texture
+- Size: 2048x1280
+- Background: none (full image)
+- Save as: `assets_src/v3/lib/raw/tex_sign_wood_blank.png`
+
+```
+Stylised hand-painted look for a bright cartoon 3D animation, evenly lit, front view, no perspective, no text, 2048x1280. dark weathered 3-plank board with frame and 4 nail heads, no text
+```
+
+### tex_sunflower_head
+- Type: texture
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/tex_sunflower_head.png`
+
+```
+Stylised hand-painted look for a bright cartoon 3D animation, evenly lit, front view, no perspective, no text, 1024x1024. a single sunflower head seen from the front Flat solid magenta #FF00FF background.
+```
+
+### tex_leaf
+- Type: texture
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/tex_leaf.png`
+
+```
+Stylised hand-painted look for a bright cartoon 3D animation, evenly lit, front view, no perspective, no text, 1024x1024. a single broad green leaf Flat solid magenta #FF00FF background.
+```
+
+### tex_grass_tuft
+- Type: texture
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/tex_grass_tuft.png`
+
+```
+Stylised hand-painted look for a bright cartoon 3D animation, evenly lit, front view, no perspective, no text, 1024x1024. a single tuft of green grass, side view, sprite Flat solid magenta #FF00FF background.
+```
+
+### tex_dead_grass_tuft
+- Type: texture
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v3/lib/raw/tex_dead_grass_tuft.png`
+
+```
+Stylised hand-painted look for a bright cartoon 3D animation, evenly lit, front view, no perspective, no text, 1024x1024. a single tuft of white-ish dry grass, side view, sprite Flat solid magenta #FF00FF background.
+```
+
