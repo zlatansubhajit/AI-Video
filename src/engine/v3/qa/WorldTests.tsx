@@ -24,10 +24,10 @@ const STYLE = base("v3_style_test", [
     id: "STYLE",
     location: "farm",
     light: "day",
-    camera: { pos: [0, 1.4, 10.4], target: [0, 1.2, 0], fov: 35 },
+    camera: { pos: [0, 1.45, 12.4], target: [0, 1.2, 0], fov: 36 },
     cast: [
       { id: "farmer", at: [-1.2, 0, 0.35], facing: 1, expr: "smug" },
-      { id: "baker", at: [-0.05, 0, -0.75], facing: 0, expr: "neutral" },
+      { id: "baker", at: [-2.15, 0, -1.6], facing: 1, expr: "small_surprise" },
       { id: "banker", at: [1.28, 0, 0.55], facing: -1, expr: "angry_yell", action: "megaphone_yell" },
     ],
   },
@@ -53,7 +53,7 @@ const WORLD = base(
       location: "porch",
       light: "day",
       state: { holesHidden: true },
-      camera: { pos: [7.3, 1.45, -1.55], target: [7.2, 1.12, -5.4], fov: 46 },
+      camera: { pos: [7.35, 1.5, -0.9], target: [7.45, 1.15, -5.4], fov: 50 },
       cast: [{ id: "farmer", at: "porch_chair", facing: 1, expr: "smug", action: "sit_rock" }],
     },
     {
