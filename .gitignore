@@ -36,3 +36,11 @@ Thumbs.db
 
 # Agents / skills local copies (these are reference installs, not source)
 .agents/
+
+# faceless-video-v3
+faceless-video-v3/references/private/
+scratch/
+public/audio/*_prev*.mp3
+.tts_cache/
+public/assets/v3/_placeholder/
+public/assets/v3/_placeholder_raw/
