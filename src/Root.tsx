@@ -13,6 +13,7 @@ import {
   NO_TREASURE_SIGN_FRAMES,
 } from "./episodes/no_treasure_sign";
 import { V3PoseTest } from "./engine/v3/qa/PoseTest";
+import { V3StyleTest, V3WorldTest } from "./engine/v3/qa/WorldTests";
 import { V3CrowdAtlasBake, crowdBakeMetadata } from "./engine/v3/cutout/CrowdAtlasBake";
 
 // Warm the farm .glb cache before Remotion starts rendering frames.
@@ -22,6 +23,8 @@ export const Root: React.FC = () => {
   return (
     <>
       {/* v3 QA stills */}
+      <Composition id="V3StyleTest" component={V3StyleTest} durationInFrames={1} fps={30} width={1080} height={1920} />
+      <Composition id="V3WorldTest" component={V3WorldTest} durationInFrames={5} fps={30} width={1080} height={1920} />
       <Composition id="V3PoseTest" component={V3PoseTest} durationInFrames={90} fps={30} width={1080} height={1920} />
       <Composition id="V3CrowdAtlasBake" component={V3CrowdAtlasBake} durationInFrames={1} fps={30} width={2048} height={3456} calculateMetadata={crowdBakeMetadata} />
       {/* "No Treasure Buried Here" — 17 beats, 70.2s */}

@@ -1,0 +1,148 @@
+// The episode format. An episode folder exports one EpisodeV3Def; shots are matched to the timeline by id.
+// All times are anchors: "w13" (onset of narration word 13), "w13-2", "+10" (frames after the shot starts),
+// "end-4" (before the shot ends). The same grammar is used by scripts/v3.
+import type { ActionName, CharacterDef, PoseParams } from "../cutout/types";
+import type { ExprName } from "../cutout/face";
+import type { CrowdActionName } from "../cutout/CrowdAtlas";
+import type { LightName3 } from "../world/lights";
+import type { WorldState } from "../world/materials";
+import type { VfxKind } from "../world/Vfx";
+import type { CameraBase, ResolvedMove, V3 } from "../camera/moves";
+
+export type Anchor = string;
+
+/** [x, y, z] metres, a named spot (WorldKit ANCHORS) or "hole:<id>" (stand beside that hole, tool towards it) */
+export type Place = V3 | string;
+
+export type ActorChange = {
+  action?: ActionName;
+  expr?: ExprName;
+  /** -1 faces screen left, 1 screen right, 0 the camera */
+  facing?: -1 | 0 | 1;
+  /** eyes: -1 screen left .. 1 screen right */
+  look?: number;
+  prop?: string | null;
+  /** false takes the head mask off */
+  mask?: boolean;
+  params?: Omit<PoseParams, "pumps" | "hopAt"> & { pumps?: Anchor[]; hopAt?: Anchor };
+  /** move to this place (walk or sneak match the stride; the action turns to idle on arrival) */
+  to?: Place;
+  /** frame at which the move arrives (default: natural walking speed) */
+  until?: Anchor;
+  /** tool on the shoulder while walking */
+  carry?: boolean;
+  visible?: boolean;
+};
+
+export type ActorKey = ActorChange & { at: Anchor };
+
+export type ActorDef = ActorChange & {
+  /** cast id */
+  id: string;
+  /** starting place */
+  at: Place;
+  /** later changes, each at an anchor */
+  keys?: ActorKey[];
+  /** narration word ranges this character speaks aloud (mouth flap) */
+  speaks?: [number, number][];
+  /** carries a lantern: warm light at the hand, character lit by it */
+  lantern?: boolean;
+  /** brightened by lantern light without carrying it */
+  lit?: boolean;
+  /** false: no particles from this actor's actions */
+  fx?: boolean;
+  /** seed offset for idle motion and blinks */
+  seed?: number;
+};
+
+type DistributiveOmit<T, K extends keyof never> = T extends unknown ? Omit<T, K> : never;
+export type CameraMove = DistributiveOmit<ResolvedMove, "from"> & {
+  /** start anchor (default "+0") */
+  at?: Anchor;
+  /** or: finish exactly at this anchor */
+  ending?: Anchor;
+};
+
+export type ObjectDef =
+  | { type: "gold_rock"; at: Place; scale?: number; peelAt?: Anchor }
+  | { type: "coin_rain"; at: Place; from?: Anchor; count?: number; height?: number }
+  | { type: "plow"; at: Place; facing?: -1 | 1; /** follows this actor */ with?: string; breakAt?: Anchor; bounce?: boolean }
+  /** a library prop standing or lying in the world; `length` in metres; `turn` degrees */
+  | { type: "prop"; id: string; at: Place; length?: number; turn?: number; flat?: boolean }
+  /** a lantern resting on the ground */
+  | { type: "lantern"; at: Place };
+
+export type VfxDef = {
+  kind: VfxKind;
+  at: Anchor;
+  pos: Place;
+  /** repeat every N frames until the shot ends (or `count` times) */
+  every?: number;
+  count?: number;
+  scale?: number;
+  dir?: [number, number];
+};
+
+export type CrowdDef = {
+  /** number of far diggers (ignored with `holes`) */
+  count?: number;
+  area?: { x: [number, number]; z: [number, number] };
+  /** one digger beside every hole whose id starts with this */
+  holes?: string;
+  actions?: CrowdActionName[];
+  seed?: number;
+};
+
+export type CalloutDef = { text: string; at: Anchor };
+
+export type ShotDef = {
+  id: string;
+  location: "farm" | "porch" | "macro_ground" | "town_square" | "macro_tabletop" | string;
+  light: LightName3;
+  camera: CameraBase & { moves?: CameraMove[] };
+  /** blur radius at infinity in px at 1080 wide; 0 = everything sharp */
+  dof?: number;
+  /** focus distance in metres (default: distance to the camera target) */
+  focus?: number;
+  state?: Pick<WorldState, "fieldTilled" | "harvest" | "holesHidden">;
+  cast?: ActorDef[];
+  crowd?: CrowdDef[];
+  vfx?: VfxDef[];
+  objects?: ObjectDef[];
+  callouts?: CalloutDef[];
+};
+
+export type HoleDef = {
+  id: string;
+  at: [number, number];
+  r: number;
+  digStart: Anchor;
+  /** end anchor, or use `dur` */
+  digEnd?: Anchor;
+  dur?: number;
+  hideFrom?: Anchor;
+};
+
+export type WordRec = { word: string; start_s: number; end_s: number; idx?: number };
+
+export type TimelineShot = { id: string; start: number; end: number; firstWord: number; lastWord: number };
+
+export type Timeline = { total_frames: number; shots: TimelineShot[] };
+
+export type EpisodeV3Def = {
+  slug: string;
+  /** composition id (hyphenated slug) */
+  id: string;
+  signText?: string;
+  priceText?: string;
+  timeline: Timeline;
+  words: WordRec[];
+  /** voice loudness per frame, 0..1 (drives mouth flaps) */
+  env: number[];
+  cast: Record<string, CharacterDef>;
+  shots: ShotDef[];
+  holes?: HoleDef[];
+  /** mix file under public/audio (default "<slug>_mix.mp3"); null = silent */
+  audio?: string | null;
+  captions?: boolean;
+};

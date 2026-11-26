@@ -1,0 +1,67 @@
+// The generic v3 composition: 3D stage + captions + callouts + the mixed audio track.
+import React, { useEffect, useMemo, useState } from "react";
+import { AbsoluteFill, Audio, cancelRender, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { ThreeCanvas } from "@remotion/three";
+import type { Tier } from "../../shot/types";
+import { CrowdAtlasData, loadCrowdAtlas } from "../cutout/CrowdAtlas";
+import { Captions } from "../overlays/Captions";
+import { Callouts } from "../overlays/Callouts";
+import { crowdNeeded, episodeTextures, Stage } from "./Stage";
+import { resolveEpisode, shotAtFrame } from "./resolve";
+import { useV3Assets } from "./useAssets";
+import type { EpisodeV3Def } from "./types";
+
+/** draft renders drop the lens blur and use cheaper shadows */
+const tierForWidth = (width: number): Tier => (width <= 600 ? "draft" : width <= 900 ? "preview" : "final");
+
+const useCrowdAtlas = (needed: boolean) => {
+  const [atlas, setAtlas] = useState<CrowdAtlasData | null | undefined>(needed ? undefined : null);
+  const [handle] = useState(() => delayRender("v3 crowd atlas"));
+  useEffect(() => {
+    if (!needed) return;
+    loadCrowdAtlas()
+      .then((a) => {
+        if (!a) throw new Error("This episode has a crowd: bake the atlas first (python3 scripts/v3/bake_crowd.py).");
+        setAtlas(a);
+      })
+      .catch((e) => cancelRender(e));
+  }, [needed]);
+  useEffect(() => {
+    if (atlas !== undefined) continueRender(handle);
+  }, [atlas, handle]);
+  return atlas;
+};
+
+export const EpisodeV3: React.FC<{ def: EpisodeV3Def }> = ({ def }) => {
+  const frame = useCurrentFrame();
+  const { width, height } = useVideoConfig();
+  const ep = useMemo(() => resolveEpisode(def), [def]);
+  const assets = useV3Assets(def.slug, (set) => episodeTextures(ep, set));
+  const atlas = useCrowdAtlas(crowdNeeded(ep));
+  const tier = tierForWidth(width);
+  const shot = shotAtFrame(ep, frame);
+  const audio = def.audio === undefined ? `${def.slug}_mix.mp3` : def.audio;
+  const k = width / 1080;
+
+  return (
+    <AbsoluteFill style={{ background: "#000" }}>
+      {assets && atlas !== undefined ? (
+        <ThreeCanvas
+          width={width}
+          height={height}
+          shadows
+          gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
+          camera={{ fov: 40, near: 0.1, far: 900 }}
+        >
+          <Stage ep={ep} assets={assets} atlas={atlas} frame={frame} tier={tier} />
+        </ThreeCanvas>
+      ) : null}
+      {assets && def.captions !== false ? <Captions words={def.words} /> : null}
+      {assets ? <Callouts list={shot.callouts} /> : null}
+      {assets?.set.placeholder ? (
+        <div style={{ position: "absolute", top: 24 * k, left: 0, right: 0, textAlign: "center", color: "#fff", opacity: 0.8, font: `600 ${30 * k}px Fredoka, sans-serif`, textShadow: "0 0 6px #000" }}>PLACEHOLDER ART</div>
+      ) : null}
+      {audio ? <Audio src={staticFile(`audio/${audio}`)} /> : null}
+    </AbsoluteFill>
+  );
+};

@@ -5,7 +5,7 @@
 import React, { useEffect, useMemo } from "react";
 import { getInputProps } from "remotion";
 import * as THREE from "three";
-import { EffectComposer } from "@react-three/postprocessing";
+import { EffectComposer, N8AO } from "@react-three/postprocessing";
 import { BlendFunction, BloomEffect, ToneMappingEffect, ToneMappingMode } from "postprocessing";
 import { InkPass, noInkFallback } from "../look/ink";
 import { LensBlur } from "../look/lensblur";
@@ -43,7 +43,7 @@ const makeBloom = (levels: number) => {
   return b;
 };
 
-export type PostToggles = { ink?: boolean; lens?: boolean; pre?: boolean; bloom?: boolean; grade?: boolean; grain?: boolean };
+export type PostToggles = { ink?: boolean; lens?: boolean; pre?: boolean; bloom?: boolean; grade?: boolean; grain?: boolean; ao?: boolean };
 
 export const PostChain: React.FC<{
   scene: THREE.Scene;
@@ -57,8 +57,10 @@ export const PostChain: React.FC<{
   toggles?: PostToggles;
   /** world root that must not receive ink outlines on its unlit layers */
   world: THREE.Object3D;
-}> = ({ scene, camera, light, dof, focus, tier, toggles, world }) => {
-  const on = useMemo(() => ({ ink: true, lens: true, pre: true, bloom: true, grade: true, grain: false, ...toggles }), [toggles]);
+  /** 0..1 share of the colour grade (default: the preset's own strength) */
+  gradeAmount?: number;
+}> = ({ scene, camera, light, dof, focus, tier, toggles, world, gradeAmount }) => {
+  const on = useMemo(() => ({ ink: true, lens: true, pre: true, bloom: true, grade: true, grain: false, ao: false, ...toggles }), [toggles]);
   const fx = useMemo(() => ({
     ink: new InkPass(scene, camera),
     lens: new LensBlur({ maxCoC: tier === "draft" ? 14 : 24, nearScale: 1.2 }),
@@ -81,11 +83,13 @@ export const PostChain: React.FC<{
   fx.lens.focus = Math.max(0.3, focus);
   fx.lens.cInf = dof;
   gradeFor(fx.grade, light);
+  if (gradeAmount !== undefined) fx.grade.amount = gradeAmount;
 
   const useLens = on.lens && dof >= 0.25 && tier !== "draft";
   return (
     <EffectComposer multisampling={tier === "draft" ? 2 : 4}>
       {on.ink ? <primitive object={fx.ink} dispose={null} /> : null}
+      {on.ao ? <N8AO aoRadius={1.2} intensity={2.2} distanceFalloff={1} halfRes /> : <></>}
       {useLens && on.pre ? <primitive object={fx.lens.pre} dispose={null} /> : null}
       {useLens ? <primitive object={fx.lens.main} dispose={null} /> : null}
       {on.bloom ? <primitive object={fx.bloom} dispose={null} /> : null}

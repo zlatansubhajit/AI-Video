@@ -84,6 +84,7 @@ export class CutoutRig {
   private sprites = new Map<string, Sprite>();
   private used = new Set<Sprite>();
   private extras: string[];
+  private hand: [number, number] = [0, 0];
 
   constructor(private def: CharacterDef, private set: AssetSet, private bank: TextureBank) {
     const card = asset(set, def.card);
@@ -257,6 +258,7 @@ export class CutoutRig {
     };
     const handBack = arm(this.limbs.backArm, -geom.shoulderX, pose.arm.back, Z.backLimb);
     const handFront = arm(this.limbs.frontArm, geom.shoulderX, pose.arm.front, Z.frontArm);
+    this.hand = handFront;
 
     for (const s of this.sprites.values()) s.mesh.visible = false;
     this.used.clear();
@@ -338,6 +340,12 @@ export class CutoutRig {
     } else {
       this.feature("em", e, 0.95, 1.05, false, Math.min(1, (t + 2) / 4), Z.emote);
     }
+  }
+
+  /** world position of the front hand (after update): lantern light, handed-over items */
+  handWorld(out = new THREE.Vector3()) {
+    this.root.updateMatrixWorld(true);
+    return this.upper.localToWorld(out.set(this.hand[0], this.hand[1], 0.05));
   }
 
   /** world position of the head centre (after update) */

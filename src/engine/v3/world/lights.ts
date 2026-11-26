@@ -16,6 +16,8 @@ export type LightPreset3 = {
   skyHor: string;
   fog: { color: string; near: number; far: number };
   grade: LightName;
+  /** share of that grade */
+  gradeAmount: number;
   /** card shading: tint (linear), tint share, brightness normalisation, shadow floor */
   char: { tint: RGB; tintK: number; norm: number; shade: number; grad: number; bodyGrad: number; side: RGB; gain: number };
   cloud: string;
@@ -29,39 +31,39 @@ const dayChar = { tint: [1.0, 0.96, 0.94] as RGB, tintK: 0.55, norm: 0.7, shade:
 
 export const LIGHTS3: Record<LightName3, LightPreset3> = {
   day: {
-    sun: { color: "#fff1d8", intensity: 3.2, elev: 50, az: -38 },
-    hemi: { sky: "#b9d8ff", ground: "#a08860", intensity: 1.3 },
-    skyTop: "#3d8fe0", skyHor: "#a9d6f5", fog: { color: "#bcdcf2", near: 45, far: 260 }, grade: "day",
+    sun: { color: "#fff1d8", intensity: 2.7, elev: 52, az: -32 },
+    hemi: { sky: "#cfe4ff", ground: "#c2a878", intensity: 1.9 },
+    skyTop: "#3d8fe0", skyHor: "#a9d6f5", fog: { color: "#bcdcf2", near: 45, far: 260 }, grade: "day", gradeAmount: 0.4,
     char: dayChar, cloud: "#ffffff", night: false, glow: 0, blob: 0.34,
   },
   sunrise: {
     sun: { color: "#ffcf9a", intensity: 2.8, elev: 18, az: -62 },
     hemi: { sky: "#c3c8ff", ground: "#8e7058", intensity: 1.2 },
-    skyTop: "#7fb6ea", skyHor: "#ffd9a8", fog: { color: "#f3d3b4", near: 40, far: 240 }, grade: "golden",
+    skyTop: "#7fb6ea", skyHor: "#ffd9a8", fog: { color: "#f3d3b4", near: 40, far: 240 }, grade: "golden", gradeAmount: 0.45,
     char: { ...dayChar, tint: [1.0, 0.86, 0.72], grad: 0.1, bodyGrad: 0.25, shade: 0.88 }, cloud: "#fff0e0", night: false, glow: 0, blob: 0.28,
   },
   golden: {
     sun: { color: "#ffd29c", intensity: 3.0, elev: 25, az: -52 },
-    hemi: { sky: "#a6a8e6", ground: "#86705e", intensity: 1.3 },
-    skyTop: "#5aa0e6", skyHor: "#ffe0b0", fog: { color: "#f0d6b8", near: 45, far: 260 }, grade: "golden",
+    hemi: { sky: "#c4c6f0", ground: "#a08670", intensity: 1.7 },
+    skyTop: "#5aa0e6", skyHor: "#ffe0b0", fog: { color: "#f0d6b8", near: 45, far: 260 }, grade: "golden", gradeAmount: 0.45,
     char: { ...dayChar, tint: [1.0, 0.87, 0.72], grad: 0.1, bodyGrad: 0.25, shade: 0.88 }, cloud: "#fff2e2", night: false, glow: 0, blob: 0.3,
   },
   overcast_bright: {
     sun: { color: "#f3f6ff", intensity: 1.8, elev: 55, az: -30 },
     hemi: { sky: "#dfe6f2", ground: "#9a8f7e", intensity: 1.9 },
-    skyTop: "#9fbfe0", skyHor: "#e6eef7", fog: { color: "#dde7f1", near: 40, far: 230 }, grade: "overcast",
+    skyTop: "#9fbfe0", skyHor: "#e6eef7", fog: { color: "#dde7f1", near: 40, far: 230 }, grade: "overcast", gradeAmount: 0.4,
     char: { ...dayChar, tint: [0.96, 0.97, 1.0], grad: 0.05, bodyGrad: 0.14, shade: 0.9 }, cloud: "#f2f5fa", night: false, glow: 0, blob: 0.26,
   },
   night: {
     sun: { color: "#9fbaff", intensity: 1.6, elev: 40, az: -45 },
     hemi: { sky: "#3d5cb8", ground: "#1f2547", intensity: 1.35 },
-    skyTop: "#0b1640", skyHor: "#24407a", fog: { color: "#1b2f60", near: 30, far: 200 }, grade: "night",
+    skyTop: "#0b1640", skyHor: "#24407a", fog: { color: "#1b2f60", near: 30, far: 200 }, grade: "night", gradeAmount: 0.6,
     char: { ...dayChar, tint: [0.24, 0.3, 0.5], tintK: 1, norm: 0, shade: 0.9, grad: 0.06, bodyGrad: 0.18, side: [0.85, 0.88, 1.0] }, cloud: "#3a4f86", night: true, glow: 2.4, blob: 0.2,
   },
   interior_warm: {
     sun: { color: "#ffe2b8", intensity: 2.6, elev: 55, az: -25 },
     hemi: { sky: "#fff0dd", ground: "#6b5444", intensity: 1.2 },
-    skyTop: "#5a4030", skyHor: "#8a6448", fog: { color: "#6a4a36", near: 20, far: 80 }, grade: "day",
+    skyTop: "#5a4030", skyHor: "#8a6448", fog: { color: "#6a4a36", near: 20, far: 80 }, grade: "day", gradeAmount: 0.35,
     char: { ...dayChar, tint: [1.0, 0.9, 0.78] }, cloud: "#ffffff", night: false, glow: 1, blob: 0.3,
   },
 };

@@ -1,0 +1,296 @@
+// The 3D picture of one frame: location set, cutout actors, far crowd, objects, particles, camera, light, post.
+// All scene objects are cached and re-posed during render; nothing accumulates between frames.
+import React, { useMemo } from "react";
+import * as THREE from "three";
+import { useVideoConfig } from "remotion";
+import { useThree } from "@react-three/fiber";
+import { PostChain } from "../../composition/PostChain";
+import type { Tier } from "../../shot/types";
+import { CutoutRig, characterTextures, featureTextures, RigFrame } from "../cutout/Cutout2D";
+import { CrowdAtlasData, CrowdField } from "../cutout/CrowdAtlas";
+import { blendPose, poseFor, speedOf, withCarry } from "../cutout/poses";
+import { faceAt } from "../cutout/face";
+import { HD, AssetSet, Pose } from "../cutout/types";
+import { cardDepthMaterial } from "../cutout/materials";
+import { createMaterials, Mats, Piece, WorldCtx, WorldState, WORLD_TEXTURES } from "../world/materials";
+import { buildLocation, setOf } from "../world/WorldKit";
+import { applyLight3, createRig3, LIGHTS3 } from "../world/lights";
+import { buildVfx, createLantern, VfxEvent } from "../world/Vfx";
+import { buildCoinRain, buildGoldRock } from "../world/inserts";
+import { buildPlow } from "../world/Plow";
+import { ANCHORS } from "../world/anchors";
+import { evalCamera, placeCamera } from "../camera/moves";
+import { ACTION_PROPS, AUTO_PROP, motionAt, ResolvedActor, ResolvedEpisode, ResolvedShot, shotAtFrame, trackAt } from "./resolve";
+import type { V3Assets } from "./useAssets";
+
+/** every texture the episode can show */
+export const episodeTextures = (ep: ResolvedEpisode, set: AssetSet): string[] => {
+  const ids = [...WORLD_TEXTURES, ...featureTextures(set), "farm_backdrop", "town_square_backdrop", ...Object.values(ACTION_PROPS) as string[]];
+  for (const c of Object.values(ep.def.cast)) ids.push(...characterTextures(c, set));
+  for (const s of ep.shots) {
+    for (const a of s.actors) for (const [, p] of a.prop) if (p && p !== AUTO_PROP) ids.push(p);
+    for (const o of s.objects) if (o.def.type === "prop") ids.push(o.def.id);
+    if (s.objects.some((o) => o.def.type === "lantern")) ids.push("prop_lantern");
+  }
+  return ids.filter((id) => set.assets[id]);
+};
+
+type ActorState = { pos: THREE.Vector3; pose: Pose; rig: Omit<RigFrame, "camera" | "renderHeight" | "blob"> };
+
+const actorState = (a: ResolvedActor, frame: number, rig: CutoutRig): ActorState => {
+  let i = 0;
+  while (i + 1 < a.segments.length && a.segments[i + 1].from <= frame) i++;
+  const seg = a.segments[i];
+  const t = Math.max(0, frame - seg.from);
+  const move = motionAt(a.start, a.motions, frame);
+  const carrying = trackAt(a.carry, frame);
+  const pose = (idx: number, at: number): Pose => {
+    const s = a.segments[idx];
+    const local = Math.max(0, at - s.from);
+    const stride = s.action === "walk" || s.action === "sneak" ? s.action : null;
+    const m = motionAt(a.start, a.motions, at);
+    const dist = stride ? m.travelled / (HD * rig.scale) + (m.moving ? 0 : local * speedOf(stride)) : 0;
+    const p = poseFor(s.action, local, a.seed, rig.geom, s.params, dist);
+    return carrying && stride ? withCarry(p, local, a.seed, rig.geom) : p;
+  };
+  let p = pose(i, frame);
+  if (i > 0 && t < 4 && seg.action !== "unmask") p = blendPose(pose(i - 1, seg.from - 1), p, (t + 1) / 5);
+
+  const authored = trackAt(a.prop, frame);
+  const prop = authored === AUTO_PROP ? (carrying ? "prop_shovel" : ACTION_PROPS[seg.action] ?? null) : authored;
+  const pos = new THREE.Vector3(...move.pos);
+  return {
+    pos,
+    pose: p,
+    rig: {
+      position: pos,
+      facing: trackAt(a.facing, frame),
+      pose: p,
+      face: faceAt(a.expr, frame, a.seed, a.flap?.[frame] ?? 0),
+      masked: trackAt(a.mask, frame),
+      prop,
+      look: trackAt(a.look, frame),
+      boost: null,
+    },
+  };
+};
+
+/** a library prop as a free card in the world (lies flat or faces the camera) */
+const propCard = (mats: Mats, id: string, length: number | undefined, turn: number, flat: boolean) => {
+  const rec = mats.set.assets[id];
+  const tex = mats.bank.get(id);
+  const root = new THREE.Group();
+  if (!rec || !tex) return root;
+  const mpp = (length ?? (rec.lengthHD ?? 1) * HD) / (rec.lengthPx ?? Math.max(rec.w, rec.h));
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(rec.w * mpp, rec.h * mpp), new THREE.MeshStandardMaterial({ map: tex, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.9 }));
+  mesh.customDepthMaterial = cardDepthMaterial(tex);
+  mesh.castShadow = true;
+  mesh.rotation.z = (turn * Math.PI) / 180;
+  if (flat) {
+    mesh.rotation.x = -Math.PI / 2;
+    mesh.position.y = 0.012;
+  } else mesh.position.y = (rec.h * mpp) / 2;
+  root.add(mesh);
+  return root;
+};
+
+type ShotThing = { piece: Piece; billboard?: boolean; lantern?: THREE.Vector3 };
+
+const buildStage = (ep: ResolvedEpisode, assets: V3Assets, atlas: CrowdAtlasData | null, tier: Tier) => {
+  const world = new THREE.Group();
+  const mats = createMaterials(assets.set, assets.bank);
+  const light = createRig3(tier === "draft" ? "draft" : "final");
+  world.add(light.group);
+  const lantern = createLantern();
+  world.add(lantern.root);
+
+  const current = { events: [] as VfxEvent[] };
+  const vfx = buildVfx(() => current.events);
+  world.add(vfx.root);
+
+  const sets = new Map<string, Piece>();
+  const location = (id: string) => {
+    const key = setOf(id);
+    let p = sets.get(key);
+    if (!p) {
+      p = buildLocation(mats, key, { signText: ep.def.signText, priceText: ep.def.priceText, holes: () => ep.holes });
+      sets.set(key, p);
+      world.add(p.root);
+    }
+    return p;
+  };
+
+  const rigs = new Map<string, CutoutRig>();
+  const rig = (a: ResolvedActor) => {
+    let r = rigs.get(a.id);
+    if (!r) {
+      r = new CutoutRig(a.character, assets.set, assets.bank);
+      rigs.set(a.id, r);
+      world.add(r.root);
+    }
+    return r;
+  };
+
+  const crowds = new Map<string, CrowdField>();
+  const crowd = (shot: ResolvedShot) => {
+    if (!atlas || !shot.crowd.length) return null;
+    let c = crowds.get(shot.id);
+    if (!c) {
+      c = new CrowdField(atlas, shot.crowd);
+      crowds.set(shot.id, c);
+      world.add(c.mesh);
+    }
+    return c;
+  };
+
+  const things = new Map<string, ShotThing[]>();
+  const objects = (shot: ResolvedShot) => {
+    let list = things.get(shot.id);
+    if (list) return list;
+    list = shot.objects.map((o): ShotThing => {
+      const def = o.def;
+      const root = new THREE.Group();
+      root.position.set(...o.at);
+      let inner: Piece;
+      let thing: Partial<ShotThing> = {};
+      if (def.type === "gold_rock") {
+        inner = buildGoldRock(() => ({ peelAt: o.frame }));
+        inner.root.scale.setScalar(def.scale ?? 1);
+      } else if (def.type === "coin_rain") {
+        inner = buildCoinRain(mats, () => ({ from: o.frame ?? shot.start, count: def.count, height: def.height }));
+      } else if (def.type === "plow") {
+        inner = buildPlow(mats, () => ({ breakAt: o.frame, bounce: def.bounce }));
+        root.scale.x = def.facing ?? 1;
+      } else if (def.type === "prop") {
+        inner = { root: propCard(mats, def.id, def.length, def.turn ?? 0, !!def.flat) };
+        thing = { billboard: !def.flat };
+      } else {
+        inner = { root: propCard(mats, "prop_lantern", undefined, 0, false) };
+        thing = { billboard: true, lantern: new THREE.Vector3(o.at[0], o.at[1] + 0.22, o.at[2] + 0.12) };
+      }
+      root.add(inner.root);
+      world.add(root);
+      return { piece: { root, update: inner.update }, ...thing };
+    });
+    things.set(shot.id, list);
+    return list;
+  };
+
+  return { world, light, lantern, vfx, current, sets, location, rig, rigs, crowd, crowds, objects, things };
+};
+
+export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: CrowdAtlasData | null; frame: number; tier: Tier }> = ({ ep, assets, atlas, frame, tier }) => {
+  const { width, height, fps } = useVideoConfig();
+  const { camera, scene } = useThree();
+  const stage = useMemo(() => buildStage(ep, assets, atlas, tier), [ep, assets, atlas, tier]);
+  const cam = camera as THREE.PerspectiveCamera;
+
+  const shot = shotAtFrame(ep, frame);
+  const def = shot.def;
+  const local = frame - shot.start;
+  const preset = LIGHTS3[def.light];
+  if (!preset) throw new Error(`shot ${shot.id}: unknown light "${def.light}"`);
+
+  // camera
+  const camState = evalCamera(def.camera, shot.moves, {
+    frame: local,
+    shotLength: shot.end - shot.start,
+    fps,
+    aspect: width / height,
+    actorX: (id, f) => {
+      const a = shot.actors.find((x) => x.id === id);
+      return a ? motionAt(a.start, a.motions, shot.start + f).pos[0] : 0;
+    },
+  });
+  placeCamera(cam, camState);
+  cam.aspect = width / height;
+  cam.updateProjectionMatrix();
+
+  // actors
+  for (const r of stage.rigs.values()) r.root.visible = false;
+  let lanternAt: THREE.Vector3 | null = null;
+  let chairRock: number | undefined;
+  for (const a of shot.actors) {
+    const rig = stage.rig(a);
+    rig.root.visible = trackAt(a.visible, frame);
+    if (!rig.root.visible) continue;
+    const s = actorState(a, frame, rig);
+    const lit = !!(a.def.lantern || a.def.lit);
+    const warm = lit && preset.night;
+    rig.update({ ...s.rig, camera: cam, blob: preset.blob, renderHeight: height, boost: warm ? [3.0, 2.2, 1.2] : null });
+    if (a.def.lantern) lanternAt = rig.handWorld().add(new THREE.Vector3(0, -0.16, 0.12));
+    const chair = ANCHORS.porch_chair;
+    if (s.pose.seatHip !== null && Math.hypot(s.pos.x - chair[0], s.pos.z - chair[2]) < 0.6) chairRock = s.pose.rock * (s.rig.facing || 1);
+  }
+
+  // world state
+  let signShake = 0;
+  for (const hit of shot.signHits) {
+    const d = frame - hit;
+    if (d >= 0 && d < 6) signShake = 1.5 * (1 - d / 6) * Math.cos(d * 1.8);
+  }
+  const state: WorldState = { ...def.state, signShake, chairRock };
+  const ctx: WorldCtx = { frame, camera: cam, night: preset.night, glow: preset.glow, cloud: preset.cloud, state };
+
+  for (const p of stage.sets.values()) p.root.visible = false;
+  const loc = stage.location(def.location);
+  loc.root.visible = true;
+  loc.update?.(ctx);
+
+  // far crowd, objects, particles
+  for (const c of stage.crowds.values()) c.mesh.visible = false;
+  const field = stage.crowd(shot);
+  if (field) {
+    field.mesh.visible = true;
+    const c = preset.char;
+    field.update(frame, cam, c.tint.map((k) => 1 + (k - 1) * c.tintK) as [number, number, number]);
+  }
+  for (const list of stage.things.values()) for (const t of list) t.piece.root.visible = false;
+  stage.objects(shot).forEach((t, i) => {
+    const o = shot.objects[i];
+    t.piece.root.visible = true;
+    if (o.def.type === "plow" && o.def.with) {
+      const a = shot.actors.find((x) => x.id === (o.def as { with?: string }).with);
+      if (a) {
+        const p = motionAt(a.start, a.motions, frame).pos;
+        const broken = o.frame !== undefined && frame >= o.frame;
+        const p0 = broken ? motionAt(a.start, a.motions, o.frame!).pos : p;
+        t.piece.root.position.set(p0[0] + 0.02, 0, p0[2] + 0.04);
+      }
+    }
+    if (t.billboard) t.piece.root.rotation.y = Math.atan2(cam.position.x - t.piece.root.position.x, cam.position.z - t.piece.root.position.z);
+    t.piece.update?.(ctx);
+    if (t.lantern) lanternAt = t.lantern;
+  });
+  stage.current.events = shot.vfx;
+  stage.vfx.update?.(ctx);
+  stage.lantern.set(preset.night ? lanternAt : null, frame);
+
+  // light
+  const distance = camState.pos.distanceTo(camState.target);
+  const radius = Math.min(32, Math.max(6, Math.round(distance * 1.1)));
+  applyLight3(stage.light, preset, cam, camState.target.clone().setY(0), radius);
+  scene.fog = stage.light.fog;
+
+  // focus: distance along the view axis
+  const focus = def.focus ?? distance;
+
+  return (
+    <>
+      <primitive object={stage.world} dispose={null} />
+      <PostChain
+        scene={scene}
+        camera={cam}
+        light={preset.grade}
+        dof={def.dof ?? 0}
+        focus={focus}
+        tier={tier}
+        toggles={{ ink: false, lens: tier === "final", bloom: true, grade: true, ao: true }}
+        world={stage.world}
+        gradeAmount={preset.gradeAmount}
+      />
+    </>
+  );
+};
+
+export const crowdNeeded = (ep: ResolvedEpisode) => ep.shots.some((s) => s.crowd.length > 0);

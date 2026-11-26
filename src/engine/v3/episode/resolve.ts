@@ -1,0 +1,316 @@
+// Turns the authored episode (anchors, places) into absolute frames and positions. Pure data work.
+import { FPS } from "./fps";
+import { HD } from "../cutout/types";
+import type { ActionName, CharacterDef, PoseParams } from "../cutout/types";
+import type { ExprName, ExprStep } from "../cutout/face";
+import { flapTrack } from "../cutout/face";
+import { ACTION_EVENTS, speedOf } from "../cutout/poses";
+import type { Hole } from "../world/holes";
+import { ANCHORS } from "../world/anchors";
+import type { VfxEvent } from "../world/Vfx";
+import type { CrowdMember, CrowdActionName } from "../cutout/CrowdAtlas";
+import { DEFAULT_DUR, ResolvedMove, V3 } from "../camera/moves";
+import type { ActorDef, Anchor, CameraMove, EpisodeV3Def, ObjectDef, Place, ShotDef, TimelineShot } from "./types";
+
+const ANCHOR_RE = /^(?:w(\d+)([+-]\d+)?|\+(\d+)|end([+-]\d+)?|(\d+))$/;
+
+type Span = { start: number; end: number };
+
+export const makeAnchors = (def: EpisodeV3Def) => {
+  const onsets = new Map<number, number>();
+  def.words.forEach((w, i) => onsets.set(w.idx ?? i, Math.floor(w.start_s * FPS + 0.5)));
+  /** anchor -> absolute frame */
+  return (a: Anchor, span: Span = { start: 0, end: def.timeline.total_frames }, where = ""): number => {
+    const m = ANCHOR_RE.exec(String(a).trim());
+    if (!m) throw new Error(`bad anchor "${a}" ${where} (use w13, w13-2, +10, end-4)`);
+    const [, w, wo, plus, endo, abs] = m;
+    if (w !== undefined) {
+      const f = onsets.get(Number(w));
+      if (f === undefined) throw new Error(`anchor "${a}" ${where}: word ${w} is not in the words file`);
+      return f + Number(wo ?? 0);
+    }
+    if (plus !== undefined) return span.start + Number(plus);
+    if (abs !== undefined) return Number(abs);
+    return span.end + Number(endo ?? 0);
+  };
+};
+type At = ReturnType<typeof makeAnchors>;
+
+export type ActorSegment = {
+  /** absolute frame the segment starts */
+  from: number;
+  action: ActionName;
+  params: PoseParams;
+};
+
+export type Motion = { from: number; to: number; a: V3; b: V3; stride: "walk" | "sneak" | null };
+
+export type ResolvedActor = {
+  def: ActorDef;
+  id: string;
+  character: CharacterDef;
+  start: V3;
+  segments: ActorSegment[];
+  motions: Motion[];
+  expr: ExprStep[];
+  facing: [number, -1 | 0 | 1][];
+  look: [number, number][];
+  prop: [number, string | null][];
+  mask: [number, boolean][];
+  carry: [number, boolean][];
+  visible: [number, boolean][];
+  flap: Uint8Array | null;
+  seed: number;
+};
+
+export type ResolvedObject = { def: ObjectDef; at: V3; frame?: number };
+
+export type ResolvedShot = {
+  def: ShotDef;
+  id: string;
+  start: number;
+  end: number;
+  moves: ResolvedMove[];
+  actors: ResolvedActor[];
+  objects: ResolvedObject[];
+  vfx: VfxEvent[];
+  /** frames on which a hammer hits near the sign */
+  signHits: number[];
+  crowd: CrowdMember[];
+  callouts: { text: string; from: number; to: number }[];
+};
+
+export type ResolvedEpisode = { def: EpisodeV3Def; total: number; shots: ResolvedShot[]; holes: Hole[] };
+
+/** value of a step track at a frame (first entry before it starts) */
+export const trackAt = <T>(track: [number, T][], frame: number): T => {
+  let v = track[0][1];
+  for (const [f, x] of track) if (f <= frame) v = x;
+  return v;
+};
+
+const resolveHoles = (def: EpisodeV3Def, at: At): Hole[] =>
+  (def.holes ?? []).map((h) => {
+    const digStart = at(h.digStart, undefined, `(hole ${h.id})`);
+    return {
+      id: h.id, x: h.at[0], z: h.at[1], r: h.r, digStart,
+      digEnd: h.digEnd ? at(h.digEnd, undefined, `(hole ${h.id})`) : digStart + (h.dur ?? 120),
+      hideFrom: h.hideFrom ? at(h.hideFrom, undefined, `(hole ${h.id})`) : undefined,
+    };
+  });
+
+export const placeOf = (p: Place, holes: Hole[], facing: number, where: string): V3 => {
+  if (Array.isArray(p)) return [p[0], p[1], p[2]];
+  const hole = /^hole:(.+)$/.exec(p);
+  if (hole) {
+    const h = holes.find((x) => x.id === hole[1]);
+    if (!h) throw new Error(`${where}: unknown hole "${hole[1]}"`);
+    return [h.x - (facing || 1) * (h.r + 0.42), 0, h.z + 0.05];
+  }
+  const a = ANCHORS[p];
+  if (!a) throw new Error(`${where}: unknown place "${p}" (use [x,y,z], hole:<id> or ${Object.keys(ANCHORS).join(", ")})`);
+  return [...a];
+};
+
+export const motionAt = (start: V3, motions: Motion[], frame: number): { pos: V3; moving: Motion | null; travelled: number } => {
+  let pos: V3 = start;
+  let travelled = 0;
+  for (const m of motions) {
+    if (frame < m.from) break;
+    const u = Math.min(1, (frame - m.from) / Math.max(1, m.to - m.from));
+    pos = [m.a[0] + (m.b[0] - m.a[0]) * u, m.a[1] + (m.b[1] - m.a[1]) * u, m.a[2] + (m.b[2] - m.a[2]) * u];
+    travelled += Math.hypot(m.b[0] - m.a[0], m.b[2] - m.a[2]) * u;
+    if (u < 1) return { pos, moving: m, travelled };
+  }
+  return { pos, moving: null, travelled };
+};
+
+const BUILD_SCALE = { adult: 1, stout: 1, kid: 0.8 } as const;
+
+/** "no prop given": the action's usual tool is used */
+export const AUTO_PROP = "auto";
+export const ACTION_PROPS: Partial<Record<ActionName, string>> = {
+  dig: "prop_shovel", swing_pick: "prop_pickaxe", spoon_dig: "prop_spoon", hammer: "prop_hammer",
+  megaphone_yell: "prop_megaphone", lantern_hold: "prop_lantern", sneak: "prop_lantern", count_coins: "prop_coin",
+  unmask: "prop_paintbrush_yellow",
+};
+const isStride = (a: ActionName): a is "walk" | "sneak" => a === "walk" || a === "sneak";
+
+const resolveActor = (def: EpisodeV3Def, actor: ActorDef, span: TimelineShot, at: At, holes: Hole[], index: number): ResolvedActor => {
+  const where = `shot ${span.id}, ${actor.id}`;
+  const character = def.cast[actor.id];
+  if (!character) throw new Error(`${where}: "${actor.id}" is not in the cast`);
+  const first = actor.facing ?? 0;
+  const out: ResolvedActor = {
+    def: actor, id: actor.id, character,
+    start: placeOf(actor.at, holes, first, where),
+    segments: [], motions: [], expr: [], facing: [], look: [], prop: [], mask: [], carry: [], visible: [],
+    flap: null,
+    seed: actor.seed ?? [...actor.id].reduce((s, c) => (s * 31 + c.charCodeAt(0)) % 9973, 7) + index,
+  };
+  const keys = [
+    { ...actor, at: undefined as unknown as Anchor, frame: span.start },
+    ...(actor.keys ?? []).map((k) => ({ ...k, frame: at(k.at, span, where) })),
+  ].sort((a, b) => a.frame - b.frame);
+
+  let action: ActionName = "idle";
+  let facing: -1 | 0 | 1 = first;
+  const params = (p: ActorDef["params"], from: number): PoseParams => {
+    if (!p) return {};
+    const { pumps, hopAt, ...rest } = p;
+    return {
+      ...rest,
+      pumps: pumps?.map((a) => at(a, span, where) - from),
+      hopAt: hopAt !== undefined ? at(hopAt, span, where) - from : undefined,
+    };
+  };
+  keys.forEach((k, i) => {
+    const frame = k.frame;
+    const initial = i === 0;
+    let next = k.action;
+    if (k.to !== undefined && !next && !isStride(action) && k.until === undefined) next = "walk";
+    if (next || initial) {
+      action = next ?? action;
+      out.segments.push({ from: frame, action, params: params(k.params, frame) });
+    } else if (k.params) {
+      const last = out.segments[out.segments.length - 1];
+      last.params = { ...last.params, ...params(k.params, last.from) };
+    }
+    if (k.to !== undefined) {
+      const here = motionAt(out.start, out.motions, frame).pos;
+      const target = placeOf(k.to, holes, k.facing ?? facing, where);
+      const dist = Math.hypot(target[0] - here[0], target[2] - here[2]);
+      const stride = isStride(action) ? action : null;
+      const scale = (character.scale ?? 1) * BUILD_SCALE[character.build ?? "adult"];
+      const natural = stride ? dist / (speedOf(stride) * HD * scale) : 12;
+      const until = k.until ? at(k.until, span, where) : frame + Math.max(1, Math.round(natural));
+      out.motions.push({ from: frame, to: Math.max(frame + 1, until), a: here, b: target, stride });
+      if (stride) {
+        if (k.facing === undefined && Math.abs(target[0] - here[0]) > 0.05) facing = target[0] > here[0] ? 1 : -1;
+        const arrive = Math.max(frame + 1, until);
+        const laterAction = keys.slice(i + 1).some((x) => x.frame <= arrive && x.action);
+        if (arrive < span.end && !laterAction) out.segments.push({ from: arrive, action: "idle", params: {} });
+      }
+    }
+    if (k.facing !== undefined) facing = k.facing;
+    if (initial || k.facing !== undefined || k.to !== undefined) out.facing.push([frame, facing]);
+    if (k.expr || initial) out.expr.push({ frame, expr: (k.expr ?? "neutral") as ExprName });
+    if (k.look !== undefined || initial) out.look.push([frame, k.look ?? 0]);
+    if (k.prop !== undefined || initial) out.prop.push([frame, k.prop === undefined ? (actor.lantern ? "prop_lantern" : AUTO_PROP) : k.prop]);
+    if (k.mask !== undefined || initial) out.mask.push([frame, k.mask ?? !!character.mask]);
+    if (k.carry !== undefined || initial) out.carry.push([frame, !!k.carry]);
+    if (k.visible !== undefined || initial) out.visible.push([frame, k.visible ?? true]);
+  });
+  out.segments.sort((a, b) => a.from - b.from);
+  if (actor.speaks?.length) {
+    const ranges = actor.speaks.map(([a, b]): [number, number] => {
+      const wa = def.words.find((w, i) => (w.idx ?? i) === a), wb = def.words.find((w, i) => (w.idx ?? i) === b);
+      if (!wa || !wb) throw new Error(`${where}: speaks words ${a}-${b} not found`);
+      return [Math.round(wa.start_s * FPS), Math.round(wb.end_s * FPS)];
+    });
+    out.flap = flapTrack(def.env, ranges, def.timeline.total_frames);
+  }
+  return out;
+};
+
+/** particle events produced by the actors' actions */
+const actionEvents = (actor: ResolvedActor, end: number, vfx: VfxEvent[], signHits: number[]) => {
+  actor.segments.forEach((seg, i) => {
+    const ev = ACTION_EVENTS[seg.action];
+    if (!ev || !["hammer", "dig", "spoon_dig", "swing_pick", "plow_push"].includes(seg.action)) return;
+    const until = Math.min(end, actor.segments[i + 1]?.from ?? end);
+    const offset = seg.action === "hammer" ? ev.impact : ev.clod ?? ev.impact;
+    for (let f = seg.from + offset; f < until; f += ev.period) {
+      const p = motionAt(actor.start, actor.motions, f).pos;
+      const face = trackAt(actor.facing, f) || 1;
+      if (seg.action === "hammer") {
+        if (Math.hypot(p[0], p[2]) < 1.9) signHits.push(f);
+        if (actor.def.fx !== false) vfx.push({ kind: "nails", frame: f, at: [p[0] + face * 0.55, p[1] + 1.0, p[2] + 0.1], dir: [-face * 0.3, 0.5] });
+        continue;
+      }
+      if (actor.def.fx === false) continue;
+      const front: V3 = [p[0] + face * (seg.action === "plow_push" ? 0.95 : 0.55), Math.max(0, p[1]) + 0.05, p[2] + 0.08];
+      if (seg.action === "dig") vfx.push({ kind: "clods", frame: f, at: front, dir: [face * 0.5, 0.2] });
+      else if (seg.action === "spoon_dig") vfx.push({ kind: "clods", frame: f, at: front, scale: 0.4 });
+      else if (seg.action === "swing_pick") vfx.push({ kind: "rocks", frame: f, at: front }, { kind: "dust", frame: f, at: front, scale: 0.6 });
+      else vfx.push({ kind: "dust", frame: f, at: front });
+    }
+  });
+};
+
+const CROWD_ACTIONS: CrowdActionName[] = ["dig", "dig", "swing_pick", "spoon_dig"];
+
+const buildCrowd = (shot: ShotDef, holes: Hole[]): CrowdMember[] => {
+  const out: CrowdMember[] = [];
+  (shot.crowd ?? []).forEach((c, ci) => {
+    const actions = c.actions ?? CROWD_ACTIONS;
+    const seed = c.seed ?? 5 + ci;
+    const rnd = (i: number, k: number) => {
+      const s = Math.sin(i * 127.1 + k * 311.7 + seed * 74.7) * 43758.5453;
+      return s - Math.floor(s);
+    };
+    const member = (i: number, x: number, z: number, from?: number): CrowdMember => ({
+      x, z, outfit: Math.floor(rnd(i, 1) * 1000), action: actions[Math.floor(rnd(i, 2) * actions.length)],
+      phase: Math.floor(rnd(i, 3) * 97), facing: rnd(i, 4) < 0.5 ? 1 : -1, from,
+    });
+    if (c.holes) {
+      holes.filter((h) => h.id.startsWith(c.holes!)).forEach((h, i) => {
+        const m = member(i, h.x, h.z, h.digStart - 20);
+        m.x = h.x - m.facing * (h.r + 0.45);
+        out.push(m);
+      });
+      return;
+    }
+    const area = c.area ?? { x: [-14, 14], z: [-2, 20] };
+    const placed: [number, number][] = [];
+    for (let i = 0; placed.length < (c.count ?? 40) && i < 4000; i++) {
+      const x = area.x[0] + rnd(i, 5) * (area.x[1] - area.x[0]), z = area.z[0] + rnd(i, 6) * (area.z[1] - area.z[0]);
+      if (Math.hypot(x, z) < 2.4 || (x > 3 && x < 13 && z < 0.5) || placed.some(([a, b]) => Math.hypot(a - x, b - z) < 1.1)) continue;
+      placed.push([x, z]);
+      out.push(member(i, x, z));
+    }
+  });
+  return out;
+};
+
+export const resolveEpisode = (def: EpisodeV3Def): ResolvedEpisode => {
+  const at = makeAnchors(def);
+  const holes = resolveHoles(def, at);
+  const byId = new Map(def.shots.map((s) => [s.id, s]));
+  const shots = def.timeline.shots.map((span): ResolvedShot => {
+    const shot = byId.get(span.id);
+    if (!shot) throw new Error(`timeline shot ${span.id} has no entry in shots.ts`);
+    const where = `shot ${span.id}`;
+    const length = span.end - span.start;
+    const moves = (shot.camera.moves ?? []).map((m: CameraMove): ResolvedMove => {
+      const { at: start, ending, ...rest } = m;
+      const dur = rest.dur ?? DEFAULT_DUR[rest.type];
+      let from = start ? at(start, span, where) - span.start : 0;
+      if (ending) from = at(ending, span, where) - span.start - (dur ?? 0);
+      return { ...rest, from: Math.max(0, Math.min(from, length - 1)) } as ResolvedMove;
+    });
+    const actors = (shot.cast ?? []).map((a, i) => resolveActor(def, a, span, at, holes, i));
+    const vfx: VfxEvent[] = [];
+    const signHits: number[] = [];
+    for (const a of actors) actionEvents(a, span.end, vfx, signHits);
+    for (const v of shot.vfx ?? []) {
+      const first = at(v.at, span, where);
+      const pos = placeOf(v.pos, holes, 0, where);
+      const n = v.every ? v.count ?? Math.ceil((span.end - first) / v.every) : 1;
+      for (let k = 0; k < n; k++) vfx.push({ kind: v.kind, frame: first + k * (v.every ?? 0), at: pos, scale: v.scale, dir: v.dir });
+    }
+    const objects = (shot.objects ?? []).map((o): ResolvedObject => {
+      const anchor = o.type === "gold_rock" ? o.peelAt : o.type === "coin_rain" ? o.from ?? "+0" : o.type === "plow" ? o.breakAt : undefined;
+      return { def: o, at: placeOf(o.at, holes, o.type === "plow" ? o.facing ?? 1 : 0, where), frame: anchor ? at(anchor, span, where) : undefined };
+    });
+    const callouts = (shot.callouts ?? []).map((c) => ({ text: c.text, from: Math.max(span.start, at(c.at, span, where) - 2), to: span.end }));
+    return { def: shot, id: span.id, start: span.start, end: span.end, moves, actors, objects, vfx, signHits, crowd: buildCrowd(shot, holes), callouts };
+  });
+  return { def, total: def.timeline.total_frames, shots, holes };
+};
+
+export const shotAtFrame = (ep: ResolvedEpisode, frame: number): ResolvedShot => {
+  let cur = ep.shots[0];
+  for (const s of ep.shots) if (s.start <= frame) cur = s;
+  return cur;
+};
