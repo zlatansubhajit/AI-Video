@@ -38,7 +38,9 @@ Read the reference file for a topic before you do that part of the work (in `fac
    Folder slugs use underscores. Bundle to `./build/site`.
 5. Never clone the reference narrator's voice, or any voice the user does not own or license. Reference frames
    and audio stay only in `faceless-video-v3/references/private/` (git-ignored).
-6. Commit at the points named below, with the given message. Never push unless the user asks.
+6. Commit at the points named below, with the given message. Never push unless the user asks. Per-video media
+   is git-ignored and stays on disk only: raw and ingested art, thumbnails, voice and mix audio, renders. Commit
+   the text files (story, script, shots, asset request, timing JSON); only the shared library art is committed.
 7. Stop at every STOP and show the user the thing to approve.
 
 ## Phase 0: branch and preflight

@@ -1,8 +1,8 @@
 """Sound effects, ambience and the synthesised music bed of v3 shorts (all original numpy synthesis, reusing
-the generators in faceless-video-v2/templates/audio). Each effect returns a mono array at 48 kHz."""
+the generators in dsp.py, instruments.py and sfx_gen.py). Each effect returns a mono array at 48 kHz."""
 import numpy as np
 
-from voice_lib import SR  # also puts the v2 audio templates on sys.path
+from voice_lib import SR
 
 import dsp
 import instruments as ins

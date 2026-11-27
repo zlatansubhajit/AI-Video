@@ -1,7 +1,6 @@
 """Audio helpers shared by the voice and mix scripts (numpy; ffmpeg for decoding)."""
 import os
 import subprocess
-import sys
 import wave
 
 import numpy as np
@@ -10,8 +9,6 @@ from common import ROOT, die
 
 SR = 48000
 
-# the v2 template folder holds the loudness meter, instruments and effect generators
-sys.path.append(os.path.join(ROOT, "faceless-video-v2", "templates", "audio"))
 
 
 def decode(path, channels=1):

@@ -20,7 +20,7 @@ from scipy import ndimage, signal
 from common import FPS, ROOT, audio_path, die, episode_dir, read_json, rel, resolve_anchor, word_frames
 from voice_lib import SR, decode, write_wav16
 
-import dsp  # noqa: E402  (path set up by voice_lib)
+import dsp  # noqa: E402
 import sfx_lib
 
 TARGET = -14.0
