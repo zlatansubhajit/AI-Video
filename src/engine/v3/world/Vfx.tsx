@@ -4,9 +4,11 @@ import * as THREE from "three";
 import { Piece, WorldCtx, canvasTexture, rng } from "./materials";
 import { starTexture } from "./inserts";
 
-export type VfxKind = "nails" | "clods" | "rocks" | "splinters" | "dust" | "sparkle";
+export type VfxKind = "nails" | "clods" | "rocks" | "splinters" | "dust" | "sparkle" | "steam" | "spark" | "flash";
 export type VfxEvent = {
   kind: VfxKind;
+  /** tint of dust, steam, sparkle and spark */
+  color?: string;
   /** global frame of the impact */
   frame: number;
   at: [number, number, number];
@@ -71,40 +73,83 @@ export const buildVfx = (events: () => VfxEvent[]): Piece => {
       const r = rng(500 + n * 31 + ev.frame);
       const scale = ev.scale ?? 1;
       const [x0, y0, z0] = ev.at;
-      if (ev.kind === "dust" || ev.kind === "sparkle") {
-        const dust = ev.kind === "dust";
-        const life = dust ? 20 : 18;
-        const count = dust ? 7 : 6;
-        for (let i = 0; i < count; i++) {
-          const a = r() * 6.28, d = r(), delay = dust ? 0 : r() * 8;
-          const u = (t - delay) / (dust ? life : 10);
+      if (ev.kind === "flash") {
+        const u = t / 10;
+        if (u >= 1) return;
+        const sp = sprite(used++);
+        const mat = sp.material;
+        sp.visible = true;
+        sp.position.set(x0, y0, z0);
+        sp.scale.setScalar(2.6 * scale * (0.55 + 0.45 * Math.sqrt(u)));
+        mat.map = puff;
+        mat.blending = THREE.AdditiveBlending;
+        mat.color.set(ev.color ?? "#ffffff").multiplyScalar(3);
+        mat.opacity = 1 - u * u;
+        mat.needsUpdate = true;
+        return;
+      }
+      if (ev.kind === "steam") {
+        const life = 34;
+        for (let i = 0; i < 6; i++) {
+          const a = r() * 6.28, d = r(), delay = r() * 6;
+          const u = (t - delay) / life;
           if (u < 0 || u >= 1) continue;
           const sp = sprite(used++);
           const mat = sp.material;
           sp.visible = true;
-          if (dust) {
+          sp.position.set(x0 + Math.cos(a) * 0.12 * scale * d + 0.05 * Math.sin(t / 6 + a), y0 + 0.9 * u * scale * (0.6 + d * 0.6), z0 + Math.sin(a) * 0.06 * scale);
+          sp.scale.setScalar((0.12 + 0.4 * u) * scale * (0.7 + d * 0.6));
+          mat.map = puff;
+          mat.blending = THREE.NormalBlending;
+          mat.color.set(ev.color ?? "#f6f4f0");
+          mat.opacity = 0.7 * Math.min(1, u * 5) * (1 - u);
+          mat.needsUpdate = true;
+        }
+        return;
+      }
+      if (ev.kind === "dust" || ev.kind === "sparkle" || ev.kind === "spark") {
+        const dust = ev.kind === "dust";
+        const spark = ev.kind === "spark";
+        const life = dust ? 20 : 18;
+        const count = dust ? 7 : spark ? 5 : 6;
+        for (let i = 0; i < count; i++) {
+          const a = r() * 6.28, d = r(), delay = dust ? 0 : spark ? r() * 2 : r() * 8;
+          const u = (t - delay) / (dust ? life : spark ? 6 : 10);
+          if (u < 0 || u >= 1) continue;
+          const sp = sprite(used++);
+          const mat = sp.material;
+          sp.visible = true;
+          if (spark) {
+            sp.position.set(x0 + Math.cos(a) * 0.08 * scale * u * 2, y0 + Math.sin(a) * 0.08 * scale * u * 2, z0 + 0.02);
+            sp.scale.setScalar(0.12 * scale * (1 - u) + 0.001);
+            mat.map = star;
+            mat.blending = THREE.AdditiveBlending;
+            mat.color.set(ev.color ?? "#7fc4ff").multiplyScalar(2.6);
+            mat.opacity = 1;
+          } else if (dust) {
             const spread = (0.1 + 0.42 * (1 - (1 - u) * (1 - u))) * scale;
             sp.position.set(x0 + Math.cos(a) * spread * (0.4 + d), y0 + 0.05 + 0.22 * u * d * scale, z0 + Math.sin(a) * spread * 0.5);
             sp.scale.setScalar((0.16 + 0.28 * u) * scale * (0.7 + d * 0.6));
             mat.map = puff;
             mat.blending = THREE.NormalBlending;
-            mat.color.set("#d9bd8e");
+            mat.color.set(ev.color ?? "#d9bd8e");
             mat.opacity = 0.75 * (1 - u);
           } else {
             sp.position.set(x0 + (r() - 0.5) * 0.7 * scale, y0 + (r() - 0.3) * 0.5 * scale, z0 + (r() - 0.5) * 0.4 * scale);
             sp.scale.setScalar(0.2 * scale * Math.sin(Math.PI * u) + 0.001);
             mat.map = star;
             mat.blending = THREE.AdditiveBlending;
-            mat.color.setRGB(2.0, 1.9, 1.3);
+            if (ev.color) mat.color.set(ev.color).multiplyScalar(2);
+            else mat.color.setRGB(2.0, 1.9, 1.3);
             mat.opacity = 1;
           }
           mat.needsUpdate = true;
         }
         return;
       }
-      const kind = kinds[ev.kind];
+      const kind = kinds[ev.kind as keyof typeof kinds];
       if (t >= kind.life) return;
-      const mesh = meshes[ev.kind];
+      const mesh = meshes[ev.kind as keyof typeof kinds];
       const sec = t / 30;
       for (let i = 0; i < kind.count && mesh.count < POOL; i++) {
         const a = r() * 6.28, v = (0.35 + 0.65 * r()) * kind.speed, up = (0.5 + 0.5 * r()) * kind.up;

@@ -15,6 +15,8 @@ export type CharacterDef = {
   extras?: string[];
   /** head mask worn until a shot removes it, e.g. "sack_mask_head" */
   mask?: string;
+  /** the mask is see-through (a glass helmet): the face is drawn under it */
+  maskShowsFace?: boolean;
   /** extra uniform scale on top of the build */
   scale?: number;
 };

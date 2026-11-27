@@ -5,7 +5,7 @@ import { CHAR, untone } from "../../look/shade";
 import { V3K } from "../cutout/materials";
 import type { LightName } from "../../shot/types";
 
-export type LightName3 = "day" | "sunrise" | "golden" | "overcast_bright" | "night" | "interior_warm";
+export type LightName3 = "day" | "sunrise" | "golden" | "overcast_bright" | "night" | "interior_warm" | "mars" | "alarm" | "control_room";
 
 type RGB = [number, number, number];
 
@@ -65,6 +65,27 @@ export const LIGHTS3: Record<LightName3, LightPreset3> = {
     hemi: { sky: "#fff0dd", ground: "#6b5444", intensity: 1.2 },
     skyTop: "#5a4030", skyHor: "#8a6448", fog: { color: "#6a4a36", near: 20, far: 80 }, grade: "day", gradeAmount: 0.35,
     char: { ...dayChar, tint: [1.0, 0.9, 0.78] }, cloud: "#ffffff", night: false, glow: 1, blob: 0.3,
+  },
+  /** Mars afternoon: butterscotch sky, warm low sun, rusty bounce */
+  mars: {
+    sun: { color: "#ffd8a8", intensity: 2.9, elev: 30, az: -50 },
+    hemi: { sky: "#f0c898", ground: "#a0482a", intensity: 1.6 },
+    skyTop: "#c98a52", skyHor: "#f2cf98", fog: { color: "#e6b484", near: 60, far: 330 }, grade: "golden", gradeAmount: 0.35,
+    char: { ...dayChar, tint: [1.0, 0.86, 0.74], grad: 0.1, bodyGrad: 0.25, shade: 0.88 }, cloud: "#fff0e0", night: false, glow: 0, blob: 0.3,
+  },
+  /** hab interior under the red alarm (pair with state.alarm for the pulsing lamps) */
+  alarm: {
+    sun: { color: "#ff7a66", intensity: 1.1, elev: 55, az: -25 },
+    hemi: { sky: "#ff8a78", ground: "#4a1414", intensity: 1.1 },
+    skyTop: "#401010", skyHor: "#601818", fog: { color: "#3a0e0e", near: 20, far: 80 }, grade: "day", gradeAmount: 0.3,
+    char: { ...dayChar, tint: [1.0, 0.55, 0.5], tintK: 0.75, shade: 0.88 }, cloud: "#ffffff", night: false, glow: 1, blob: 0.3,
+  },
+  /** dim blue mission control with warm desk lamps */
+  control_room: {
+    sun: { color: "#b8c8ff", intensity: 0.9, elev: 60, az: 20 },
+    hemi: { sky: "#7a96d8", ground: "#2a3250", intensity: 1.3 },
+    skyTop: "#101830", skyHor: "#1a2440", fog: { color: "#18223c", near: 20, far: 60 }, grade: "overcast", gradeAmount: 0.25,
+    char: { ...dayChar, tint: [0.86, 0.9, 1.0], tintK: 0.7, shade: 0.88 }, cloud: "#ffffff", night: false, glow: 1, blob: 0.3,
   },
 };
 

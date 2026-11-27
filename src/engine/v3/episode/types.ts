@@ -70,7 +70,11 @@ export type ObjectDef =
   /** a library prop standing or lying in the world; `length` in metres; `turn` degrees */
   | { type: "prop"; id: string; at: Place; length?: number; turn?: number; flat?: boolean }
   /** a lantern resting on the ground */
-  | { type: "lantern"; at: Place };
+  | { type: "lantern"; at: Place }
+  /** a small flame standing on `at`: appears at `from` with a burst, flares at `bloom`, goes out at `out` */
+  | { type: "flame"; at: Place; from?: Anchor; bloom?: Anchor; out?: Anchor; scale?: number; color?: "orange" | "blue" }
+  /** drops falling `fall` metres from `at`, one every `every` frames from `from` */
+  | { type: "drip"; at: Place; from?: Anchor; every?: number; fall?: number };
 
 export type VfxDef = {
   kind: VfxKind;
@@ -81,6 +85,8 @@ export type VfxDef = {
   count?: number;
   scale?: number;
   dir?: [number, number];
+  /** tint of dust, steam, sparkle and spark */
+  color?: string;
 };
 
 export type CrowdDef = {
@@ -104,7 +110,9 @@ export type ShotDef = {
   dof?: number;
   /** focus distance in metres (default: distance to the camera target) */
   focus?: number;
-  state?: Pick<WorldState, "fieldTilled" | "harvest" | "holesHidden">;
+  state?: Pick<WorldState, "fieldTilled" | "harvest" | "holesHidden" | "alarm" | "screens" | "steam" | "rain" | "soil">;
+  /** switch the light and/or world state part-way through the shot (alarm goes off, rain starts) */
+  then?: { at: Anchor; light?: LightName3; state?: ShotDef["state"] };
   cast?: ActorDef[];
   crowd?: CrowdDef[];
   vfx?: VfxDef[];

@@ -22,8 +22,14 @@ import { buildSign } from "./Sign";
 import { buildTownSquare } from "./TownSquare";
 import { buildTabletop } from "./Tabletop";
 import { PORCH_AT } from "./anchors";
+import { buildHab } from "./Hab";
+import { buildMarsSurface } from "./MarsSurface";
+import { buildMissionControl } from "./MissionControl";
 
-export type LocationId = "farm" | "porch" | "macro_ground" | "town_square" | "macro_tabletop";
+export type LocationId = "farm" | "porch" | "macro_ground" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control";
+
+type SetId = "farm" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control";
+const OWN_SETS: SetId[] = ["town_square", "macro_tabletop", "mars_surface", "hab_interior", "mission_control"];
 
 export type LocationOpts = {
   signText?: string;
@@ -32,8 +38,7 @@ export type LocationOpts = {
 };
 
 /** locations that share one 3D set */
-export const setOf = (id: string): "farm" | "town_square" | "macro_tabletop" =>
-  id === "town_square" ? "town_square" : id === "macro_tabletop" ? "macro_tabletop" : "farm";
+export const setOf = (id: string): SetId => (OWN_SETS.includes(id as SetId) ? (id as SetId) : "farm");
 
 const FARM_LAWNS: Lawn[] = [
   { x: 7.6, z: -8.2, rx: 7, rz: 5.6 },
@@ -137,5 +142,8 @@ export const buildLocation = (mats: Mats, id: string, opts: LocationOpts = {}): 
   const set = setOf(id);
   if (set === "town_square") return buildSquare(mats);
   if (set === "macro_tabletop") return buildTabletop(mats);
+  if (set === "mars_surface") return buildMarsSurface(mats);
+  if (set === "hab_interior") return buildHab(mats);
+  if (set === "mission_control") return buildMissionControl(mats);
   return buildFarm(mats, opts);
 };

@@ -16,6 +16,16 @@ export type WorldState = {
   /** degrees the sign is rocking right now */
   signShake?: number;
   chairRock?: number;
+  /** hab: red alarm lamps and alert screens */
+  alarm?: boolean;
+  /** hab monitors (default: alert when the alarm is on, else calm) */
+  screens?: "calm" | "alert" | "amber";
+  /** hab: steam under the ceiling, 0..1 */
+  steam?: number;
+  /** hab: drops falling from the ceiling */
+  rain?: boolean;
+  /** hab: potato bed soil */
+  soil?: "dry" | "normal" | "wet";
 };
 
 export type WorldCtx = {
@@ -32,6 +42,7 @@ export const WORLD_TEXTURES = [
   "tex_cracked_earth", "tex_tilled_soil", "tex_grass", "tex_roof_tiles_grey", "tex_plaster_white", "tex_wood_planks",
   "tex_red_brick", "tex_barn_boards_red", "tex_cobblestone", "tex_dirt_path", "tex_sign_wood_blank",
   "tex_sunflower_head", "tex_leaf", "tex_grass_tuft", "tex_dead_grass_tuft",
+  "tex_mars_regolith", "tex_mars_cracked", "tex_hab_canvas", "tex_hab_floor", "tex_screen_alert", "tex_screen_feed", "tex_potato_leaf",
 ];
 
 const FALLBACK: Record<string, string> = {

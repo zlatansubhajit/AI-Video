@@ -63,7 +63,7 @@ export type ResolvedActor = {
   seed: number;
 };
 
-export type ResolvedObject = { def: ObjectDef; at: V3; frame?: number };
+export type ResolvedObject = { def: ObjectDef; at: V3; frame?: number; /** flame: bloom and out frames */ bloom?: number; out?: number };
 
 export type ResolvedShot = {
   def: ShotDef;
@@ -78,6 +78,8 @@ export type ResolvedShot = {
   signHits: number[];
   crowd: CrowdMember[];
   callouts: { text: string; from: number; to: number }[];
+  /** frame of the `then` switch */
+  thenAt?: number;
 };
 
 export type ResolvedEpisode = { def: EpisodeV3Def; total: number; shots: ResolvedShot[]; holes: Hole[] };
@@ -297,14 +299,22 @@ export const resolveEpisode = (def: EpisodeV3Def): ResolvedEpisode => {
       const first = at(v.at, span, where);
       const pos = placeOf(v.pos, holes, 0, where);
       const n = v.every ? v.count ?? Math.ceil((span.end - first) / v.every) : 1;
-      for (let k = 0; k < n; k++) vfx.push({ kind: v.kind, frame: first + k * (v.every ?? 0), at: pos, scale: v.scale, dir: v.dir });
+      for (let k = 0; k < n; k++) vfx.push({ kind: v.kind, frame: first + k * (v.every ?? 0), at: pos, scale: v.scale, dir: v.dir, color: v.color });
     }
     const objects = (shot.objects ?? []).map((o): ResolvedObject => {
-      const anchor = o.type === "gold_rock" ? o.peelAt : o.type === "coin_rain" ? o.from ?? "+0" : o.type === "plow" ? o.breakAt : undefined;
-      return { def: o, at: placeOf(o.at, holes, o.type === "plow" ? o.facing ?? 1 : 0, where), frame: anchor ? at(anchor, span, where) : undefined };
+      const anchor =
+        o.type === "gold_rock" ? o.peelAt : o.type === "coin_rain" ? o.from ?? "+0" : o.type === "plow" ? o.breakAt
+        : o.type === "flame" ? o.from : o.type === "drip" ? o.from ?? "+0" : undefined;
+      const r: ResolvedObject = { def: o, at: placeOf(o.at, holes, o.type === "plow" ? o.facing ?? 1 : 0, where), frame: anchor ? at(anchor, span, where) : undefined };
+      if (o.type === "flame") {
+        if (o.bloom) r.bloom = at(o.bloom, span, where);
+        if (o.out) r.out = at(o.out, span, where);
+      }
+      return r;
     });
     const callouts = (shot.callouts ?? []).map((c) => ({ text: c.text, from: Math.max(span.start, at(c.at, span, where) - 2), to: span.end }));
-    return { def: shot, id: span.id, start: span.start, end: span.end, moves, actors, objects, vfx, signHits, crowd: buildCrowd(shot, holes), callouts };
+    const thenAt = shot.then ? at(shot.then.at, span, where) : undefined;
+    return { def: shot, id: span.id, start: span.start, end: span.end, moves, actors, objects, vfx, signHits, crowd: buildCrowd(shot, holes), callouts, thenAt };
   });
   return { def, total: def.timeline.total_frames, shots, holes };
 };

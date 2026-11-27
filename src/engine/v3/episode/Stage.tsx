@@ -18,6 +18,7 @@ import { applyLight3, createRig3, LIGHTS3 } from "../world/lights";
 import { buildVfx, createLantern, VfxEvent } from "../world/Vfx";
 import { buildCoinRain, buildGoldRock } from "../world/inserts";
 import { buildPlow } from "../world/Plow";
+import { buildDrip, buildFlame } from "../world/Flame";
 import { ANCHORS } from "../world/anchors";
 import { evalCamera, placeCamera } from "../camera/moves";
 import { ACTION_PROPS, AUTO_PROP, motionAt, ResolvedActor, ResolvedEpisode, ResolvedShot, shotAtFrame, trackAt } from "./resolve";
@@ -25,7 +26,7 @@ import type { V3Assets } from "./useAssets";
 
 /** every texture the episode can show */
 export const episodeTextures = (ep: ResolvedEpisode, set: AssetSet): string[] => {
-  const ids = [...WORLD_TEXTURES, ...featureTextures(set), "farm_backdrop", "town_square_backdrop", ...Object.values(ACTION_PROPS) as string[]];
+  const ids = [...WORLD_TEXTURES, ...featureTextures(set), "farm_backdrop", "town_square_backdrop", "mars_surface_backdrop", ...Object.values(ACTION_PROPS) as string[]];
   for (const c of Object.values(ep.def.cast)) ids.push(...characterTextures(c, set));
   for (const s of ep.shots) {
     for (const a of s.actors) for (const [, p] of a.prop) if (p && p !== AUTO_PROP) ids.push(p);
@@ -164,6 +165,10 @@ const buildStage = (ep: ResolvedEpisode, assets: V3Assets, atlas: CrowdAtlasData
       } else if (def.type === "prop") {
         inner = { root: propCard(mats, def.id, def.length, def.turn ?? 0, !!def.flat) };
         thing = { billboard: !def.flat };
+      } else if (def.type === "flame") {
+        inner = buildFlame(() => ({ from: o.frame, bloom: o.bloom, out: o.out, scale: def.scale, color: def.color }));
+      } else if (def.type === "drip") {
+        inner = buildDrip(() => ({ from: o.frame ?? shot.start, every: def.every ?? 12, fall: def.fall ?? 0.3 }));
       } else {
         inner = { root: propCard(mats, "prop_lantern", undefined, 0, false) };
         thing = { billboard: true, lantern: new THREE.Vector3(o.at[0], o.at[1] + 0.22, o.at[2] + 0.12) };
@@ -188,7 +193,8 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
   const shot = shotAtFrame(ep, frame);
   const def = shot.def;
   const local = frame - shot.start;
-  const preset = LIGHTS3[def.light];
+  const switched = def.then && shot.thenAt !== undefined && frame >= shot.thenAt ? def.then : null;
+  const preset = LIGHTS3[switched?.light ?? def.light];
   if (!preset) throw new Error(`shot ${shot.id}: unknown light "${def.light}"`);
 
   // camera
@@ -229,7 +235,7 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
     const d = frame - hit;
     if (d >= 0 && d < 6) signShake = 1.5 * (1 - d / 6) * Math.cos(d * 1.8);
   }
-  const state: WorldState = { ...def.state, signShake, chairRock };
+  const state: WorldState = { ...def.state, ...switched?.state, signShake, chairRock };
   const ctx: WorldCtx = { frame, camera: cam, night: preset.night, glow: preset.glow, cloud: preset.cloud, state };
 
   for (const p of stage.sets.values()) p.root.visible = false;

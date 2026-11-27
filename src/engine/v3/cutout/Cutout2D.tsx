@@ -267,7 +267,7 @@ export class CutoutRig {
     const card = asset(this.set, this.def.card);
     const face = card.face;
     this.head.rotation.z = pose.headTilt;
-    const maskOn = f.masked && !!this.def.mask && pose.maskLift < 0.55;
+    const maskOn = f.masked && !!this.def.mask && !this.def.maskShowsFace && pose.maskLift < 0.55;
     if (face && f.face && !maskOn) {
       const fs = f.face;
       const sc = face.featureScale;
