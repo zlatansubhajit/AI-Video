@@ -44,3 +44,4 @@ public/audio/*_prev*.mp3
 .tts_cache/
 public/assets/v3/_placeholder/
 public/assets/v3/_placeholder_raw/
+assets_src/**/_jpg_originals/
