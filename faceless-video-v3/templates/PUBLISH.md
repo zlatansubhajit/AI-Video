@@ -1,0 +1,24 @@
+# Publish: <title>
+
+## YouTube Shorts
+
+**Title** (first one recommended; under 60 characters, no hashtags):
+1. <the hook's most shocking concrete action> + <a hint of why> + one or two emoji
+2. <"How to" or curiosity-gap version>
+3. <character + situation + absurd result>
+
+**Description:**
+```
+<2-3 sentences: the setup, the absurd action, the payoff. Present tense, contractions, one or two emoji.>
+
+<one line with the fact or number the video teaches, if any>
+
+#shorts #<topic> #<topic> #<format> #<format>
+```
+
+**Tags field** (comma-separated, 10-15, broad to specific):
+```
+<topic>, <topic variant>, <key fact or term>, <format: animated story, cartoon>, <search phrase people type>
+```
+
+**Pinned comment:** <a question that invites a one-word answer, or the fact as a one-liner>

@@ -24,7 +24,7 @@ Ask your coding agent: "Use faceless-video-v3 to make a video about <story>." It
 | `faceless-video-v3/` | this skill: instructions, references, prompts, templates, example, `config.json` |
 | `src/engine/v3/` | the engine (cutout rig, world, camera, overlays, episode renderer) |
 | `scripts/v3/` | pipeline scripts |
-| `src/episodes/<slug>/` | one video: STORY.md, SCRIPT.md, script.json, cast.ts, shots.ts, index.ts, RENDER.md |
+| `src/episodes/<slug>/` | one video: STORY.md, SCRIPT.md, script.json, cast.ts, shots.ts, index.ts, RENDER.md, PUBLISH.md |
 | `assets_src/v3/` | raw generated images |
 | `public/assets/v3/` | ingested images and manifests |
 | `public/audio/<slug>_*` | voice, timings, mix |

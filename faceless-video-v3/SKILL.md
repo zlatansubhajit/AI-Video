@@ -1,12 +1,12 @@
 ---
 name: faceless-video-v3
-description: "Produce reference-quality vertical story Shorts (40-60 s): 2D stick-figure cutout characters in a soft-shaded 3D world, fast cut grammar, one-word captions, natural narration. Use for any new faceless story video. Starts a git branch per video, finalises story and script with the user, requests image assets with ready prompts, then builds and renders with Remotion + three.js in Docker."
+description: "Produce reference-quality vertical story Shorts (40-60 s): 2D stick-figure cutout characters in a soft-shaded 3D world, fast cut grammar, one-word captions, natural narration. Use for any new faceless story video. Starts a git branch per video, finalises story and script with the user, requests image assets and a thumbnail with ready prompts, builds and renders with Remotion + three.js in Docker, then writes the YouTube title, description and hashtags."
 ---
 
 # faceless-video-v3
 
 One video = one git branch, one folder `src/episodes/<slug>/`, one line in the v3 registry. The engine
-(`src/engine/v3/`) is shared; an episode is mostly data. You work through nine phases (0-8) in order and
+(`src/engine/v3/`) is shared; an episode is mostly data. You work through ten phases (0-9) in order and
 stop for the user where a phase says STOP: end your turn there and wait.
 
 All paths below are from the repo root. The tracked folder `faceless-video-v3/` is the source of truth: edit
@@ -105,10 +105,13 @@ Read the reference file for a topic before you do that part of the work (in `fac
    `assets_src/v3/<slug>/ASSETS_REQUEST.md`: rules, then one entry per new asset (prompt, background, size, file
    name), then a checklist. New locations get a concept sheet (a layout and colour reference for you, never
    rendered), their textures, and optionally a backdrop strip.
-2. If it says nothing new is needed, say so and go to phase 5.
-3. Tell the user where the file is, and to attach `assets_src/v3/lib/raw/style_master.png` as the style
+2. Append a `## Thumbnail` section to that file, filled in from `templates/THUMBNAIL.md` for this story: the
+   hook's action, the hero card, and one or two things wildly out of proportion or out of place, taken from the
+   story's twist. The hero stays calm (bored, smug) against the chaos. It is optional and `--check` ignores it.
+3. If it says nothing new is needed, say so, still give the thumbnail prompt, and go to phase 5.
+4. Tell the user where the file is, and to attach `assets_src/v3/lib/raw/style_master.png` as the style
    reference to every generation. **STOP.**
-4. When they say the assets are placed:
+5. When they say the assets are placed:
    `docker compose run --rm remotion python3 scripts/v3/assets_request.py --slug <slug> --check`.
    If files are missing, list them and **STOP** again.
 
@@ -202,6 +205,20 @@ Never ship it, and say so when you use it.
 2. Tell the user: the branch name, the commands, expected render time (measure a few frames first and multiply),
    and the SHAs of any `v3-engine:` commits to cherry-pick onto `<BASE_BRANCH>`
    (`git switch <BASE_BRANCH>; git cherry-pick <sha>`).
+
+## Phase 9: YouTube title, description and hashtags
+
+1. Write `src/episodes/<slug>/PUBLISH.md` from `templates/PUBLISH.md`, using STORY.md and the narration:
+   - **Titles:** three, recommended one first. Under 60 characters, no hashtags. Lead with the hook's most shocking
+     concrete action (what the character did, not the topic), then a hint of why, with one or two emoji.
+     Write it as a curiosity gap: tell what happened, never the payoff.
+   - **Description:** 2-3 short sentences (setup, absurd action, payoff), then the fact or number the video
+     teaches, then 3-5 hashtags with `#shorts` first.
+   - **Tags field:** 10-15 comma-separated, from broad topic to the exact phrases people search.
+   - **Pinned comment:** one question that invites a one-word answer.
+2. Never name a film, show, book or real person the story resembles in the title, tags or hashtags; borrowing
+   another work's name for search traffic reads as misleading.
+3. Show the copy. On approval, commit `publish: <slug> copy`.
 
 ## When something goes wrong
 
