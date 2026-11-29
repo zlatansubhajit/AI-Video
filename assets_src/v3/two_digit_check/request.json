@@ -1,0 +1,300 @@
+{
+ "entries": [
+  {
+   "id": "kid_forger",
+   "type": "character",
+   "size": [
+    1024,
+    1536
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.\nDraw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).\nHEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).\nHead about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.\nBold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.\nsixteen-year-old boy, slick dark-brown side-parted hair with a neat quiff, covering the top third of the head. TORSO: navy blue blazer slightly too big at the shoulders, crisp white shirt, thin black tie, a small gold pin on the lapel.\nBACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.",
+   "headwear": "hair",
+   "build": "kid",
+   "extras": [],
+   "path": "assets_src/v3/two_digit_check/raw/kid_forger.png"
+  },
+  {
+   "id": "kid_pilot",
+   "type": "character",
+   "size": [
+    1024,
+    1536
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.\nDraw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).\nHEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).\nHead about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.\nBold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.\nthe same teenage boy as kid_forger, now an airline captain. HAT: navy pilot's cap with a black visor and a gold wing badge, sitting low over the top third of the head, dark-brown hair peeking at the sides. TORSO: navy pilot jacket with four gold stripes on each cuff, gold wings on the chest, white shirt, black tie.\nBACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.",
+   "headwear": "low_hat",
+   "build": "kid",
+   "extras": [],
+   "path": "assets_src/v3/two_digit_check/raw/kid_pilot.png"
+  },
+  {
+   "id": "agent",
+   "type": "character",
+   "size": [
+    1024,
+    1536
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.\nDraw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).\nHEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).\nHead about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.\nBold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.\nveteran FBI fraud agent. HAT: grey felt fedora with a black band, pulled low over the top third of the head, a slight dent in the crown. TORSO: rumpled tan trench coat open over a white shirt, brown tie loosened and crooked, a small FBI badge clipped to the breast pocket.\nBACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.",
+   "headwear": "low_hat",
+   "build": "adult",
+   "extras": [],
+   "path": "assets_src/v3/two_digit_check/raw/agent.png"
+  },
+  {
+   "id": "teller",
+   "type": "character",
+   "size": [
+    1024,
+    1536
+   ],
+   "bg": "green",
+   "prompt": "Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.\nDraw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).\nHEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).\nHead about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.\nBold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.\n1960s bank teller. HAT: translucent green visor cap over neatly combed brown hair, covering the top third of the head. TORSO: white short-sleeved shirt with red sleeve garters on both upper arms, a thin navy bow tie, a pen in the shirt pocket.\nBACKGROUND: perfectly flat solid green #00FF00 with nothing else; no shadow, no ground, no text, no watermark.",
+   "headwear": "low_hat",
+   "build": "adult",
+   "extras": [],
+   "path": "assets_src/v3/two_digit_check/raw/teller.png"
+  },
+  {
+   "id": "prop_check",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "green",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid green #00FF00 background, no shadow, no text, 1024x1024. a pale blue 1960s bank check seen flat from the front, wavy guilloche border, bank name in black script at the top left, a scrawled signature line, the amount box reading $10,000, and a row of magnetic routing digits along the bottom edge. One small model-airplane decal is stuck on as the bank logo, its edge slightly lifting.",
+   "lengthHD": 0.9,
+   "axis": "center",
+   "noMirror": false,
+   "path": "assets_src/v3/two_digit_check/raw/prop_check.png"
+  },
+  {
+   "id": "prop_check_bounced",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "green",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid green #00FF00 background, no shadow, no text, 1024x1024. the same pale blue check as prop_check, now crumpled at one corner, with a big red rubber stamp across it reading RETURNED and a red ink smudge.",
+   "lengthHD": 0.9,
+   "axis": "center",
+   "noMirror": false,
+   "path": "assets_src/v3/two_digit_check/raw/prop_check_bounced.png"
+  },
+  {
+   "id": "prop_cash_stack",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a thick stack of green 1960s dollar bills tied with a paper band printed $10,000, seen from a three-quarter angle.",
+   "lengthHD": 0.7,
+   "axis": "center",
+   "noMirror": false,
+   "path": "assets_src/v3/two_digit_check/raw/prop_cash_stack.png"
+  },
+  {
+   "id": "prop_typewriter",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a cream and mint-green 1960s portable typewriter seen from the front, round black keys, silver carriage with a sheet of paper sticking up.",
+   "lengthHD": 1.1,
+   "axis": "center",
+   "noMirror": false,
+   "path": "assets_src/v3/two_digit_check/raw/prop_typewriter.png"
+  },
+  {
+   "id": "prop_sticker_sheet",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "green",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid green #00FF00 background, no shadow, no text, 1024x1024. a sheet of model-airplane water-slide decals: little blue and red wings, stars, letters and a bank-style eagle emblem, one decal half peeled off.",
+   "lengthHD": 0.8,
+   "axis": "center",
+   "noMirror": false,
+   "path": "assets_src/v3/two_digit_check/raw/prop_sticker_sheet.png"
+  },
+  {
+   "id": "prop_glue_pot",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a small glass pot of white craft glue with a wooden brush sticking out, a drip down the side.",
+   "lengthHD": 0.5,
+   "axis": "upright_top",
+   "noMirror": false,
+   "path": "assets_src/v3/two_digit_check/raw/prop_glue_pot.png"
+  },
+  {
+   "id": "prop_envelope_tokyo",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a white airmail envelope with a red-and-blue striped border, a small stamp, and the word TOKYO scrawled big in black marker in the corner.",
+   "lengthHD": 0.8,
+   "axis": "center",
+   "noMirror": false,
+   "path": "assets_src/v3/two_digit_check/raw/prop_envelope_tokyo.png"
+  },
+  {
+   "id": "prop_globe",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a classic desk globe on a curved brass stand, blue oceans, cream and green continents.",
+   "lengthHD": 1.2,
+   "axis": "upright_top",
+   "noMirror": false,
+   "path": "assets_src/v3/two_digit_check/raw/prop_globe.png"
+  },
+  {
+   "id": "prop_us_map",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a flat cartoon map of the United States seen from directly above, pastel state colours, a red pin at New York and a red pin at California, a dashed travel line between them, thick black outline.",
+   "lengthHD": 3.0,
+   "axis": "center",
+   "noMirror": false,
+   "path": "assets_src/v3/two_digit_check/raw/prop_us_map.png"
+  },
+  {
+   "id": "prop_champagne",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a tall champagne flute with golden bubbly champagne and tiny bubbles rising.",
+   "lengthHD": 0.5,
+   "axis": "upright_top",
+   "noMirror": false,
+   "path": "assets_src/v3/two_digit_check/raw/prop_champagne.png"
+  },
+  {
+   "id": "prop_rubber_stamp",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a wooden-handled rubber stamp with a red ink pad base.",
+   "lengthHD": 0.5,
+   "axis": "upright_top",
+   "noMirror": false,
+   "path": "assets_src/v3/two_digit_check/raw/prop_rubber_stamp.png"
+  },
+  {
+   "id": "bank_lobby_concept",
+   "type": "concept",
+   "size": [
+    2048,
+    1152
+   ],
+   "bg": null,
+   "prompt": "Bright stylised 3D cartoon environment concept art for a vertical short, soft-shaded like a modern animated film with clean simple textures and NO black outlines on the environment, saturated colours, soft shadows, a wide establishing view of a 1960s New York bank lobby: marble floor, tall brass teller cages with little arched windows, a wall clock, green banker's lamps on the counter, a velvet rope queue, eye level 1.5 m, plus three small inset views: a close detail, a top-down layout sketch with labelled zones (no other text), and the same place at day. 16:9, 2048x1152.",
+   "path": "assets_src/v3/two_digit_check/raw/bank_lobby_concept.png"
+  },
+  {
+   "id": "fbi_office_concept",
+   "type": "concept",
+   "size": [
+    2048,
+    1152
+   ],
+   "bg": null,
+   "prompt": "Bright stylised 3D cartoon environment concept art for a vertical short, soft-shaded like a modern animated film with clean simple textures and NO black outlines on the environment, saturated colours, soft shadows, a wide establishing view of a cramped 1960s FBI office at night: a wooden desk under a green desk lamp, overflowing in-tray, a cork board of mugshots and red string, venetian blinds with city lights behind, eye level 1.5 m, plus three small inset views: a close detail, a top-down layout sketch with labelled zones (no other text), and the same place at night. 16:9, 2048x1152.",
+   "path": "assets_src/v3/two_digit_check/raw/fbi_office_concept.png"
+  },
+  {
+   "id": "fbi_office_backdrop",
+   "type": "backdrop",
+   "optional": true,
+   "size": [
+    4096,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Seamless horizontal panorama strip of distant city skyline at night through the blinds as seen from 200-500 m away, soft painterly stylised 3D look, the sky area above the horizon completely flat magenta #FF00FF (it will be removed), the bottom edge fading into flat grass colour, 4096x1024, left and right edges must tile.",
+   "path": "assets_src/v3/two_digit_check/raw/fbi_office_backdrop.png"
+  },
+  {
+   "id": "mailroom_concept",
+   "type": "concept",
+   "size": [
+    2048,
+    1152
+   ],
+   "bg": null,
+   "prompt": "Bright stylised 3D cartoon environment concept art for a vertical short, soft-shaded like a modern animated film with clean simple textures and NO black outlines on the environment, saturated colours, soft shadows, a wide establishing view of a 1960s bank clearing mailroom: a tall wall of wooden pigeonholes labelled by city and region, canvas mail carts, a long sorting table, hanging lamps, eye level 1.5 m, plus three small inset views: a close detail, a top-down layout sketch with labelled zones (no other text), and the same place at day. 16:9, 2048x1152.",
+   "path": "assets_src/v3/two_digit_check/raw/mailroom_concept.png"
+  },
+  {
+   "id": "plane_cabin_concept",
+   "type": "concept",
+   "size": [
+    2048,
+    1152
+   ],
+   "bg": null,
+   "prompt": "Bright stylised 3D cartoon environment concept art for a vertical short, soft-shaded like a modern animated film with clean simple textures and NO black outlines on the environment, saturated colours, soft shadows, a wide establishing view of the first-class cabin of a 1960s airliner: wide cream leather seats, round windows with a bright blue ocean and clouds far below, a small drinks cart, eye level 1.5 m, plus three small inset views: a close detail, a top-down layout sketch with labelled zones (no other text), and the same place at golden. 16:9, 2048x1152.",
+   "path": "assets_src/v3/two_digit_check/raw/plane_cabin_concept.png"
+  },
+  {
+   "id": "plane_cabin_backdrop",
+   "type": "backdrop",
+   "optional": true,
+   "size": [
+    4096,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Seamless horizontal panorama strip of distant ocean and clouds seen from high altitude as seen from 200-500 m away, soft painterly stylised 3D look, the sky area above the horizon completely flat magenta #FF00FF (it will be removed), the bottom edge fading into flat grass colour, 4096x1024, left and right edges must tile.",
+   "path": "assets_src/v3/two_digit_check/raw/plane_cabin_backdrop.png"
+  }
+ ],
+ "reuse": [
+  "banker",
+  "boater_gent",
+  "bonnet_woman",
+  "bowler_man",
+  "flatcap_man",
+  "glasses_round",
+  "grandma",
+  "lady_red",
+  "mst_banker_grey",
+  "mst_black_handlebar",
+  "mst_bowler_red",
+  "mst_greencap_brown",
+  "neighbor_greencap",
+  "prop_coin",
+  "prop_hammer",
+  "redcoat_townsman"
+ ]
+}
