@@ -1,0 +1,1219 @@
+{
+ "slug": "two_digit_check",
+ "title": "Rigging the Banks With Two Digits",
+ "voice": "elevenlabs:nPczCjzI2devNBz1zQrb",
+ "pace": 3.3,
+ "captions": "single_word",
+ "music": null,
+ "sign": null,
+ "narration": "A teenager handed a New York bank a fake check. They handed him ten thousand dollars.\n\nHe'd glued that check together in a motel room. Model airplane stickers. A typewriter.\n\nAcross town, an FBI fraud agent slapped the bounced check on his desk. \"A kid? With stickers?\" How was nobody catching him at the window?\n\nMeanwhile, the kid was two blocks away, smiling at the next teller.\n\nSo how does a fake check clear right under a banker's nose?\n\nYou see, back then, every paper check had to fly home to its own bank to be verified. And the first two digits of the routing number told the mailroom where to send it.\n\nHe just swapped the East Coast digits for West Coast ones. Two digits.\n\nIt's like mailing a letter to your next-door neighbor, but writing \"Tokyo\" in the corner. It circles the globe before it reaches their porch.\n\nSo a two-day check became a two-week trip across America.\n\nBy the time New York found out, the kid was wearing a pilot's uniform. Sipping champagne over the Atlantic.",
+ "word_count": 179,
+ "shots": [
+  {
+   "id": "S01",
+   "words": [
+    0,
+    6
+   ],
+   "narration": "A teenager handed a New York bank",
+   "look": "the kid in his oversized blazer slides a check under a brass teller window",
+   "location": "bank_lobby",
+   "light": "interior_warm",
+   "imitates": "R1/R1b (medium shot with action, then reveal-out)",
+   "camera": "base MS kid at the window (dist 2.4, h 1.3, fov 34) | REVEAL_OUT at w4-6 dur 36 to WS of the lobby (8 m back, h 2.8) | HOLD_PUSH 0.0015",
+   "cast": [
+    "kid at the teller window, facing 1, action point at the counter from +0; expr smug@+0, grin_teeth@w4",
+    "teller behind the window, facing -1; expr neutral@+0",
+    "customer_a waits in the velvet-rope queue",
+    "customer_b walks left to right in the back"
+   ],
+   "world": "brass teller cages, wall clock, banker's lamps",
+   "motion": "ceiling fan, lamp glow",
+   "vfx": "none",
+   "sfx": [
+    {
+     "name": "cloth",
+     "at": "+4"
+    },
+    {
+     "name": "walla",
+     "at": "+0",
+     "gain": -10.0
+    }
+   ],
+   "callouts": [],
+   "speaks": []
+  },
+  {
+   "id": "S02",
+   "words": [
+    7,
+    9
+   ],
+   "narration": "a fake check.",
+   "look": "macro of the check on the marble counter; a model-airplane decal is the bank logo",
+   "location": "bank_lobby",
+   "light": "interior_warm",
+   "imitates": "R13 (macro track slide onto the key object)",
+   "camera": "macro on the counter (0.6 m, h 1.15, fov 30) | TRACK_SLIDE offset 0.4 m | SNAP_IN ending at w8-2 to the decal (fov 20) | HOLD_PUSH 0.002",
+   "cast": [],
+   "world": "prop_check flat on the counter under the window",
+   "motion": "lamp glow",
+   "vfx": "sparkle on the decal at w8",
+   "sfx": [
+    {
+     "name": "shimmer",
+     "at": "w8-2"
+    }
+   ],
+   "callouts": [],
+   "speaks": []
+  },
+  {
+   "id": "S03",
+   "words": [
+    10,
+    15
+   ],
+   "narration": "They handed him ten thousand dollars.",
+   "look": "the teller pushes a fat cash stack through the window; the kid's eyes go wide, then smug",
+   "location": "bank_lobby",
+   "light": "interior_warm",
+   "imitates": "R2 (medium shot, snap-in on the key word)",
+   "camera": "MS over the counter (2.2 m, h 1.3, fov 32) | SNAP_IN ending at w13-2 to MCU kid (fov 24) | HOLD_PUSH 0.002",
+   "cast": [
+    "teller action count_coins from +0, slides prop_cash_stack forward at w11; expr neutral@+0",
+    "kid idle, hands_back at w12; expr small_surprise@w10, grin_teeth@w13-2, smug@w15"
+   ],
+   "world": "as S01",
+   "motion": "lamp glow",
+   "vfx": "none",
+   "sfx": [
+    {
+     "name": "coins",
+     "at": "w11"
+    },
+    {
+     "name": "ding",
+     "at": "w13-2"
+    }
+   ],
+   "callouts": [
+    {
+     "text": "$10,000",
+     "at": "w13-2"
+    }
+   ],
+   "speaks": []
+  },
+  {
+   "id": "S04",
+   "words": [
+    16,
+    20
+   ],
+   "narration": "He'd glued that check together",
+   "look": "night, a motel table under a lamp: glue brush, scissors and the half-built check",
+   "location": "macro_tabletop",
+   "light": "night",
+   "imitates": "R26 (macro on a table)",
+   "camera": "macro tabletop (1.1 m, h 1.3, fov 30) | HOLD_PUSH 0.003",
+   "cast": [
+    "kid behind the table, action crouch from +0, lean 15; expr effort@w17, determined@w19"
+   ],
+   "world": "prop_glue_pot, prop_check, scissors on the table; one lamp pool",
+   "motion": "lamp flicker",
+   "vfx": "none",
+   "sfx": [
+    {
+     "name": "snap",
+     "at": "w17"
+    }
+   ],
+   "callouts": [],
+   "speaks": []
+  },
+  {
+   "id": "S05",
+   "words": [
+    21,
+    24
+   ],
+   "narration": "in a motel room.",
+   "look": "pull back to a cheap motel room: flowery wallpaper, neon sign blinking through the window",
+   "location": "macro_tabletop",
+   "light": "night",
+   "imitates": "R1b (reveal-out)",
+   "camera": "CU of the table | REVEAL_OUT at +0 dur 30 to MWS of the room (4 m, h 1.6, fov 40) | HOLD_PUSH 0.0015",
+   "cast": [
+    "kid hunched at the table, lean 15; expr determined@+0, scheming@w23"
+   ],
+   "world": "as S04, motel wallpaper on the back wall, neon VACANCY glow",
+   "motion": "neon blink, lamp flicker",
+   "vfx": "none",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": "+0"
+    }
+   ],
+   "callouts": [],
+   "speaks": []
+  },
+  {
+   "id": "S06",
+   "words": [
+    25,
+    27
+   ],
+   "narration": "Model airplane stickers.",
+   "look": "macro slide across a decal sheet, the kid's fingers peeling one",
+   "location": "macro_tabletop",
+   "light": "night",
+   "imitates": "R13 (track slide)",
+   "camera": "macro (0.5 m, h 0.95, fov 28) | TRACK_SLIDE offset 0.6 m | HOLD_PUSH 0.002",
+   "cast": [],
+   "world": "prop_sticker_sheet on the table",
+   "motion": "lamp flicker",
+   "vfx": "none",
+   "sfx": [
+    {
+     "name": "cloth",
+     "at": "w26"
+    }
+   ],
+   "callouts": [],
+   "speaks": []
+  },
+  {
+   "id": "S07",
+   "words": [
+    28,
+    29
+   ],
+   "narration": "A typewriter.",
+   "look": "punch shot of the typewriter, keys striking",
+   "location": "macro_tabletop",
+   "light": "night",
+   "imitates": "R15 (single-word punch shot)",
+   "camera": "macro (0.8 m, h 1.0, fov 30) | PUNCH_IN_SMALL at w29-2 scale 1.12 | HOLD_PUSH 0.002",
+   "cast": [],
+   "world": "prop_typewriter on the table",
+   "motion": "carriage nudges on each key strike",
+   "vfx": "none",
+   "sfx": [
+    {
+     "name": "snap",
+     "at": "w28",
+     "count": 3,
+     "period": 5
+    }
+   ],
+   "callouts": [],
+   "speaks": []
+  },
+  {
+   "id": "S08",
+   "words": [
+    30,
+    35
+   ],
+   "narration": "Across town, an FBI fraud agent",
+   "look": "night, a dim FBI office, the agent hunched over his desk under a green lamp, red-string cork board behind",
+   "location": "fbi_office",
+   "light": "night",
+   "imitates": "R10 (night, slow)",
+   "camera": "MWS (3.4 m, h 1.5, fov 36) | DRIFT right 0.4 m | HOLD_PUSH 0.002",
+   "cast": [
+    "agent at the desk, facing 0, action hands_back from +0; expr tired@+0, skeptical@w33"
+   ],
+   "world": "desk lamp pool, overflowing in-tray, cork board with red string, blinds with city lights",
+   "motion": "blinds glow, lamp hum",
+   "vfx": "none",
+   "sfx": [],
+   "callouts": [],
+   "speaks": []
+  },
+  {
+   "id": "S09",
+   "words": [
+    36,
+    42
+   ],
+   "narration": "slapped the bounced check on his desk.",
+   "look": "the agent slams the stamped check down; papers jump",
+   "location": "fbi_office",
+   "light": "night",
+   "imitates": "R2 (medium, snap-in on the key word)",
+   "camera": "MS (2.2 m, h 1.35, fov 32) | SNAP_IN ending at w36-2 to the desk and hand (fov 24) | HOLD_PUSH 0.002",
+   "cast": [
+    "agent action point at the desk at w36-4 (angle 20), lean 12; expr angry_yell@w36-2, effort@w39"
+   ],
+   "world": "prop_check_bounced lands on the desk at w36",
+   "motion": "lamp sways on impact",
+   "vfx": "papers puff up off the desk at w36",
+   "sfx": [
+    {
+     "name": "thud",
+     "at": "w36-2"
+    },
+    {
+     "name": "cloth",
+     "at": "w36+4"
+    }
+   ],
+   "callouts": [],
+   "speaks": []
+  },
+  {
+   "id": "S10",
+   "words": [
+    43,
+    46
+   ],
+   "narration": "\"A kid? With stickers?\"",
+   "look": "close on the agent, furious, holding the check up",
+   "location": "fbi_office",
+   "light": "night",
+   "imitates": "R9 (close on a shouting speaker)",
+   "camera": "MCU agent (2.4 m, h 1.4, fov 26) | PUNCH_IN_SMALL at w45-2 scale 1.12 | HOLD_PUSH 0.0025",
+   "cast": [
+    "agent holds prop_check_bounced up, action point from +0 (angle 70); expr shock@w43, angry_yell@w45-2"
+   ],
+   "world": "as S08",
+   "motion": "blinds glow",
+   "vfx": "none",
+   "sfx": [
+    {
+     "name": "hmph",
+     "at": "w43"
+    }
+   ],
+   "callouts": [],
+   "speaks": [
+    {
+     "id": "agent",
+     "words": [
+      43,
+      46
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "words": [
+    47,
+    54
+   ],
+   "narration": "How was nobody catching him at the window?",
+   "look": "the agent throws his hands up; behind him the cork board is a mess of red string",
+   "location": "fbi_office",
+   "light": "night",
+   "imitates": "R11 (frustrated beat, handheld sway)",
+   "camera": "MS (3.0 m, h 1.4, fov 34) | HANDHELD_SWAY amp 0.02 | QUICK_PAN at w53-4 to the cork board mugshot of a smiling kid",
+   "cast": [
+    "agent action shrug at w47, expr angry_yell@w47, tired@w51"
+   ],
+   "world": "cork board with one fuzzy kid sketch, a big question mark pinned beside it",
+   "motion": "blinds glow",
+   "vfx": "question mark pops beside the sketch at w53",
+   "sfx": [
+    {
+     "name": "pop",
+     "at": "w53-2"
+    }
+   ],
+   "callouts": [],
+   "speaks": []
+  },
+  {
+   "id": "S12",
+   "words": [
+    55,
+    61
+   ],
+   "narration": "Meanwhile, the kid was two blocks away,",
+   "look": "day, a second bank across the street, the kid strolls in through the revolving door, hands in pockets",
+   "location": "bank_lobby",
+   "light": "day",
+   "imitates": "R6 (wide, someone walks in)",
+   "camera": "WS of the lobby (8 m, h 2.4, fov 42) | FOLLOW kid lag 0.7 | HOLD_PUSH 0.0015",
+   "cast": [
+    "kid walks in from the left, to the teller window, until w61, action walk; expr calm_closed@w55, smug@w59",
+    "customer_c waits in the queue",
+    "customer_a walks right to left in the back"
+   ],
+   "world": "a different bank: green walls, a second row of teller cages",
+   "motion": "revolving door turns, ceiling fan",
+   "vfx": "none",
+   "sfx": [
+    {
+     "name": "walla",
+     "at": "+0",
+     "gain": -10.0
+    }
+   ],
+   "callouts": [
+    {
+     "text": "2 BLOCKS",
+     "at": "w59-2"
+    }
+   ],
+   "speaks": []
+  },
+  {
+   "id": "S13",
+   "words": [
+    62,
+    66
+   ],
+   "narration": "smiling at the next teller.",
+   "look": "the kid leans on the counter and flashes a grin at a new teller, who smiles back",
+   "location": "bank_lobby",
+   "light": "day",
+   "imitates": "R2 (medium, snap-in)",
+   "camera": "MS over the counter (2.2 m, h 1.3, fov 32) | SNAP_IN ending at w62-2 to MCU kid (fov 24) | HOLD_PUSH 0.002",
+   "cast": [
+    "kid at the window, lean 8, action wave at w64; expr grin_teeth@w62-2, wink@w65",
+    "teller_b behind the window, expr small_surprise@w64, happy_closed@w66"
+   ],
+   "world": "as S12, prop_check on the counter",
+   "motion": "ceiling fan",
+   "vfx": "sparkle on the kid's grin at w62",
+   "sfx": [
+    {
+     "name": "ding",
+     "at": "w62-2"
+    }
+   ],
+   "callouts": [],
+   "speaks": []
+  },
+  {
+   "id": "S14",
+   "words": [
+    67,
+    72
+   ],
+   "narration": "So how does a fake check",
+   "look": "the check alone on the counter, a slow push, a question mark rising over it",
+   "location": "bank_lobby",
+   "light": "interior_warm",
+   "imitates": "R20 (very slow push)",
+   "camera": "macro on the counter (0.7 m, h 1.2, fov 30) | HOLD_PUSH 0.0035",
+   "cast": [],
+   "world": "prop_check on the counter",
+   "motion": "lamp glow",
+   "vfx": "question mark pops over the check at w68",
+   "sfx": [
+    {
+     "name": "pop",
+     "at": "w68-2"
+    }
+   ],
+   "callouts": [],
+   "speaks": []
+  },
+  {
+   "id": "S15",
+   "words": [
+    73,
+    78
+   ],
+   "narration": "clear right under a banker's nose?",
+   "look": "the bank manager peers at the check through round glasses; tilt up from the check to his nose",
+   "location": "bank_lobby",
+   "light": "interior_warm",
+   "imitates": "R21 (quick tilt)",
+   "camera": "CU check held up (1.6 m, h 1.2, fov 28) | QUICK_TILT at w77-4 to the banker's face | HOLD_PUSH 0.002",
+   "cast": [
+    "banker holds prop_check close, facing 0, look 0; expr skeptical@w73, small_surprise@w78"
+   ],
+   "world": "as S01",
+   "motion": "lamp glow",
+   "vfx": "none",
+   "sfx": [
+    {
+     "name": "hmph",
+     "at": "w77"
+    }
+   ],
+   "callouts": [],
+   "speaks": []
+  },
+  {
+   "id": "S16",
+   "words": [
+    79,
+    82
+   ],
+   "narration": "You see, back then,",
+   "look": "a busy bank mailroom: clerks stuffing checks into a tall wall of pigeonholes",
+   "location": "mailroom",
+   "light": "interior_warm",
+   "imitates": "R3 (wide group beat)",
+   "camera": "WS (6 m, h 1.8, fov 40) | DRIFT right 0.4 m | HOLD_PUSH 0.0015",
+   "cast": [
+    "clerk sorting at the pigeonholes, action point from +0 (angle 90)",
+    "clerk_b pushes a canvas cart left to right, action walk"
+   ],
+   "world": "pigeonhole wall labelled by region, mail carts, sorting table, hanging lamps",
+   "motion": "hanging lamps sway",
+   "vfx": "none",
+   "sfx": [
+    {
+     "name": "cloth",
+     "at": "+6"
+    },
+    {
+     "name": "walla",
+     "at": "+0",
+     "gain": -12.0
+    }
+   ],
+   "callouts": [],
+   "speaks": []
+  },
+  {
+   "id": "S17",
+   "words": [
+    83,
+    89
+   ],
+   "narration": "every paper check had to fly home",
+   "look": "a check is sealed into an envelope and dropped into a sack marked AIR MAIL; a plane zips across the window",
+   "location": "mailroom",
+   "light": "interior_warm",
+   "imitates": "R2 (medium, snap-in)",
+   "camera": "MS sorting table (2.2 m, h 1.3, fov 32) | SNAP_IN ending at w88-2 to the AIR MAIL sack (fov 24) | HOLD_PUSH 0.002",
+   "cast": [
+    "clerk at the table, action point at w86 (angle 30); expr neutral@+0, determined@w86"
+   ],
+   "world": "prop_check on the table, air-mail sack, high window with sky",
+   "motion": "none",
+   "vfx": "a tiny plane crosses the high window at w88",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": "w88-2"
+    }
+   ],
+   "callouts": [],
+   "speaks": []
+  },
+  {
+   "id": "S18",
+   "words": [
+    90,
+    96
+   ],
+   "narration": "to its own bank to be verified.",
+   "look": "in a far-off bank back office, a clerk compares the check with a ledger and lifts a rubber stamp",
+   "location": "bank_lobby",
+   "light": "interior_warm",
+   "imitates": "R4 (slow push on an action)",
+   "camera": "MS back counter (2.6 m, h 1.3, fov 34) | HOLD_PUSH 0.003",
+   "cast": [
+    "teller_b holds prop_rubber_stamp, action hammer at w95-6 (one stroke); expr skeptical@w90, determined@w95"
+   ],
+   "world": "prop_check on a ledger, a VERIFY tray",
+   "motion": "none",
+   "vfx": "none",
+   "sfx": [
+    {
+     "name": "thud",
+     "at": "w95"
+    }
+   ],
+   "callouts": [],
+   "speaks": []
+  },
+  {
+   "id": "S19",
+   "words": [
+    97,
+    101
+   ],
+   "narration": "And the first two digits",
+   "look": "macro along the routing number at the bottom of the check; the first two digits glow",
+   "location": "macro_tabletop",
+   "light": "day",
+   "imitates": "R22 (macro snap-in)",
+   "camera": "macro on the check (0.5 m, h 0.9, fov 30) | TRACK_SLIDE offset 0.3 m | SNAP_IN ending at w100-2 to the first two digits (fov 18) | HOLD_PUSH 0.002",
+   "cast": [],
+   "world": "prop_check flat on the table",
+   "motion": "none",
+   "vfx": "sparkle on the two digits at w100",
+   "sfx": [
+    {
+     "name": "shimmer",
+     "at": "w100-2"
+    }
+   ],
+   "callouts": [
+    {
+     "text": "2 DIGITS",
+     "at": "w100-2"
+    }
+   ],
+   "speaks": []
+  },
+  {
+   "id": "S20",
+   "words": [
+    102,
+    108
+   ],
+   "narration": "of the routing number told the mailroom",
+   "look": "the clerk reads the digits, then points at the matching pigeonhole marked NEW YORK",
+   "location": "mailroom",
+   "light": "interior_warm",
+   "imitates": "R12 (pan to the reveal)",
+   "camera": "MS clerk (2.6 m, h 1.35, fov 32) | QUICK_PAN at w107-4 to the pigeonhole wall | HOLD_PUSH 0.002",
+   "cast": [
+    "clerk holds prop_check, action point at w106 (angle 80); expr skeptical@w102, small_surprise@w106"
+   ],
+   "world": "pigeonholes labelled NEW YORK, BOSTON, CHICAGO, SAN FRANCISCO, LOS ANGELES",
+   "motion": "hanging lamps sway",
+   "vfx": "none",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": "w107-4"
+    }
+   ],
+   "callouts": [],
+   "speaks": []
+  },
+  {
+   "id": "S21",
+   "words": [
+    109,
+    112
+   ],
+   "narration": "where to send it.",
+   "look": "the envelope slides into the NEW YORK slot",
+   "location": "mailroom",
+   "light": "interior_warm",
+   "imitates": "R15 (single punch shot)",
+   "camera": "CU slot (1.4 m, h 1.6, fov 30) | PUNCH_IN_SMALL at w111-2 scale 1.12 | HOLD_PUSH 0.002",
+   "cast": [],
+   "world": "envelope slides into NEW YORK at w111",
+   "motion": "none",
+   "vfx": "none",
+   "sfx": [
+    {
+     "name": "pop",
+     "at": "w111"
+    }
+   ],
+   "callouts": [],
+   "speaks": []
+  },
+  {
+   "id": "S22",
+   "words": [
+    113,
+    118
+   ],
+   "narration": "He just swapped the East Coast",
+   "look": "back in the motel, the kid hammers the typewriter keys with a sly grin",
+   "location": "macro_tabletop",
+   "light": "night",
+   "imitates": "R2 (medium, snap-in)",
+   "camera": "MS kid behind the typewriter (1.8 m, h 1.2, fov 32) | SNAP_IN ending at w115-2 to MCU (fov 24) | HOLD_PUSH 0.002",
+   "cast": [
+    "kid behind the table, action hammer from +0 (typing), lean 10; expr scheming@w113, grin_teeth@w115-2"
+   ],
+   "world": "prop_typewriter, prop_check on the table",
+   "motion": "lamp flicker, neon blink",
+   "vfx": "none",
+   "sfx": [
+    {
+     "name": "snap",
+     "at": "+2",
+     "count": 4,
+     "period": 6
+    }
+   ],
+   "callouts": [],
+   "speaks": []
+  },
+  {
+   "id": "S23",
+   "words": [
+    119,
+    123
+   ],
+   "narration": "digits for West Coast ones.",
+   "look": "macro of the typewriter striking new digits over the old ones on the check",
+   "location": "macro_tabletop",
+   "light": "night",
+   "imitates": "R22 (macro snap-in)",
+   "camera": "macro (0.5 m, h 0.95, fov 26) | SNAP_IN ending at w121-2 (fov 18) | HOLD_PUSH 0.002",
+   "cast": [],
+   "world": "prop_check in the typewriter carriage",
+   "motion": "none",
+   "vfx": "the two digits flip to new ones at w121",
+   "sfx": [
+    {
+     "name": "snap",
+     "at": "w119",
+     "count": 2,
+     "period": 6
+    },
+    {
+     "name": "ding",
+     "at": "w123"
+    }
+   ],
+   "callouts": [
+    {
+     "text": "EAST → WEST",
+     "at": "w121-2"
+    }
+   ],
+   "speaks": []
+  },
+  {
+   "id": "S24",
+   "words": [
+    124,
+    125
+   ],
+   "narration": "Two digits.",
+   "look": "the kid holds the check up to the lamp and winks",
+   "location": "macro_tabletop",
+   "light": "night",
+   "imitates": "R28 (ends on a wink, punch-in)",
+   "camera": "MCU kid (1.8 m, h 1.3, fov 26) | PUNCH_IN_SMALL at w125-2 scale 1.14 | HOLD_PUSH 0.002",
+   "cast": [
+    "kid holds prop_check up, action point (angle 80); expr smug@w124, wink@w125-2"
+   ],
+   "world": "as S22",
+   "motion": "lamp flicker",
+   "vfx": "sparkle at w125",
+   "sfx": [
+    {
+     "name": "pop",
+     "at": "w125-2"
+    }
+   ],
+   "callouts": [],
+   "speaks": []
+  },
+  {
+   "id": "S25",
+   "words": [
+    126,
+    130
+   ],
+   "narration": "It's like mailing a letter",
+   "look": "golden afternoon, a grandma drops a letter into a mailbox at her porch steps",
+   "location": "porch",
+   "light": "golden",
+   "imitates": "R19 (medium villager with a prop)",
+   "camera": "MS (2.6 m, h 1.35, fov 34) | HOLD_PUSH 0.0025",
+   "cast": [
+    "neighbor at porch_steps, holds prop_envelope_tokyo, action point at w129 (angle 40); expr neutral@w126, happy_closed@w129"
+   ],
+   "world": "a red mailbox at the porch steps",
+   "motion": "windmill, smoke, clouds",
+   "vfx": "none",
+   "sfx": [
+    {
+     "name": "birds",
+     "at": "+0",
+     "gain": -10.0
+    },
+    {
+     "name": "clink",
+     "at": "w130"
+    }
+   ],
+   "callouts": [],
+   "speaks": []
+  },
+  {
+   "id": "S26",
+   "words": [
+    131,
+    134
+   ],
+   "narration": "to your next-door neighbor,",
+   "look": "quick pan across the fence to the cottage right next door, ten steps away",
+   "location": "porch",
+   "light": "golden",
+   "imitates": "R12 (quick pan to the reveal)",
+   "camera": "MWS (5 m, h 1.6, fov 38) | QUICK_PAN at w133-4 to the next-door porch | HOLD_PUSH 0.0015",
+   "cast": [
+    "neighbor waves at w133, expr happy_closed@w133"
+   ],
+   "world": "two porches side by side over a low fence",
+   "motion": "windmill, smoke, clouds",
+   "vfx": "none",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": "w133-4"
+    }
+   ],
+   "callouts": [],
+   "speaks": []
+  },
+  {
+   "id": "S27",
+   "words": [
+    135,
+    140
+   ],
+   "narration": "but writing \"Tokyo\" in the corner.",
+   "look": "macro of the envelope, a black marker scrawls TOKYO in the corner",
+   "location": "macro_tabletop",
+   "light": "day",
+   "imitates": "R22 (macro snap-in)",
+   "camera": "macro envelope (0.6 m, h 1.0, fov 30) | SNAP_IN ending at w137-2 to the corner (fov 20) | HOLD_PUSH 0.002",
+   "cast": [],
+   "world": "prop_envelope_tokyo flat on the table",
+   "motion": "none",
+   "vfx": "the word writes on at w136",
+   "sfx": [
+    {
+     "name": "sting",
+     "at": "w137-2"
+    }
+   ],
+   "callouts": [],
+   "speaks": []
+  },
+  {
+   "id": "S28",
+   "words": [
+    141,
+    144
+   ],
+   "narration": "It circles the globe",
+   "look": "a desk globe spins; a tiny paper envelope orbits it like a plane",
+   "location": "macro_tabletop",
+   "light": "day",
+   "imitates": "R27 (crane over the object)",
+   "camera": "macro globe (1.2 m, h 1.1, fov 32) | DRIFT left 0.4 m | HOLD_PUSH 0.002",
+   "cast": [],
+   "world": "prop_globe spinning, prop_envelope_tokyo orbiting",
+   "motion": "none",
+   "vfx": "dashed trail behind the envelope",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": "w142"
+    }
+   ],
+   "callouts": [],
+   "speaks": []
+  },
+  {
+   "id": "S29",
+   "words": [
+    145,
+    149
+   ],
+   "narration": "before it reaches their porch.",
+   "look": "the next-door porch; the envelope flutters down onto the doormat, travel-stained and stamped all over",
+   "location": "porch",
+   "light": "golden",
+   "imitates": "R21 (quick tilt down to the arrival)",
+   "camera": "MS porch (3 m, h 1.4, fov 34) | QUICK_TILT at w148-4 down to the doormat | HOLD_PUSH 0.002",
+   "cast": [
+    "neighbor at porch_deck, expr small_surprise@w148, tired@w149"
+   ],
+   "world": "prop_envelope_tokyo lands on the doormat at w148",
+   "motion": "none",
+   "vfx": "dust puff on landing",
+   "sfx": [
+    {
+     "name": "thud",
+     "at": "w148"
+    }
+   ],
+   "callouts": [],
+   "speaks": []
+  },
+  {
+   "id": "S30",
+   "words": [
+    150,
+    153
+   ],
+   "narration": "So a two-day check",
+   "look": "overhead on a big US map; the check sits on New York",
+   "location": "macro_tabletop",
+   "light": "day",
+   "imitates": "R14 (aerial)",
+   "camera": "aerial over the table (1.6 m up, looking down 70 degrees, fov 40) | HOLD_PUSH 0.002",
+   "cast": [],
+   "world": "prop_us_map flat on the table, prop_check on New York",
+   "motion": "none",
+   "vfx": "none",
+   "sfx": [
+    {
+     "name": "pop",
+     "at": "w152-2"
+    }
+   ],
+   "callouts": [
+    {
+     "text": "2 DAYS",
+     "at": "w152-2"
+    }
+   ],
+   "speaks": []
+  },
+  {
+   "id": "S31",
+   "words": [
+    154,
+    159
+   ],
+   "narration": "became a two-week trip across America.",
+   "look": "the check flies like a paper plane along a dashed line from New York to California and back",
+   "location": "macro_tabletop",
+   "light": "day",
+   "imitates": "R25 (crane and pan)",
+   "camera": "aerial over the map | CRANE_DOWN at +0 dur 45 to a low angle across the map | HOLD_PUSH 0.0015",
+   "cast": [],
+   "world": "prop_us_map; prop_check flying along a dashed line",
+   "motion": "none",
+   "vfx": "dashed trail behind the check",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": "w154"
+    },
+    {
+     "name": "sting",
+     "at": "w156-2"
+    }
+   ],
+   "callouts": [
+    {
+     "text": "2 WEEKS",
+     "at": "w156-2"
+    }
+   ],
+   "speaks": []
+  },
+  {
+   "id": "S32",
+   "words": [
+    160,
+    166
+   ],
+   "narration": "By the time New York found out,",
+   "look": "back in the New York bank, the manager stares at the RETURNED check, then at the empty window",
+   "location": "bank_lobby",
+   "light": "interior_warm",
+   "imitates": "R2 (medium, snap-in)",
+   "camera": "MS banker (2.4 m, h 1.35, fov 32) | SNAP_IN ending at w165-2 to MCU (fov 24) | HOLD_PUSH 0.002",
+   "cast": [
+    "banker holds prop_check_bounced, facing 0; expr skeptical@w160, shock@w165-2",
+    "teller behind him, action shrug at w165; expr scared@w165"
+   ],
+   "world": "as S01, the kid's window empty",
+   "motion": "lamp glow, wall clock",
+   "vfx": "sweat drop on the banker at w165",
+   "sfx": [
+    {
+     "name": "gasp",
+     "at": "w165-2"
+    }
+   ],
+   "callouts": [],
+   "speaks": []
+  },
+  {
+   "id": "S33",
+   "words": [
+    167,
+    173
+   ],
+   "narration": "the kid was wearing a pilot's uniform.",
+   "look": "an airliner cabin; reveal the kid in a captain's uniform striding down the aisle, passengers staring",
+   "location": "plane_cabin",
+   "light": "day",
+   "imitates": "R1b (reveal-out)",
+   "camera": "MCU kid_pilot (2.0 m, h 1.3, fov 28) | REVEAL_OUT at w171-6 dur 34 to MWS of the aisle (5 m, h 1.6, fov 38) | HOLD_PUSH 0.0015",
+   "cast": [
+    "kid_pilot in the aisle, action walk toward camera until w173; expr smug@w167, grin_teeth@w172",
+    "passenger_a in a seat, look -1, expr small_surprise@w172",
+    "passenger_b in a seat, look 1, expr happy_closed@w172"
+   ],
+   "world": "cream leather seats, round windows with ocean far below",
+   "motion": "clouds drift past the windows",
+   "vfx": "none",
+   "sfx": [
+    {
+     "name": "swell",
+     "at": "w170"
+    }
+   ],
+   "callouts": [],
+   "speaks": []
+  },
+  {
+   "id": "S34",
+   "words": [
+    174,
+    178
+   ],
+   "narration": "Sipping champagne over the Atlantic.",
+   "look": "the kid in his captain's seat by the window sips champagne; the ocean glitters far below; ends on a wink",
+   "location": "plane_cabin",
+   "light": "day",
+   "imitates": "R28 (ends on a wink, punch-in)",
+   "camera": "MS by the window (2.2 m, h 1.25, fov 30) | PUNCH_IN_SMALL at w177-2 scale 1.14 | HOLD_PUSH 0.002",
+   "cast": [
+    "kid_pilot seated by the window, holds prop_champagne, action sit_rock from +0 (seated, no rock); expr calm_closed@w174, wink@w177-2"
+   ],
+   "world": "round window with the Atlantic and clouds",
+   "motion": "clouds drift past the window",
+   "vfx": "sparkle on the glass at w175",
+   "sfx": [
+    {
+     "name": "clink",
+     "at": "w175"
+    }
+   ],
+   "callouts": [],
+   "speaks": []
+  }
+ ],
+ "cast": {
+  "kid": {
+   "card": "kid_forger",
+   "build": "kid",
+   "scale": 1.15
+  },
+  "kid_pilot": {
+   "card": "kid_pilot",
+   "build": "kid",
+   "scale": 1.15
+  },
+  "agent": {
+   "card": "agent"
+  },
+  "teller": {
+   "card": "teller"
+  },
+  "teller_b": {
+   "card": "teller",
+   "scale": 0.97
+  },
+  "banker": {
+   "card": "banker",
+   "build": "stout"
+  },
+  "clerk": {
+   "card": "flatcap_man"
+  },
+  "clerk_b": {
+   "card": "neighbor_greencap"
+  },
+  "neighbor": {
+   "card": "grandma"
+  },
+  "customer_a": {
+   "card": "lady_red"
+  },
+  "customer_b": {
+   "card": "boater_gent"
+  },
+  "customer_c": {
+   "card": "bowler_man"
+  },
+  "passenger_a": {
+   "card": "bonnet_woman"
+  },
+  "passenger_b": {
+   "card": "redcoat_townsman"
+  }
+ },
+ "assets": {
+  "characters": [
+   {
+    "id": "kid_forger",
+    "text": "sixteen-year-old boy, slick dark-brown side-parted hair with a neat quiff, covering the top third of the head. TORSO: navy blue blazer slightly too big at the shoulders, crisp white shirt, thin black tie, a small gold pin on the lapel.",
+    "headwear": "hair",
+    "build": "kid",
+    "bg": "magenta",
+    "extras": []
+   },
+   {
+    "id": "kid_pilot",
+    "text": "the same teenage boy as kid_forger, now an airline captain. HAT: navy pilot's cap with a black visor and a gold wing badge, sitting low over the top third of the head, dark-brown hair peeking at the sides. TORSO: navy pilot jacket with four gold stripes on each cuff, gold wings on the chest, white shirt, black tie.",
+    "headwear": "low_hat",
+    "build": "kid",
+    "bg": "magenta",
+    "extras": []
+   },
+   {
+    "id": "agent",
+    "text": "veteran FBI fraud agent. HAT: grey felt fedora with a black band, pulled low over the top third of the head, a slight dent in the crown. TORSO: rumpled tan trench coat open over a white shirt, brown tie loosened and crooked, a small FBI badge clipped to the breast pocket.",
+    "headwear": "low_hat",
+    "build": "adult",
+    "bg": "magenta",
+    "extras": []
+   },
+   {
+    "id": "teller",
+    "text": "1960s bank teller. HAT: translucent green visor cap over neatly combed brown hair, covering the top third of the head. TORSO: white short-sleeved shirt with red sleeve garters on both upper arms, a thin navy bow tie, a pen in the shirt pocket.",
+    "headwear": "low_hat",
+    "build": "adult",
+    "bg": "green",
+    "extras": []
+   }
+  ],
+  "extras": [],
+  "props": [
+   {
+    "id": "prop_check",
+    "text": "a pale blue 1960s bank check seen flat from the front, wavy guilloche border, bank name in black script at the top left, a scrawled signature line, the amount box reading $10,000, and a row of magnetic routing digits along the bottom edge. One small model-airplane decal is stuck on as the bank logo, its edge slightly lifting.",
+    "lengthHD": 0.9,
+    "axis": "center",
+    "bg": "green"
+   },
+   {
+    "id": "prop_check_bounced",
+    "text": "the same pale blue check as prop_check, now crumpled at one corner, with a big red rubber stamp across it reading RETURNED and a red ink smudge.",
+    "lengthHD": 0.9,
+    "axis": "center",
+    "bg": "green"
+   },
+   {
+    "id": "prop_cash_stack",
+    "text": "a thick stack of green 1960s dollar bills tied with a paper band printed $10,000, seen from a three-quarter angle.",
+    "lengthHD": 0.7,
+    "axis": "center",
+    "bg": "magenta"
+   },
+   {
+    "id": "prop_typewriter",
+    "text": "a cream and mint-green 1960s portable typewriter seen from the front, round black keys, silver carriage with a sheet of paper sticking up.",
+    "lengthHD": 1.1,
+    "axis": "center",
+    "bg": "magenta"
+   },
+   {
+    "id": "prop_sticker_sheet",
+    "text": "a sheet of model-airplane water-slide decals: little blue and red wings, stars, letters and a bank-style eagle emblem, one decal half peeled off.",
+    "lengthHD": 0.8,
+    "axis": "center",
+    "bg": "green"
+   },
+   {
+    "id": "prop_glue_pot",
+    "text": "a small glass pot of white craft glue with a wooden brush sticking out, a drip down the side.",
+    "lengthHD": 0.5,
+    "axis": "upright_top",
+    "bg": "magenta"
+   },
+   {
+    "id": "prop_envelope_tokyo",
+    "text": "a white airmail envelope with a red-and-blue striped border, a small stamp, and the word TOKYO scrawled big in black marker in the corner.",
+    "lengthHD": 0.8,
+    "axis": "center",
+    "bg": "magenta"
+   },
+   {
+    "id": "prop_globe",
+    "text": "a classic desk globe on a curved brass stand, blue oceans, cream and green continents.",
+    "lengthHD": 1.2,
+    "axis": "upright_top",
+    "bg": "magenta"
+   },
+   {
+    "id": "prop_us_map",
+    "text": "a flat cartoon map of the United States seen from directly above, pastel state colours, a red pin at New York and a red pin at California, a dashed travel line between them, thick black outline.",
+    "lengthHD": 3.0,
+    "axis": "center",
+    "bg": "magenta"
+   },
+   {
+    "id": "prop_champagne",
+    "text": "a tall champagne flute with golden bubbly champagne and tiny bubbles rising.",
+    "lengthHD": 0.5,
+    "axis": "upright_top",
+    "bg": "magenta"
+   },
+   {
+    "id": "prop_rubber_stamp",
+    "text": "a wooden-handled rubber stamp with a red ink pad base.",
+    "lengthHD": 0.5,
+    "axis": "upright_top",
+    "bg": "magenta"
+   }
+  ],
+  "textures": [],
+  "locations": [
+   {
+    "id": "bank_lobby",
+    "description": "a 1960s New York bank lobby: marble floor, tall brass teller cages with little arched windows, a wall clock, green banker's lamps on the counter, a velvet rope queue",
+    "second_time": "day",
+    "backdrop": null
+   },
+   {
+    "id": "fbi_office",
+    "description": "a cramped 1960s FBI office at night: a wooden desk under a green desk lamp, overflowing in-tray, a cork board of mugshots and red string, venetian blinds with city lights behind",
+    "second_time": "night",
+    "backdrop": "city skyline at night through the blinds"
+   },
+   {
+    "id": "mailroom",
+    "description": "a 1960s bank clearing mailroom: a tall wall of wooden pigeonholes labelled by city and region, canvas mail carts, a long sorting table, hanging lamps",
+    "second_time": "day",
+    "backdrop": null
+   },
+   {
+    "id": "plane_cabin",
+    "description": "the first-class cabin of a 1960s airliner: wide cream leather seats, round windows with a bright blue ocean and clouds far below, a small drinks cart",
+    "second_time": "golden",
+    "backdrop": "ocean and clouds seen from high altitude"
+   }
+  ]
+ },
+ "cards": [
+  "agent",
+  "banker",
+  "boater_gent",
+  "bonnet_woman",
+  "bowler_man",
+  "flatcap_man",
+  "glasses_round",
+  "grandma",
+  "kid_forger",
+  "kid_pilot",
+  "lady_red",
+  "mst_banker_grey",
+  "mst_black_handlebar",
+  "mst_bowler_red",
+  "mst_greencap_brown",
+  "neighbor_greencap",
+  "redcoat_townsman",
+  "teller"
+ ],
+ "propsUsed": [
+  "prop_cash_stack",
+  "prop_champagne",
+  "prop_check",
+  "prop_check_bounced",
+  "prop_coin",
+  "prop_envelope_tokyo",
+  "prop_globe",
+  "prop_glue_pot",
+  "prop_hammer",
+  "prop_rubber_stamp",
+  "prop_sticker_sheet",
+  "prop_typewriter",
+  "prop_us_map"
+ ]
+}
