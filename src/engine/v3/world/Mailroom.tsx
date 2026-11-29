@@ -112,7 +112,7 @@ export const buildMailroom = (mats: Mats): Piece => {
   cart(mats, props, -3.6, 0.4);
   cart(mats, props, 3.7, -0.8);
   sack(mats, props, MAIL.airSack[0], MAIL.airSack[2], 1.1, "AIR MAIL");
-  sack(mats, props, MAIL.airSack[0] - 0.55, MAIL.airSack[2] - 0.35, 1.0, "U.S. MAIL");
+  sack(mats, props, MAIL.airSack[0] + 0.7, MAIL.airSack[2] - 0.45, 1.0, "U.S. MAIL");
   sack(mats, props, -4.6, -1.6, 1.0);
   sack(mats, props, -4.1, -1.9, 0.9, "U.S. MAIL");
   shadowed(props);

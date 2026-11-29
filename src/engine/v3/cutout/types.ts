@@ -24,7 +24,7 @@ export type CharacterDef = {
 export type ActionName =
   | "idle" | "walk" | "sneak" | "dig" | "swing_pick" | "spoon_dig" | "hammer" | "shrug" | "megaphone_yell"
   | "lantern_hold" | "tremble" | "sit_rock" | "count_coins" | "plow_push" | "unmask" | "point" | "wave"
-  | "cheer" | "peek" | "crouch" | "hands_back" | "carry" | "sip";
+  | "cheer" | "peek" | "crouch" | "hands_back" | "carry" | "sip" | "hold";
 
 export type PoseParams = {
   /** point: arm angle in degrees (90 = level) */
@@ -33,6 +33,8 @@ export type PoseParams = {
   pumps?: number[];
   /** sit_rock / count_coins: false keeps the character standing */
   seated?: boolean;
+  /** count_coins / hold: hand height above the hip in HD (default about 0.45; raise it to work on a table) */
+  handY?: number;
   /** lean added on top of the action, degrees, positive = forward */
   lean?: number;
   /** tremble on top of any action */

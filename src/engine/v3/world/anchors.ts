@@ -34,7 +34,7 @@ export const MARS = {
 export const MC = { screenZ: -8, center: -8.8, rows: [5.4, 8.2] };
 
 /** bank lobby: teller counter along z at x = counterX (customers at x < counterX), windows at these z */
-export const BANK = { counterX: 0.4, counterY: 1.05, windows: [0, -2.6, -5.2], door: [-3.45, 0, 0.9] as [number, number, number] };
+export const BANK = { counterX: 0.4, counterY: 0.95, windows: [0, -2.6, -5.2], door: [-3.45, 0, 0.9] as [number, number, number] };
 /** FBI office: desk centre z and top height, cork board centre [x, y], window centre x */
 export const FBI = { deskZ: -0.6, deskY: 0.78, board: [-1.25, 1.75] as [number, number], windowX: 1.15 };
 /** mailroom: pigeonhole wall face, city labels left to right, sorting table centre (top y), AIR MAIL sack */
