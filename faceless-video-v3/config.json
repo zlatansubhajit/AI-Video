@@ -1,11 +1,11 @@
 {
  "BASE_BRANCH": "u/subhajit/faceless-v3",
- "engine": null,
+ "engine": "elevenlabs",
  "fps": 30,
  "pace": 3.3,
  "voice": {
   "elevenlabs": {
-   "voice_id": null,
+   "voice_id": "nPczCjzI2devNBz1zQrb",
    "model_id": "eleven_multilingual_v2",
    "speed": 1.08
   },
