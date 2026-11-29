@@ -231,8 +231,11 @@ export const buildCockpit = (mats: Mats): Piece => {
   const [sx, , sz] = COCKPIT.seat;
   box(root, mats.flat("#2a2a2a"), 0.3, 0.32, 0.3, sx, 0.16, sz);
   box(root, leather, 0.62, 0.14, 0.6, sx + 0.05, 0.4, sz);
-  box(root, leather, 0.16, 1.05, 0.62, sx - 0.3, 0.92, sz);
-  box(root, leather, 0.14, 0.25, 0.42, sx - 0.32, 1.55, sz);
+  box(root, leather, 0.14, 0.45, 0.62, sx - 0.3, 0.62, sz);
+  // drinks tray on a post in front of the seat (top at COCKPIT.tray[1])
+  const [tx, ty, tz] = COCKPIT.tray;
+  box(root, mats.flat("#b8bcc4", { roughness: 0.3, metalness: 0.4 }), 0.34, 0.03, 0.26, tx, ty - 0.015, tz);
+  rod(root, dark, [tx, 0, tz], [tx, ty - 0.03, tz], 0.025);
   shadowed(root);
 
   // soft sky light through the glass

@@ -322,6 +322,7 @@ export const poseFor = (action: ActionName, t: number, seed: number, geom: RigGe
   const prm = { ...params };
   const p = fn({ t, seed, geom, params: prm, dist });
   if (prm.lean) p.lean += prm.lean * D;
+  if (prm.noArms) p.noArms = true;
   if (prm.tremble) {
     const s = t / 30;
     p.rootDx += 0.012 * (Math.sin(TAU * 5.3 * s) + 0.6 * Math.sin(TAU * 7.1 * s + 1));

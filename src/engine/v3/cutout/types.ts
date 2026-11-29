@@ -35,6 +35,8 @@ export type PoseParams = {
   seated?: boolean;
   /** count_coins / hold: hand height above the hip in HD (default about 0.45; raise it to work on a table) */
   handY?: number;
+  /** hide the drawn ink arms (and the held prop): for cards whose torso art already shows hands */
+  noArms?: boolean;
   /** lean added on top of the action, degrees, positive = forward */
   lean?: number;
   /** tremble on top of any action */
@@ -68,6 +70,8 @@ export type Pose = {
   seatHip: number | null;
   /** 0..1 progress of lifting the mask off */
   maskLift: number;
+  /** ink arms hidden */
+  noArms?: boolean;
 };
 
 /** Per-character proportions derived from the bust card, in HD. Origin = hip point. */

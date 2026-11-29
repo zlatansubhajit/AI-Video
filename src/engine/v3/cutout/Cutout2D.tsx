@@ -258,6 +258,7 @@ export class CutoutRig {
     };
     const handBack = arm(this.limbs.backArm, -geom.shoulderX, pose.arm.back, Z.backLimb);
     const handFront = arm(this.limbs.frontArm, geom.shoulderX, pose.arm.front, Z.frontArm);
+    this.limbs.backArm.mesh.visible = this.limbs.frontArm.mesh.visible = !pose.noArms;
     this.hand = handFront;
 
     for (const s of this.sprites.values()) s.mesh.visible = false;
@@ -304,7 +305,7 @@ export class CutoutRig {
     }
 
     // held prop
-    if (f.prop) {
+    if (f.prop && !pose.noArms) {
       const a = asset(this.set, f.prop);
       const hold = pose.prop ?? { hand: "front" as const, angle: a.axis === "upright_top" ? -Math.PI / 2 : a.axis === "center" ? 0 : -1.05 };
       const [hx, hy] = hold.hand === "front" ? handFront : handBack;

@@ -52,7 +52,7 @@ export const mailSlot = (city: string, row = 4): [number, number, number] => {
   return [x, MAIL.y0 + (row + 0.5) * MAIL.cellH, MAIL.wallZ];
 };
 /** cockpit: captain's seat (seated actor stands here at floor level, facing 1) */
-export const COCKPIT = { seat: [-0.35, 0, 0.1] as [number, number, number] };
+export const COCKPIT = { seat: [-0.35, 0, 0.1] as [number, number, number], tray: [0.05, 0.72, 0.5] as [number, number, number] };
 /** plane cabin: aisle along z at x = 0, seat pairs centred at x = +-seatX, row z positions */
 export const CABIN = { seatX: 1.05, seatY: 0.48, pitch: 1.5, rows: [0.6, -0.9, -2.4, -3.9, -5.4, -6.9] };
 
