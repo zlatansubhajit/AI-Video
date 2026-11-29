@@ -68,7 +68,11 @@ export type ObjectDef =
   | { type: "coin_rain"; at: Place; from?: Anchor; count?: number; height?: number; /** pile radius, metres */ spread?: number }
   | { type: "plow"; at: Place; facing?: -1 | 1; /** follows this actor */ with?: string; breakAt?: Anchor; bounce?: boolean }
   /** a library prop standing or lying in the world; `length` in metres; `turn` degrees */
-  | { type: "prop"; id: string; at: Place; length?: number; turn?: number; flat?: boolean }
+  | {
+      type: "prop"; id: string; at: Place; length?: number; turn?: number; flat?: boolean;
+      /** slide from `at` to `to` between `from` (default "+0") and `until` (default "end"), eased */
+      to?: Place; from?: Anchor; until?: Anchor;
+    }
   /** a lantern resting on the ground */
   | { type: "lantern"; at: Place }
   /** a small flame standing on `at`: appears at `from` with a burst, flares at `bloom`, goes out at `out` */

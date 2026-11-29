@@ -264,6 +264,11 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
         t.piece.root.position.set(p0[0] + 0.02, 0, p0[2] + 0.04);
       }
     }
+    if (o.to && o.frame !== undefined && o.out !== undefined) {
+      const u = Math.min(1, Math.max(0, (frame - o.frame) / Math.max(1, o.out - o.frame)));
+      const e = u * u * (3 - 2 * u);
+      t.piece.root.position.set(o.at[0] + (o.to[0] - o.at[0]) * e, o.at[1] + (o.to[1] - o.at[1]) * e, o.at[2] + (o.to[2] - o.at[2]) * e);
+    }
     if (t.billboard) t.piece.root.rotation.y = Math.atan2(cam.position.x - t.piece.root.position.x, cam.position.z - t.piece.root.position.z);
     t.piece.update?.(ctx);
     if (t.lantern) lanternAt = t.lantern;
