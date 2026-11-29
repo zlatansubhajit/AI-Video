@@ -24,7 +24,7 @@ export type CharacterDef = {
 export type ActionName =
   | "idle" | "walk" | "sneak" | "dig" | "swing_pick" | "spoon_dig" | "hammer" | "shrug" | "megaphone_yell"
   | "lantern_hold" | "tremble" | "sit_rock" | "count_coins" | "plow_push" | "unmask" | "point" | "wave"
-  | "cheer" | "peek" | "crouch" | "hands_back" | "carry";
+  | "cheer" | "peek" | "crouch" | "hands_back" | "carry" | "sip";
 
 export type PoseParams = {
   /** point: arm angle in degrees (90 = level) */

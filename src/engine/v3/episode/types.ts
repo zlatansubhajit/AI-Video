@@ -70,9 +70,16 @@ export type ObjectDef =
   /** a library prop standing or lying in the world; `length` in metres; `turn` degrees */
   | {
       type: "prop"; id: string; at: Place; length?: number; turn?: number; flat?: boolean;
-      /** slide from `at` to `to` between `from` (default "+0") and `until` (default "end"), eased */
-      to?: Place; from?: Anchor; until?: Anchor;
+      /** slide from `at` through `via` to `to` between `from` (default "+0") and `until` (default "end"), eased */
+      to?: Place; via?: Place[]; from?: Anchor; until?: Anchor;
+      /** red dashes left along the travelled path */
+      trail?: boolean;
     }
+  /** painted text (or a plain patch with text ""): pops in at `from`; with `wipe`, a cover that wipes off
+   *  left to right between `from` and `until` instead. `size` = letter height in metres */
+  | { type: "mark"; text: string; at: Place; size?: number; color?: string; bg?: string; flat?: boolean; turn?: number; width?: number; from?: Anchor; until?: Anchor; wipe?: boolean }
+  /** a 3D desk globe on a brass stand, spinning; `radius` metres */
+  | { type: "globe"; at: Place; radius?: number }
   /** a lantern resting on the ground */
   | { type: "lantern"; at: Place }
   /** a small flame standing on `at`: appears at `from` with a burst, flares at `bloom`, goes out at `out` */
@@ -114,7 +121,7 @@ export type ShotDef = {
   dof?: number;
   /** focus distance in metres (default: distance to the camera target) */
   focus?: number;
-  state?: Pick<WorldState, "fieldTilled" | "harvest" | "holesHidden" | "alarm" | "screens" | "steam" | "rain" | "soil">;
+  state?: Pick<WorldState, "fieldTilled" | "harvest" | "holesHidden" | "alarm" | "screens" | "steam" | "rain" | "soil" | "neighbor">;
   /** switch the light and/or world state part-way through the shot (alarm goes off, rain starts) */
   then?: { at: Anchor; light?: LightName3; state?: ShotDef["state"] };
   cast?: ActorDef[];

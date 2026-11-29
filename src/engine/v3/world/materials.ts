@@ -26,6 +26,8 @@ export type WorldState = {
   rain?: boolean;
   /** hab: potato bed soil */
   soil?: "dry" | "normal" | "wet";
+  /** farm: the next-door cottage and porch (x = NEIGHBOR.x), a doormat on it and a red mailbox by the porch steps */
+  neighbor?: boolean;
 };
 
 export type WorldCtx = {

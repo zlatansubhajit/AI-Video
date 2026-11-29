@@ -3,8 +3,8 @@
 // the ocean and clouds far below, a patterned carpet, ceiling lights and a drinks cart.
 // Background motion: clouds drift past the windows.
 import * as THREE from "three";
-import { Mats, Piece, WorldCtx, box, canvasTexture, rng, shadowed } from "./materials";
-import { CABIN } from "./anchors";
+import { Mats, Piece, WorldCtx, box, canvasTexture, rng, rod, shadowed } from "./materials";
+import { CABIN, COCKPIT } from "./anchors";
 
 const R = 2.1, FRONT = 4, BACK = -11;
 
@@ -146,6 +146,105 @@ export const buildPlaneCabin = (mats: Mats): Piece => {
 
   const update = (ctx: WorldCtx) => {
     view.offset.x = (ctx.frame * 0.0012) % 1;
+  };
+  return { root, update };
+};
+
+const dials = () =>
+  canvasTexture(512, 192, (g) => {
+    g.fillStyle = "#23272e";
+    g.fillRect(0, 0, 512, 192);
+    const r = rng(23);
+    for (let k = 0; k < 14; k++) {
+      const x = 36 + (k % 7) * 70, y = 52 + Math.floor(k / 7) * 86;
+      g.fillStyle = "#0e1014";
+      g.beginPath();
+      g.arc(x, y, 28, 0, Math.PI * 2);
+      g.fill();
+      g.strokeStyle = "#d8dde4";
+      g.lineWidth = 3;
+      g.stroke();
+      g.strokeStyle = k % 4 === 0 ? "#ffb23a" : "#f2f2f2";
+      g.beginPath();
+      g.moveTo(x, y);
+      const a = r() * Math.PI * 2;
+      g.lineTo(x + Math.cos(a) * 20, y + Math.sin(a) * 20);
+      g.stroke();
+    }
+    for (let k = 0; k < 30; k++) {
+      g.fillStyle = ["#e23a3a", "#3ad06a", "#f2f2f2"][k % 3];
+      g.fillRect(10 + k * 16.5, 180, 8, 6);
+    }
+  });
+
+/** cockpit: captain's seat (COCKPIT.seat) facing screen right toward the instrument panel and a wraparound
+ *  windscreen over the ocean (right and back). Background motion: the ocean and clouds slide past. */
+export const buildCockpit = (mats: Mats): Piece => {
+  const root = new THREE.Group();
+  const shell = new THREE.Group();
+  const wall = mats.flat("#5b6472", { roughness: 0.8 });
+  box(shell, mats.flat("#3a3f48"), 4, 0.1, 4, 0, -0.05, 0);
+  box(shell, wall, 4, 0.1, 4, 0, 2.2, 0);
+  box(shell, wall, 0.1, 2.2, 4, -1.6, 1.1, 0);
+  // windscreen frame: back wall (z = -1.4) and right wall (x = 1.4), glass openings between y 1.1 and 1.95
+  for (const [w, h, x, y, z] of [[3, 1.1, 0, 0.55, -1.4], [3, 0.25, 0, 2.08, -1.4], [0.1, 1.1, 1.4, 0.55, -0.1], [0.1, 0.25, 1.4, 2.08, -0.1]] as [number, number, number, number, number][]) {
+    if (x === 1.4) box(shell, wall, w, h, 2.6, x, y, z);
+    else box(shell, wall, w, h, 0.1, x, y, z);
+  }
+  for (const x of [-0.6, 0.4, 1.35]) box(shell, mats.flat("#2a2f38"), 0.09, 0.9, 0.12, x, 1.55, -1.4);
+  for (const z of [-0.4, 0.6]) box(shell, mats.flat("#2a2f38"), 0.12, 0.9, 0.09, 1.4, 1.55, z);
+  box(shell, wall, 0.1, 0.9, 1.0, -1.5, 1.55, -0.9);
+  shadowed(shell, false, true);
+  root.add(shell);
+
+  // ocean beyond the glass (two big planes, moving texture)
+  const view = oceanView();
+  view.wrapS = THREE.RepeatWrapping;
+  const viewMat = new THREE.MeshBasicMaterial({ map: view, toneMapped: false, color: new THREE.Color(1.1, 1.1, 1.1) });
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(9, 5), viewMat);
+  back.position.set(0, 1.0, -4.0);
+  root.add(back);
+  const side = new THREE.Mesh(new THREE.PlaneGeometry(9, 5), viewMat);
+  side.position.set(4.0, 1.0, 0);
+  side.rotation.y = -Math.PI / 2;
+  root.add(side);
+
+  // instrument panel under the windscreen, glare shield, yoke, throttle pedestal
+  const panel = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.5), new THREE.MeshStandardMaterial({ map: dials(), roughness: 0.6 }));
+  panel.position.set(0.15, 0.85, -1.2);
+  panel.rotation.x = -0.35;
+  root.add(panel);
+  box(root, mats.flat("#2b2f36"), 2.6, 0.08, 0.35, 0.15, 1.1, -1.25);
+  const side2 = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.45), new THREE.MeshStandardMaterial({ map: dials(), roughness: 0.6 }));
+  side2.position.set(1.25, 0.85, -0.1);
+  side2.rotation.y = -Math.PI / 2;
+  side2.rotation.x = -0.3;
+  root.add(side2);
+  const dark = mats.flat("#1f2228", { roughness: 0.5 });
+  rod(root, dark, [0.45, 0.25, -0.75], [0.45, 0.85, -0.55], 0.03);
+  box(root, dark, 0.34, 0.06, 0.05, 0.45, 0.88, -0.53);
+  box(root, dark, 0.3, 0.7, 0.5, 0.95, 0.35, -0.4);
+  for (let k = 0; k < 3; k++) rod(root, mats.flat("#d8d8d8"), [0.86 + k * 0.09, 0.7, -0.4], [0.86 + k * 0.09, 0.86, -0.32], 0.015);
+
+  // captain's seat: high back on the -x side, headrest, armrest
+  const leather = mats.flat("#6a4026", { roughness: 0.6 });
+  const [sx, , sz] = COCKPIT.seat;
+  box(root, mats.flat("#2a2a2a"), 0.3, 0.32, 0.3, sx, 0.16, sz);
+  box(root, leather, 0.62, 0.14, 0.6, sx + 0.05, 0.4, sz);
+  box(root, leather, 0.16, 1.05, 0.62, sx - 0.3, 0.92, sz);
+  box(root, leather, 0.14, 0.25, 0.42, sx - 0.32, 1.55, sz);
+  shadowed(root);
+
+  // soft sky light through the glass
+  const sky = new THREE.PointLight("#dff0ff", 9, 6, 1.4);
+  sky.position.set(0.9, 1.6, -0.6);
+  root.add(sky);
+  const fill = new THREE.PointLight("#fff0dc", 4, 6, 1.5);
+  fill.position.set(-0.8, 1.9, 1.6);
+  root.add(fill);
+
+  const update = (ctx: WorldCtx) => {
+    view.offset.x = (ctx.frame * 0.0016) % 1;
   };
   return { root, update };
 };

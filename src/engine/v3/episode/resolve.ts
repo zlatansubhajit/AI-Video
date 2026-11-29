@@ -63,7 +63,7 @@ export type ResolvedActor = {
   seed: number;
 };
 
-export type ResolvedObject = { def: ObjectDef; at: V3; frame?: number; /** flame: bloom and out frames; prop: move end */ bloom?: number; out?: number; /** prop: move target */ to?: V3 };
+export type ResolvedObject = { def: ObjectDef; at: V3; frame?: number; /** flame: bloom and out frames; prop: move end */ bloom?: number; out?: number; /** prop: path from `at` to `to` */ path?: V3[] };
 
 export type ResolvedShot = {
   def: ShotDef;
@@ -307,9 +307,13 @@ export const resolveEpisode = (def: EpisodeV3Def): ResolvedEpisode => {
         : o.type === "flame" ? o.from : o.type === "drip" ? o.from ?? "+0" : undefined;
       const r: ResolvedObject = { def: o, at: placeOf(o.at, holes, o.type === "plow" ? o.facing ?? 1 : 0, where), frame: anchor ? at(anchor, span, where) : undefined };
       if (o.type === "prop" && o.to) {
-        r.to = placeOf(o.to, holes, 0, where);
+        r.path = [r.at, ...(o.via ?? []).map((v) => placeOf(v, holes, 0, where)), placeOf(o.to, holes, 0, where)];
         r.frame = at(o.from ?? "+0", span, where);
         r.out = at(o.until ?? "end", span, where);
+      }
+      if (o.type === "mark") {
+        r.frame = at(o.from ?? "+0", span, where);
+        if (o.until) r.out = at(o.until, span, where);
       }
       if (o.type === "flame") {
         if (o.bloom) r.bloom = at(o.bloom, span, where);

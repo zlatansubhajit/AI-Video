@@ -213,6 +213,18 @@ const ACTIONS: Record<ActionName, (c: Ctx) => Pose> = {
     p.headTilt = 0.04 * Math.sin(u * 0.5);
     return p;
   },
+  /** glass held at the mouth (seated unless params.seated is false); small sips every 50 frames */
+  sip: (c) => {
+    const p = c.params.seated === false ? rest() : ACTIONS.sit_rock(c);
+    const g = c.geom;
+    p.rock = 0;
+    const tip = Math.max(0, Math.sin((mod(c.t, 50) / 50) * TAU));
+    frontTo(p, c, 0.36 + 0.03 * tip, g.headY - 0.36 + 0.04 * tip);
+    backTo(p, c, 0.25, 0.25);
+    p.prop = { hand: "front", angle: (-90 + 14 * tip) * D };
+    p.headTilt = -0.06 * tip;
+    return p;
+  },
   plow_push: (c) => {
     const p = rest();
     const u = (c.t / ACTION_EVENTS.plow_push.period) * TAU;

@@ -67,7 +67,7 @@ export const CAST: Record<string, CharacterDef> = {
 | `seed` | changes idle motion and blink timing |
 
 **Actions:** idle, walk, sneak, dig, swing_pick, spoon_dig, hammer, shrug, megaphone_yell, lantern_hold,
-tremble, sit_rock, count_coins, plow_push, unmask, point, wave, cheer, peek, crouch, hands_back, carry.
+tremble, sit_rock, count_coins, plow_push, unmask, point, wave, cheer, peek, crouch, hands_back, carry, sip (glass at the mouth; seated unless `seated: false`).
 
 Automatic props: dig → shovel, swing_pick → pickaxe, spoon_dig → spoon, hammer → hammer, megaphone_yell →
 megaphone, lantern_hold and sneak → lantern, count_coins → coin, unmask → yellow paintbrush.

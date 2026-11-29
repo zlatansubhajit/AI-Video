@@ -30,7 +30,15 @@ z -2..25.
 **FBI office:** desk top 0.78 at z=-0.6, cork board back-left, blinds back-right. **Mailroom:** pigeonhole wall
 at z=-3 with city labels (`MAIL.cities`), sorting table at z=-0.9. **Plane cabin:** aisle along z, seat pairs at
 x=+-1.05, rows `CABIN.rows`. Seated actors: `count_coins` (seated by default) at floor level.
-Moving props: `{ type: "prop", ..., to, from, until }` slides the card from `at` to `to`.
+Moving props: `{ type: "prop", ..., to, via?, from, until, trail? }` slides the card from `at` through `via` to
+`to` (eased); `trail: true` leaves red dashes. `{ type: "mark", text, size, from }` pops painted text in ("?" over
+something); with `bg` and `flat` it patches flat art (new digits on a check); with `wipe` and `until` a blank
+cover wipes off left to right (a word writing on). `{ type: "globe", at, radius }` is a spinning 3D desk globe.
+**Variants:** `bank_lobby_b` is a second bank (green walls, revolving door at `BANK.door`). `macro_tabletop` at
+night is a motel room (wallpaper, blinking VACANCY neon). Farm `state: { neighbor: true }` adds the next-door
+cottage and porch (`neighbor_deck`, `neighbor_mat`, `neighbor_steps`) and a red mailbox by our porch steps.
+**Cockpit:** `cockpit` location; captain's seat at `COCKPIT.seat` (seated actor facing 1), instrument panel and a
+wraparound windscreen over the moving ocean; hero [-1.5,1.4,2.9] → [0.15,1.05,-0.45], 36.
 
 **Named places** for actors and objects: `sign`, `porch_chair`, `porch_deck`, `porch_steps`, `windmill`,
 `gazebo`, `table`, `hole:<id>`.

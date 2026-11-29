@@ -2,6 +2,8 @@
 // so the episode resolver can run without building a world.
 export const PORCH_AT = { x: 7.5, z: -6.5 };
 export const DECK_Y = 0.42;
+/** farm with state.neighbor: the next-door cottage's porch origin (same layout as PORCH_AT), mailbox by our steps */
+export const NEIGHBOR = { x: 17.5, z: -6.5, mailbox: [8.95, 0, -2.75] as [number, number, number] };
 /** rocking chair position in porch coordinates */
 export const CHAIR = { x: -0.65, z: 1.35 };
 export const GAZEBO = { x: 0, z: -2, floor: 0.5, radius: 2.2 };
@@ -32,7 +34,7 @@ export const MARS = {
 export const MC = { screenZ: -8, center: -8.8, rows: [5.4, 8.2] };
 
 /** bank lobby: teller counter along z at x = counterX (customers at x < counterX), windows at these z */
-export const BANK = { counterX: 0.4, counterY: 1.05, windows: [0, -2.6, -5.2] };
+export const BANK = { counterX: 0.4, counterY: 1.05, windows: [0, -2.6, -5.2], door: [-3.45, 0, 0.9] as [number, number, number] };
 /** FBI office: desk centre z and top height, cork board centre [x, y], window centre x */
 export const FBI = { deskZ: -0.6, deskY: 0.78, board: [-1.25, 1.75] as [number, number], windowX: 1.15 };
 /** mailroom: pigeonhole wall face, city labels left to right, sorting table centre (top y), AIR MAIL sack */
@@ -49,6 +51,8 @@ export const mailSlot = (city: string, row = 4): [number, number, number] => {
   const x = -(MAIL.cities.length * MAIL.colsPerCity * MAIL.cellW) / 2 + (i + 0.5) * MAIL.colsPerCity * MAIL.cellW;
   return [x, MAIL.y0 + (row + 0.5) * MAIL.cellH, MAIL.wallZ];
 };
+/** cockpit: captain's seat (seated actor stands here at floor level, facing 1) */
+export const COCKPIT = { seat: [-0.35, 0, 0.1] as [number, number, number] };
 /** plane cabin: aisle along z at x = 0, seat pairs centred at x = +-seatX, row z positions */
 export const CABIN = { seatX: 1.05, seatY: 0.48, pitch: 1.5, rows: [0.6, -0.9, -2.4, -3.9, -5.4, -6.9] };
 
@@ -57,6 +61,10 @@ export const ANCHORS: Record<string, [number, number, number]> = {
   porch_chair: [PORCH_AT.x + CHAIR.x, DECK_Y, PORCH_AT.z + CHAIR.z],
   porch_deck: [PORCH_AT.x, DECK_Y, PORCH_AT.z + 1.4],
   porch_steps: [PORCH_AT.x + 0.55, 0, PORCH_AT.z + 3.6],
+  /** next-door porch (state.neighbor): deck, its doormat at the top of the steps, its steps */
+  neighbor_deck: [NEIGHBOR.x, DECK_Y, NEIGHBOR.z + 1.4],
+  neighbor_mat: [NEIGHBOR.x + 0.55, DECK_Y, NEIGHBOR.z + 2.2],
+  neighbor_steps: [NEIGHBOR.x + 0.55, 0, NEIGHBOR.z + 3.6],
   windmill: [13, 0, -15],
   gazebo: [GAZEBO.x, GAZEBO.floor, GAZEBO.z],
   table: [0, TABLE_Y, 0],

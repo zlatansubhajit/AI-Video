@@ -49,14 +49,15 @@ const greenLamp = (mats: Mats, parent: THREE.Object3D, x: number, y: number, z: 
   parent.add(b);
 };
 
-export const buildBankLobby = (mats: Mats): Piece => {
+/** `second`: the other bank across the street (green walls, revolving door at the front left) */
+export const buildBankLobby = (mats: Mats, second = false): Piece => {
   const root = new THREE.Group();
   const shell = new THREE.Group();
   const floorTex = marble();
   floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping;
   floorTex.repeat.set((RIGHT - LEFT) / 1.6, (FRONT - BACK) / 1.6);
   box(shell, new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.35 }), RIGHT - LEFT, 0.1, FRONT - BACK, (LEFT + RIGHT) / 2, -0.05, (FRONT + BACK) / 2);
-  const wall = mats.textured("tex_plaster_white", "#e8d6b8");
+  const wall = mats.textured("tex_plaster_white", second ? "#9cc49a" : "#e8d6b8");
   const panel = mats.textured("tex_wood_planks", "#7a4a2c");
   box(shell, mats.flat("#d8c6a4"), RIGHT - LEFT, 0.1, FRONT - BACK, (LEFT + RIGHT) / 2, CEIL, (FRONT + BACK) / 2);
   box(shell, wall, RIGHT - LEFT, CEIL, 0.2, (LEFT + RIGHT) / 2, CEIL / 2, BACK, 2);
@@ -136,7 +137,7 @@ export const buildBankLobby = (mats: Mats): Piece => {
   };
   hand(0.22, 0.04).rotation.z = -1.1;
   hand(0.32, 0.03).rotation.z = 0.4;
-  const second = hand(0.34, 0.012);
+  const secondHand = hand(0.34, 0.012);
   clock.position.set(1.2, 3.6, BACK + 0.13);
   root.add(clock);
 
@@ -170,8 +171,32 @@ export const buildBankLobby = (mats: Mats): Piece => {
   rod(root, brass, [-1.8, CEIL, 0.8], [-1.8, CEIL - 0.5, 0.8], 0.02);
   root.add(fan);
 
+  // revolving door (second bank): four glass wings in a brass drum, turning on the global frame
+  const door = new THREE.Group();
+  if (second) {
+    const drum = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.05, 2.5, 32, 1, true, Math.PI * 0.15, Math.PI * 0.7), mats.flat("#c49a44", { roughness: 0.35, side: THREE.DoubleSide }));
+    drum.position.y = 1.25;
+    door.add(drum);
+    const drum2 = drum.clone();
+    drum2.rotation.y = Math.PI;
+    door.add(drum2);
+    box(door, brass, 2.2, 0.15, 2.2, 0, 2.55, 0);
+    const glassMat = new THREE.MeshStandardMaterial({ color: "#cfe6f0", transparent: true, opacity: 0.35, roughness: 0.1 });
+    for (let k = 0; k < 4; k++) {
+      const wing = new THREE.Group();
+      box(wing, glassMat, 1.0, 2.3, 0.03, 0.5, 1.2, 0);
+      box(wing, brass, 0.04, 2.3, 0.05, 1.0, 1.2, 0);
+      wing.rotation.y = (k * Math.PI) / 2;
+      door.add(wing);
+    }
+    door.position.set(...BANK.door);
+    door.rotation.y = Math.PI / 2;
+    root.add(door);
+  }
+
   const update = (ctx: WorldCtx) => {
-    second.rotation.z = -Math.floor(ctx.frame / 30) * ((Math.PI * 2) / 60);
+    if (second) door.children.slice(3).forEach((w, k) => (w.rotation.y = (k * Math.PI) / 2 + ctx.frame * 0.025));
+    secondHand.rotation.z = -Math.floor(ctx.frame / 30) * ((Math.PI * 2) / 60);
     fan.rotation.y = ctx.frame * 0.05;
     glowMats.forEach((m, i) => m.color.setRGB(2.6, 2.1, 1.3).multiplyScalar(1 + 0.04 * Math.sin(ctx.frame / 23 + i)));
   };

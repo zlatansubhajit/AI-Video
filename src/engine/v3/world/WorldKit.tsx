@@ -2,7 +2,7 @@
 //   sign (0,0,0) · cottage (7.5,0,-9.5) with porch to z=-4 · front fence z=-0.3 · windmill (13,0,-15)
 //   barn (-13,0,-22) · back fence z=-8 · trees z=-30..-45 · hills 90..190 m · dig field x -18..18, z -2..25
 import * as THREE from "three";
-import { Mats, Piece, WorldCtx } from "./materials";
+import { Mats, Piece, WorldCtx, box, shadowed } from "./materials";
 import { buildGround, Lawn } from "./Ground";
 import { buildHoles } from "./DigHoles";
 import { Hole, scatter, Zone } from "./holes";
@@ -21,19 +21,19 @@ import { buildBarn } from "./Barn";
 import { buildSign } from "./Sign";
 import { buildTownSquare } from "./TownSquare";
 import { buildTabletop } from "./Tabletop";
-import { PORCH_AT } from "./anchors";
+import { DECK_Y, NEIGHBOR, PORCH_AT } from "./anchors";
 import { buildHab } from "./Hab";
 import { buildMarsSurface } from "./MarsSurface";
 import { buildMissionControl } from "./MissionControl";
 import { buildBankLobby } from "./BankLobby";
 import { buildFbiOffice } from "./FbiOffice";
 import { buildMailroom } from "./Mailroom";
-import { buildPlaneCabin } from "./PlaneCabin";
+import { buildCockpit, buildPlaneCabin } from "./PlaneCabin";
 
-export type LocationId = "farm" | "porch" | "macro_ground" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "fbi_office" | "mailroom" | "plane_cabin";
+export type LocationId = "farm" | "porch" | "macro_ground" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "bank_lobby_b" | "fbi_office" | "mailroom" | "plane_cabin" | "cockpit";
 
-type SetId = "farm" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "fbi_office" | "mailroom" | "plane_cabin";
-const OWN_SETS: SetId[] = ["town_square", "macro_tabletop", "mars_surface", "hab_interior", "mission_control", "bank_lobby", "fbi_office", "mailroom", "plane_cabin"];
+type SetId = "farm" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "bank_lobby_b" | "fbi_office" | "mailroom" | "plane_cabin" | "cockpit";
+const OWN_SETS: SetId[] = ["town_square", "macro_tabletop", "mars_surface", "hab_interior", "mission_control", "bank_lobby", "bank_lobby_b", "fbi_office", "mailroom", "plane_cabin", "cockpit"];
 
 export type LocationOpts = {
   signText?: string;
@@ -119,6 +119,29 @@ const buildFarm = (mats: Mats, opts: LocationOpts): Piece => {
     harvestOnly(buildCorn(mats, [...corn(-12, -3, -2, 12), ...corn(3, 5, 1, 12)])),
     harvestOnly(buildPumpkins(mats, scatter({ x: [-2.6, 2.6], z: [-6, 12] }, 26, 0.9, [{ x: 0, z: 0, r: 1.8 }], 29).map(([x, z], i) => [x, 0, z, 0.16 + (i % 4) * 0.06] as [number, number, number, number]))),
     harvestOnly(tall),
+    when(buildNeighbor(mats), (c) => !!c.state.neighbor),
+  ]);
+};
+
+/** next-door cottage and porch, a doormat on that porch, a red mailbox by our own porch steps */
+const buildNeighbor = (mats: Mats): Piece => {
+  const extra = new THREE.Group();
+  box(extra, mats.flat("#7a4a2a"), 0.8, 0.025, 0.5, NEIGHBOR.x + 0.55, DECK_Y + 0.012, NEIGHBOR.z + 2.2);
+  const [mx, , mz] = NEIGHBOR.mailbox;
+  box(extra, mats.textured("tex_wood_planks", "#6a4a32"), 0.09, 1.05, 0.09, mx, 0.525, mz);
+  const red = mats.flat("#c8282a", { roughness: 0.5 });
+  box(extra, red, 0.3, 0.26, 0.5, mx, 1.18, mz);
+  const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.5, 16, 1, false, 0, Math.PI), red);
+  lid.rotation.x = Math.PI / 2;
+  lid.rotation.y = Math.PI / 2;
+  lid.position.set(mx, 1.31, mz);
+  extra.add(lid);
+  box(extra, mats.flat("#1a1a1a"), 0.2, 0.03, 0.02, mx, 1.22, mz + 0.26);
+  box(extra, mats.flat("#e8c040"), 0.03, 0.2, 0.06, mx + 0.17, 1.3, mz - 0.1);
+  return all([
+    at(buildCottage(mats), NEIGHBOR.x, 0, NEIGHBOR.z - 3),
+    at(buildPorch(mats, "FRESH\nEGGS"), NEIGHBOR.x, 0, NEIGHBOR.z),
+    { root: shadowed(extra) },
   ]);
 };
 
@@ -150,8 +173,10 @@ export const buildLocation = (mats: Mats, id: string, opts: LocationOpts = {}): 
   if (set === "hab_interior") return buildHab(mats);
   if (set === "mission_control") return buildMissionControl(mats);
   if (set === "bank_lobby") return buildBankLobby(mats);
+  if (set === "bank_lobby_b") return buildBankLobby(mats, true);
   if (set === "fbi_office") return buildFbiOffice(mats);
   if (set === "mailroom") return buildMailroom(mats);
   if (set === "plane_cabin") return buildPlaneCabin(mats);
+  if (set === "cockpit") return buildCockpit(mats);
   return buildFarm(mats, opts);
 };

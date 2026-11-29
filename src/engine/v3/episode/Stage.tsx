@@ -16,7 +16,7 @@ import { createMaterials, Mats, Piece, WorldCtx, WorldState, WORLD_TEXTURES } fr
 import { buildLocation, setOf } from "../world/WorldKit";
 import { applyLight3, createRig3, LIGHTS3 } from "../world/lights";
 import { buildVfx, createLantern, VfxEvent } from "../world/Vfx";
-import { buildCoinRain, buildGoldRock } from "../world/inserts";
+import { buildCoinRain, buildGlobe, buildGoldRock, buildMark, PathAt, trailDashes } from "../world/inserts";
 import { buildPlow } from "../world/Plow";
 import { buildDrip, buildFlame } from "../world/Flame";
 import { ANCHORS } from "../world/anchors";
@@ -162,9 +162,34 @@ const buildStage = (ep: ResolvedEpisode, assets: V3Assets, atlas: CrowdAtlasData
       } else if (def.type === "plow") {
         inner = buildPlow(mats, () => ({ breakAt: o.frame, bounce: def.bounce }));
         root.scale.x = def.facing ?? 1;
+      } else if (def.type === "prop" && o.path) {
+        // the card moves inside a group that stays at the origin, so the trail can stay put
+        root.position.set(0, 0, 0);
+        const card = new THREE.Group();
+        card.add(propCard(mats, def.id, def.length, def.turn ?? 0, !!def.flat));
+        root.add(card);
+        const path = new PathAt(o.path);
+        const dashes = def.trail ? trailDashes(path) : null;
+        if (dashes) root.add(dashes.root);
+        const from = o.frame!, to = o.out!;
+        inner = {
+          root: new THREE.Group(),
+          update: (ctx) => {
+            const u = Math.min(1, Math.max(0, (ctx.frame - from) / Math.max(1, to - from)));
+            const e = u * u * (3 - 2 * u);
+            card.position.copy(path.at(e));
+            if (!def.flat) card.rotation.y = Math.atan2(ctx.camera.position.x - card.position.x, ctx.camera.position.z - card.position.z);
+            dashes?.show(e);
+          },
+        };
       } else if (def.type === "prop") {
         inner = { root: propCard(mats, def.id, def.length, def.turn ?? 0, !!def.flat) };
         thing = { billboard: !def.flat };
+      } else if (def.type === "mark") {
+        inner = buildMark(def, o.frame ?? shot.start, o.out);
+        thing = { billboard: !def.flat };
+      } else if (def.type === "globe") {
+        inner = buildGlobe(mats, def.radius ?? 0.2);
       } else if (def.type === "flame") {
         inner = buildFlame(() => ({ from: o.frame, bloom: o.bloom, out: o.out, scale: def.scale, color: def.color }));
       } else if (def.type === "drip") {
@@ -263,11 +288,6 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
         const p0 = broken ? motionAt(a.start, a.motions, o.frame!).pos : p;
         t.piece.root.position.set(p0[0] + 0.02, 0, p0[2] + 0.04);
       }
-    }
-    if (o.to && o.frame !== undefined && o.out !== undefined) {
-      const u = Math.min(1, Math.max(0, (frame - o.frame) / Math.max(1, o.out - o.frame)));
-      const e = u * u * (3 - 2 * u);
-      t.piece.root.position.set(o.at[0] + (o.to[0] - o.at[0]) * e, o.at[1] + (o.to[1] - o.at[1]) * e, o.at[2] + (o.to[2] - o.at[2]) * e);
     }
     if (t.billboard) t.piece.root.rotation.y = Math.atan2(cam.position.x - t.piece.root.position.x, cam.position.z - t.piece.root.position.z);
     t.piece.update?.(ctx);

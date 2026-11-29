@@ -63,9 +63,6 @@ const corkBoard = () =>
     g.beginPath();
     g.arc(397, 190, 10, 0.2, Math.PI - 0.2);
     g.stroke();
-    g.fillStyle = "#c81e1e";
-    g.font = "bold 80px sans-serif";
-    g.fillText("?", 450, 230);
     g.strokeStyle = "#d11a1a";
     g.lineWidth = 3;
     for (let i = 0; i < 12; i++) {

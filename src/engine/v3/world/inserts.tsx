@@ -161,3 +161,144 @@ export const buildCoinRain = (mats: Mats, opts: () => CoinOpts): Piece => {
   };
   return { root, update };
 };
+
+type P3 = [number, number, number];
+
+/** a polyline sampled by arc length (0..1) */
+export class PathAt {
+  private pts: THREE.Vector3[];
+  private cum: number[] = [0];
+  constructor(points: P3[]) {
+    this.pts = points.map((p) => new THREE.Vector3(...p));
+    for (let i = 1; i < this.pts.length; i++) this.cum.push(this.cum[i - 1] + this.pts[i].distanceTo(this.pts[i - 1]));
+  }
+  get length() { return this.cum[this.cum.length - 1]; }
+  at(u: number): THREE.Vector3 {
+    const d = Math.min(1, Math.max(0, u)) * this.length;
+    let i = 1;
+    while (i < this.cum.length - 1 && this.cum[i] < d) i++;
+    const seg = Math.max(1e-6, this.cum[i] - this.cum[i - 1]);
+    return this.pts[i - 1].clone().lerp(this.pts[i], (d - this.cum[i - 1]) / seg);
+  }
+}
+
+/** red dashes along a path, each shown once the mover has passed it */
+export const trailDashes = (path: PathAt, spacing = 0.035) => {
+  const root = new THREE.Group();
+  const mat = new THREE.MeshBasicMaterial({ color: "#d42a2a" });
+  const n = Math.max(2, Math.floor(path.length / spacing));
+  const dashes: { m: THREE.Mesh; u: number }[] = [];
+  for (let k = 0; k < n; k += 2) {
+    const u0 = k / n, u1 = (k + 1) / n;
+    const a = path.at(u0), b = path.at(u1);
+    const m = new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.002, a.distanceTo(b)), mat);
+    m.position.copy(a).add(b).multiplyScalar(0.5);
+    m.lookAt(b);
+    root.add(m);
+    dashes.push({ m, u: u1 });
+  }
+  return { root, show: (u: number) => dashes.forEach((d) => (d.m.visible = d.u <= u)) };
+};
+
+export type MarkOpts = { text: string; size?: number; color?: string; bg?: string; flat?: boolean; turn?: number; width?: number; wipe?: boolean };
+
+/** painted text that pops in at `from`; with `wipe` a cover that wipes away left to right between from and until */
+export const buildMark = (o: MarkOpts, from: number, until?: number): Piece => {
+  const size = o.size ?? 0.1;
+  const font = 96;
+  const probe = document.createElement("canvas").getContext("2d")!;
+  probe.font = `900 ${font}px sans-serif`;
+  const textW = o.text ? probe.measureText(o.text).width : 0;
+  const pw = Math.ceil(textW + font * 0.4), ph = Math.ceil(font * 1.3);
+  const tex = canvasTexture(Math.max(8, pw), ph, (g) => {
+    if (o.bg) {
+      g.fillStyle = o.bg;
+      g.fillRect(0, 0, pw, ph);
+    }
+    if (!o.text) return;
+    g.font = `900 ${font}px sans-serif`;
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.lineWidth = font * 0.12;
+    g.strokeStyle = "#1a1a1a";
+    if (!o.bg) g.strokeText(o.text, pw / 2, ph / 2);
+    g.fillStyle = o.color ?? "#ffd23a";
+    g.fillText(o.text, pw / 2, ph / 2);
+  });
+  const h = size * 1.3;
+  const w = o.width ?? (o.text ? (h * pw) / ph : size);
+  const geo = new THREE.PlaneGeometry(w, h);
+  geo.translate(-w / 2, 0, 0); // pivot on the right edge, so a wipe reveals left to right
+  const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: !o.bg, depthWrite: !!o.bg, side: THREE.DoubleSide }));
+  mesh.position.x = w / 2;
+  const inner = new THREE.Group();
+  inner.add(mesh);
+  inner.rotation.z = ((o.turn ?? 0) * Math.PI) / 180;
+  const root = new THREE.Group();
+  if (o.flat) {
+    inner.rotation.x = -Math.PI / 2;
+    inner.position.y = 0.004;
+  } else inner.position.y = h / 2;
+  root.add(inner);
+  const update = (ctx: WorldCtx) => {
+    const t = ctx.frame - from;
+    if (o.wipe) {
+      const u = until === undefined ? (t >= 0 ? 1 : 0) : Math.min(1, Math.max(0, t / Math.max(1, until - from)));
+      mesh.scale.x = Math.max(1e-4, 1 - u);
+      mesh.visible = u < 1;
+      return;
+    }
+    mesh.visible = t >= 0;
+    const u = Math.min(1, Math.max(0, t / 6));
+    const back = 1 + 2.2 * (u - 1) ** 3 + 1.2 * (u - 1) ** 2; // ease-out-back pop
+    mesh.scale.setScalar(Math.max(1e-4, back));
+  };
+  return { root, update };
+};
+
+const globeTexture = () =>
+  canvasTexture(512, 256, (g) => {
+    g.fillStyle = "#2f7fd0";
+    g.fillRect(0, 0, 512, 256);
+    const r = rng(41);
+    const blob = (x: number, y: number, rx: number, ry: number, c: string) => {
+      g.fillStyle = c;
+      for (let k = 0; k < 7; k++) {
+        g.beginPath();
+        g.ellipse(x + (r() - 0.5) * rx, y + (r() - 0.5) * ry, rx * (0.4 + r() * 0.4), ry * (0.4 + r() * 0.4), r() * 3, 0, Math.PI * 2);
+        g.fill();
+      }
+    };
+    blob(110, 85, 70, 50, "#8fc36a"); // north america
+    blob(150, 175, 35, 55, "#a7cf78"); // south america
+    blob(270, 80, 50, 35, "#9bc970"); // europe
+    blob(285, 160, 45, 60, "#e3cf8a"); // africa
+    blob(380, 85, 90, 50, "#8fc36a"); // asia
+    blob(430, 185, 35, 22, "#e3cf8a"); // australia
+    g.fillStyle = "#f2f6fa";
+    g.fillRect(0, 0, 512, 12);
+    g.fillRect(0, 244, 512, 12);
+  });
+
+/** a desk globe on a brass stand; the ball spins on the global frame */
+export const buildGlobe = (mats: Mats, radius: number): Piece => {
+  const root = new THREE.Group();
+  const brass = mats.flat("#c49a44", { roughness: 0.35, metalness: 0.2 });
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.55, radius * 0.65, radius * 0.12, 24), brass);
+  base.position.y = radius * 0.06;
+  root.add(base);
+  const post = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.06, radius * 0.08, radius * 0.5, 10), brass);
+  post.position.y = radius * 0.35;
+  root.add(post);
+  const tilt = new THREE.Group();
+  tilt.position.y = radius * 1.65;
+  tilt.rotation.z = 0.41;
+  root.add(tilt);
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(radius, 40, 28), new THREE.MeshStandardMaterial({ map: globeTexture(), roughness: 0.45 }));
+  tilt.add(ball);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(radius * 1.08, radius * 0.035, 8, 48, Math.PI * 1.2), brass);
+  ring.rotation.z = -Math.PI * 0.1;
+  tilt.add(ring);
+  shadowed(root);
+  return { root, update: (ctx) => { ball.rotation.y = ctx.frame * 0.06; } };
+};
