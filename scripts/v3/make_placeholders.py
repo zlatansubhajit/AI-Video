@@ -3,7 +3,8 @@
 
   python3 scripts/v3/make_placeholders.py [--ids farmer prop_shovel ...]
 
-Draws every library asset in code into public/assets/v3/_placeholder_raw/, then
+Draws every library asset in code into public/assets/v3/_placeholder_raw/ (props, sack masks and
+textures come from draw_lib_art.py, the same drawers that made the committed library art), then
 runs the normal ingest into public/assets/v3/_placeholder/. Both folders are
 git-ignored. Episodes rendered with them carry a PLACEHOLDER ART watermark."""
 import argparse
@@ -15,10 +16,10 @@ import sys
 import zlib
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
-from scipy.spatial import cKDTree
+from PIL import Image, ImageDraw
 
 from common import ROOT, library
+from draw_lib_art import DRAWERS, render
 
 MAGENTA, GREEN, INK = (255, 0, 255), (0, 255, 0), (14, 12, 12)
 MOUTH_IN, TOOTH, TONGUE = (92, 34, 43), (255, 255, 255), (232, 110, 120)
@@ -132,99 +133,6 @@ def extra(e, path):
             a = math.radians(15 + 25 * k)
             p.blob(cx + 280 * math.cos(a), cy - 180 + 400 * math.sin(a), 66, 66, (240, 240, 240), 12)
         p.chord(cx, cy - 180, 270, 395, 0, 180, (240, 240, 240))
-    else:
-        tan = (172, 134, 84)
-        if e["id"] == "sack_mask_head":
-            p.blob(cx, cy - 20, 300, 330, tan, 22)
-            for ex in (-110, 110):
-                p.ellipse(cx + ex, cy - 40, 45, 55, fill=INK)
-            p.line([(400, 650), (460, 680), (520, 645), (590, 682), (640, 655)], INK, 18)
-            p.line([(300, 800), (724, 800)], (110, 80, 40), 34)
-        else:
-            p.poly([(480, 190), (580, 260), (700, 760), (520, 860), (320, 760), (440, 300)], tan, width=22)
-            p.line([(470, 300), (430, 640)], (120, 90, 50), 18)
-    p.save(path)
-
-
-def prop(item, path):
-    pid = item["id"]
-    p = Pen(1024, 1024, MAGENTA)
-    wood, steel, gold, brass = (176, 118, 62), (168, 178, 190), (242, 196, 54), (206, 156, 60)
-
-    def handle(a=(170, 854), b=(690, 334), w=44):
-        p.line([a, b], INK, w + 26)
-        p.line([a, b], wood, w)
-
-    if pid == "prop_shovel":
-        handle()
-        p.poly([(640, 250), (770, 160), (880, 150), (870, 262), (780, 390), (690, 372)], steel, width=18)
-        p.ellipse(158, 866, 52, 52, outline=INK, width=26)
-    elif pid == "prop_pickaxe":
-        handle(b=(760, 264))
-        p.line([(560, 150), (700, 190), (800, 270), (850, 360), (870, 470)], INK, 70)
-        p.line([(560, 150), (700, 190), (800, 270), (850, 360), (870, 470)], steel, 40)
-    elif pid == "prop_spoon":
-        p.line([(180, 844), (660, 364)], INK, 70)
-        p.line([(180, 844), (660, 364)], steel, 40)
-        p.blob(740, 284, 130, 130, steel, 18)
-    elif pid == "prop_hammer":
-        handle(b=(700, 324))
-        p.poly([(600, 180), (690, 110), (900, 330), (815, 405)], steel, width=18)
-    elif pid == "prop_lantern":
-        p.arc(512, 330, 150, 170, 180, 360, INK, 30)
-        p.poly([(370, 320), (654, 320), (620, 390), (404, 390)], (214, 120, 40), width=18)
-        p.blob(512, 560, 150, 190, (255, 214, 110), 20)
-        p.line([(450, 400), (450, 720)], (214, 120, 40), 22)
-        p.line([(574, 400), (574, 720)], (214, 120, 40), 22)
-        p.poly([(370, 730), (654, 730), (690, 850), (334, 850)], (214, 120, 40), width=18)
-    elif pid == "prop_megaphone":
-        p.poly([(200, 760), (270, 830), (880, 560), (560, 200)], brass, width=20)
-        p.line([(560, 200), (880, 560)], INK, 46)
-        p.line([(330, 760), (370, 880)], INK, 44)
-    elif pid == "prop_paintbrush_yellow":
-        handle(b=(620, 404))
-        p.poly([(590, 350), (690, 450), (850, 300), (760, 190)], (250, 214, 40), width=18)
-        p.ellipse(820, 340, 24, 44, fill=(250, 214, 40))
-    elif pid == "prop_cane":
-        handle(w=30, b=(740, 284))
-        p.arc(780, 320, 56, 56, 180, 400, INK, 52)
-        p.arc(780, 320, 56, 56, 180, 400, wood, 28)
-    elif pid == "prop_coin":
-        p.blob(512, 512, 300, 300, gold, 24)
-        p.ellipse(512, 512, 220, 220, outline=(180, 134, 20), width=24)
-        p.line([(512, 420), (512, 604)], (180, 134, 20), 40)
-    elif pid == "prop_coin_side":
-        p.blob(512, 512, 90, 300, gold, 24)
-    elif pid == "prop_cashbox":
-        p.poly([(250, 500), (774, 500), (730, 780), (294, 780)], (78, 138, 84), width=22)
-        p.poly([(280, 300), (744, 300), (774, 440), (250, 440)], (60, 112, 68), width=22)
-        for k in range(5):
-            p.blob(340 + 86 * k, 500, 44, 36, gold, 12)
-    elif pid == "prop_moneybag":
-        p.blob(512, 620, 260, 250, (186, 150, 98), 22)
-        p.poly([(420, 390), (604, 390), (660, 240), (364, 240)], (186, 150, 98), width=22)
-        p.line([(410, 392), (614, 392)], (120, 80, 40), 34)
-        p.arc(512, 580, 60, 55, 90, 330, INK, 28)
-        p.arc(512, 690, 60, 55, 270, 510, INK, 28)
-        p.line([(512, 490), (512, 780)], INK, 24)
-    elif pid == "prop_nail":
-        p.line([(230, 794), (700, 324)], INK, 56)
-        p.line([(230, 794), (700, 324)], steel, 30)
-        p.line([(650, 270), (760, 380)], INK, 60)
-    elif pid == "prop_woodchip":
-        p.poly([(300, 640), (460, 420), (760, 360), (640, 560), (520, 600)], (206, 160, 100), width=20)
-    elif pid == "prop_rake":
-        handle(b=(720, 304))
-        p.line([(610, 190), (840, 420)], INK, 62)
-        for k in range(5):
-            x, y = 625 + 48 * k, 205 + 48 * k
-            p.line([(x, y), (x + 80, y - 80)], INK, 30)
-    elif pid == "prop_bucket":
-        p.arc(512, 400, 230, 190, 180, 360, INK, 26)
-        p.poly([(282, 400), (742, 400), (680, 800), (344, 800)], steel, width=22)
-    else:
-        handle()
-        p.blob(740, 284, 100, 100, hue(pid), 18)
     p.save(path)
 
 
@@ -446,117 +354,6 @@ def sheet(s, path):
     p.save(path)
 
 
-# ------------------------------------------------------------------ textures
-def noise(shape, cut, seed):
-    """Periodic (tileable) low-pass noise in 0..1."""
-    rng = np.random.default_rng(seed)
-    h, w = shape
-    f = np.fft.rfft2(rng.standard_normal(shape))
-    fy = np.fft.fftfreq(h)[:, None] * h
-    fx = np.fft.rfftfreq(w)[None, :] * w
-    f *= np.exp(-(fx ** 2 + fy ** 2) / (2.0 * cut ** 2))
-    out = np.fft.irfft2(f, s=shape)
-    return (out - out.min()) / (np.ptp(out) + 1e-9)
-
-
-def voronoi(size, n, seed):
-    rng = np.random.default_rng(seed)
-    pts = rng.random((n, 2)) * size
-    tree = cKDTree(pts, boxsize=size)
-    ys, xs = np.mgrid[0:size, 0:size]
-    warp = (noise((size, size), 18, seed + 1) - 0.5) * size * 0.035
-    q = np.stack([(xs + warp) % size, (ys + warp.T) % size], -1).reshape(-1, 2)
-    d, i = tree.query(q, k=2)
-    return (d[:, 1] - d[:, 0]).reshape(size, size), i[:, 0].reshape(size, size)
-
-
-def mix(a, b, t):
-    return np.array(a, float)[None, None, :] * (1 - t[..., None]) + np.array(b, float)[None, None, :] * t[..., None]
-
-
-def tex(tid, path, seed):
-    N = 1024
-    base = noise((N, N), 6, seed)
-    fine = noise((N, N), 160, seed + 3)
-    if tid in ("tex_cracked_earth", "tex_cobblestone"):
-        edge, cell = voronoi(N, 70 if "earth" in tid else 130, seed)
-        shade = np.random.default_rng(seed).random(cell.max() + 1)[cell]
-        c0, c1, crack = ((188, 140, 86), (212, 168, 108), (104, 66, 36)) if "earth" in tid else ((140, 136, 130), (176, 170, 160), (70, 64, 58))
-        rgb = mix(c0, c1, 0.6 * shade + 0.4 * base)
-        k = np.clip(1 - edge / (N * 0.012), 0, 1)
-        rgb = rgb * (1 - k[..., None]) + np.array(crack)[None, None, :] * k[..., None]
-    elif tid in ("tex_tilled_soil", "tex_dirt_path"):
-        c0, c1 = ((86, 52, 30), (132, 86, 50)) if "soil" in tid else ((170, 130, 84), (198, 160, 112))
-        rgb = mix(c0, c1, 0.5 * base + 0.5 * noise((N, N), 40, seed + 5))
-    elif tid == "tex_grass":
-        rgb = mix((72, 138, 52), (140, 192, 70), 0.55 * base + 0.45 * fine)
-    elif tid == "tex_plaster_white":
-        rgb = mix((228, 222, 210), (250, 246, 238), base)
-    elif tid in ("tex_roof_tiles_grey", "tex_red_brick"):
-        rows, cols = (10, 10) if "roof" in tid else (16, 8)
-        ys, xs = np.mgrid[0:N, 0:N]
-        rh, cw = N / rows, N / cols
-        row = (ys // rh).astype(int)
-        shift = (row % 2) * cw / 2
-        col = (((xs + shift) % N) // cw).astype(int)
-        tone = np.random.default_rng(seed).random((rows, cols))[row % rows, col % cols]
-        c0, c1, gap = ((112, 118, 130), (150, 156, 168), (66, 70, 82)) if "roof" in tid else ((168, 74, 52), (196, 100, 70), (218, 204, 186))
-        rgb = mix(c0, c1, tone)
-        seam = ((ys % rh) < (10 if "roof" in tid else 7)) | (((xs + shift) % cw) < (5 if "roof" in tid else 7))
-        rgb[seam] = gap
-    elif tid in ("tex_wood_planks", "tex_barn_boards_red", "tex_sign_wood_blank"):
-        H = 640 if tid == "tex_sign_wood_blank" else N
-        planks = 3 if tid == "tex_sign_wood_blank" else 8
-        grain = noise((N, N), 90, seed + 7)
-        grain = np.asarray(Image.fromarray((grain * 255).astype(np.uint8)).resize((N // 12, N), Image.LANCZOS).resize((N, N), Image.BICUBIC)) / 255.0
-        ys, xs = np.mgrid[0:N, 0:N]
-        along = xs if tid == "tex_barn_boards_red" else ys
-        plank = (along // (N / planks)).astype(int)
-        tone = np.random.default_rng(seed).random(planks)[plank]
-        c0, c1 = {"tex_wood_planks": ((166, 110, 56), (208, 152, 88)), "tex_barn_boards_red": ((148, 46, 36), (184, 68, 50)),
-                  "tex_sign_wood_blank": ((92, 60, 36), (128, 86, 52))}[tid]
-        g = grain.T if tid == "tex_barn_boards_red" else grain
-        rgb = mix(c0, c1, np.clip(0.5 * tone + 0.7 * g - 0.1, 0, 1))
-        rgb[(along % (N / planks)) < 6] = (54, 32, 20)
-        if tid == "tex_sign_wood_blank":
-            img = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).resize((N, H), Image.LANCZOS)
-            d = ImageDraw.Draw(img)
-            d.rectangle([4, 4, N - 5, H - 5], outline=(62, 38, 22), width=34)
-            for x in (48, N - 48):
-                for y in (48, H - 48):
-                    d.ellipse([x - 13, y - 13, x + 13, y + 13], fill=(60, 60, 66), outline=(20, 20, 22), width=3)
-            img.save(path)
-            return
-    else:
-        rgb = mix((120, 120, 120), (190, 190, 190), base)
-    rgb = rgb * (0.94 + 0.12 * fine[..., None])
-    Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).save(path)
-
-
-def sprite(tid, path, seed):
-    p = Pen(1024, 1024, MAGENTA)
-    rng = np.random.default_rng(seed)
-    if tid == "tex_sunflower_head":
-        for k in range(18):
-            a = 2 * math.pi * k / 18
-            p.blob(512 + 300 * math.cos(a), 512 + 300 * math.sin(a), 90, 90, (250, 196, 30), 10)
-        p.blob(512, 512, 260, 260, (96, 56, 26), 14)
-        for _ in range(120):
-            a, r = rng.random() * 6.283, 230 * math.sqrt(rng.random())
-            p.ellipse(512 + r * math.cos(a), 512 + r * math.sin(a), 11, 11, fill=(62, 34, 14))
-    elif tid == "tex_leaf":
-        pts = [(512 + 300 * math.sin(math.pi * t) * s, 900 - 780 * t) for s, ts in ((1, np.linspace(0, 1, 30)), (-1, np.linspace(1, 0, 30))) for t in ts]
-        p.poly(pts, (78, 150, 56), width=14)
-        p.line([(512, 880), (512, 200)], (46, 100, 34), 16)
-    else:
-        col = (96, 168, 56) if tid == "tex_grass_tuft" else (226, 214, 180)
-        for k in range(15):
-            x = 512 + (k - 7) * 26
-            tip = (x + (k - 7) * 30 + rng.uniform(-30, 30), rng.uniform(200, 520))
-            p.poly([(x - 28, 900), tip, (x + 28, 900)], col)
-    p.save(path)
-
-
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--ids", nargs="*")
@@ -571,18 +368,16 @@ def main():
         if want(c["id"]):
             character(c, out_path(c["id"]))
     for e in lib["extras"]:
-        if want(e["id"]):
+        if want(e["id"]) and e["id"] in DRAWERS:  # sack masks
+            render(e["id"], out_path(e["id"]))
+        elif want(e["id"]):
             extra(e, out_path(e["id"]))
-    for item in lib["props"]:
-        if want(item["id"]):
-            prop(item, out_path(item["id"]))
     for s in lib["sheets"]:
         if want(s["id"]):
             sheet(s, out_path(s["id"]))
-    for t in lib["textures"]:
-        if want(t["id"]):
-            seed = zlib.crc32(t["id"].encode()) % 100000
-            (sprite if t.get("bg") else tex)(t["id"], out_path(t["id"]), seed)
+    for item in lib["props"] + lib["textures"]:  # props, sack masks and textures share the library drawers
+        if want(item["id"]):
+            render(item["id"], out_path(item["id"]))
     here = os.path.dirname(os.path.abspath(__file__))
     code = subprocess.call([sys.executable, os.path.join(here, "prepare_cutouts.py"), "--in", raw, "--out", out])
     code |= subprocess.call([sys.executable, os.path.join(here, "slice_features.py"), "--in", raw, "--out", out])
