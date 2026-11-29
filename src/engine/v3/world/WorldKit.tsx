@@ -25,11 +25,15 @@ import { PORCH_AT } from "./anchors";
 import { buildHab } from "./Hab";
 import { buildMarsSurface } from "./MarsSurface";
 import { buildMissionControl } from "./MissionControl";
+import { buildBankLobby } from "./BankLobby";
+import { buildFbiOffice } from "./FbiOffice";
+import { buildMailroom } from "./Mailroom";
+import { buildPlaneCabin } from "./PlaneCabin";
 
-export type LocationId = "farm" | "porch" | "macro_ground" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control";
+export type LocationId = "farm" | "porch" | "macro_ground" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "fbi_office" | "mailroom" | "plane_cabin";
 
-type SetId = "farm" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control";
-const OWN_SETS: SetId[] = ["town_square", "macro_tabletop", "mars_surface", "hab_interior", "mission_control"];
+type SetId = "farm" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "fbi_office" | "mailroom" | "plane_cabin";
+const OWN_SETS: SetId[] = ["town_square", "macro_tabletop", "mars_surface", "hab_interior", "mission_control", "bank_lobby", "fbi_office", "mailroom", "plane_cabin"];
 
 export type LocationOpts = {
   signText?: string;
@@ -145,5 +149,9 @@ export const buildLocation = (mats: Mats, id: string, opts: LocationOpts = {}): 
   if (set === "mars_surface") return buildMarsSurface(mats);
   if (set === "hab_interior") return buildHab(mats);
   if (set === "mission_control") return buildMissionControl(mats);
+  if (set === "bank_lobby") return buildBankLobby(mats);
+  if (set === "fbi_office") return buildFbiOffice(mats);
+  if (set === "mailroom") return buildMailroom(mats);
+  if (set === "plane_cabin") return buildPlaneCabin(mats);
   return buildFarm(mats, opts);
 };

@@ -31,6 +31,27 @@ export const MARS = {
 /** Mission control: wall screen at the front (z = -8), console rows on arcs around (0, -8.8) */
 export const MC = { screenZ: -8, center: -8.8, rows: [5.4, 8.2] };
 
+/** bank lobby: teller counter along z at x = counterX (customers at x < counterX), windows at these z */
+export const BANK = { counterX: 0.4, counterY: 1.05, windows: [0, -2.6, -5.2] };
+/** FBI office: desk centre z and top height, cork board centre [x, y], window centre x */
+export const FBI = { deskZ: -0.6, deskY: 0.78, board: [-1.25, 1.75] as [number, number], windowX: 1.15 };
+/** mailroom: pigeonhole wall face, city labels left to right, sorting table centre (top y), AIR MAIL sack */
+export const MAIL = {
+  wallZ: -3, cellW: 0.3, cellH: 0.26, colsPerCity: 4, rows: 9, y0: 0.6,
+  cities: ["BOSTON", "NEW YORK", "CHICAGO", "DALLAS", "LOS ANGELES", "SAN FRANCISCO"],
+  table: [0, 0.9, -0.9] as [number, number, number],
+  airSack: [2.6, 0, -1.1] as [number, number, number],
+};
+/** centre of a city's pigeonhole group at the wall face, `row` counted from the bottom */
+export const mailSlot = (city: string, row = 4): [number, number, number] => {
+  const i = MAIL.cities.indexOf(city);
+  if (i < 0) throw new Error(`mailSlot: unknown city "${city}"`);
+  const x = -(MAIL.cities.length * MAIL.colsPerCity * MAIL.cellW) / 2 + (i + 0.5) * MAIL.colsPerCity * MAIL.cellW;
+  return [x, MAIL.y0 + (row + 0.5) * MAIL.cellH, MAIL.wallZ];
+};
+/** plane cabin: aisle along z at x = 0, seat pairs centred at x = +-seatX, row z positions */
+export const CABIN = { seatX: 1.05, seatY: 0.48, pitch: 1.5, rows: [0.6, -0.9, -2.4, -3.9, -5.4, -6.9] };
+
 export const ANCHORS: Record<string, [number, number, number]> = {
   sign: [0, 0, 0],
   porch_chair: [PORCH_AT.x + CHAIR.x, DECK_Y, PORCH_AT.z + CHAIR.z],
@@ -50,4 +71,15 @@ export const ANCHORS: Record<string, [number, number, number]> = {
   airlock: [-2.4, 0, -2.2],
   /** mission control */
   mc_front: [-0.45, 0, -4.6],
+  /** bank lobby: customer at the first teller window, the teller behind it */
+  bank_window: [BANK.counterX - 0.45, 0, BANK.windows[0]],
+  bank_teller: [BANK.counterX + 0.6, 0, BANK.windows[0]],
+  /** fbi office: standing behind the desk */
+  fbi_desk: [0.15, 0, FBI.deskZ - 0.75],
+  /** mailroom: behind the sorting table, in front of the pigeonholes */
+  mail_table: [0.3, 0, MAIL.table[2] - 0.75],
+  mail_wall: [-0.9, 0, MAIL.wallZ + 0.55],
+  /** plane cabin: aisle, and the window seat of row 1 (left side) */
+  cabin_aisle: [0, 0, -3],
+  cabin_seat: [-CABIN.seatX - 0.34, 0, CABIN.rows[0]],
 };

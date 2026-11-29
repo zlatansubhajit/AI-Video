@@ -14,6 +14,10 @@ asset library at real-world scale, one shadow-casting sun plus hemisphere fill, 
 | macro_ground | farm | [0.22,0.34,1.8] → [0.22,0.34,0.35], 36 | | closer: fov 24 |
 | town_square | town_square | [0,2.0,2.6] → [0,1.75,-2], 32 | [0,1.7,6.4] → [0,1.5,-2], 40 | |
 | macro_tabletop | macro_tabletop | [0,1.5,1.15] → [0,0.82,0], 34 | | |
+| bank_lobby | bank_lobby | [-2.3,1.35,2.9] → [0.15,1.1,-0.1], 34 (window `bank_window`) | [-2.4,2.4,7] → [-1.5,1.2,-1], 42 | teller side: [2.1,1.4,-2.8] → [0.9,1.1,-5.2], 34 |
+| fbi_office | fbi_office | [0.2,1.4,1.6] → [0.15,1.25,-1.35], 28 (`fbi_desk`) | [-0.2,1.5,2.9] → [0,1.2,-1.2], 36 | |
+| mailroom | mailroom | [0.9,1.3,1.3] → [0.6,1.1,-1.4], 32 (`mail_table`) | [-0.4,1.8,5] → [0,1.4,-2], 40 | slot CU: `mailSlot(city)` + [0.1,0.45,1.3] |
+| plane_cabin | plane_cabin | [0.12,1.35,-4.4] → [0,1.2,-7], 30 (aisle) | [0.3,1.7,0.2] → [0,1.1,-6], 38 | window seat `cabin_seat` |
 
 **Farm layout** (metres; a default camera looks toward -Z, +X is screen right): sign (0,0,0) facing +Z; cottage
 (7.5,0,-9.5) with porch reaching z=-4; front fence at z=-0.3 from x=3.4 to 12 (gap 6.5-7.6); windmill
@@ -22,6 +26,11 @@ z -2..25.
 
 **Town square:** octagonal gazebo at (0,0,-2), floor 0.5 m, radius 2.2; brick fronts behind; bunting.
 **Macro tabletop:** plank table top at y=0.75.
+**Bank lobby:** counter along z at x=0.4 (top 1.05), customers on -x, tellers on +x, windows at z 0, -2.6, -5.2.
+**FBI office:** desk top 0.78 at z=-0.6, cork board back-left, blinds back-right. **Mailroom:** pigeonhole wall
+at z=-3 with city labels (`MAIL.cities`), sorting table at z=-0.9. **Plane cabin:** aisle along z, seat pairs at
+x=+-1.05, rows `CABIN.rows`. Seated actors: `count_coins` (seated by default) at floor level.
+Moving props: `{ type: "prop", ..., to, from, until }` slides the card from `at` to `to`.
 
 **Named places** for actors and objects: `sign`, `porch_chair`, `porch_deck`, `porch_steps`, `windmill`,
 `gazebo`, `table`, `hole:<id>`.
