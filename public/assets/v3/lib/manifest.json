@@ -631,6 +631,962 @@
    "cy": 19.0,
    "kind": "feature",
    "sheet": "mouths"
+  },
+  "banker": {
+   "file": "banker.png",
+   "w": 526,
+   "h": 1024,
+   "kind": "bust",
+   "build": "stout",
+   "headwear": "low_hat",
+   "head": {
+    "cx": 253.7,
+    "cy": 355.0,
+    "r": 161.2
+   },
+   "shoulders": {
+    "y": 687.8,
+    "left": 94.5,
+    "right": 430.5
+   },
+   "hipY": 980.2,
+   "face": {
+    "eyesY": 0.0,
+    "browsY": -0.28,
+    "mouthY": 0.55,
+    "featureScale": 1.0
+   },
+   "extras": [
+    "mst_banker_grey"
+   ],
+   "outlineRatio": 0.0339
+  },
+  "beard_white": {
+   "file": "beard_white.png",
+   "w": 481,
+   "h": 512,
+   "kind": "extra",
+   "slot": "beard",
+   "widthFrac": 1.2,
+   "anchor": {
+    "x": 240.5,
+    "y": 256.0
+   }
+  },
+  "blacksmith": {
+   "file": "blacksmith.png",
+   "w": 484,
+   "h": 1024,
+   "kind": "bust",
+   "build": "stout",
+   "headwear": "hair",
+   "head": {
+    "cx": 218.5,
+    "cy": 275.9,
+    "r": 180.2
+   },
+   "shoulders": {
+    "y": 648.4,
+    "left": 62.7,
+    "right": 418.1
+   },
+   "hipY": 976.4,
+   "face": {
+    "eyesY": -0.1,
+    "browsY": -0.4,
+    "mouthY": 0.55,
+    "featureScale": 1.0
+   },
+   "extras": [
+    "mst_black_handlebar"
+   ],
+   "outlineRatio": 0.0348
+  },
+  "boater_gent": {
+   "file": "boater_gent.png",
+   "w": 617,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "low_hat",
+   "head": {
+    "cx": 285.2,
+    "cy": 273.1,
+    "r": 187.0
+   },
+   "shoulders": {
+    "y": 651.2,
+    "left": 125.8,
+    "right": 490.1
+   },
+   "hipY": 977.0,
+   "face": {
+    "eyesY": 0.0,
+    "browsY": -0.28,
+    "mouthY": 0.45,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "outlineRatio": 0.0319
+  },
+  "bowler_man": {
+   "file": "bowler_man.png",
+   "w": 532,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "low_hat",
+   "head": {
+    "cx": 243.0,
+    "cy": 288.6,
+    "r": 183.3
+   },
+   "shoulders": {
+    "y": 659.1,
+    "left": 87.1,
+    "right": 443.9
+   },
+   "hipY": 977.9,
+   "face": {
+    "eyesY": 0.0,
+    "browsY": -0.28,
+    "mouthY": 0.55,
+    "featureScale": 1.0
+   },
+   "extras": [
+    "mst_bowler_red"
+   ],
+   "outlineRatio": 0.0319
+  },
+  "farmer": {
+   "file": "farmer.png",
+   "w": 676,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "low_hat",
+   "head": {
+    "cx": 320.4,
+    "cy": 292.6,
+    "r": 182.3
+   },
+   "shoulders": {
+    "y": 660.9,
+    "left": 165.6,
+    "right": 519.9
+   },
+   "hipY": 977.6,
+   "face": {
+    "eyesY": 0.0,
+    "browsY": -0.28,
+    "mouthY": 0.55,
+    "featureScale": 1.0
+   },
+   "extras": [
+    "mst_farmer_red"
+   ],
+   "outlineRatio": 0.0318
+  },
+  "flatcap_man": {
+   "file": "flatcap_man.png",
+   "w": 473,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "low_hat",
+   "head": {
+    "cx": 219.1,
+    "cy": 293.7,
+    "r": 181.6
+   },
+   "shoulders": {
+    "y": 661.1,
+    "left": 64.3,
+    "right": 418.2
+   },
+   "hipY": 977.6,
+   "face": {
+    "eyesY": 0.0,
+    "browsY": -0.28,
+    "mouthY": 0.55,
+    "featureScale": 1.0
+   },
+   "extras": [
+    "mst_black_handlebar"
+   ],
+   "outlineRatio": 0.0319
+  },
+  "girl_pigtails": {
+   "file": "girl_pigtails.png",
+   "w": 764,
+   "h": 1024,
+   "kind": "bust",
+   "build": "kid",
+   "headwear": "hair",
+   "head": {
+    "cx": 361.0,
+    "cy": 269.5,
+    "r": 188.1
+   },
+   "shoulders": {
+    "y": 649.4,
+    "left": 201.3,
+    "right": 565.9
+   },
+   "hipY": 976.2,
+   "face": {
+    "eyesY": -0.1,
+    "browsY": -0.4,
+    "mouthY": 0.38,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "outlineRatio": 0.034
+  },
+  "hooded": {
+   "file": "hooded.png",
+   "w": 434,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "sack",
+   "head": {
+    "cx": 217.7,
+    "cy": 156.8,
+    "r": 140.5
+   },
+   "shoulders": {
+    "y": 545.9,
+    "left": 28.2,
+    "right": 404.3
+   },
+   "hipY": 973.7,
+   "face": null,
+   "extras": []
+  },
+  "kid_ginger": {
+   "file": "kid_ginger.png",
+   "w": 650,
+   "h": 1024,
+   "kind": "bust",
+   "build": "kid",
+   "headwear": "hair",
+   "head": {
+    "cx": 299.6,
+    "cy": 289.1,
+    "r": 183.4
+   },
+   "shoulders": {
+    "y": 659.3,
+    "left": 144.2,
+    "right": 500.5
+   },
+   "hipY": 977.6,
+   "face": {
+    "eyesY": -0.1,
+    "browsY": -0.4,
+    "mouthY": 0.38,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "outlineRatio": 0.0333
+  },
+  "mst_baker_brown": {
+   "file": "mst_baker_brown.png",
+   "w": 512,
+   "h": 242,
+   "kind": "extra",
+   "slot": "moustache",
+   "widthFrac": 0.7,
+   "anchor": {
+    "x": 256.0,
+    "y": 121.0
+   }
+  },
+  "mst_banker_grey": {
+   "file": "mst_banker_grey.png",
+   "w": 512,
+   "h": 301,
+   "kind": "extra",
+   "slot": "moustache",
+   "widthFrac": 1.5,
+   "anchor": {
+    "x": 256.0,
+    "y": 150.5
+   }
+  },
+  "mst_black_handlebar": {
+   "file": "mst_black_handlebar.png",
+   "w": 512,
+   "h": 166,
+   "kind": "extra",
+   "slot": "moustache",
+   "widthFrac": 1.2,
+   "anchor": {
+    "x": 256.0,
+    "y": 83.0
+   }
+  },
+  "mst_bowler_red": {
+   "file": "mst_bowler_red.png",
+   "w": 512,
+   "h": 244,
+   "kind": "extra",
+   "slot": "moustache",
+   "widthFrac": 0.75,
+   "anchor": {
+    "x": 256.0,
+    "y": 122.0
+   }
+  },
+  "mst_farmer_red": {
+   "file": "mst_farmer_red.png",
+   "w": 512,
+   "h": 176,
+   "kind": "extra",
+   "slot": "moustache",
+   "widthFrac": 1.3,
+   "anchor": {
+    "x": 256.0,
+    "y": 88.0
+   }
+  },
+  "mst_greencap_brown": {
+   "file": "mst_greencap_brown.png",
+   "w": 512,
+   "h": 118,
+   "kind": "extra",
+   "slot": "moustache",
+   "widthFrac": 0.6,
+   "anchor": {
+    "x": 256.0,
+    "y": 59.0
+   }
+  },
+  "mst_white_walrus": {
+   "file": "mst_white_walrus.png",
+   "w": 512,
+   "h": 499,
+   "kind": "extra",
+   "slot": "moustache",
+   "widthFrac": 1.1,
+   "anchor": {
+    "x": 256.0,
+    "y": 249.5
+   }
+  },
+  "neighbor_greencap": {
+   "file": "neighbor_greencap.png",
+   "w": 500,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "low_hat",
+   "head": {
+    "cx": 265.1,
+    "cy": 294.5,
+    "r": 181.7
+   },
+   "shoulders": {
+    "y": 661.7,
+    "left": 110.5,
+    "right": 464.2
+   },
+   "hipY": 977.8,
+   "face": {
+    "eyesY": 0.0,
+    "browsY": -0.28,
+    "mouthY": 0.55,
+    "featureScale": 1.0
+   },
+   "extras": [
+    "mst_greencap_brown"
+   ],
+   "outlineRatio": 0.0319
+  },
+  "neighbor_redcap": {
+   "file": "neighbor_redcap.png",
+   "w": 646,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "low_hat",
+   "head": {
+    "cx": 298.4,
+    "cy": 294.5,
+    "r": 181.6
+   },
+   "shoulders": {
+    "y": 661.7,
+    "left": 143.3,
+    "right": 497.4
+   },
+   "hipY": 977.9,
+   "face": {
+    "eyesY": 0.0,
+    "browsY": -0.28,
+    "mouthY": 0.45,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "outlineRatio": 0.0276
+  },
+  "oldman_bald": {
+   "file": "oldman_bald.png",
+   "w": 615,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "hair",
+   "head": {
+    "cx": 279.6,
+    "cy": 227.8,
+    "r": 202.5
+   },
+   "shoulders": {
+    "y": 631.5,
+    "left": 115.2,
+    "right": 498.6
+   },
+   "hipY": 974.1,
+   "face": {
+    "eyesY": -0.1,
+    "browsY": -0.4,
+    "mouthY": 0.55,
+    "featureScale": 1.0
+   },
+   "extras": [
+    "mst_white_walrus"
+   ],
+   "outlineRatio": 0.0317
+  },
+  "prop_bucket": {
+   "file": "prop_bucket.png",
+   "w": 356,
+   "h": 512,
+   "kind": "prop",
+   "axis": "upright_top",
+   "grip": {
+    "x": 178.5,
+    "y": 35.2
+   },
+   "axisDeg": -90.0,
+   "lengthPx": 480.0,
+   "lengthHD": 0.8,
+   "noMirror": false
+  },
+  "prop_cane": {
+   "file": "prop_cane.png",
+   "w": 426,
+   "h": 512,
+   "kind": "prop",
+   "axis": "diagonal",
+   "grip": {
+    "x": 63.3,
+    "y": 438.4
+   },
+   "axisDeg": 50.62,
+   "lengthPx": 621.0,
+   "lengthHD": 1.8,
+   "noMirror": false
+  },
+  "prop_cashbox": {
+   "file": "prop_cashbox.png",
+   "w": 512,
+   "h": 477,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 256.0,
+    "y": 238.5
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 480.0,
+   "lengthHD": 0.8,
+   "noMirror": false
+  },
+  "prop_coin": {
+   "file": "prop_coin.png",
+   "w": 512,
+   "h": 512,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 256.0,
+    "y": 256.0
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 480.0,
+   "lengthHD": 0.28,
+   "noMirror": false
+  },
+  "prop_coin_side": {
+   "file": "prop_coin_side.png",
+   "w": 169,
+   "h": 512,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 84.5,
+    "y": 256.0
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 480.0,
+   "lengthHD": 0.28,
+   "noMirror": false
+  },
+  "prop_hammer": {
+   "file": "prop_hammer.png",
+   "w": 512,
+   "h": 500,
+   "kind": "prop",
+   "axis": "diagonal",
+   "grip": {
+    "x": 73.6,
+    "y": 427.8
+   },
+   "axisDeg": 44.27,
+   "lengthPx": 670.4,
+   "lengthHD": 0.95,
+   "noMirror": false
+  },
+  "prop_lantern": {
+   "file": "prop_lantern.png",
+   "w": 280,
+   "h": 512,
+   "kind": "prop",
+   "axis": "upright_top",
+   "grip": {
+    "x": 140.0,
+    "y": 35.2
+   },
+   "axisDeg": -90.0,
+   "lengthPx": 480.0,
+   "lengthHD": 0.85,
+   "noMirror": false
+  },
+  "prop_megaphone": {
+   "file": "prop_megaphone.png",
+   "w": 512,
+   "h": 512,
+   "kind": "prop",
+   "axis": "diagonal",
+   "grip": {
+    "x": 73.6,
+    "y": 438.4
+   },
+   "axisDeg": 45.0,
+   "lengthPx": 678.8,
+   "lengthHD": 1.0,
+   "noMirror": false
+  },
+  "prop_moneybag": {
+   "file": "prop_moneybag.png",
+   "w": 420,
+   "h": 512,
+   "kind": "prop",
+   "axis": "upright_top",
+   "grip": {
+    "x": 210.0,
+    "y": 35.2
+   },
+   "axisDeg": -90.0,
+   "lengthPx": 480.0,
+   "lengthHD": 0.8,
+   "noMirror": true
+  },
+  "prop_nail": {
+   "file": "prop_nail.png",
+   "w": 512,
+   "h": 512,
+   "kind": "prop",
+   "axis": "diagonal",
+   "grip": {
+    "x": 73.6,
+    "y": 438.4
+   },
+   "axisDeg": 45.0,
+   "lengthPx": 678.8,
+   "lengthHD": 0.3,
+   "noMirror": false
+  },
+  "prop_paintbrush_yellow": {
+   "file": "prop_paintbrush_yellow.png",
+   "w": 512,
+   "h": 492,
+   "kind": "prop",
+   "axis": "diagonal",
+   "grip": {
+    "x": 73.6,
+    "y": 420.8
+   },
+   "axisDeg": 43.78,
+   "lengthPx": 664.8,
+   "lengthHD": 0.9,
+   "noMirror": false
+  },
+  "prop_pickaxe": {
+   "file": "prop_pickaxe.png",
+   "w": 511,
+   "h": 512,
+   "kind": "prop",
+   "axis": "diagonal",
+   "grip": {
+    "x": 73.6,
+    "y": 439.3
+   },
+   "axisDeg": 45.06,
+   "lengthPx": 679.5,
+   "lengthHD": 2.0,
+   "noMirror": false
+  },
+  "prop_rake": {
+   "file": "prop_rake.png",
+   "w": 512,
+   "h": 512,
+   "kind": "prop",
+   "axis": "diagonal",
+   "grip": {
+    "x": 73.6,
+    "y": 438.4
+   },
+   "axisDeg": 45.0,
+   "lengthPx": 678.8,
+   "lengthHD": 2.3,
+   "noMirror": false
+  },
+  "prop_shovel": {
+   "file": "prop_shovel.png",
+   "w": 512,
+   "h": 512,
+   "kind": "prop",
+   "axis": "diagonal",
+   "grip": {
+    "x": 73.6,
+    "y": 438.4
+   },
+   "axisDeg": 45.0,
+   "lengthPx": 678.8,
+   "lengthHD": 2.2,
+   "noMirror": false
+  },
+  "prop_spoon": {
+   "file": "prop_spoon.png",
+   "w": 512,
+   "h": 511,
+   "kind": "prop",
+   "axis": "diagonal",
+   "grip": {
+    "x": 73.6,
+    "y": 437.5
+   },
+   "axisDeg": 44.94,
+   "lengthPx": 678.1,
+   "lengthHD": 1.1,
+   "noMirror": false
+  },
+  "prop_woodchip": {
+   "file": "prop_woodchip.png",
+   "w": 512,
+   "h": 412,
+   "kind": "prop",
+   "axis": "diagonal",
+   "grip": {
+    "x": 73.6,
+    "y": 350.4
+   },
+   "axisDeg": 38.37,
+   "lengthPx": 612.2,
+   "lengthHD": 0.25,
+   "noMirror": false
+  },
+  "redcoat_townsman": {
+   "file": "redcoat_townsman.png",
+   "w": 484,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "low_hat",
+   "head": {
+    "cx": 223.9,
+    "cy": 269.5,
+    "r": 187.6
+   },
+   "shoulders": {
+    "y": 648.9,
+    "left": 64.2,
+    "right": 429.6
+   },
+   "hipY": 975.6,
+   "face": {
+    "eyesY": 0.0,
+    "browsY": -0.28,
+    "mouthY": 0.45,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "outlineRatio": 0.0326
+  },
+  "sack_mask_hand": {
+   "file": "sack_mask_hand.png",
+   "w": 319,
+   "h": 512,
+   "kind": "extra",
+   "slot": "hand",
+   "widthFrac": 1.6,
+   "anchor": {
+    "x": 159.5,
+    "y": 256.0
+   }
+  },
+  "sack_mask_head": {
+   "file": "sack_mask_head.png",
+   "w": 411,
+   "h": 512,
+   "kind": "extra",
+   "slot": "mask",
+   "widthFrac": 2.3,
+   "anchor": {
+    "x": 205.5,
+    "y": 256.0
+   }
+  },
+  "tex_barn_boards_red": {
+   "file": "tex_barn_boards_red.png",
+   "w": 1024,
+   "h": 1024,
+   "kind": "texture",
+   "tile": true
+  },
+  "tex_cobblestone": {
+   "file": "tex_cobblestone.png",
+   "w": 1024,
+   "h": 1024,
+   "kind": "texture",
+   "tile": true
+  },
+  "tex_cracked_earth": {
+   "file": "tex_cracked_earth.png",
+   "w": 1024,
+   "h": 1024,
+   "kind": "texture",
+   "tile": true
+  },
+  "tex_dead_grass_tuft": {
+   "file": "tex_dead_grass_tuft.png",
+   "w": 481,
+   "h": 512,
+   "kind": "texture",
+   "tile": false
+  },
+  "tex_dirt_path": {
+   "file": "tex_dirt_path.png",
+   "w": 1024,
+   "h": 1024,
+   "kind": "texture",
+   "tile": true
+  },
+  "tex_grass": {
+   "file": "tex_grass.png",
+   "w": 1024,
+   "h": 1024,
+   "kind": "texture",
+   "tile": true
+  },
+  "tex_grass_tuft": {
+   "file": "tex_grass_tuft.png",
+   "w": 512,
+   "h": 476,
+   "kind": "texture",
+   "tile": false
+  },
+  "tex_leaf": {
+   "file": "tex_leaf.png",
+   "w": 373,
+   "h": 512,
+   "kind": "texture",
+   "tile": false
+  },
+  "tex_plaster_white": {
+   "file": "tex_plaster_white.png",
+   "w": 1024,
+   "h": 1024,
+   "kind": "texture",
+   "tile": true
+  },
+  "tex_red_brick": {
+   "file": "tex_red_brick.png",
+   "w": 1024,
+   "h": 1024,
+   "kind": "texture",
+   "tile": true
+  },
+  "tex_roof_tiles_grey": {
+   "file": "tex_roof_tiles_grey.png",
+   "w": 1024,
+   "h": 1024,
+   "kind": "texture",
+   "tile": true
+  },
+  "tex_sign_wood_blank": {
+   "file": "tex_sign_wood_blank.png",
+   "w": 1024,
+   "h": 640,
+   "kind": "texture",
+   "tile": false
+  },
+  "tex_sunflower_head": {
+   "file": "tex_sunflower_head.png",
+   "w": 512,
+   "h": 507,
+   "kind": "texture",
+   "tile": false
+  },
+  "tex_wood_planks": {
+   "file": "tex_wood_planks.png",
+   "w": 1024,
+   "h": 1024,
+   "kind": "texture",
+   "tile": true
+  },
+  "baker": {
+   "file": "baker.png",
+   "w": 466,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "low_hat",
+   "head": {
+    "cx": 186.0,
+    "cy": 419.1,
+    "r": 147.2
+   },
+   "shoulders": {
+    "y": 720.5,
+    "left": 66.0,
+    "right": 343.8
+   },
+   "hipY": 983.4,
+   "face": {
+    "eyesY": 0.0,
+    "browsY": -0.28,
+    "mouthY": 0.55,
+    "featureScale": 1.0
+   },
+   "extras": [
+    "mst_baker_brown"
+   ],
+   "outlineRatio": 0.0311
+  },
+  "bonnet_woman": {
+   "file": "bonnet_woman.png",
+   "w": 494,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "low_hat",
+   "head": {
+    "cx": 207.6,
+    "cy": 323.2,
+    "r": 174.4
+   },
+   "shoulders": {
+    "y": 675.8,
+    "left": 80.0,
+    "right": 414.8
+   },
+   "hipY": 979.4,
+   "face": {
+    "eyesY": 0.0,
+    "browsY": -0.28,
+    "mouthY": 0.45,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "outlineRatio": 0.0246
+  },
+  "grandma": {
+   "file": "grandma.png",
+   "w": 372,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "hair",
+   "head": {
+    "cx": 165.7,
+    "cy": 417.4,
+    "r": 148.6
+   },
+   "shoulders": {
+    "y": 720.4,
+    "left": 46.6,
+    "right": 324.6
+   },
+   "hipY": 983.7,
+   "face": {
+    "eyesY": -0.1,
+    "browsY": -0.4,
+    "mouthY": 0.38,
+    "featureScale": 1.0
+   },
+   "extras": [
+    "glasses_round"
+   ],
+   "outlineRatio": 0.0303
+  },
+  "kerchief_woman": {
+   "file": "kerchief_woman.png",
+   "w": 494,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "low_hat",
+   "head": {
+    "cx": 240.9,
+    "cy": 332.4,
+    "r": 175.7
+   },
+   "shoulders": {
+    "y": 682.9,
+    "left": 78.5,
+    "right": 414.7
+   },
+   "hipY": 980.6,
+   "face": {
+    "eyesY": 0.0,
+    "browsY": -0.28,
+    "mouthY": 0.45,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "outlineRatio": 0.0198
+  },
+  "lady_red": {
+   "file": "lady_red.png",
+   "w": 373,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "hair",
+   "head": {
+    "cx": 164.9,
+    "cy": 415.7,
+    "r": 150.3
+   },
+   "shoulders": {
+    "y": 720.4,
+    "left": 46.5,
+    "right": 324.8
+   },
+   "hipY": 983.5,
+   "face": {
+    "eyesY": -0.1,
+    "browsY": -0.4,
+    "mouthY": 0.38,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "outlineRatio": 0.0326
   }
  },
  "refSize": {

@@ -1,0 +1,27 @@
+{
+ "outfits": [
+  "baker",
+  "banker",
+  "blacksmith",
+  "boater_gent",
+  "bonnet_woman",
+  "bowler_man",
+  "farmer",
+  "flatcap_man",
+  "girl_pigtails",
+  "grandma",
+  "hooded",
+  "kerchief_woman",
+  "kid_ginger",
+  "lady_red",
+  "neighbor_greencap",
+  "neighbor_redcap",
+  "oldman_bald",
+  "redcoat_townsman"
+ ],
+ "cols": 16,
+ "cellPx": [
+  128,
+  192
+ ]
+}

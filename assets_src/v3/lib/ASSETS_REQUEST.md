@@ -191,7 +191,7 @@ Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (t
 HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
 Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
 Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
-CHARACTER: village baker. HAT: tall puffy white chef's toque with a pleated band, sitting low and snug on the head (covers the top third), the puff leaning slightly to one side, dashed seam line on the band. TORSO: light blue shirt with a rolled collar, long white apron with a front pocket and a few flour smudges, apron strings tied at the waist.
+CHARACTER: village baker. HAT: tall puffy white chef's toque with a pleated band, sitting low and snug on the head (covers the top third), the puff leaning slightly to one side, dashed seam line on the band. TORSO: light blue shirt with a rolled collar, short white bib apron with a front pocket and a few flour smudges, apron strings tied at the waist. SHAPE: the whole torso is one short rounded bean about as tall as the head is wide, the same height as the other bust cards in the reference; the hem stops at the hips, NO skirt or apron reaching down, NO sleeves hanging past the hem.
 BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
 ```
 
@@ -294,7 +294,7 @@ Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (t
 HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
 Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
 Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
-CHARACTER: feisty grandmother. HAIR: grey hair pulled up into a round bun on top, an orange headband across the hair. TORSO: purple long dress with puffed shoulders, a pearl necklace at the neckline, a pink belt at the waist, darker purple skirt folds.
+CHARACTER: feisty grandmother. HAIR: grey hair pulled up into a round bun on top, an orange headband across the hair. TORSO: purple dress with puffed shoulders, a pearl necklace at the neckline, a pink belt at the waist, darker purple skirt folds. SHAPE: the whole torso is one short rounded bean about as tall as the head is wide, the same height as the other bust cards in the reference; the hem stops at the hips, NO skirt or apron reaching down, NO sleeves hanging past the hem.
 BACKGROUND: perfectly flat solid green #00FF00 with nothing else; no shadow, no ground, no text, no watermark.
 ```
 
@@ -311,7 +311,7 @@ Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (t
 HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
 Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
 Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
-CHARACTER: elegant town lady. HAIR: dark red hair in a neat bun on top, smooth fringe. TORSO: long red dress with a white trim band at the waist and white cuffs at the shoulders, flared skirt at the bottom of the torso.
+CHARACTER: elegant town lady. HAIR: dark red hair in a neat bun on top, smooth fringe. TORSO: red dress with a white trim band at the waist and white cuffs at the shoulders. SHAPE: the whole torso is one short rounded bean about as tall as the head is wide, the same height as the other bust cards in the reference; the hem stops at the hips, NO skirt or apron reaching down, NO sleeves hanging past the hem.
 BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
 ```
 
@@ -362,7 +362,7 @@ Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (t
 HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
 Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
 Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
-CHARACTER: farm woman. HEADWEAR: teal bonnet framing the head, tied with a ribbon under the chin, sitting low. TORSO: blue long dress with a white apron and a small collar.
+CHARACTER: farm woman. HEADWEAR: teal bonnet framing the head, tied with a ribbon under the chin, sitting low. TORSO: blue dress with a white apron and a small collar. SHAPE: the whole torso is one short rounded bean about as tall as the head is wide, the same height as the other bust cards in the reference; the hem stops at the hips, NO skirt or apron reaching down, NO sleeves hanging past the hem.
 BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
 ```
 
@@ -413,7 +413,7 @@ Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (t
 HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
 Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
 Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
-CHARACTER: market woman. HEADWEAR: yellow headscarf tied at the back with a knot, covering the top third of the head. TORSO: orange dress with a brown laced bodice, a white blouse collar.
+CHARACTER: market woman. HEADWEAR: yellow headscarf tied at the back with a knot, covering the top third of the head. TORSO: orange dress with a brown laced bodice, a white blouse collar. SHAPE: the whole torso is one short rounded bean about as tall as the head is wide, the same height as the other bust cards in the reference; the hem stops at the hips, NO skirt or apron reaching down, NO sleeves hanging past the hem.
 BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
 ```
 

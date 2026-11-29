@@ -19,7 +19,7 @@
    "extras": [
     "mst_baker_brown"
    ],
-   "text": "CHARACTER: village baker. HAT: tall puffy white chef's toque with a pleated band, sitting low and snug on the head (covers the top third), the puff leaning slightly to one side, dashed seam line on the band. TORSO: light blue shirt with a rolled collar, long white apron with a front pocket and a few flour smudges, apron strings tied at the waist."
+   "text": "CHARACTER: village baker. HAT: tall puffy white chef's toque with a pleated band, sitting low and snug on the head (covers the top third), the puff leaning slightly to one side, dashed seam line on the band. TORSO: light blue shirt with a rolled collar, short white bib apron with a front pocket and a few flour smudges, apron strings tied at the waist. SHAPE: the whole torso is one short rounded bean about as tall as the head is wide, the same height as the other bust cards in the reference; the hem stops at the hips, NO skirt or apron reaching down, NO sleeves hanging past the hem."
   },
   {
    "id": "banker",
@@ -75,7 +75,7 @@
    "extras": [
     "glasses_round"
    ],
-   "text": "CHARACTER: feisty grandmother. HAIR: grey hair pulled up into a round bun on top, an orange headband across the hair. TORSO: purple long dress with puffed shoulders, a pearl necklace at the neckline, a pink belt at the waist, darker purple skirt folds."
+   "text": "CHARACTER: feisty grandmother. HAIR: grey hair pulled up into a round bun on top, an orange headband across the hair. TORSO: purple dress with puffed shoulders, a pearl necklace at the neckline, a pink belt at the waist, darker purple skirt folds. SHAPE: the whole torso is one short rounded bean about as tall as the head is wide, the same height as the other bust cards in the reference; the hem stops at the hips, NO skirt or apron reaching down, NO sleeves hanging past the hem."
   },
   {
    "id": "lady_red",
@@ -83,7 +83,7 @@
    "build": "adult",
    "bg": "magenta",
    "extras": [],
-   "text": "CHARACTER: elegant town lady. HAIR: dark red hair in a neat bun on top, smooth fringe. TORSO: long red dress with a white trim band at the waist and white cuffs at the shoulders, flared skirt at the bottom of the torso."
+   "text": "CHARACTER: elegant town lady. HAIR: dark red hair in a neat bun on top, smooth fringe. TORSO: red dress with a white trim band at the waist and white cuffs at the shoulders. SHAPE: the whole torso is one short rounded bean about as tall as the head is wide, the same height as the other bust cards in the reference; the hem stops at the hips, NO skirt or apron reaching down, NO sleeves hanging past the hem."
   },
   {
    "id": "boater_gent",
@@ -107,7 +107,7 @@
    "build": "adult",
    "bg": "magenta",
    "extras": [],
-   "text": "CHARACTER: farm woman. HEADWEAR: teal bonnet framing the head, tied with a ribbon under the chin, sitting low. TORSO: blue long dress with a white apron and a small collar."
+   "text": "CHARACTER: farm woman. HEADWEAR: teal bonnet framing the head, tied with a ribbon under the chin, sitting low. TORSO: blue dress with a white apron and a small collar. SHAPE: the whole torso is one short rounded bean about as tall as the head is wide, the same height as the other bust cards in the reference; the hem stops at the hips, NO skirt or apron reaching down, NO sleeves hanging past the hem."
   },
   {
    "id": "kid_ginger",
@@ -133,7 +133,7 @@
    "build": "adult",
    "bg": "magenta",
    "extras": [],
-   "text": "CHARACTER: market woman. HEADWEAR: yellow headscarf tied at the back with a knot, covering the top third of the head. TORSO: orange dress with a brown laced bodice, a white blouse collar."
+   "text": "CHARACTER: market woman. HEADWEAR: yellow headscarf tied at the back with a knot, covering the top third of the head. TORSO: orange dress with a brown laced bodice, a white blouse collar. SHAPE: the whole torso is one short rounded bean about as tall as the head is wide, the same height as the other bust cards in the reference; the hem stops at the hips, NO skirt or apron reaching down, NO sleeves hanging past the hem."
   },
   {
    "id": "flatcap_man",
