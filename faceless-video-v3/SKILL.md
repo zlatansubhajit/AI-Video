@@ -177,7 +177,7 @@ Never ship it, and say so when you use it.
 
    ```powershell
    docker compose run --rm remotion python3 scripts/v3/contact_sheet.py --slug <slug> --frames
-   docker compose run --rm remotion node scripts/v3/qa_stills.mjs <id>Draft out/qa/<slug> <frame,frame,...>
+   docker compose --profile gpu run --rm remotion-gpu node scripts/v3/qa_stills.mjs <id>Draft out/qa/<slug> <frame,frame,...>
    docker compose run --rm remotion python3 scripts/v3/contact_sheet.py out/qa/<slug> --slug <slug>
    ```
 

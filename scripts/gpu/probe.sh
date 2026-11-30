@@ -8,13 +8,10 @@ set -u
 PAGE="file:///app/scripts/gpu/probe.html"
 XVFB_ARGS="-screen 0 1920x1080x24"
 SHELL_REMOTION=$(find /app/node_modules/.remotion -type f \( -name headless_shell -o -name chrome-headless-shell \) 2>/dev/null | head -n1)
-CFT_SHELL=/opt/cft149/chrome-headless-shell-linux64/chrome-headless-shell
-CFT_CHROME=/opt/cft149/chrome-linux64/chrome
 
 echo "=== facts"
 /usr/bin/chromium --version 2>/dev/null || echo "no /usr/bin/chromium"
-echo "remotion shell: ${SHELL_REMOTION:-not downloaded}"
-if [ -x "$CFT_CHROME" ]; then "$CFT_CHROME" --version 2>/dev/null; else echo "cft-149: not installed"; fi
+echo "remotion shell: ${SHELL_REMOTION:-not downloaded} (not probed: it ignores --dump-dom; test it with a render, RUNBOOK 4.3)"
 dpkg-query -W -f='mesa (libgl1-mesa-dri): ${Version}\n' libgl1-mesa-dri 2>/dev/null
 ls -l /dev/dxg 2>&1 | head -n1
 echo "wsl libs: $(ls /usr/lib/wsl/lib 2>/dev/null | grep -E '^lib(d3d12|d3d12core|dxcore)\.so$|^libcuda\.so\.1$|^libnvidia-encode\.so\.1$' | tr '\n' ' ')"
@@ -48,11 +45,7 @@ probe() { # probe LABEL BINARY HEADLESS_FLAG ANGLE_BACKEND EGL_MODE(inherit|unse
 echo "=== Chrome WebGL (label | exit code | RESULT)"
 for m in inherit unset x11; do
   probe "debian-chromium new-headless  egl=$m" /usr/bin/chromium --headless=new gl-egl "$m"
-  probe "remotion-shell                egl=$m" "$SHELL_REMOTION" "" gl-egl "$m"
-  probe "cft-149 headless-shell        egl=$m" "$CFT_SHELL" "" gl-egl "$m"
-  probe "cft-149 chrome new-headless   egl=$m" "$CFT_CHROME" --headless=new gl-egl "$m"
 done
 probe "debian-chromium headless=old  egl=inherit" /usr/bin/chromium --headless=old gl-egl inherit
 probe "debian-chromium gles-egl      egl=inherit" /usr/bin/chromium --headless=new gles-egl inherit
-probe "remotion-shell gles-egl       egl=inherit" "$SHELL_REMOTION" "" gles-egl inherit
 echo "=== done"
