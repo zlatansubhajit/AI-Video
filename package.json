@@ -5,23 +5,24 @@
   "scripts": {
     "preview": "remotion preview",
     "render": "remotion render",
-    "build": "remotion bundle"
+    "build": "remotion bundle",
+    "gpu:check": "bash scripts/gpu/probe.sh"
   },
   "dependencies": {
     "@react-three/drei": "^9.122.0",
     "@react-three/fiber": "^8.17.10",
     "@react-three/postprocessing": "^2.16.2",
-    "@remotion/cli": "^4.0.245",
-    "@remotion/three": "^4.0.245",
+    "@remotion/cli": "4.0.547",
+    "@remotion/three": "4.0.547",
     "postprocessing": "^6.36.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "remotion": "^4.0.245",
+    "remotion": "4.0.547",
     "three": "^0.164.1"
   },
   "devDependencies": {
-    "@remotion/bundler": "^4.0.245",
-    "@remotion/renderer": "^4.0.245",
+    "@remotion/bundler": "4.0.547",
+    "@remotion/renderer": "4.0.547",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@types/three": "^0.164.1",

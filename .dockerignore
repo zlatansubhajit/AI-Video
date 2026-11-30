@@ -1,0 +1,9 @@
+node_modules
+out
+build
+.git
+scratch
+.tts_cache
+*.mp4
+*.mov
+*.webm

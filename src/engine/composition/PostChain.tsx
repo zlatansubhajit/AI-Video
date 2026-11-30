@@ -86,15 +86,23 @@ export const PostChain: React.FC<{
   if (gradeAmount !== undefined) fx.grade.amount = gradeAmount;
 
   const useLens = on.lens && dof >= 0.25 && tier !== "draft";
-  return (
-    <EffectComposer multisampling={tier === "draft" ? 2 : 4}>
-      {on.ink ? <primitive object={fx.ink} dispose={null} /> : null}
-      {on.ao ? <N8AO aoRadius={1.2} intensity={2.2} distanceFalloff={1} halfRes /> : <></>}
-      {useLens && on.pre ? <primitive object={fx.lens.pre} dispose={null} /> : null}
-      {useLens ? <primitive object={fx.lens.main} dispose={null} /> : null}
-      {on.bloom ? <primitive object={fx.bloom} dispose={null} /> : null}
-      <primitive object={fx.tone} dispose={null} />
-      {on.grade ? <primitive object={fx.grade} dispose={null} /> : null}
-    </EffectComposer>
+  // EffectComposer (@react-three/postprocessing) removes and re-creates every pass whenever its
+  // `children` change identity; with N8AO that also re-creates the composer's depth textures and
+  // frees its full-size buffers. Remotion re-renders this component every frame, so keep the
+  // children stable and rebuild only when the pass list itself changes.
+  const passes = useMemo(
+    () => (
+      <>
+        {on.ink ? <primitive object={fx.ink} dispose={null} /> : null}
+        {on.ao ? <N8AO aoRadius={1.2} intensity={2.2} distanceFalloff={1} halfRes /> : <></>}
+        {useLens && on.pre ? <primitive object={fx.lens.pre} dispose={null} /> : null}
+        {useLens ? <primitive object={fx.lens.main} dispose={null} /> : null}
+        {on.bloom ? <primitive object={fx.bloom} dispose={null} /> : null}
+        <primitive object={fx.tone} dispose={null} />
+        {on.grade ? <primitive object={fx.grade} dispose={null} /> : null}
+      </>
+    ),
+    [fx, on.ink, on.ao, on.pre, on.bloom, on.grade, useLens],
   );
+  return <EffectComposer multisampling={tier === "draft" ? 2 : 4}>{passes}</EffectComposer>;
 };

@@ -1,0 +1,2 @@
+# Shell scripts run inside Linux containers through the bind mount: keep LF on Windows checkouts.
+*.sh text eol=lf
