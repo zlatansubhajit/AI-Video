@@ -1,6 +1,6 @@
 # Story: Both Cups Were Poisoned
 Slug: two_cups_both_poisoned
-Length target: 40-60 s (this one: 189 words, about 57 s)
+Length target: 40-60 s (this one: 186 words, about 56 s)
 Pivot: "You see, he'd spent the last few years building up an immunity."
 
 ## Logline
@@ -17,7 +17,7 @@ A tiny self-proclaimed genius out-thinks a masked stranger in a poisoned-wine du
 8. Escalation payoff: both drink; "I switched glasses when your back was turned!"
 9. Turn: "Never go in against a Sicilian..." Mid-laugh, he drops dead.
 10. Reveal question: the stranger drank poison too, so why is he still breathing?
-11. Payoff: years building up an immunity (mithridatism); jalapeño and ghost pepper picture; whichever cup, the genius was dead.
+11. Payoff: years building up an immunity; jalapeño and ghost pepper picture; whichever cup, the genius was dead.
 12. Ironic last line: "They were both poisoned."
 
 ## Characters
@@ -50,6 +50,6 @@ They both drink. The genius howls: "I switched glasses when your back was turned
 
 But the stranger drank poison too. Why is he still breathing?
 
-You see, he'd spent the last few years building up an immunity. It's called mithridatism. Picture a sliver of jalapeño daily, until you can chew a ghost pepper like an apple. Whichever cup the genius took, he was dead.
+You see, he'd spent the last few years building up an immunity. Picture a sliver of jalapeño daily, until you can chew a ghost pepper like an apple. Whichever cup the genius took, he was dead.
 
 The princess gasps: "It was your cup that was poisoned." He shrugs. "They were both poisoned."

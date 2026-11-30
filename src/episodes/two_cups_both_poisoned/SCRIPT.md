@@ -499,43 +499,28 @@ Speaks: none
 Motion: clouds, lantern flicker, grass sway
 
 ## Shot S27
-Words: w146-w148
-Narration: It's called mithridatism.
-Look: macro of the vial and a thimble cup on the table; the word lands on screen
-Location: macro_tabletop | Light: day
-Imitates: R22 (macro, snap-in)
-Camera: macro (0.9 m, h 0.9, fov 30) | SNAP_IN ending at w148-2 (fov 24) | HOLD_PUSH 0.002
-Cast: none
-World: prop_vial and one prop_thimble_cup
-VFX: none
-SFX: ding@w148-2
-Callouts: "MITHRIDATISM"@w148-2
-Speaks: none
-Motion: none
-
-## Shot S28
-Words: w149-w154
+Words: w146-w151
 Narration: Picture a sliver of jalapeño daily,
 Look: one jalapeño ring alone on the table; more rings drop in beside it, one by one
 Location: macro_tabletop | Light: day
 Imitates: R26 (macro, things piling up)
 Camera: macro top-down-ish (1.0 m, h 1.4, fov 32) | HOLD_PUSH 0.003
 Cast: none
-World: prop_jalapeno_sliver at the centre from +0; four more drop in at w152, w153, w154, w154+6
+World: prop_jalapeno_sliver at the centre from +0; four more drop in at w149, w150, w151, w151+6
 VFX: none
-SFX: pop@w152, pop@w153, pop@w154
+SFX: pop@w149, pop@w150, pop@w151
 Callouts: none
 Speaks: none
 Motion: none
 
-## Shot S29
-Words: w155-w161
+## Shot S28
+Words: w152-w158
 Narration: until you can chew a ghost pepper
 Look: the stranger, back on the hilltop, holds up a fat red ghost pepper and inspects it
 Location: cliff_top | Light: day
 Imitates: R19 (medium with a prop)
-Camera: MS stranger seated (2.4 m, h 1.15, fov 30) | SNAP_IN ending at w160-2 to MCU (fov 24) | HOLD_PUSH 0.002
-Cast: stranger seated, action hold (seated true) with prop_ghost_pepper, facing 0; expr skeptical@w155, smug@w160-2
+Camera: MS stranger seated (2.4 m, h 1.15, fov 30) | SNAP_IN ending at w157-2 to MCU (fov 24) | HOLD_PUSH 0.002
+Cast: stranger seated, action hold (seated true) with prop_ghost_pepper, facing 0; expr skeptical@w152, smug@w157-2
 World: the genius's feet still up behind his boulder
 VFX: none
 SFX: none
@@ -543,79 +528,79 @@ Callouts: none
 Speaks: none
 Motion: clouds, grass sway
 
-## Shot S30
-Words: w162-w164
+## Shot S29
+Words: w159-w161
 Narration: like an apple.
 Look: he takes a huge crunchy bite, totally relaxed
 Location: cliff_top | Light: day
 Imitates: R28 (punch-in on the wink)
-Camera: MCU stranger (2.1 m, h 1.2, fov 24) | PUNCH_IN_SMALL 1.12 ending at w164-2 | HOLD_PUSH 0.002
-Cast: stranger seated, action sip with prop_ghost_pepper (pepper to the mouth), facing 0; expr happy_closed@w162, calm_closed@w164
-World: as S29
-VFX: woodchip-style red flecks off the bite at w163 (splinters, tinted red)
-SFX: snap@w163
+Camera: MCU stranger (2.1 m, h 1.2, fov 24) | PUNCH_IN_SMALL 1.12 ending at w161-2 | HOLD_PUSH 0.002
+Cast: stranger seated, action sip with prop_ghost_pepper (pepper to the mouth), facing 0; expr happy_closed@w159, calm_closed@w161
+World: as S28
+VFX: woodchip-style red flecks off the bite at w160 (splinters, tinted red)
+SFX: snap@w160
 Callouts: none
 Speaks: none
 Motion: clouds
 
-## Shot S31
-Words: w165-w172
+## Shot S30
+Words: w162-w169
 Narration: Whichever cup the genius took, he was dead.
 Look: both goblets in the foreground; quick pan from one to the other, a red X on each, the genius's feet up behind
 Location: cliff_top | Light: day
 Imitates: R12 (quick pans between subjects)
-Camera: macro low (1.1 m, h 0.35, fov 32) on G1 | QUICK_PAN at w166-4 toTarget G2 | QUICK_PAN at w170-4 toTarget the genius's feet | HOLD_PUSH 0.002
+Camera: macro low (1.1 m, h 0.35, fov 32) on G1 | QUICK_PAN at w163-4 toTarget G2 | QUICK_PAN at w167-4 toTarget the genius's feet | HOLD_PUSH 0.002
 Cast: genius lying behind his boulder, feet up (as S22 end); expr dizzy@+0
-World: goblets on the cloth; mark "X" (red) over G1 at w166, over G2 at w169
+World: goblets on the cloth; mark "X" (red) over G1 at w163, over G2 at w166
 VFX: none
-SFX: ding@w166, ding@w169, sting@w172-2
+SFX: ding@w163, ding@w166, sting@w169-2
 Callouts: none
 Speaks: none
 Motion: grass sway, clouds
 
-## Shot S32
-Words: w173-w175
+## Shot S31
+Words: w170-w172
 Narration: The princess gasps:
 Look: the stranger slips the blindfold off the princess; her eyes go wide
 Location: cliff_top | Light: day
 Imitates: R11 (close reaction)
-Camera: MCU princess (2.3 m, h 1.2, fov 28) | SNAP_IN ending at w175-2 (fov 24) | HOLD_PUSH 0.003
-Cast: princess_blind seated on the back boulder until w174-2, then princess (blindfold gone); expr neutral@+0, shock@w175-2
-Cast: stranger standing beside her, action point (angle 150, hand at her blindfold) at w174-6, lifts it off at w174-2, facing -1
+Camera: MCU princess (2.3 m, h 1.2, fov 28) | SNAP_IN ending at w172-2 (fov 24) | HOLD_PUSH 0.003
+Cast: princess_blind seated on the back boulder until w171-2, then princess (blindfold gone); expr neutral@+0, shock@w172-2
+Cast: stranger standing beside her, action point (angle 150, hand at her blindfold) at w171-6, lifts it off at w171-2, facing -1
 World: the cliff edge and valley behind
 VFX: none
-SFX: cloth@w174-4, gasp@w175-2
+SFX: cloth@w171-4, gasp@w172-2
 Callouts: none
 Speaks: none
 Motion: clouds, grass sway
 
-## Shot S33
-Words: w176-w182
+## Shot S32
+Words: w173-w179
 Narration: "It was your cup that was poisoned."
 Look: she points at the stranger's goblet, then at him; he looks down at it
 Location: cliff_top | Light: day
 Imitates: R7 (depth two-shot)
 Camera: MS two-shot, princess front-left, stranger behind-right (3 m, h 1.25, fov 34) | DRIFT right 0.2 m | HOLD_PUSH 0.002
-Cast: princess standing, action point (angle 60) at w178, facing 1; expr shock@w176, skeptical@w180
-Cast: stranger standing, idle with prop_goblet, facing -1, look -1 at w179; expr neutral@w176, smug@w182
-World: as S32
+Cast: princess standing, action point (angle 60) at w175, facing 1; expr shock@w173, skeptical@w177
+Cast: stranger standing, idle with prop_goblet, facing -1, look -1 at w176; expr neutral@w173, smug@w179
+World: as S31
 VFX: none
 SFX: none
 Callouts: none
-Speaks: princess w176-w182
+Speaks: princess w173-w179
 Motion: clouds, grass sway
 
-## Shot S34
-Words: w183-w188
+## Shot S33
+Words: w180-w185
 Narration: He shrugs. "They were both poisoned."
 Look: the stranger shrugs, tosses the goblet over his shoulder and lands the line with a wink
 Location: cliff_top | Light: day
 Imitates: R28 (hero ends on a wink, punch-in)
-Camera: MS stranger (2.4 m, h 1.25, fov 30) | PUNCH_IN_SMALL 1.12 ending at w188-2 | HOLD_PUSH 0.002
-Cast: stranger standing, action shrug at w184-2, then idle at w185; expr calm_closed@w183, smug@w185, wink@w188-2
+Camera: MS stranger (2.4 m, h 1.25, fov 30) | PUNCH_IN_SMALL 1.12 ending at w185-2 | HOLD_PUSH 0.002
+Cast: stranger standing, action shrug at w181-2, then idle at w182; expr calm_closed@w180, smug@w182, wink@w185-2
 World: valley behind; the genius's feet up at frame edge
 VFX: none
-SFX: whoosh@w184
+SFX: whoosh@w181
 Callouts: none
-Speaks: stranger w185-w188
+Speaks: stranger w182-w185
 Motion: clouds, grass sway

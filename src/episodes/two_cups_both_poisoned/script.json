@@ -6,8 +6,8 @@
  "captions": "single_word",
  "music": null,
  "sign": null,
- "narration": "He poisoned both cups, drank one, and walked away alive.\n\n1987. A masked stranger challenges a tiny genius to a battle of wits. The genius sneers: \"Plato? Aristotle? Socrates? Morons!\"\n\nThe stranger poisons the wine behind his back: \"Where is the poison?\"\n\nA clever man poisons his own cup, so \"clearly not the wine in front of you.\" But you knew I'd know, so \"clearly not the wine in front of me.\" The stranger sighs: \"Truly, you have a dizzying intellect.\"\n\nThe genius points: \"What in the world can that be?\" The stranger turns. The genius swaps the cups.\n\nThey both drink. The genius howls: \"I switched glasses when your back was turned!\" \"Never go in against a Sicilian...\" Mid-laugh, he drops dead.\n\nBut the stranger drank poison too. Why is he still breathing?\n\nYou see, he'd spent the last few years building up an immunity. It's called mithridatism. Picture a sliver of jalapeño daily, until you can chew a ghost pepper like an apple. Whichever cup the genius took, he was dead.\n\nThe princess gasps: \"It was your cup that was poisoned.\" He shrugs. \"They were both poisoned.\"",
- "word_count": 189,
+ "narration": "He poisoned both cups, drank one, and walked away alive.\n\n1987. A masked stranger challenges a tiny genius to a battle of wits. The genius sneers: \"Plato? Aristotle? Socrates? Morons!\"\n\nThe stranger poisons the wine behind his back: \"Where is the poison?\"\n\nA clever man poisons his own cup, so \"clearly not the wine in front of you.\" But you knew I'd know, so \"clearly not the wine in front of me.\" The stranger sighs: \"Truly, you have a dizzying intellect.\"\n\nThe genius points: \"What in the world can that be?\" The stranger turns. The genius swaps the cups.\n\nThey both drink. The genius howls: \"I switched glasses when your back was turned!\" \"Never go in against a Sicilian...\" Mid-laugh, he drops dead.\n\nBut the stranger drank poison too. Why is he still breathing?\n\nYou see, he'd spent the last few years building up an immunity. Picture a sliver of jalapeño daily, until you can chew a ghost pepper like an apple. Whichever cup the genius took, he was dead.\n\nThe princess gasps: \"It was your cup that was poisoned.\" He shrugs. \"They were both poisoned.\"",
+ "word_count": 186,
  "shots": [
   {
    "id": "S01",
@@ -821,37 +821,7 @@
    "id": "S27",
    "words": [
     146,
-    148
-   ],
-   "narration": "It's called mithridatism.",
-   "look": "macro of the vial and a thimble cup on the table; the word lands on screen",
-   "location": "macro_tabletop",
-   "light": "day",
-   "imitates": "R22 (macro, snap-in)",
-   "camera": "macro (0.9 m, h 0.9, fov 30) | SNAP_IN ending at w148-2 (fov 24) | HOLD_PUSH 0.002",
-   "cast": [],
-   "world": "prop_vial and one prop_thimble_cup",
-   "motion": "none",
-   "vfx": "none",
-   "sfx": [
-    {
-     "name": "ding",
-     "at": "w148-2"
-    }
-   ],
-   "callouts": [
-    {
-     "text": "MITHRIDATISM",
-     "at": "w148-2"
-    }
-   ],
-   "speaks": []
-  },
-  {
-   "id": "S28",
-   "words": [
-    149,
-    154
+    151
    ],
    "narration": "Picture a sliver of jalapeño daily,",
    "look": "one jalapeño ring alone on the table; more rings drop in beside it, one by one",
@@ -860,40 +830,40 @@
    "imitates": "R26 (macro, things piling up)",
    "camera": "macro top-down-ish (1.0 m, h 1.4, fov 32) | HOLD_PUSH 0.003",
    "cast": [],
-   "world": "prop_jalapeno_sliver at the centre from +0; four more drop in at w152, w153, w154, w154+6",
+   "world": "prop_jalapeno_sliver at the centre from +0; four more drop in at w149, w150, w151, w151+6",
    "motion": "none",
    "vfx": "none",
    "sfx": [
     {
      "name": "pop",
-     "at": "w152"
+     "at": "w149"
     },
     {
      "name": "pop",
-     "at": "w153"
+     "at": "w150"
     },
     {
      "name": "pop",
-     "at": "w154"
+     "at": "w151"
     }
    ],
    "callouts": [],
    "speaks": []
   },
   {
-   "id": "S29",
+   "id": "S28",
    "words": [
-    155,
-    161
+    152,
+    158
    ],
    "narration": "until you can chew a ghost pepper",
    "look": "the stranger, back on the hilltop, holds up a fat red ghost pepper and inspects it",
    "location": "cliff_top",
    "light": "day",
    "imitates": "R19 (medium with a prop)",
-   "camera": "MS stranger seated (2.4 m, h 1.15, fov 30) | SNAP_IN ending at w160-2 to MCU (fov 24) | HOLD_PUSH 0.002",
+   "camera": "MS stranger seated (2.4 m, h 1.15, fov 30) | SNAP_IN ending at w157-2 to MCU (fov 24) | HOLD_PUSH 0.002",
    "cast": [
-    "stranger seated, action hold (seated true) with prop_ghost_pepper, facing 0; expr skeptical@w155, smug@w160-2"
+    "stranger seated, action hold (seated true) with prop_ghost_pepper, facing 0; expr skeptical@w152, smug@w157-2"
    ],
    "world": "the genius's feet still up behind his boulder",
    "motion": "clouds, grass sway",
@@ -903,27 +873,62 @@
    "speaks": []
   },
   {
-   "id": "S30",
+   "id": "S29",
    "words": [
-    162,
-    164
+    159,
+    161
    ],
    "narration": "like an apple.",
    "look": "he takes a huge crunchy bite, totally relaxed",
    "location": "cliff_top",
    "light": "day",
    "imitates": "R28 (punch-in on the wink)",
-   "camera": "MCU stranger (2.1 m, h 1.2, fov 24) | PUNCH_IN_SMALL 1.12 ending at w164-2 | HOLD_PUSH 0.002",
+   "camera": "MCU stranger (2.1 m, h 1.2, fov 24) | PUNCH_IN_SMALL 1.12 ending at w161-2 | HOLD_PUSH 0.002",
    "cast": [
-    "stranger seated, action sip with prop_ghost_pepper (pepper to the mouth), facing 0; expr happy_closed@w162, calm_closed@w164"
+    "stranger seated, action sip with prop_ghost_pepper (pepper to the mouth), facing 0; expr happy_closed@w159, calm_closed@w161"
    ],
-   "world": "as S29",
+   "world": "as S28",
    "motion": "clouds",
-   "vfx": "woodchip-style red flecks off the bite at w163 (splinters, tinted red)",
+   "vfx": "woodchip-style red flecks off the bite at w160 (splinters, tinted red)",
    "sfx": [
     {
      "name": "snap",
+     "at": "w160"
+    }
+   ],
+   "callouts": [],
+   "speaks": []
+  },
+  {
+   "id": "S30",
+   "words": [
+    162,
+    169
+   ],
+   "narration": "Whichever cup the genius took, he was dead.",
+   "look": "both goblets in the foreground; quick pan from one to the other, a red X on each, the genius's feet up behind",
+   "location": "cliff_top",
+   "light": "day",
+   "imitates": "R12 (quick pans between subjects)",
+   "camera": "macro low (1.1 m, h 0.35, fov 32) on G1 | QUICK_PAN at w163-4 toTarget G2 | QUICK_PAN at w167-4 toTarget the genius's feet | HOLD_PUSH 0.002",
+   "cast": [
+    "genius lying behind his boulder, feet up (as S22 end); expr dizzy@+0"
+   ],
+   "world": "goblets on the cloth; mark \"X\" (red) over G1 at w163, over G2 at w166",
+   "motion": "grass sway, clouds",
+   "vfx": "none",
+   "sfx": [
+    {
+     "name": "ding",
      "at": "w163"
+    },
+    {
+     "name": "ding",
+     "at": "w166"
+    },
+    {
+     "name": "sting",
+     "at": "w169-2"
     }
    ],
    "callouts": [],
@@ -932,32 +937,29 @@
   {
    "id": "S31",
    "words": [
-    165,
+    170,
     172
    ],
-   "narration": "Whichever cup the genius took, he was dead.",
-   "look": "both goblets in the foreground; quick pan from one to the other, a red X on each, the genius's feet up behind",
+   "narration": "The princess gasps:",
+   "look": "the stranger slips the blindfold off the princess; her eyes go wide",
    "location": "cliff_top",
    "light": "day",
-   "imitates": "R12 (quick pans between subjects)",
-   "camera": "macro low (1.1 m, h 0.35, fov 32) on G1 | QUICK_PAN at w166-4 toTarget G2 | QUICK_PAN at w170-4 toTarget the genius's feet | HOLD_PUSH 0.002",
+   "imitates": "R11 (close reaction)",
+   "camera": "MCU princess (2.3 m, h 1.2, fov 28) | SNAP_IN ending at w172-2 (fov 24) | HOLD_PUSH 0.003",
    "cast": [
-    "genius lying behind his boulder, feet up (as S22 end); expr dizzy@+0"
+    "princess_blind seated on the back boulder until w171-2, then princess (blindfold gone); expr neutral@+0, shock@w172-2",
+    "stranger standing beside her, action point (angle 150, hand at her blindfold) at w171-6, lifts it off at w171-2, facing -1"
    ],
-   "world": "goblets on the cloth; mark \"X\" (red) over G1 at w166, over G2 at w169",
-   "motion": "grass sway, clouds",
+   "world": "the cliff edge and valley behind",
+   "motion": "clouds, grass sway",
    "vfx": "none",
    "sfx": [
     {
-     "name": "ding",
-     "at": "w166"
+     "name": "cloth",
+     "at": "w171-4"
     },
     {
-     "name": "ding",
-     "at": "w169"
-    },
-    {
-     "name": "sting",
+     "name": "gasp",
      "at": "w172-2"
     }
    ],
@@ -968,39 +970,7 @@
    "id": "S32",
    "words": [
     173,
-    175
-   ],
-   "narration": "The princess gasps:",
-   "look": "the stranger slips the blindfold off the princess; her eyes go wide",
-   "location": "cliff_top",
-   "light": "day",
-   "imitates": "R11 (close reaction)",
-   "camera": "MCU princess (2.3 m, h 1.2, fov 28) | SNAP_IN ending at w175-2 (fov 24) | HOLD_PUSH 0.003",
-   "cast": [
-    "princess_blind seated on the back boulder until w174-2, then princess (blindfold gone); expr neutral@+0, shock@w175-2",
-    "stranger standing beside her, action point (angle 150, hand at her blindfold) at w174-6, lifts it off at w174-2, facing -1"
-   ],
-   "world": "the cliff edge and valley behind",
-   "motion": "clouds, grass sway",
-   "vfx": "none",
-   "sfx": [
-    {
-     "name": "cloth",
-     "at": "w174-4"
-    },
-    {
-     "name": "gasp",
-     "at": "w175-2"
-    }
-   ],
-   "callouts": [],
-   "speaks": []
-  },
-  {
-   "id": "S33",
-   "words": [
-    176,
-    182
+    179
    ],
    "narration": "\"It was your cup that was poisoned.\"",
    "look": "she points at the stranger's goblet, then at him; he looks down at it",
@@ -1009,10 +979,10 @@
    "imitates": "R7 (depth two-shot)",
    "camera": "MS two-shot, princess front-left, stranger behind-right (3 m, h 1.25, fov 34) | DRIFT right 0.2 m | HOLD_PUSH 0.002",
    "cast": [
-    "princess standing, action point (angle 60) at w178, facing 1; expr shock@w176, skeptical@w180",
-    "stranger standing, idle with prop_goblet, facing -1, look -1 at w179; expr neutral@w176, smug@w182"
+    "princess standing, action point (angle 60) at w175, facing 1; expr shock@w173, skeptical@w177",
+    "stranger standing, idle with prop_goblet, facing -1, look -1 at w176; expr neutral@w173, smug@w179"
    ],
-   "world": "as S32",
+   "world": "as S31",
    "motion": "clouds, grass sway",
    "vfx": "none",
    "sfx": [],
@@ -1021,26 +991,26 @@
     {
      "id": "princess",
      "words": [
-      176,
-      182
+      173,
+      179
      ]
     }
    ]
   },
   {
-   "id": "S34",
+   "id": "S33",
    "words": [
-    183,
-    188
+    180,
+    185
    ],
    "narration": "He shrugs. \"They were both poisoned.\"",
    "look": "the stranger shrugs, tosses the goblet over his shoulder and lands the line with a wink",
    "location": "cliff_top",
    "light": "day",
    "imitates": "R28 (hero ends on a wink, punch-in)",
-   "camera": "MS stranger (2.4 m, h 1.25, fov 30) | PUNCH_IN_SMALL 1.12 ending at w188-2 | HOLD_PUSH 0.002",
+   "camera": "MS stranger (2.4 m, h 1.25, fov 30) | PUNCH_IN_SMALL 1.12 ending at w185-2 | HOLD_PUSH 0.002",
    "cast": [
-    "stranger standing, action shrug at w184-2, then idle at w185; expr calm_closed@w183, smug@w185, wink@w188-2"
+    "stranger standing, action shrug at w181-2, then idle at w182; expr calm_closed@w180, smug@w182, wink@w185-2"
    ],
    "world": "valley behind; the genius's feet up at frame edge",
    "motion": "clouds, grass sway",
@@ -1048,7 +1018,7 @@
    "sfx": [
     {
      "name": "whoosh",
-     "at": "w184"
+     "at": "w181"
     }
    ],
    "callouts": [],
@@ -1056,8 +1026,8 @@
     {
      "id": "stranger",
      "words": [
-      185,
-      188
+      182,
+      185
      ]
     }
    ]
