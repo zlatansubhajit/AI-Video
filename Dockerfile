@@ -2,6 +2,7 @@ FROM node:22-trixie-slim
 
 # Mesa 25.x in Debian trixie can drive WSL2's D3D12 device (/dev/dxg).
 # Bookworm's Mesa 22.3 silently falls back to swrast.
+# xvfb/xauth: X11 EGL path for the GPU probe (docs/gpu/RUNBOOK.md).
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ffmpeg \
     python3 \
@@ -21,18 +22,19 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     mesa-utils \
     mesa-vulkan-drivers \
     vulkan-tools \
+    xvfb \
+    xauth \
     && rm -rf /var/lib/apt/lists/* \
     && pip3 install --no-cache-dir --break-system-packages edge-tts
-
-# Direct Remotion / Puppeteer to use the installed Chromium
-ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true \
-    PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
 
 WORKDIR /app
 
 # Cache dependencies
 COPY package.json .npmrc* ./
 RUN npm install --legacy-peer-deps
+# Remotion's own Chrome Headless Shell (shared-memory frame capture). Baked in because
+# /app/node_modules is an anonymous volume seeded from this image on each `docker compose run`.
+RUN npx remotion browser ensure
 
 # Copy application source
 COPY . .

@@ -5,13 +5,18 @@ param(
   [int]$SegmentSize = 250,
   [string]$Codec = "h264",
   [string]$Crf = "16",
+  # Set (e.g. "16M") to encode with NVENC on the GPU; replaces -Crf, which NVENC cannot use.
+  [string]$VideoBitrate = "",
+  # x264 speed when encoding on the CPU (empty = Remotion default "medium").
+  [string]$X264Preset = "",
   [string]$AudioFile = "public/audio/no_treasure_sign_mix.mp3",
-  # Default: CPU via Mesa llvmpipe (angle-egl on the plain service), ~3-4x faster than swangle.
-  # The GPU service (-Service remotion-gpu) currently crashes Chromium's GPU process (exit 139) on
-  # WSL2/D3D12 for every WebGL composition. Slowest/safest fallback: -Gl swangle.
+  # remotion-gpu draws WebGL on the GTX 1650 (browser/flags: docs/gpu/RUNBOOK.md).
+  # CPU fallback: -Service remotion (Mesa llvmpipe). Slowest fallback: -Gl swangle.
   # Keep ONE backend per video: different backends rasterise very slightly differently.
   [string]$Gl = "angle-egl",
-  [string]$Service = "remotion",
+  [string]$Service = "remotion-gpu",
+  # Empty = REMOTION_CONCURRENCY from docker-compose.yml.
+  [string]$Concurrency = "",
   [string]$Props = ""
 )
 
@@ -75,13 +80,17 @@ while ($start -lt $TotalFrames) {
       "npx", "remotion", "render", "./build/site", $Composition, $segRel,
       "--frames=$start-$end",
       "--codec=$Codec",
-      "--crf=$Crf",
       "--gl=$Gl",
-      "--browser-executable=/usr/bin/chromium",
-      "--concurrency=1",
       "--muted",
       "--overwrite"
     )
+    if ($VideoBitrate -ne "") {
+      $renderArgs += @("--hardware-acceleration=required", "--video-bitrate=$VideoBitrate")
+    } else {
+      $renderArgs += "--crf=$Crf"
+      if ($X264Preset -ne "") { $renderArgs += "--x264-preset=$X264Preset" }
+    }
+    if ($Concurrency -ne "") { $renderArgs += "--concurrency=$Concurrency" }
     if ($Props -ne "") { $renderArgs += "--props=$Props" }
     & docker @renderArgs 2>&1 | Select-Object -Last 2
     if ($LASTEXITCODE -eq 0 -and (Test-Path $segFile) -and ((Get-Item $segFile).Length -gt 10000)) {
@@ -102,7 +111,8 @@ $segRelDir = "out/seg/$Composition"
 $listRel = "$segRelDir/list.txt"
 $listPath = Join-Path $repo $listRel
 $segments = Get-ChildItem $segDir -Filter "seg_*.mp4" | Sort-Object Name
-$lines = foreach ($s in $segments) { "file '$segRelDir/$($s.Name)'" }
+# ffmpeg's concat demuxer resolves these paths relative to list.txt itself, so bare names.
+$lines = foreach ($s in $segments) { "file '$($s.Name)'" }
 Set-Content -Path $listPath -Value $lines -Encoding ASCII
 
 $concatRel = "$segRelDir/concat.mp4"

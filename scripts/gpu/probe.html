@@ -1,0 +1,14 @@
+<!doctype html>
+<html><body><pre id="r">RESULT: script did not run</pre>
+<script>
+  var parts = [];
+  ["webgl2", "webgl"].forEach(function (kind) {
+    try {
+      var gl = document.createElement("canvas").getContext(kind);
+      if (!gl) { parts.push(kind + "=UNAVAILABLE"); return; }
+      var ext = gl.getExtension("WEBGL_debug_renderer_info");
+      parts.push(kind + "=" + (ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)));
+    } catch (e) { parts.push(kind + "=ERROR " + e); }
+  });
+  document.getElementById("r").textContent = "RESULT: " + parts.join(" | ");
+</script></body></html>

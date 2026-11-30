@@ -1,9 +1,10 @@
 // QA stills of one composition from the existing bundle, with a single browser (much faster than one
 // `remotion still` per frame).
 //
-//   docker compose run --rm remotion node scripts/v3/qa_stills.mjs <id>Draft out/qa/<slug> 0,40,95
+//   docker compose --profile gpu run --rm remotion-gpu node scripts/v3/qa_stills.mjs <id>Draft out/qa/<slug> 0,40,95
 //
-// Optional env: REMOTION_GL (default angle-egl), BROWSER (default /usr/bin/chromium),
+// Same backend as the renders: REMOTION_GL and REMOTION_BROWSER come from docker-compose.yml (unset browser =
+// Remotion's own shell). Optional env: BROWSER (overrides REMOTION_BROWSER),
 // CHROME_MODE (e.g. chrome-for-testing), BUNDLE (default ./build/site).
 import fs from "node:fs";
 import path from "node:path";
@@ -20,7 +21,7 @@ if (!fs.existsSync(path.join(serveUrl, "index.html"))) {
   console.error(`no bundle at ${serveUrl}: run "npx remotion bundle src/index.ts --out-dir=./build/site" first`);
   process.exit(1);
 }
-const browserExecutable = process.env.BROWSER || (fs.existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined);
+const browserExecutable = process.env.BROWSER || process.env.REMOTION_BROWSER || undefined;
 const chromiumOptions = { gl: process.env.REMOTION_GL || "angle-egl" };
 const chromeMode = process.env.CHROME_MODE || undefined;
 const options = { browserExecutable, chromiumOptions, logLevel: "error", ...(chromeMode ? { chromeMode } : {}) };
