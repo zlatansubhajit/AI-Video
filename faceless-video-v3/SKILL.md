@@ -192,7 +192,7 @@ Never ship it, and say so when you use it.
 3. Optional motion check on the first 15 s:
 
    ```powershell
-   docker compose run --rm remotion npx remotion render ./build/site <id>Draft out/qa/<slug>/preview.mp4 --frames=0-449 --gl=angle-egl --browser-executable=/usr/bin/chromium --concurrency=1
+   docker compose --profile gpu run --rm remotion-gpu npx remotion render ./build/site <id>Draft out/qa/<slug>/preview.mp4 --frames=0-449 --gl=angle-egl
    docker compose run --rm remotion python3 scripts/v3/camspeed.py out/qa/<slug>/preview.mp4 --slug <slug>
    ```
 
@@ -232,4 +232,4 @@ Never ship it, and say so when you use it.
 | `"x" is not in the cast` | add it to `cast.ts` |
 | `unknown sfx` | use a name from `references/AUDIO_VOICE.md` or add `public/audio/sfx/<name>.wav` |
 | Render runs out of memory | use `scripts/render_segments.ps1` (see `templates/RENDER.md`) |
-| `angle-egl` fails to start Chromium | use `--gl=swangle` (slower); keep one backend for the whole video |
+| GPU render fails (WebGL error, "GPU process exited") | run "docker compose --profile gpu run --rm remotion-gpu npm run gpu:check" (docs/gpu/RUNBOOK.md step 3); CPU fallback: "docker compose run --rm remotion ..." with "--crf 16"; keep one backend for the whole video |

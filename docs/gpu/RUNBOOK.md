@@ -19,14 +19,26 @@ render time, GPU activity during renders, and the log lines listed in the steps 
 
 ## Status on branch `faceless-v3-gpu`
 
-Already applied (outcome-independent): `scripts/gpu/*`, `.dockerignore` (3.1), `.gitattributes` (LF for `*.sh`,
-which run in Linux through the bind mount), B1 `package.json` (3.2), B2 `Dockerfile` (3.3), compose
-`video` capability (3.4), B3 `remotion.config.ts` (4.1), `REMOTION_BROWSER=/usr/bin/chromium` on service
-`remotion` (4.2, first bullet), B4 `PostChain.tsx` (step 6), B5 `render_segments.ps1` (with `$Service`
-still `remotion`), the compose comment (8.3).
+Steps 1–8 are done on this machine (2026-11-30); the full log is in `out\gpu\NOTES.md` (not in git).
 
-Waiting on measurements from this machine: the 3.7 row for `remotion-gpu`, NVENC (5), concurrency (7), and
-B6 docs plus the `render_segments.ps1` default service, which depend on them. Results go in `out\gpu\NOTES.md`.
+| Result | Value |
+|---|---|
+| Crash cause | RC2b: `EGL_PLATFORM=surfaceless`. Without it every browser reaches `D3D12 (NVIDIA GeForce GTX 1650)`, Chromium 156 included (RC2a not the cause here) |
+| 3.7 row | **2**: Remotion's own Chrome Headless Shell, `EGL_PLATFORM` removed, shared-memory capture on |
+| NVENC (5) | works: `h264_nvenc, hardware accelerated: true` |
+| Concurrency (7) | **2** (14–20 % faster than 1 on an episode; 3–4 slower; peak 1.6 GB GPU memory at 1080×1920) |
+| Engine fix (6) | pixel-identical (PSNR inf) |
+| Episode draft, frames 0–89 | 27.9 s (CPU, before) → 17.5 s (GPU + NVENC, after) |
+| Host | `.wslconfig` processors=8, memory=8GB |
+
+Notes from the run:
+- Chrome for Testing 149 was removed from the Dockerfile (step 8.4), so the probe now skips its `cft-149` rows.
+- The probe cannot read Remotion's own shell (`--dump-dom` does not exit: rc=124 on every `remotion-shell` row).
+  Judge rows 1–4 with the 4.3 render instead.
+- The 1.6 GPU-service test was followed about 3 minutes later by a Windows bugcheck 0x1AA (cause not proven).
+  After any hard crash or force-quit, Docker Desktop fails on start with "The file cannot be accessed by the system"
+  on its AF_UNIX sockets. Fix: rename `%LOCALAPPDATA%\Docker\run` and `%LOCALAPPDATA%\docker-secrets-engine` aside
+  and start Docker again. Quit Docker from the tray or with `docker desktop stop`, never by killing it.
 
 ## Root causes (most likely first)
 

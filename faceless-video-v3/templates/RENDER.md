@@ -9,12 +9,12 @@ Run in PowerShell:
 cd "C:\Users\subha\source\repos\AI Video"
 git switch video/<slug>
 docker compose run --rm remotion npx remotion bundle src/index.ts --out-dir ./build/site
-# Draft 540x960
-docker compose run --rm remotion npx remotion render ./build/site <id>Draft out/<slug>_draft.mp4 --gl=angle-egl --browser-executable=/usr/bin/chromium --concurrency=1
-# Final 1080x1920
-docker compose run --rm remotion npx remotion render ./build/site <id> out/<slug>_final.mp4 --codec h264 --crf 16 --gl=angle-egl --browser-executable=/usr/bin/chromium --concurrency=1
+# Draft 540x960 (GPU)
+docker compose --profile gpu run --rm remotion-gpu npx remotion render ./build/site <id>Draft out/<slug>_draft.mp4 --gl=angle-egl
+# Final 1080x1920 (GPU draws, NVENC encodes)
+docker compose --profile gpu run --rm remotion-gpu npx remotion render ./build/site <id> out/<slug>_final.mp4 --gl=angle-egl --codec h264 --hardware-acceleration=required --video-bitrate=16M
 # If Docker runs out of memory, render the final in segments instead (keep -AudioFile: its default is another video's mix)
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/render_segments.ps1 -Composition <id> -OutFile out/<slug>_final.mp4 -TotalFrames <total_frames> -SegmentSize 250 -Codec h264 -Crf 16 -AudioFile public/audio/<slug>_mix.mp3
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/render_segments.ps1 -Composition <id> -OutFile out/<slug>_final.mp4 -TotalFrames <total_frames> -SegmentSize 250 -Codec h264 -VideoBitrate 16M -AudioFile public/audio/<slug>_mix.mp3
 # Verify
 docker compose run --rm remotion ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=width,height,r_frame_rate,nb_read_frames -of default=nw=1 out/<slug>_final.mp4
 docker compose run --rm remotion ffmpeg -hide_banner -i out/<slug>_final.mp4 -af ebur128=peak=true -f null - 2>&1 | Select-String "I:|Peak:"
@@ -25,4 +25,4 @@ Expected: 1080x1920 (final) or 540x960 (draft), 30/1, `<total_frames>` frames, a
 
 Notes:
 - Segments are kept in `out/seg/<id>/` and reused. Delete that folder after changing the episode.
-- If `--gl=angle-egl` fails to start Chromium, use `--gl=swangle` (slower). Use one backend for a whole video.
+- No GPU: use "docker compose run --rm remotion" and "--crf 16" (segments: -Service remotion, no -VideoBitrate). Check the GPU with "docker compose --profile gpu run --rm remotion-gpu npm run gpu:check". Use one backend for a whole video.

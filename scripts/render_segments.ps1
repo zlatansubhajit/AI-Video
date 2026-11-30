@@ -14,8 +14,7 @@ param(
   # CPU fallback: -Service remotion (Mesa llvmpipe). Slowest fallback: -Gl swangle.
   # Keep ONE backend per video: different backends rasterise very slightly differently.
   [string]$Gl = "angle-egl",
-  # shortcut: stays "remotion" until RUNBOOK step 4 passes on this machine, then flip to "remotion-gpu".
-  [string]$Service = "remotion",
+  [string]$Service = "remotion-gpu",
   # Empty = REMOTION_CONCURRENCY from docker-compose.yml.
   [string]$Concurrency = "",
   [string]$Props = ""
@@ -112,7 +111,8 @@ $segRelDir = "out/seg/$Composition"
 $listRel = "$segRelDir/list.txt"
 $listPath = Join-Path $repo $listRel
 $segments = Get-ChildItem $segDir -Filter "seg_*.mp4" | Sort-Object Name
-$lines = foreach ($s in $segments) { "file '$segRelDir/$($s.Name)'" }
+# ffmpeg's concat demuxer resolves these paths relative to list.txt itself, so bare names.
+$lines = foreach ($s in $segments) { "file '$($s.Name)'" }
 Set-Content -Path $listPath -Value $lines -Encoding ASCII
 
 $concatRel = "$segRelDir/concat.mp4"
