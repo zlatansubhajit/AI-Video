@@ -51,7 +51,9 @@ services:
       - GALLIUM_DRIVER=d3d12
       # the laptop also has an integrated GPU: pin Mesa to the NVIDIA adapter
       - MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA
-      - EGL_PLATFORM=surfaceless
+      # No EGL_PLATFORM=surfaceless: that display has no window configs on Mesa D3D12 and
+      # crashes the GPU process (exit 139). Probe: docs/gpu/RUNBOOK.md step 3.
+      - REMOTION_CONCURRENCY=1
     volumes:
       - .:/app
       - /app/node_modules
