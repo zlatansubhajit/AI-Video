@@ -19,7 +19,7 @@ render time, GPU activity during renders, and the log lines listed in the steps 
 
 ## Status on branch `faceless-v3-gpu`
 
-Steps 1–8 are done on this machine (2026-11-30); the full log is in `out\gpu\NOTES.md` (not in git).
+Steps 1–9 are done on this machine (2026-11-30); the full log is in `out\gpu\NOTES.md` (not in git).
 
 | Result | Value |
 |---|---|
@@ -29,6 +29,7 @@ Steps 1–8 are done on this machine (2026-11-30); the full log is in `out\gpu\N
 | Concurrency (7) | **2** (14–20 % faster than 1 on an episode; 3–4 slower; peak 1.6 GB GPU memory at 1080×1920) |
 | Engine fix (6) | pixel-identical (PSNR inf) |
 | Episode draft, frames 0–89 | 27.9 s (CPU, before) → 17.5 s (GPU + NVENC, after) |
+| Full episode final (9) | `two-digit-check`, 1517 frames: about 20 min (CPU) → **81 s** (GPU + NVENC); 1517 frames, -14.3 LUFS unchanged. PSNR vs the CPU final avg 38.3 dB; lit scenes show weaker bloom on the GPU, so re-check a video by eye when switching backends |
 | Host | `.wslconfig` processors=8, memory=8GB |
 
 Notes from the run:
