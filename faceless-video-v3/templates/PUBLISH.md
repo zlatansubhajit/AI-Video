@@ -22,3 +22,13 @@
 ```
 
 **Pinned comment:** <a question that invites a one-word answer, or the fact as a one-liner>
+
+## Thumbnail
+
+1. Open the `## Thumbnail` section of `assets_src/v3/<slug>/ASSETS_REQUEST.md` (written in phase 3): main prompt,
+   alternates, text overlay options.
+2. Generate it with the `ai-studio-images` skill (Nano Banana 2 Lite), 1080x1920, attaching
+   `assets_src/v3/lib/raw/style_master.png` and the hero's card `assets_src/v3/<slug>/raw/<hero>.png`.
+3. Save the pick as `assets_src/v3/<slug>/thumbnail.png` (outside `raw/`, git-ignored).
+4. Add the overlay text yourself (image models garble lettering): <chosen text>, big, in the empty top band.
+5. YouTube Studio: Shorts take a custom thumbnail on upload; otherwise pick the frame <best frame, e.g. the hook>.

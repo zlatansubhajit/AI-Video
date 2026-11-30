@@ -210,7 +210,8 @@ Never ship it, and say so when you use it.
 
 ## Phase 9: YouTube title, description and hashtags
 
-1. Write `src/episodes/<slug>/PUBLISH.md` from `templates/PUBLISH.md`, using STORY.md and the narration:
+1. Write `src/episodes/<slug>/PUBLISH.md` from `templates/PUBLISH.md`, using STORY.md, the narration and the
+   `## Thumbnail` section of the asset request (fill in its Thumbnail steps):
    - **Titles:** three, recommended one first. Under 60 characters, no hashtags. Lead with the hook's most shocking
      concrete action (what the character did, not the topic), then a hint of why, with one or two emoji.
      Write it as a curiosity gap: tell what happened, never the payoff.
