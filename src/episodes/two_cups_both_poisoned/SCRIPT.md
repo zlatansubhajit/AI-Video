@@ -15,7 +15,7 @@ Layout used below (cliff_top, metres, camera looks toward -Z):
   cliff edge at z -6, valley and mountain backdrop beyond.
 Engine work this script needs (phase 6): the cliff_top set; a "topple" fall for S22 (lean only bends the
 upper body today); a "ko" expression (eye_x, brow_none, mouth_tongue_out, all already in the library).
-Until then the script uses dizzy for the dead face.
+Done: cliff_top set (CliffTop.tsx), topple action, ko expression.
 -->
 
 ## Cast
@@ -143,7 +143,7 @@ Cast: princess_blind seated on the back boulder, idle; expr neutral@+0
 World: cloth, both goblets, busts on plinths, far outcrop
 VFX: none
 SFX: swell@w10-4, birds@+0
-Callouts: "1987"@w10
+Callouts: none
 Speaks: none
 Motion: clouds, grass sway, tree sway
 
@@ -430,7 +430,7 @@ Look: the laugh freezes, then he tips straight over backward off the boulder, fe
 Location: cliff_top | Light: day
 Imitates: R24 (static, then the gag lands)
 Camera: MS genius seated (2.8 m, h 1.1, fov 32) | HOLD_PUSH 0.002
-Cast: genius seated, action sit_rock, frozen from w120 (no breathing, no blink); topples backward from w121 (engine addition "topple"); expr yell_happy@w119, dizzy@w121 (to become "ko")
+Cast: genius seated, action sit_rock, frozen from w120 (no breathing, no blink); action topple from w121; expr yell_happy@w119, ko@w121
 World: his goblet drops onto the cloth at w121
 VFX: dust puff where he lands at w122
 SFX: sting@w120, thud@w122
@@ -550,7 +550,7 @@ Look: both goblets in the foreground; quick pan from one to the other, a red X o
 Location: cliff_top | Light: day
 Imitates: R12 (quick pans between subjects)
 Camera: macro low (1.1 m, h 0.35, fov 32) on G1 | QUICK_PAN at w163-4 toTarget G2 | QUICK_PAN at w167-4 toTarget the genius's feet | HOLD_PUSH 0.002
-Cast: genius lying behind his boulder, feet up (as S22 end); expr dizzy@+0
+Cast: genius lying behind his boulder, feet up (as S22 end); expr ko@+0
 World: goblets on the cloth; mark "X" (red) over G1 at w163, over G2 at w166
 VFX: none
 SFX: ding@w163, ding@w166, sting@w169-2

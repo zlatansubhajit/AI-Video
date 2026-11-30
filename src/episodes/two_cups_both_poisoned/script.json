@@ -95,12 +95,7 @@
      "at": "+0"
     }
    ],
-   "callouts": [
-    {
-     "text": "1987",
-     "at": "w10"
-    }
-   ],
+   "callouts": [],
    "speaks": []
   },
   {
@@ -686,7 +681,7 @@
    "imitates": "R24 (static, then the gag lands)",
    "camera": "MS genius seated (2.8 m, h 1.1, fov 32) | HOLD_PUSH 0.002",
    "cast": [
-    "genius seated, action sit_rock, frozen from w120 (no breathing, no blink); topples backward from w121 (engine addition \"topple\"); expr yell_happy@w119, dizzy@w121 (to become \"ko\")"
+    "genius seated, action sit_rock, frozen from w120 (no breathing, no blink); action topple from w121; expr yell_happy@w119, ko@w121"
    ],
    "world": "his goblet drops onto the cloth at w121",
    "motion": "clouds, grass sway",
@@ -912,7 +907,7 @@
    "imitates": "R12 (quick pans between subjects)",
    "camera": "macro low (1.1 m, h 0.35, fov 32) on G1 | QUICK_PAN at w163-4 toTarget G2 | QUICK_PAN at w167-4 toTarget the genius's feet | HOLD_PUSH 0.002",
    "cast": [
-    "genius lying behind his boulder, feet up (as S22 end); expr dizzy@+0"
+    "genius lying behind his boulder, feet up (as S22 end); expr ko@+0"
    ],
    "world": "goblets on the cloth; mark \"X\" (red) over G1 at w163, over G2 at w166",
    "motion": "grass sway, clouds",
