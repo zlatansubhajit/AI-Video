@@ -53,7 +53,8 @@ services:
       - MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA
       # No EGL_PLATFORM=surfaceless: that display has no window configs on Mesa D3D12 and
       # crashes the GPU process (exit 139). Probe: docs/gpu/RUNBOOK.md step 3.
-      - REMOTION_CONCURRENCY=1
+      # Benchmarked (RUNBOOK step 7): 2 beats 1 by 14-20 %; 3-4 are slower again.
+      - REMOTION_CONCURRENCY=2
     volumes:
       - .:/app
       - /app/node_modules
