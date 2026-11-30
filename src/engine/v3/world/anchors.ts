@@ -56,6 +56,19 @@ export const COCKPIT = { seat: [-0.35, 0, 0.1] as [number, number, number], tray
 /** plane cabin: aisle along z at x = 0, seat pairs centred at x = +-seatX, row z positions */
 export const CABIN = { seatX: 1.05, seatY: 0.48, pitch: 1.5, rows: [0.6, -0.9, -2.4, -3.9, -5.4, -6.9] };
 
+/** cliff top: picnic cloth centre, seats (sitter stands here, boulder just behind), plinths, outcrop, tree; cliff edge z */
+export const CLIFF = {
+  edgeZ: -6,
+  cloth: [0, 0, 0.3] as [number, number, number],
+  seatLeft: [-0.55, 0, 0.3] as [number, number, number],
+  seatRight: [0.6, 0, 0.3] as [number, number, number],
+  princessRock: [-1.5, 0, -1.3] as [number, number, number],
+  plinths: [[1.3, 0, -1.6], [1.8, 0, -1.6], [2.3, 0, -1.6]] as [number, number, number][],
+  plinthY: 0.9,
+  outcrop: [-2.6, 0, -4.5] as [number, number, number],
+  tree: [3.4, 0, -4.9] as [number, number, number],
+};
+
 export const ANCHORS: Record<string, [number, number, number]> = {
   sign: [0, 0, 0],
   porch_chair: [PORCH_AT.x + CHAIR.x, DECK_Y, PORCH_AT.z + CHAIR.z],
@@ -90,4 +103,10 @@ export const ANCHORS: Record<string, [number, number, number]> = {
   /** plane cabin: aisle, and the window seat of row 1 (left side) */
   cabin_aisle: [0, 0, -3],
   cabin_seat: [-CABIN.seatX - 0.34, 0, CABIN.rows[0]],
+  /** cliff top */
+  cloth: CLIFF.cloth,
+  seat_left: CLIFF.seatLeft,
+  seat_right: CLIFF.seatRight,
+  princess_rock: CLIFF.princessRock,
+  outcrop: CLIFF.outcrop,
 };

@@ -29,6 +29,7 @@ export const episodeTextures = (ep: ResolvedEpisode, set: AssetSet): string[] =>
   const ids = [...WORLD_TEXTURES, ...featureTextures(set), "farm_backdrop", "town_square_backdrop", "mars_surface_backdrop", ...Object.values(ACTION_PROPS) as string[]];
   for (const c of Object.values(ep.def.cast)) ids.push(...characterTextures(c, set));
   for (const s of ep.shots) {
+    ids.push(`${s.def.location}_backdrop`); // a new location's painted panorama (kept only if the asset exists)
     for (const a of s.actors) for (const [, p] of a.prop) if (p && p !== AUTO_PROP) ids.push(p);
     for (const o of s.objects) if (o.def.type === "prop") ids.push(o.def.id);
     if (s.objects.some((o) => o.def.type === "lantern")) ids.push("prop_lantern");

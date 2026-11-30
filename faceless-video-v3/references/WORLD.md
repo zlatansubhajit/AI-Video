@@ -18,6 +18,7 @@ asset library at real-world scale, one shadow-casting sun plus hemisphere fill, 
 | fbi_office | fbi_office | [0.2,1.4,1.6] → [0.15,1.25,-1.35], 28 (`fbi_desk`) | [-0.2,1.5,2.9] → [0,1.2,-1.2], 36 | |
 | mailroom | mailroom | [0.9,1.3,1.3] → [0.6,1.1,-1.4], 32 (`mail_table`) | [-0.4,1.8,5] → [0,1.4,-2], 40 | slot CU: `mailSlot(city)` + [0.1,0.45,1.3] |
 | plane_cabin | plane_cabin | [0.12,1.35,-4.4] → [0,1.2,-7], 30 (aisle) | [0.3,1.7,0.2] → [0,1.1,-6], 38 | window seat `cabin_seat` |
+| cliff_top | cliff_top | [-0.35,1.15,2.8] → [-0.55,0.95,0.3], 32 (seat_left) | [1.4,4.6,12.5] → [-0.6,0.4,-2.2], 44 | |
 
 **Farm layout** (metres; a default camera looks toward -Z, +X is screen right): sign (0,0,0) facing +Z; cottage
 (7.5,0,-9.5) with porch reaching z=-4; front fence at z=-0.3 from x=3.4 to 12 (gap 6.5-7.6); windmill
@@ -37,6 +38,7 @@ cover wipes off left to right (a word writing on). `{ type: "globe", at, radius 
 **Variants:** `bank_lobby_b` is a second bank (green walls, revolving door at `BANK.door`). `macro_tabletop` at
 night is a motel room (wallpaper, blinking VACANCY neon). Farm `state: { neighbor: true }` adds the next-door
 cottage and porch (`neighbor_deck`, `neighbor_mat`, `neighbor_steps`) and a red mailbox by our porch steps.
+**Cliff top:** plateau ending in a rock cliff at z = -6 over a valley (backdrop `cliff_top_backdrop`); checked picnic cloth at `cloth` (0,0,0.3); seat boulders behind `seat_left` (-0.55,0,0.3) and `seat_right` (0.6,0,0.3) (hip height for `sit_rock`); `princess_rock` (-1.5,0,-1.3); plinths `CLIFF.plinths` (top y 0.96); bare `outcrop` (-2.6,0,-4.5); a crooked tree sways. A backdrop named `<location>_backdrop` in the episode assets now loads for any location.
 **Cockpit:** `cockpit` location; captain's seat at `COCKPIT.seat` (seated actor facing 1), instrument panel and a
 wraparound windscreen over the moving ocean; hero [-1.5,1.4,2.9] → [0.15,1.05,-0.45], 36.
 

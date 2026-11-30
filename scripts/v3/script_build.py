@@ -15,7 +15,7 @@ import sys
 from common import (ENGINE, PACE_WPS, ROOT, die, episode_dir, library, norm_word, parse_anchor, read_text, rel,
                     tokenize, write_json)
 
-LOCATIONS = ["farm", "porch", "macro_ground", "town_square", "macro_tabletop", "mars_surface", "hab_interior", "mission_control", "bank_lobby", "fbi_office", "mailroom", "plane_cabin", "cockpit", "bank_lobby_b"]
+LOCATIONS = ["farm", "porch", "macro_ground", "town_square", "macro_tabletop", "mars_surface", "hab_interior", "mission_control", "bank_lobby", "fbi_office", "mailroom", "plane_cabin", "cockpit", "bank_lobby_b", "cliff_top"]
 SHOT_FIELDS = ["words", "narration", "look", "location", "imitates", "camera", "cast", "world", "motion", "vfx", "sfx", "callouts"]
 MIN_FRAMES = 12
 
