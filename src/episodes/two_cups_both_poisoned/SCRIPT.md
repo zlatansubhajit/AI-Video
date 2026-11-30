@@ -31,21 +31,21 @@ Headwear: low_hat
 Build: adult
 Moustache: none
 Background: magenta
-Description: a dark charcoal hood pulled low over the top of the head, a loose black cloak with a high collar, black shirt with a thin silver clasp, a plain leather belt; calm, lean shape
+Description: a black cloth bandana tied tight over the top of the head (knot and short tails at the back), a loose black long-sleeved peasant shirt with a laced V neck, a plain black belt; all black with dark-grey inner lines; calm, lean shape
 
 ### character genius
-Headwear: low_hat
+Headwear: hair
 Build: adult
 Moustache: none
 Background: magenta
-Description: an oversized square scholar's cap with a gold tassel, sitting low; a mustard-yellow academic robe with wide sleeves, a white ruff collar, a quill tucked behind the cap; round, self-important torso
+Description: completely bald on top with a short dark-brown fringe around the sides and back; a dark brown velvet doublet with gold-and-dark-red embroidered bands, brown fur collar trim, cream shirt collar; round, self-important torso
 
 ### character princess
 Headwear: hair
 Build: adult
 Moustache: none
 Background: magenta
-Description: long wavy chestnut hair to the shoulders under a thin silver circlet; a pale sky-blue gown with a lighter lace bodice, a rope loosely tied around the waist
+Description: long straight golden-auburn hair parted in the middle, past the shoulders; a simple flowing bright red gown with a wrapped V neckline, loose wide sleeves and a thin dark-red cord belt
 
 ### extra eye_mask_black
 Slot: glasses
@@ -57,7 +57,7 @@ Description: a plain black cloth eye mask, a band across the eyes with two large
 Slot: glasses
 Width: 1.0
 Background: magenta
-Description: a strip of off-white linen tied across the eyes, no holes, a small knot and two short tails at one side
+Description: a wide strip of pale grey-white cloth tied across the eyes, no holes, a small knot and two short tails at one side
 
 ### prop prop_goblet
 Length: 0.55

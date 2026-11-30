@@ -38,52 +38,61 @@ docker compose run --rm remotion python3 scripts/v3/assets_request.py --slug two
 
 ### stranger
 - Type: character
-- Size: 1024x1536
+- Size: 1024x1536 (generate at 2:3, 1K; resize on save)
 - Background: magenta #FF00FF
 - headwear: low_hat | build: adult | extras: none
+- Attach: `assets_src/v3/lib/raw/style_master.png` (first) and `assets_src/v3/lib/raw/farmer.png` (second; shape example, a small JPEG copy is enough)
 - Save as: `assets_src/v3/two_cups_both_poisoned/raw/stranger.png`
+- Note: the black eye mask is the separate extra `eye_mask_black` (added by the engine); do not draw it on the card. The outfit is all black, so the inner lines must stay visible.
 
 ```
-Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
+Same art style, line weight and colours as the first attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
 Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
-HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
-Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
+HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses, no mask, no blindfold (they are added later).
+Head about 30 % of the canvas width, top of the head (or hair or headwear) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
+TORSO SHAPE: copy the proportions of the second attached example character exactly: a SHORT rounded bean-shaped torso, about as tall as the head is wide, ending at the hips about 60 % down the canvas, with nothing but plain magenta below it. No long robe, cloak, cape, gown or skirt hanging further down: the clothing is drawn on that short bean shape only.
 Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
-a dark charcoal hood pulled low over the top of the head, a loose black cloak with a high collar, black shirt with a thin silver clasp, a plain leather belt; calm, lean shape
+OUTFIT: a black cloth bandana tied tightly over the top of the head like a skull cap, covering the hair completely, sitting low on the forehead, with the knot and two short tails sticking out at the back of the head; a loose black long-sleeved peasant shirt with a deep V neck laced with thin black cord criss-crossing at the chest; a plain black belt with a small dull-silver buckle at the hips. All black, with dark-grey inner lines so the folds still read. Calm, lean shape.
 BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
 ```
 
 ### genius
 - Type: character
-- Size: 1024x1536
+- Size: 1024x1536 (generate at 2:3, 1K; resize on save)
 - Background: magenta #FF00FF
-- headwear: low_hat | build: adult | extras: none
+- headwear: hair | build: adult | extras: none
+- Attach: `assets_src/v3/lib/raw/style_master.png` (first) and `assets_src/v3/lib/raw/farmer.png` (second; shape example, a small JPEG copy is enough)
 - Save as: `assets_src/v3/two_cups_both_poisoned/raw/genius.png`
+- Note: the bald head stays the plain white circle (only the brown side fringe is added); the face stays blank. Cast at `scale: 0.8` (short).
 
 ```
-Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
+Same art style, line weight and colours as the first attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
 Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
-HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
-Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
+HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses, no mask, no blindfold (they are added later).
+Head about 30 % of the canvas width, top of the head (or hair or headwear) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
+TORSO SHAPE: copy the proportions of the second attached example character exactly: a SHORT rounded bean-shaped torso, about as tall as the head is wide, ending at the hips about 60 % down the canvas, with nothing but plain magenta below it. No long robe, cloak, cape, gown or skirt hanging further down: the clothing is drawn on that short bean shape only.
 Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
-an oversized square scholar's cap with a gold tassel, sitting low; a mustard-yellow academic robe with wide sleeves, a white ruff collar, a quill tucked behind the cap; round, self-important torso
+OUTFIT: a completely bald, shiny white dome on top of the head, with only a short fringe of dark-brown hair around the sides and back just above the ears; a dark brown velvet doublet with wide gold-and-dark-red embroidered bands down the front and over the shoulders, a soft brown fur trim around the collar, and a cream shirt collar showing at the neck. Round, self-important torso.
 BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
 ```
 
 ### princess
 - Type: character
-- Size: 1024x1536
+- Size: 1024x1536 (generate at 2:3, 1K; resize on save)
 - Background: magenta #FF00FF
 - headwear: hair | build: adult | extras: none
+- Attach: `assets_src/v3/lib/raw/style_master.png` (first) and `assets_src/v3/lib/raw/farmer.png` (second; shape example, a small JPEG copy is enough)
 - Save as: `assets_src/v3/two_cups_both_poisoned/raw/princess.png`
+- Note: the blindfold is the separate extra `blindfold` (`princess_blind` in the cast); do not draw it on the card.
 
 ```
-Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
+Same art style, line weight and colours as the first attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
 Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
-HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
-Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
+HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses, no mask, no blindfold (they are added later).
+Head about 30 % of the canvas width, top of the head (or hair or headwear) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
+TORSO SHAPE: copy the proportions of the second attached example character exactly: a SHORT rounded bean-shaped torso, about as tall as the head is wide, ending at the hips about 60 % down the canvas, with nothing but plain magenta below it. No long robe, cloak, cape, gown or skirt hanging further down: the clothing is drawn on that short bean shape only.
 Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
-long wavy chestnut hair to the shoulders under a thin silver circlet; a pale sky-blue gown with a lighter lace bodice, a rope loosely tied around the waist
+OUTFIT: long straight golden-auburn hair parted in the middle, falling well past the shoulders on both sides of the torso; a simple flowing bright red gown with a wrapped V neckline and a high waist, the sleeves wide and loose at the shoulders, a thin dark-red cord belt at the hips. Plain fabric, no lace, no jewellery.
 BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
 ```
 
@@ -106,7 +115,7 @@ a plain black cloth eye mask, a band across the eyes with two large round eye ho
 
 ```
 Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
-a strip of off-white linen tied across the eyes, no holes, a small knot and two short tails at one side
+a wide strip of pale grey-white cloth tied across the eyes, no holes, a small knot and two short tails at one side
 ```
 
 ### prop_goblet
@@ -204,9 +213,9 @@ Same art style, line weight and colours as the attached reference images: 2D fla
 
 SCENE: a rocky cliff-top picnic at golden hour, a small checked picnic cloth on the grass and a deep valley dropping away behind.
 
-CENTRE: the hero from the reference: round white head with a plain black eye mask, dark charcoal hood, black cloak, thin black stick arms and legs, black dot hands, sitting cross-legged and calmly sipping from a silver goblet, eyes half-closed, utterly bored and smug.
+CENTRE: the hero from the reference: round white head with a black bandana tied over the top and a black eye mask, loose black laced shirt, thin black stick arms and legs, black dot hands, sitting cross-legged and calmly sipping from a silver goblet, eyes half-closed, utterly bored and smug.
 
-THE ABSURD PART: right beside him stands a second silver goblet several times taller than he is, with a skull-and-crossbones label and green fumes curling out of the top; behind a boulder at the back, two tiny legs in mustard robe hems stick straight up in the air, a huge scholar's cap fallen on the grass next to them.
+THE ABSURD PART: right beside him stands a second silver goblet several times taller than he is, with a skull-and-crossbones label and green fumes curling out of the top; behind a boulder at the back, two tiny legs in brown hose stick straight up in the air, a brown velvet sleeve with gold trim flopped on the grass beside them.
 
 FOREGROUND: a small glass vial lying on its side on the cloth, a few glowing green drops spilling from it.
 
@@ -216,7 +225,7 @@ Composition: the hero's face and the giant goblet in the upper two thirds, big a
 ### Alternates
 
 1. The same calm sip, staged as a fancy candlelit dinner for two on the cliff edge: the stranger dabbing his mouth with a napkin while the genius lies face-down in his soup bowl.
-2. Scale flipped: the stranger tiny, sitting on the rim of one enormous goblet with his legs dangling, sipping from a thimble, the poison fumes towering over him.
+2. Scale flipped: the masked stranger tiny, sitting on the rim of one enormous goblet with his legs dangling, sipping from a thimble, the poison fumes towering over him.
 
 ### Text overlay (pick one, 2-5 words, caps)
 

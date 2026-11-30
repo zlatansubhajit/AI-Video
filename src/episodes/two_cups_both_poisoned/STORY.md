@@ -21,12 +21,12 @@ A tiny self-proclaimed genius out-thinks a masked stranger in a poisoned-wine du
 12. Ironic last line: "They were both poisoned."
 
 ## Characters
-Original designs. Do not copy the film actors' faces, costumes or hairstyles.
+Costumes follow the classic look of the scene (red gown and blindfold, black bandana and eye mask, bald man in brown); faces stay the blank cartoon heads, never the actors' likenesses.
 | id | role | look (one line) | source |
 |---|---|---|---|
-| stranger | hero | plain black eye mask, dark hooded cloak, rapier, calm and bored | new |
-| genius | mock genius, cheat | tiny, round spectacles, huge scholar's hat, quill behind ear, smug grin | new |
-| princess | prize, witness | blindfold, simple circlet, pale blue gown, hands tied | new |
+| stranger | hero | black bandana and black eye mask, loose black laced shirt, calm and bored | new |
+| genius | mock genius, cheat | short, bald with a dark fringe, brown embroidered doublet with fur collar, smug grin | new |
+| princess | prize, witness | grey-white blindfold, long golden-auburn hair, flowing red gown | new |
 | king | mithridatism cutaway | ancient crown, purple robe, sipping from a thimble-sized cup | new |
 
 ## Locations

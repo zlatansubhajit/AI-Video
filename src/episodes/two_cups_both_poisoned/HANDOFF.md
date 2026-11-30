@@ -1,143 +1,135 @@
 # Handoff: two_cups_both_poisoned
 
-Where this video stands, and what to run next on your Windows machine.
+Where this video stands after the session of 2026-11-30, and what to run next on the Windows machine.
+It replaces the earlier cloud-session handoff (that one stopped before the voice).
 
 | | |
 |---|---|
-| Story | Both Cups Were Poisoned (the poisoned-wine duel from the 1987 fairy-tale film, names removed) |
-| Branch | `video/two_cups_both_poisoned`, cut from `u/subhajit/faceless-v3` at `497da5e` |
-| Narration | 189 words, about 57 s, hook of 10 words, pivot "You see," |
-| Shots | 34, mean 1.68 s, `script_build.py` passes with no errors or warnings |
-| Voice engine | `elevenlabs` (stored in `faceless-video-v3/config.json`); `voice_id` still empty |
-| Phase | 1 (story) and 2 (script) approved; phase 3 (asset request) is next |
+| Story | Both Cups Were Poisoned (the poisoned-wine duel; no names said in the narration) |
+| Branch | `video/two_cups_both_poisoned` (local; nothing pushed), GPU infra from `u/subhajit/faceless-v3` merged in |
+| Narration | 186 words, voice 57.4 s, timeline 1738 frames (57.9 s), 33 shots, mean 1.76 s |
+| Voice | ElevenLabs "Liam" (`TX3LPaxmHKxFdv7VOQHJ`), model `eleven_multilingual_v2`, speed 1.08 |
+| Phase | 0-7 done (QA committed). **Open:** the three character cards must be regenerated (new looks, below), then re-ingest, re-QA, render (phase 8), publish copy (phase 9) |
 
-## What was done in the cloud session
+## 1. What was done
 
-1. Phase 0, partly: the branch and the episode folders (`new_episode.py`). Not done: the `git status` check on
-   your machine and the Docker check (`docker compose run --rm remotion node -v`).
-2. Phase 1: the story was fact-checked against the film dialogue on Wikiquote
-   (https://en.wikiquote.org/wiki/The_Princess_Bride_(film)), the hook rewritten, then names removed.
-   Approved and committed as `story: two_cups_both_poisoned approved`.
-3. Phase 2: `SCRIPT.md` and `script.json` written. Approved and committed as
-   `script: two_cups_both_poisoned approved`, together with `"engine": "elevenlabs"` in `config.json`.
-4. The Python checks (`story_lint.py`, `script_build.py`) ran with plain `python3` in a Linux container, not
-   through Docker. Run them once in Docker (step 2 below) to confirm.
+### Branch and GPU updates
+- Fetched `origin/video/two_cups_both_poisoned` (story and script approved in the cloud) and merged
+  `origin/u/subhajit/faceless-v3` into it (`ff869a1`, no conflicts). The GPU work only changes phases 7-8:
+  QA stills and renders now run on the `remotion-gpu` service (GTX 1650, `--gl=angle-egl`), finals encode with
+  NVENC (`--hardware-acceleration=required --video-bitrate=16M`), `REMOTION_CONCURRENCY=2`. The new commands
+  are in `faceless-video-v3/SKILL.md` and `templates/RENDER.md`; `docs/gpu/RUNBOOK.md` has the details.
+- The Docker images already carry the pinned versions (`remotion` 4.0.547, `postprocessing` 6.39.6): no rebuild
+  was needed. `story_lint.py` and `script_build.py` pass in Docker.
 
-## 1. Get the branch
+### Voice (phase 5)
+- First take ran 60.1 s. As the old handoff planned, "It's called mithridatism." was cut (old shot S27 and its
+  callout); later shots and word indices shifted down (S28 became S27, w149 became w146, and so on). New take
+  57.4 s. Commits `f717602` (script cut, voice id) and `ebb621d` (timing JSON).
+
+### Assets (phases 3-4)
+- `ASSETS_REQUEST.md` written with a `## Thumbnail` section (`e1c6581`); all 13 images generated in Google AI
+  Studio and ingested (`ea88f39`): 3 characters, `eye_mask_black`, `blindfold`, 6 props, `cliff_top_concept`,
+  `cliff_top_backdrop`. Raw art is git-ignored and lives only in `assets_src/v3/two_cups_both_poisoned/raw/`.
+- Fixes made on the way:
+  - The first character cards had full-length robes and failed `prepare_cutouts.py` (torso 4.6 head radii, max
+    3.2). Regenerated with a library card (`farmer.png`) as a second reference and a "short bean torso" line.
+    The first versions are in `scratch/two_cups_v1/`.
+  - The 5 props made on Nano Banana 2 Lite carried a small pink Gemini sparkle in the corner; the corner was
+    painted over with the background colour before ingest.
+  - The backdrop was generated 16:9 (4:1 is greyed out for Nano Banana 2.1) and cropped to 4096x1024; its magenta
+    sky was keyed to transparent in the raw file, because the ingest keys by the border colour and this strip's
+    bottom edge is grass.
+
+### Engine (phase 6), two commits to cherry-pick onto `u/subhajit/faceless-v3`
+- `c3b0290` **cliff_top location** (`src/engine/v3/world/CliffTop.tsx`): grass plateau ending in a rock cliff at
+  z = -6, valley floor far below, the painted backdrop lowered under the horizon, checked picnic cloth, seat
+  boulders behind `seat_left` / `seat_right`, `princess_rock`, three plinths (`CLIFF.plinths`, top y 0.96), the
+  bare `outcrop`, a crooked tree that sways on the global frame. Anchors in `anchors.ts` (`CLIFF`), registered in
+  `WorldKit.tsx` and `script_build.py`, documented in `references/WORLD.md`. Also: `episodeTextures` in
+  `Stage.tsx` now loads `<location>_backdrop` for every location an episode uses (it was a hard-coded list).
+- `f90166b` **topple action and ko expression**: `topple` tips a seated character backward off the seat in 9
+  frames and leaves them lying with feet up; `params: { down: true }` starts already fallen (for later shots).
+  `ko` = `eye_x`, `brow_none`, `mouth_tongue_out`. Documented in `references/CHARACTERS.md`.
+
+### Episode build and QA (phases 6-7)
+- `99794b6` **qa**: `index.ts` (word captions off: on-screen text only for what the voice does not say), `cast.ts`,
+  `shots.ts` (all 33 shots, word anchors only), registry entry. The spoken "1987" callout was dropped; the "?"
+  and red "X" marks stay. Audio mix built (`build_audio.py`, 57.9 s, -14.3 LUFS).
+- QA stills render on the GPU in about 45 s for 72 frames. Problems found and fixed: torn rock geometry,
+  TRACK_SLIDE carrying the look-at point off the goblets, marks anchored at their bottom-left corner, held props
+  invisible on a camera-facing (`facing: 0`) rig, the S23 tilt from a low lens, crops in S02/S07/S21.
+- Known soft spots: S30 shows the genius's legs over the rock rather than clearly "feet up"; S31 is a tight frame
+  where the princess and the stranger overlap. The optional 15 s motion check (`camspeed.py`) was not run.
+
+## 2. Open: new character looks (requested after QA)
+
+The QA sheet's characters did not match the scene the user wants:
+- **princess**: red gown, long hair, blindfold (not a blue gown with a circlet)
+- **stranger**: black bandana and black eye mask, black laced shirt (not a hood and cloak)
+- **genius**: bald with a dark fringe, brown embroidered doublet (not a mortarboard and mustard robe)
+
+New prompts are in `assets_src/v3/two_cups_both_poisoned/ASSETS_REQUEST.md` (entries `stranger`, `genius`,
+`princess`); `SCRIPT.md`, `STORY.md` and the thumbnail prompt were updated to match. Faces stay blank cartoon
+heads; the prompts name no film or actor. The `blindfold` description now says pale grey-white cloth; the
+current off-white card is close enough, so regenerating it is optional.
+
+Generate (ai-studio-images skill, built-in browser): model **Nano Banana 2.1** (fall back to 2 Lite on a rate
+limit), Images only, **2:3, 1K**, attach `style_master.png` first and a small JPEG of `lib/raw/farmer.png`
+second, then save as 1024x1536 PNG over the three files in `raw/` (move the old ones aside first; the receiver
+never overwrites). Then:
 
 ```powershell
-cd "C:\Users\subha\source\repos\AI Video"
-git status --porcelain            # must print nothing; commit or stash first if it does
-git fetch origin
-git switch video/two_cups_both_poisoned
-git log --oneline -4              # expect the script and story commits on top of 497da5e
+docker compose run --rm remotion python3 scripts/v3/assets_request.py --slug two_cups_both_poisoned --check
+docker compose run --rm remotion python3 scripts/v3/prepare_cutouts.py --in assets_src/v3/two_cups_both_poisoned/raw --out public/assets/v3/two_cups_both_poisoned
+docker compose run --rm remotion python3 scripts/v3/qa_sheet.py --manifest public/assets/v3/two_cups_both_poisoned/manifest.json --out scratch/qa_two_cups_both_poisoned.png
 ```
 
-## 2. Confirm in Docker
+Watch for: torso height FAILED (regenerate with the shape reference), the stranger's black shirt losing its
+inner lines, the genius's bald top staying a clean white circle (the ingest finds the head by it).
+
+After the new cards, re-check these shots in QA (they were framed around the old silhouettes): S05/S06/S11/S14
+(genius MCU: the cap is gone, the head sits lower), S21 (genius seated MCU), S31/S32 (princess), S24/S29/S33
+(stranger MCU). The stranger's arms stay black-on-black: keep held props on `facing: 1` and away from the torso.
+
+## 3. Then: re-QA, render, publish
 
 ```powershell
-docker compose run --rm remotion node -v
-docker compose run --rm remotion python3 scripts/v3/story_lint.py src/episodes/two_cups_both_poisoned/STORY.md
-docker compose run --rm remotion python3 scripts/v3/script_build.py --slug two_cups_both_poisoned
+docker compose run --rm remotion npx tsc --noEmit
+docker compose run --rm remotion npx remotion bundle src/index.ts --out-dir=./build/site
+docker compose run --rm remotion python3 scripts/v3/contact_sheet.py --slug two_cups_both_poisoned --frames
+docker compose --profile gpu run --rm remotion-gpu node scripts/v3/qa_stills.mjs two-cups-both-poisonedDraft out/qa/two_cups_both_poisoned <frames from the line above>
+docker compose run --rm remotion python3 scripts/v3/contact_sheet.py out/qa/two_cups_both_poisoned --slug two_cups_both_poisoned
 ```
 
-Expected: the lint prints `OK`; the build prints `189 words, 34 shots, about 57 s, mean shot 1.68 s, cards 5, props 6`.
-
-## 3. Voice (ElevenLabs)
-
-The voice only reads `script.json`, so you can make it now, before the art, even though the skill lists it as
-phase 5.
-
-1. In `faceless-video-v3/config.json`, set `voice.elevenlabs.voice_id` (model `eleven_multilingual_v2` and
-   speed `1.08` are already there). The target voice is a bright, energetic American male storyteller.
-   Never clone a voice you do not own or license.
-2. Put `ELEVENLABS_API_KEY=...` in `.env` at the repo root (it is git-ignored; never commit it).
-3. Build the image once, then make the voice and timing:
+Phase 8 (render, GPU), `total_frames` 1738:
 
 ```powershell
-$env:TTS_ENGINE="elevenlabs"; docker compose build tts
-docker compose run --rm tts python scripts/v3/synth_voice.py --list-voices       # to pick a voice_id
-docker compose run --rm tts python scripts/v3/synth_voice.py --slug two_cups_both_poisoned --engine elevenlabs
-docker compose run --rm tts python scripts/v3/align_words.py --slug two_cups_both_poisoned
-docker compose run --rm remotion python3 scripts/v3/build_timeline.py --slug two_cups_both_poisoned
+docker compose --profile gpu run --rm remotion-gpu npx remotion render ./build/site two-cups-both-poisonedDraft out/two_cups_both_poisoned_draft.mp4 --gl=angle-egl
+docker compose --profile gpu run --rm remotion-gpu npx remotion render ./build/site two-cups-both-poisoned out/two_cups_both_poisoned_final.mp4 --gl=angle-egl --codec h264 --hardware-acceleration=required --video-bitrate=16M
 ```
 
-4. Listen to `public/audio/two_cups_both_poisoned_voice.wav`. Check it stays under 60 s. If it runs long,
-   cut "It's called mithridatism." from STORY.md and SCRIPT.md (shot S27; also drop its callout), rebuild
-   `script.json`, and synthesise again.
-5. Commit `voice: two_cups_both_poisoned approved` (the timing JSON only; the audio stays git-ignored).
+Write `src/episodes/two_cups_both_poisoned/RENDER.md` from `faceless-video-v3/templates/RENDER.md` and commit
+`render: two_cups_both_poisoned ready`. Phase 9: `PUBLISH.md` from `templates/PUBLISH.md` (no film or actor names
+in the title, tags or hashtags, per the skill).
 
-Things to listen for: "1987." is said as "nineteen eighty-seven"; "mithridatism" (MITH-ri-day-tiz-um);
-"jalapeño"; the quoted lines read as the characters' lines, with a beat after "Morons!".
+## 4. Lessons from this session
 
-## 4. Phase 3: asset request
+- **AI Studio**: the free account rate-limits Nano Banana 2 Lite after about 10 images (about one success every
+  2 minutes after that); a second Google account on 2.1 had no limit for 14 images. Temporary chats are lost on
+  any navigation (saving, account switch), so save each batch before moving on. AI Studio now shows images as
+  `data:` PNGs; `collect.js` in the ai-studio-images skill was updated to accept them. 4:1 is greyed out on 2.1.
+- **Shots**: anchors cannot chain (`w151+6-4` is an error); TRACK_SLIDE moves the camera and its target, so start
+  the slide offset by the slide length; QUICK_TILT only turns the lens, so use SNAP_IN with a `pos` to lift a low
+  camera; `mark` objects are anchored at their bottom-left corner; props held by a `facing: 0` rig are hidden
+  behind the torso.
+- **Seated actors**: the seat height is the pose's (hip at 0.47 m); put the boulder just behind the actor's z so
+  the card is not cut by it.
 
-```powershell
-docker compose run --rm remotion python3 scripts/v3/assets_request.py --slug two_cups_both_poisoned
-```
+## 5. Files
 
-This writes `assets_src/v3/two_cups_both_poisoned/ASSETS_REQUEST.md` with a prompt per new asset. Attach
-`assets_src/v3/lib/raw/style_master.png` as the style reference to every generation. Then add a `## Thumbnail`
-section from `faceless-video-v3/templates/THUMBNAIL.md` (idea: the smug stranger calmly sipping, a giant
-goblet beside him, the genius's feet sticking up behind a boulder).
-
-New assets (everything else is library):
-
-| type | id | notes |
-|---|---|---|
-| character | `stranger` | dark hood, black cloak; hero |
-| character | `genius` | oversized scholar's cap, mustard robe, ruff collar; cast at scale 0.8 |
-| character | `princess` | chestnut hair, silver circlet, sky-blue gown |
-| extra | `eye_mask_black` | glasses slot; the eye holes must key out so his eyes show through |
-| extra | `blindfold` | glasses slot; solid, covers the eyes |
-| prop | `prop_goblet`, `prop_vial`, `prop_thimble_cup`, `prop_marble_bust`, `prop_jalapeno_sliver`, `prop_ghost_pepper` | |
-| location | `cliff_top` | concept sheet, textures and a valley backdrop; night version used in S26 |
-
-Copyright care: keep the designs unlike the film's actors and costumes (no bald genius, no red dress, no
-pirate shirt). The narration names no characters and not the film.
-
-Then the usual loop: place the files in `assets_src/v3/two_cups_both_poisoned/raw/`, run
-`assets_request.py --slug two_cups_both_poisoned --check`, and go on to phase 4 (`prepare_cutouts.py`,
-`qa_sheet.py`).
-
-## 5. Engine work for phase 6
-
-The script is valid today, but three shots need engine additions. Commit each as `v3-engine: ...`.
-
-1. **`cliff_top` location** (most work). Follow the set-builder recipe in `faceless-video-v3/references/WORLD.md`
-   and add `cliff_top` to `LOCATIONS` in `scripts/v3/script_build.py`. Layout the shots assume (metres,
-   camera toward -Z):
-   - picnic cloth centre (0, 0, 0.3); stranger's seat boulder (-0.55, 0, 0.3), facing 1; genius's seat
-     boulder (0.6, 0, 0.3), facing -1
-   - goblet G1 (stranger's) (-0.22, 0, 0.42); G2 (genius's) (0.24, 0, 0.42)
-   - princess's boulder (-1.5, 0, -1.3); three bust plinths at x 1.3 / 1.8 / 2.3, z -1.6
-   - the empty rock outcrop the genius points at (-2.6, 0, -4.5); cliff edge at z -6; valley backdrop beyond
-   - background motion: clouds, grass sway, the lone tree; lantern flicker at night
-   - named places worth adding: `cloth`, `seat_left`, `seat_right`, `princess_rock`, `outcrop`
-   - cheaper fallback if you want it: stage on the `farm` set with a picnic cloth (loses the cliff look)
-2. **A fall for S22** ("Mid-laugh, he drops dead"): no action makes a character fall today, because `lean`
-   only bends the upper body. Add a `topple` action (or a whole-rig rotation key) that tips the seated genius
-   backward off his boulder, so he ends with his feet up. S31 and later shots keep him there.
-3. **A `ko` expression** in `src/engine/v3/cutout/expressions.json`: `eye_x`, `brow_none`, `mouth_tongue_out`
-   (all already sliced in the library). Then replace `dizzy` with `ko` in S22 and S31 of SCRIPT.md.
-
-Other shot notes for `shots.ts`:
-- The `mark` objects ("?" and red "X") and moving props (the goblet swap in S17, the vial in S01 and S25)
-  use the existing `{ type: "mark" }` and `{ type: "prop", to, via, until }` objects.
-- Do not use action `unmask` for the blindfold (S32): it adds the yellow paintbrush. The script uses `point`
-  with the cast switching from `princess_blind` to `princess` at w174-2.
-- Ghost-pepper bite (S30) reuses `sip` with the pepper prop in the hand.
-
-## 6. After that
-
-Phases 6 to 9 as in `faceless-video-v3/SKILL.md`: scaffold (`new_episode.py --scaffold`), build audio,
-register, bundle, QA stills and camspeed, render, then the YouTube title, description and hashtags. Your call
-then: whether to name the film in the title or description (good for search). The video itself does not.
-
-## Files on this branch
-
-- `src/episodes/two_cups_both_poisoned/STORY.md`: approved story and narration
-- `src/episodes/two_cups_both_poisoned/SCRIPT.md`: approved shot list (layout and engine notes in its header comment)
-- `src/episodes/two_cups_both_poisoned/script.json`: built from SCRIPT.md
-- `src/episodes/two_cups_both_poisoned/HANDOFF.md`: this file
-- `faceless-video-v3/config.json`: `engine` set to `elevenlabs`
+- `STORY.md`, `SCRIPT.md`, `script.json`: approved story and shot list (S27 cut; new character looks)
+- `shots.ts`, `cast.ts`, `index.ts`: the episode
+- `assets_src/v3/two_cups_both_poisoned/ASSETS_REQUEST.md`: prompts (new character entries) and thumbnail
+- `public/audio/two_cups_both_poisoned_*.json`: timing (committed); voice and mix audio are git-ignored
+- `out/qa/two_cups_both_poisoned/contact_sheet.png`: last QA sheet (old character looks)

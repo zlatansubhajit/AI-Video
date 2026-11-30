@@ -1053,7 +1053,7 @@
   "characters": [
    {
     "id": "stranger",
-    "text": "a dark charcoal hood pulled low over the top of the head, a loose black cloak with a high collar, black shirt with a thin silver clasp, a plain leather belt; calm, lean shape",
+    "text": "a black cloth bandana tied tight over the top of the head (knot and short tails at the back), a loose black long-sleeved peasant shirt with a laced V neck, a plain black belt; all black with dark-grey inner lines; calm, lean shape",
     "headwear": "low_hat",
     "build": "adult",
     "bg": "magenta",
@@ -1061,15 +1061,15 @@
    },
    {
     "id": "genius",
-    "text": "an oversized square scholar's cap with a gold tassel, sitting low; a mustard-yellow academic robe with wide sleeves, a white ruff collar, a quill tucked behind the cap; round, self-important torso",
-    "headwear": "low_hat",
+    "text": "completely bald on top with a short dark-brown fringe around the sides and back; a dark brown velvet doublet with gold-and-dark-red embroidered bands, brown fur collar trim, cream shirt collar; round, self-important torso",
+    "headwear": "hair",
     "build": "adult",
     "bg": "magenta",
     "extras": []
    },
    {
     "id": "princess",
-    "text": "long wavy chestnut hair to the shoulders under a thin silver circlet; a pale sky-blue gown with a lighter lace bodice, a rope loosely tied around the waist",
+    "text": "long straight golden-auburn hair parted in the middle, past the shoulders; a simple flowing bright red gown with a wrapped V neckline, loose wide sleeves and a thin dark-red cord belt",
     "headwear": "hair",
     "build": "adult",
     "bg": "magenta",
@@ -1086,7 +1086,7 @@
    },
    {
     "id": "blindfold",
-    "text": "a strip of off-white linen tied across the eyes, no holes, a small knot and two short tails at one side",
+    "text": "a wide strip of pale grey-white cloth tied across the eyes, no holes, a small knot and two short tails at one side",
     "slot": "glasses",
     "widthFrac": 1.0,
     "bg": "magenta"
