@@ -7,3 +7,6 @@ scratch
 *.mp4
 *.mov
 *.webm
+.remotion-tmp
+*.remotion-tmp
+.agents
