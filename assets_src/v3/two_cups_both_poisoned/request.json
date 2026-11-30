@@ -1,0 +1,180 @@
+{
+ "entries": [
+  {
+   "id": "stranger",
+   "type": "character",
+   "size": [
+    1024,
+    1536
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.\nDraw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).\nHEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).\nHead about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.\nBold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.\na dark charcoal hood pulled low over the top of the head, a loose black cloak with a high collar, black shirt with a thin silver clasp, a plain leather belt; calm, lean shape\nBACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.",
+   "headwear": "low_hat",
+   "build": "adult",
+   "extras": [],
+   "path": "assets_src/v3/two_cups_both_poisoned/raw/stranger.png"
+  },
+  {
+   "id": "genius",
+   "type": "character",
+   "size": [
+    1024,
+    1536
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.\nDraw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).\nHEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).\nHead about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.\nBold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.\nan oversized square scholar's cap with a gold tassel, sitting low; a mustard-yellow academic robe with wide sleeves, a white ruff collar, a quill tucked behind the cap; round, self-important torso\nBACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.",
+   "headwear": "low_hat",
+   "build": "adult",
+   "extras": [],
+   "path": "assets_src/v3/two_cups_both_poisoned/raw/genius.png"
+  },
+  {
+   "id": "princess",
+   "type": "character",
+   "size": [
+    1024,
+    1536
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.\nDraw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).\nHEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).\nHead about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.\nBold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.\nlong wavy chestnut hair to the shoulders under a thin silver circlet; a pale sky-blue gown with a lighter lace bodice, a rope loosely tied around the waist\nBACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.",
+   "headwear": "hair",
+   "build": "adult",
+   "extras": [],
+   "path": "assets_src/v3/two_cups_both_poisoned/raw/princess.png"
+  },
+  {
+   "id": "eye_mask_black",
+   "type": "extra",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.\na plain black cloth eye mask, a band across the eyes with two large round eye holes cut out (the holes show the flat background), short tails tied at the side",
+   "slot": "glasses",
+   "widthFrac": 0.9,
+   "path": "assets_src/v3/two_cups_both_poisoned/raw/eye_mask_black.png"
+  },
+  {
+   "id": "blindfold",
+   "type": "extra",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.\na strip of off-white linen tied across the eyes, no holes, a small knot and two short tails at one side",
+   "slot": "glasses",
+   "widthFrac": 1.0,
+   "path": "assets_src/v3/two_cups_both_poisoned/raw/blindfold.png"
+  },
+  {
+   "id": "prop_goblet",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a pewter wine goblet with a short stem and round base, filled near the brim with dark red wine",
+   "lengthHD": 0.55,
+   "axis": "upright_top",
+   "noMirror": false,
+   "path": "assets_src/v3/two_cups_both_poisoned/raw/prop_goblet.png"
+  },
+  {
+   "id": "prop_vial",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a tiny clear glass vial with a cork stopper, a little white powder inside",
+   "lengthHD": 0.3,
+   "axis": "upright_top",
+   "noMirror": false,
+   "path": "assets_src/v3/two_cups_both_poisoned/raw/prop_vial.png"
+  },
+  {
+   "id": "prop_thimble_cup",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a very small pewter cup the size of a thimble, empty",
+   "lengthHD": 0.18,
+   "axis": "upright_top",
+   "noMirror": false,
+   "path": "assets_src/v3/two_cups_both_poisoned/raw/prop_thimble_cup.png"
+  },
+  {
+   "id": "prop_marble_bust",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a white marble bust of a generic bearded ancient philosopher with blank eyes, on a short square base",
+   "lengthHD": 0.9,
+   "axis": "upright_top",
+   "noMirror": false,
+   "path": "assets_src/v3/two_cups_both_poisoned/raw/prop_marble_bust.png"
+  },
+  {
+   "id": "prop_jalapeno_sliver",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. one thin green ring of sliced jalapeño with a pale pith centre and two seeds",
+   "lengthHD": 0.2,
+   "axis": "center",
+   "noMirror": false,
+   "path": "assets_src/v3/two_cups_both_poisoned/raw/prop_jalapeno_sliver.png"
+  },
+  {
+   "id": "prop_ghost_pepper",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a wrinkled, bumpy fiery red ghost pepper with a green stem, pointed tip",
+   "lengthHD": 0.5,
+   "axis": "diagonal",
+   "noMirror": false,
+   "path": "assets_src/v3/two_cups_both_poisoned/raw/prop_ghost_pepper.png"
+  },
+  {
+   "id": "cliff_top_concept",
+   "type": "concept",
+   "size": [
+    2048,
+    1152
+   ],
+   "bg": null,
+   "prompt": "Bright stylised 3D cartoon environment concept art for a vertical short, soft-shaded like a modern animated film with clean simple textures and NO black outlines on the environment, saturated colours, soft shadows, a wide establishing view of a grassy, rocky hilltop at a cliff edge: a small red-and-white checked picnic cloth between two flat seat boulders, a larger boulder behind for the princess, three short stone plinths, a lone crooked tree, a bare rock outcrop further back, the cliff edge dropping to a green valley, eye level 1.5 m, plus three small inset views: a close detail, a top-down layout sketch with labelled zones (no other text), and the same place at night. 16:9, 2048x1152.",
+   "path": "assets_src/v3/two_cups_both_poisoned/raw/cliff_top_concept.png"
+  },
+  {
+   "id": "cliff_top_backdrop",
+   "type": "backdrop",
+   "optional": true,
+   "size": [
+    4096,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Seamless horizontal panorama strip of distant a wide green valley with a river and blue mountains far away as seen from 200-500 m away, soft painterly stylised 3D look, the sky area above the horizon completely flat magenta #FF00FF (it will be removed), the bottom edge fading into flat grass colour, 4096x1024, left and right edges must tile.",
+   "path": "assets_src/v3/two_cups_both_poisoned/raw/cliff_top_backdrop.png"
+  }
+ ],
+ "reuse": []
+}
