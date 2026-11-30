@@ -203,6 +203,21 @@ const ACTIONS: Record<ActionName, (c: Ctx) => Pose> = {
     backTo(p, c, 0.25, 0.2);
     return p;
   },
+  /** seated, then tips over backward off the seat in 9 frames and stays down, feet in the air (seated false: from standing) */
+  topple: (c) => {
+    const p = c.params.seated === false ? rest() : ACTIONS.sit_rock(c);
+    const t = c.params.down ? 99 : c.t;
+    const u = smooth(t / 9);
+    p.rock = 92 * D * u;
+    p.lean = lerp(p.lean, -4 * D, u);
+    p.arm.front = deg(lerp(30, 150, u), 25 * u);
+    p.arm.back = deg(lerp(-20, 120, u), 15 * u);
+    p.leg.front = deg(lerp(88, 70, u), lerp(86, 40, u));
+    p.leg.back = deg(lerp(70, 55, u), lerp(72, 30, u));
+    // one small bounce on landing
+    p.rootDy = t > 9 && t < 15 ? 0.05 * Math.sin(((t - 9) / 6) * Math.PI) : 0;
+    return p;
+  },
   count_coins: (c) => {
     const p = c.params.seated === false ? rest() : ACTIONS.sit_rock(c);
     const u = (c.t / ACTION_EVENTS.count_coins.period) * TAU;

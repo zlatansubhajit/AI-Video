@@ -25,6 +25,7 @@
     "effort": { "eyeL": "eye_squeeze", "eyeR": null, "browL": "brow_angry", "browR": null, "mouth": "mouth_gritted_small", "emote": "steam_puff" },
     "yell_happy": { "eyeL": "eye_wide_dot", "eyeR": null, "browL": "brow_high_arc", "browR": null, "mouth": "mouth_laugh", "emote": null },
     "scheming": { "eyeL": "eye_sly", "eyeR": null, "browL": "brow_flat", "browR": "brow_skeptical", "mouth": "mouth_closed_smile_wide", "emote": null },
-    "dizzy": { "eyeL": "eye_spiral", "eyeR": null, "browL": "brow_worried", "browR": null, "mouth": "mouth_wavy", "emote": null }
+    "dizzy": { "eyeL": "eye_spiral", "eyeR": null, "browL": "brow_worried", "browR": null, "mouth": "mouth_wavy", "emote": null },
+    "ko": { "eyeL": "eye_x", "eyeR": null, "browL": "brow_none", "browR": null, "mouth": "mouth_tongue_out", "emote": null }
   }
 }

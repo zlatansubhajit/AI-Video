@@ -24,7 +24,7 @@ export type CharacterDef = {
 export type ActionName =
   | "idle" | "walk" | "sneak" | "dig" | "swing_pick" | "spoon_dig" | "hammer" | "shrug" | "megaphone_yell"
   | "lantern_hold" | "tremble" | "sit_rock" | "count_coins" | "plow_push" | "unmask" | "point" | "wave"
-  | "cheer" | "peek" | "crouch" | "hands_back" | "carry" | "sip" | "hold";
+  | "cheer" | "peek" | "crouch" | "hands_back" | "carry" | "sip" | "hold" | "topple";
 
 export type PoseParams = {
   /** point: arm angle in degrees (90 = level) */
@@ -41,6 +41,8 @@ export type PoseParams = {
   lean?: number;
   /** tremble on top of any action */
   tremble?: boolean;
+  /** topple: already lying down (for shots after the fall) */
+  down?: boolean;
   /** upward hop in HD for 4 frames starting at this local frame */
   hopAt?: number;
 };

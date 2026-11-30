@@ -67,7 +67,7 @@ export const CAST: Record<string, CharacterDef> = {
 | `seed` | changes idle motion and blink timing |
 
 **Actions:** idle, walk, sneak, dig, swing_pick, spoon_dig, hammer, shrug, megaphone_yell, lantern_hold,
-tremble, sit_rock, count_coins, plow_push, unmask, point, wave, cheer, peek, crouch, hands_back, carry, sip (glass at the mouth; seated unless `seated: false`), hold (prop held still in front of the chest; `seated: true` to sit).
+tremble, sit_rock, count_coins, plow_push, unmask, point, wave, cheer, peek, crouch, hands_back, carry, sip (glass at the mouth; seated unless `seated: false`), hold (prop held still in front of the chest; `seated: true` to sit), topple (seated, tips over backward in 9 frames and stays down, feet up; `seated: false` from standing).
 
 Automatic props: dig → shovel, swing_pick → pickaxe, spoon_dig → spoon, hammer → hammer, megaphone_yell →
 megaphone, lantern_hold and sneak → lantern, count_coins → coin, unmask → yellow paintbrush.
@@ -103,6 +103,7 @@ every 4-10 frames. Blinks and breathing are automatic. The narrator is off scree
 | yell_happy | wide dots | high arcs | big laugh | |
 | scheming | sly | one raised | wide closed smile | |
 | dizzy | spirals | worried | wavy | |
+| ko | crosses | none | tongue out | knocked out or dead |
 
 ## Crowds
 
