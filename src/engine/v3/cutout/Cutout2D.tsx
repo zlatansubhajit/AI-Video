@@ -191,7 +191,10 @@ export class CutoutRig {
     const r = HD / 2;
     const w = (widthR ?? a.widthFrac ?? 1) * r;
     const s = this.sprite("x:" + id, id, parent, 8);
-    s.mesh.position.set(x * r, y * r, z);
+    // put the anchor (default: the image centre) on (x, y); image y runs down
+    const px = w / a.w;
+    const ax = a.anchor ? (a.w / 2 - a.anchor.x) * px : 0, ay = a.anchor ? (a.anchor.y - a.h / 2) * px : 0;
+    s.mesh.position.set(x * r + ax, y * r + ay, z);
     s.mesh.rotation.z = rot;
     s.mesh.scale.set(w, (w * a.h) / a.w, 1);
   }
@@ -277,7 +280,11 @@ export class CutoutRig {
       const look = 0.05 * f.look * (mirrored ? -1 : 1);
       const dy = pose.faceDy ?? 0;
       const eyeY = -face.eyesY + dy, browY = -face.browsY + dy, mouthY = -face.mouthY + dy;
-      const spread = fs.eyeSpread * (this.def.eyeSpread ?? 1);
+      // a mask or glasses with eye holes sets the eye spacing; otherwise the expression's own (times eyeSpread)
+      const holed = this.extras.map((id) => this.set.assets[id]).find((x) => x?.holes?.length === 2 && x.widthFrac);
+      const spread = holed
+        ? (Math.abs(holed.holes![1][0] - holed.holes![0][0]) / 2) * (holed.widthFrac! / holed.w)
+        : fs.eyeSpread * (this.def.eyeSpread ?? 1);
       this.feature("eyeL", fs.eyeL, shift - spread + look, eyeY, false, sc);
       this.feature("eyeR", fs.eyeR, shift + spread + look, eyeY, fs.mirrorEyeR, sc);
       this.feature("browL", fs.browL, shift - spread, browY, false, sc);

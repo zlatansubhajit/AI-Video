@@ -110,6 +110,10 @@ export type AssetRec = {
   // extra
   slot?: "moustache" | "glasses" | "beard" | "mask" | "hand";
   widthFrac?: number;
+  /** image point placed on the slot position (default: the centre); for masks with eye holes, their midpoint */
+  anchor?: { x: number; y: number };
+  /** centres of the two see-through eye holes (glasses slot), image px left to right: the eyes are spaced to them */
+  holes?: [number, number][];
   // prop
   axis?: "diagonal" | "upright_top" | "center";
   grip?: { x: number; y: number };

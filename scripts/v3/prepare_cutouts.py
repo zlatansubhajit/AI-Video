@@ -99,12 +99,63 @@ def bust(name, entry, rgba, out_path):
     return rec, warn
 
 
+def eye_holes(alpha):
+    """centres [[x, y], [x, y]] of the two enclosed see-through holes of a mask or glasses (left to right), or None"""
+    clear = alpha < 128
+    h, w = clear.shape
+    outside = np.zeros((h + 2, w + 2), bool)
+    pad = np.pad(clear, 1, constant_values=True)
+    outside[0, :] = outside[-1, :] = outside[:, 0] = outside[:, -1] = True
+    while True:  # grow the outside region through clear pixels until it stops
+        grown = outside.copy()
+        grown[1:, :] |= outside[:-1, :]
+        grown[:-1, :] |= outside[1:, :]
+        grown[:, 1:] |= outside[:, :-1]
+        grown[:, :-1] |= outside[:, 1:]
+        grown &= pad
+        if (grown == outside).all():
+            break
+        outside = grown
+    holes = clear & ~outside[1:-1, 1:-1]
+    ys, xs = np.nonzero(holes)
+    if len(xs) < 200:
+        return None
+    cols = np.unique(xs)
+    gaps = np.diff(cols)
+    if not len(gaps) or gaps.max() < 4:
+        return None
+    split = cols[int(np.argmax(gaps))]
+    out = []
+    for side in (xs <= split, xs > split):
+        if side.sum() < 100:
+            return None
+        out.append([round(float(xs[side].mean()), 1), round(float(ys[side].mean()), 1)])
+    return out
+
+
 def extra(name, entry, rgba, out_path):
     img, *_ = im.trim_resize(rgba, 512)
     im.save_rgba(img, out_path)
-    return {"file": os.path.basename(out_path), "w": img.shape[1], "h": img.shape[0], "kind": "extra",
-            "slot": entry.get("slot", "moustache"), "widthFrac": entry.get("widthFrac", 1.0),
-            "anchor": {"x": img.shape[1] / 2, "y": img.shape[0] / 2}}, None
+    rec = {"file": os.path.basename(out_path), "w": img.shape[1], "h": img.shape[0], "kind": "extra",
+           "slot": entry.get("slot", "moustache"), "widthFrac": entry.get("widthFrac", 1.0),
+           "anchor": {"x": img.shape[1] / 2, "y": img.shape[0] / 2}}
+    if rec["slot"] == "glasses":
+        holes = eye_holes(img[:, :, 3])
+        if holes:
+            # the engine puts the anchor on the eyes and spaces the eyes like the holes
+            rec["holes"] = holes
+            rec["anchor"] = {"x": (holes[0][0] + holes[1][0]) / 2, "y": (holes[0][1] + holes[1][1]) / 2}
+    return rec, None
+
+
+if __name__ == "__main__" and os.environ.get("SELFCHECK"):
+    a = np.full((60, 120), 255, np.uint8)
+    a[20:40, 20:40] = 0
+    a[20:40, 80:100] = 0
+    got = eye_holes(a)
+    assert got == [[29.5, 29.5], [89.5, 29.5]], got
+    print("eye_holes: ok")
+    sys.exit(0)
 
 
 def prop(name, entry, rgba, out_path):

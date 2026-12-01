@@ -3,8 +3,8 @@
 import type { CharacterDef } from "../../engine/v3/cutout/types";
 
 export const CAST: Record<string, CharacterDef> = {
-  // the mask spans the whole face; eyeSpread keeps the eyes in its (wider-set) holes
-  stranger: { card: "stranger", extras: ["eye_mask_black"], eyeSpread: 1.29 },
+  // the mask spans the whole face; its eye holes (found at ingest) place it and space the eyes
+  stranger: { card: "stranger", extras: ["eye_mask_black"] },
   genius: { card: "genius", scale: 0.8 },
   princess_blind: { card: "princess", extras: ["blindfold"] },
   princess: { card: "princess" },

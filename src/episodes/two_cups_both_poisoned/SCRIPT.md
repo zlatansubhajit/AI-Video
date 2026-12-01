@@ -51,7 +51,7 @@ Description: long straight golden-auburn hair parted in the middle, past the sho
 
 ### extra eye_mask_black
 Slot: glasses
-Width: 2.45
+Width: 2.6
 Background: magenta
 Description: a plain black cloth eye mask, a band across the eyes with two large round eye holes cut out (the holes show the flat background), short tails tied at the side
 
