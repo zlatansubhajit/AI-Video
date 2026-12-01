@@ -148,7 +148,8 @@ export const buildCliffTop = (mats: Mats): Piece => {
   root.add(instances(tuftGeo, mats.cutout("tex_grass_tuft", "#5f9c36"), tufts, false));
 
   const update = (ctx: WorldCtx) => {
-    tree.rotation.z = 0.025 * Math.sin(ctx.frame / 38) + 0.01 * Math.sin(ctx.frame / 13);
+    const g = ctx.state.gust ?? 0;
+    tree.rotation.z = 0.025 * Math.sin(ctx.frame / 38) + 0.01 * Math.sin(ctx.frame / 13) - 0.07 * g + 0.025 * g * Math.sin(ctx.frame / 3.5);
     backdrop.update?.(ctx);
     clouds.update?.(ctx);
   };

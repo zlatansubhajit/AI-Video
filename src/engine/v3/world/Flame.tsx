@@ -55,14 +55,17 @@ export const buildFlame = (opts: () => FlameOpts): Piece => {
   return { root, update };
 };
 
-export type DripOpts = { from: number; every: number; fall: number };
+export type DripOpts = { from: number; every: number; fall: number; color?: string; count?: number };
 
 /** drops falling `fall` metres from the object's origin, one every `every` frames from `from` */
 export const buildDrip = (opts: () => DripOpts): Piece => {
   const root = new THREE.Group();
   const geo = new THREE.SphereGeometry(0.012, 10, 8);
   geo.scale(1, 1.5, 1);
-  const mat = new THREE.MeshStandardMaterial({ color: "#cfe0ff", emissive: "#4a6890", emissiveIntensity: 0.5, roughness: 0.1 });
+  const tint = opts().color;
+  const mat = tint
+    ? new THREE.MeshStandardMaterial({ color: tint, emissive: tint, emissiveIntensity: 1.6, roughness: 0.2 })
+    : new THREE.MeshStandardMaterial({ color: "#cfe0ff", emissive: "#4a6890", emissiveIntensity: 0.5, roughness: 0.1 });
   const drops = Array.from({ length: 3 }, () => {
     const m = new THREE.Mesh(geo, mat);
     root.add(m);
@@ -76,7 +79,7 @@ export const buildDrip = (opts: () => DripOpts): Piece => {
       const k = n - i;
       const age = since - k * o.every;
       const dur = Math.max(4, Math.sqrt((2 * o.fall) / 9.8) * 30);
-      m.visible = since >= 0 && k >= 0 && age < dur;
+      m.visible = since >= 0 && k >= 0 && age < dur && (o.count === undefined || k < o.count);
       if (!m.visible) return;
       const sec = age / 30;
       const hang = age < 3 ? 0.4 + age * 0.2 : 1;

@@ -83,6 +83,8 @@ export type ResolvedShot = {
   callouts: { text: string; from: number; to: number }[];
   /** frame of the `then` switch */
   thenAt?: number;
+  /** frames of the wind gust peaks */
+  gusts: number[];
 };
 
 export type ResolvedEpisode = { def: EpisodeV3Def; total: number; shots: ResolvedShot[]; holes: Hole[] };
@@ -344,7 +346,8 @@ export const resolveEpisode = (def: EpisodeV3Def): ResolvedEpisode => {
     });
     const callouts = (shot.callouts ?? []).map((c) => ({ text: c.text, from: Math.max(span.start, at(c.at, span, where) - 2), to: span.end }));
     const thenAt = shot.then ? at(shot.then.at, span, where) : undefined;
-    return { def: shot, id: span.id, start: span.start, end: span.end, moves, actors, objects, vfx, signHits, crowd: buildCrowd(shot, holes), callouts, thenAt };
+    const gusts = (shot.gusts ?? []).map((g) => at(g, span, where));
+    return { def: shot, id: span.id, start: span.start, end: span.end, moves, actors, objects, vfx, signHits, crowd: buildCrowd(shot, holes), callouts, thenAt, gusts };
   });
   return { def, total: def.timeline.total_frames, shots, holes };
 };

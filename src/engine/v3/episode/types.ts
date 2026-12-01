@@ -105,7 +105,7 @@ export type ObjectDef =
   /** a small flame standing on `at`: appears at `from` with a burst, flares at `bloom`, goes out at `out` */
   | { type: "flame"; at: Place; from?: Anchor; bloom?: Anchor; out?: Anchor; scale?: number; color?: "orange" | "blue" }
   /** drops falling `fall` metres from `at`, one every `every` frames from `from` */
-  | { type: "drip"; at: Place; from?: Anchor; every?: number; fall?: number };
+  | { type: "drip"; at: Place; from?: Anchor; every?: number; fall?: number; /** glowing drops of this colour (default: water) */ color?: string; /** stop after this many drops */ count?: number };
 
 export type VfxDef = {
   kind: VfxKind;
@@ -152,6 +152,8 @@ export type ShotDef = {
   /** transition into the next shot (MOTION.md): dip through dark or white, a light flash on the cut, or a
    *  blurred whip pan out of this shot and into the next (`dir` 1 = toward screen right). Default: hard cut */
   out?: Transition;
+  /** wind gusts peaking at these anchors (MOTION.md: keyed to beats, never random) */
+  gusts?: Anchor[];
 };
 
 export type Transition = { type: "dip_black" | "dip_white" | "flash" | "whip"; /** frames each side (flash: after the cut) */ frames?: number; dir?: 1 | -1 };

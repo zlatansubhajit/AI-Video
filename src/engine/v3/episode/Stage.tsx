@@ -202,7 +202,7 @@ const buildStage = (ep: ResolvedEpisode, assets: V3Assets, atlas: CrowdAtlasData
       } else if (def.type === "flame") {
         inner = buildFlame(() => ({ from: o.frame, bloom: o.bloom, out: o.out, scale: def.scale, color: def.color }));
       } else if (def.type === "drip") {
-        inner = buildDrip(() => ({ from: o.frame ?? shot.start, every: def.every ?? 12, fall: def.fall ?? 0.3 }));
+        inner = buildDrip(() => ({ from: o.frame ?? shot.start, every: def.every ?? 12, fall: def.fall ?? 0.3, color: def.color, count: def.count }));
       } else {
         inner = { root: propCard(mats, "prop_lantern", undefined, 0, false) };
         thing = { billboard: true, lantern: new THREE.Vector3(o.at[0], o.at[1] + 0.22, o.at[2] + 0.12) };
@@ -286,7 +286,14 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
     const d = frame - hit;
     if (d >= 0 && d < 6) signShake = 1.5 * (1 - d / 6) * Math.cos(d * 1.8);
   }
-  const state: WorldState = { ...def.state, ...switched?.state, signShake, chairRock };
+  // gust envelope: rises over 6 frames to the anchor, then dies away over about 40
+  let gust = 0;
+  for (const g of shot.gusts) {
+    const d = frame - g;
+    const e = d < -6 ? 0 : d < 0 ? 1 - (d / -6) ** 2 : Math.exp(-d / 18);
+    gust = Math.max(gust, e);
+  }
+  const state: WorldState = { ...def.state, ...switched?.state, signShake, chairRock, gust };
   const ctx: WorldCtx = { frame, camera: cam, night: preset.night, glow: preset.glow, cloud: preset.cloud, state };
 
   for (const p of stage.sets.values()) p.root.visible = false;
