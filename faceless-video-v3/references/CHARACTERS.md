@@ -39,8 +39,11 @@ export const CAST: Record<string, CharacterDef> = {
   farmer_masked: { card: "farmer", mask: "sack_mask_head" },   // unmask later with mask: false or action "unmask"
   banker: { card: "banker", build: "stout" },                 // build: adult | stout | kid
   small: { card: "flatcap_man", scale: 0.9, extras: ["glasses_round"] },
+  stranger: { card: "stranger", extras: ["eye_mask_black"] },   // a mask with eye holes: see "Masks" below
 };
 ```
+
+`eyeSpread` (multiplier) moves the eyes apart; not needed for a holed mask, which sets the spacing itself.
 
 ## Actors in a shot (`shots.ts`)
 
@@ -75,18 +78,75 @@ megaphone, lantern_hold and sneak → lantern, count_coins → coin, unmask → 
 **Params:** `angle` (point; 90 = level), `pumps` (megaphone fist pumps, anchors), `seated: false`, `lean`
 (degrees forward), `tremble: true`, `hopAt` (anchor).
 
-Automatic behaviour: hammer, dig, pickaxe and plow throw particles on impact; hammering near the sign shakes it;
-`sit_rock` at `porch_chair` rocks the chair.
+Automatic behaviour: hammer, dig, pickaxe and plow throw particles on impact; hammering near the sign shakes it.
+**v4: characters are still by default** (MOTION.md): `idle`, `hold` and `sit_rock` only breathe (no rocking,
+no arm swing). Movement comes from part keys, each landing on a word.
+
+## Part keys: acting with separate body parts (v4)
+
+Any actor field or key can also carry part keys. They layer on top of the action, and each one **arrives** at
+its anchor after `ease` frames (so write the anchor of the moment the move lands, usually `w<n>-1`).
+
+| key | values | default ease, style |
+|---|---|---|
+| `handF` / `handB` | a gesture name, `[x, y]` HD from the hip (x forward, y up), `[gesture, dx, dy]`, or `null` (back to the action's arm) | 8 f, gesture |
+| `head` | `{ tilt: deg (+ back), nod: -1..1 (+ down), turn: -1..1 (face slides toward screen right) }` | 6 f, smooth |
+| `lean` | degrees forward, on top of the action | 6 f, smooth |
+| `eyes` / `brows` / `mouth` | a feature id, or `"left/right"` (`brows: "brow_flat/brow_raised"` = one brow up); `null` clears | instant |
+| `blink` | `true`: one blink starting at the key | |
+| `prop` + `propHand` / `propTilt` / `propBehind` | which hand holds it, tilt in degrees (+ tips forward, eased), drawn behind the body | instant / 6 f |
+| `ease`, `style` | frames to arrive; `gesture` (2-3 f anticipation, ease-out, 1-2 f overshoot, settle), `smooth`, `snap` | |
+
+Gestures (`handF`): `hip`, `chest`, `chin`, `mouth`, `temple`, `raise` (fist up), `point` (level, forward),
+`point_up`, `offer` (open palm), `forward`, `behind` (behind the back), `low`. Forward = the facing side.
+
+```ts
+stranger({ expr: "tired", lean: 10, handF: "chin", keys: [            // chin on fist from the start
+  { at: "w74+4", head: { nod: 0.4 }, eyes: "eye_lidded_tired", ease: 10 },   // the sigh: slumps over 10 f
+  { at: "w79-2", expr: "skeptical", brows: "brow_flat/brow_raised" },
+] })
+{ id: "genius", ..., keys: [
+  { at: "w60-1", handF: "temple", expr: "scheming" },          // tap lands on "knew"
+  { at: "w62", handF: "point", head: { tilt: 5 } },
+  { at: "w63+6", handF: null },                                // hand back down
+] }
+```
+
+### Acting rules that worked (two_cups_both_poisoned)
+
+- One or two parts per beat, landing on the word; the listener reacts 6-10 f later (a lean, a brow, a blink).
+- Face first: the expression changes 1-2 f before the gesture peaks. Hold a smug face with one slow `blink`.
+- **Cards always face the camera**, so "behind his back" is staged with the far hand: `propHand: "back"`,
+  `propBehind: true`, `handB` to `[-0.7, 0]` (behind and low). The prop peeks out past the torso.
+- A hand reaching behind the shoulder bends its elbow down automatically.
+- `hold` holds a prop flat (pointing forward, like a paper). For a goblet held upright, use `idle` with
+  `handB`/`handF` and `propHand` (the default prop angle is upright).
+- Keep a held prop on the side away from other characters (`propHand: "back"` on the far side), or it hides
+  behind them.
+- Eating: bring the food to the mouth with `handF: ["mouth", 0.5, -0.1]` and `propTilt: -170` (the tip turns
+  back to the lips), then swap `prop` to a "bitten" version on the word, add small red/green chunks
+  (`splinters` with `color`), chew with `mouth` keys alternating every 4 f (`mouth_chew` /
+  `mouth_closed_smile_wide`) and a 0.1 `nod` on each, and lower the hand so the bite shows. Draw the bitten prop
+  as a separate asset (same pepper, a third gone).
+- Never shift the eyes of a masked character with `look` or `head.turn`: the pupils slide under the band.
+
+### Masks and glasses with eye holes
+
+At ingest, a `glasses` slot extra's two enclosed holes are found and stored (`holes`, `anchor` = their
+midpoint). The engine puts that midpoint on the eyes and spaces the eyes to the holes, so the eyes always sit in
+the holes, whatever the art. Size the mask with `Width:` in head radii: a full-face mask is about 2.6 (the band
+runs slightly past both sides; the knot hangs off the edge). A blindfold (no holes) is about 2.1 and covers the
+eyes.
 
 ## Faces
 
-Expressions swap instantly. Land them 0-2 frames before the stressed word (`at: "w13-2"`); during emphasis change
-every 4-10 frames. Blinks and breathing are automatic. The narrator is off screen: only `speaks` flaps a mouth.
+Expressions swap instantly. Land them 0-2 frames before the stressed word (`at: "w13-2"`); change them on every
+phrase (about every 1-1.5 s for the speaker), never mid-word. Override single features with part keys. Blinks and breathing are automatic. The narrator is off screen: only `speaks` flaps a mouth.
 
 | expr | eyes | brows | mouth | emote |
 |---|---|---|---|---|
 | neutral | dots | short | small smile | |
-| smug | lidded | flat | smirk | |
+| smug | lidded | flat + one raised | smirk | |
 | determined | lidded, slanted | V | dash | |
 | grin_teeth | lidded | raised | teeth grin | |
 | happy_closed | happy arcs | raised | open happy | |

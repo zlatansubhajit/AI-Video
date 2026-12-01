@@ -1,9 +1,14 @@
 ---
 name: faceless-video-v3
-description: "Produce reference-quality vertical story Shorts (40-60 s): 2D stick-figure cutout characters in a soft-shaded 3D world, fast cut grammar, one-word captions, natural narration. Use for any new faceless story video. Starts a git branch per video, finalises story and script with the user, requests image assets and a thumbnail with ready prompts, builds and renders with Remotion + three.js in Docker, then writes the YouTube title, description and hashtags."
+description: "Produce reference-quality vertical story Shorts (40-60 s): 2D stick-figure cutout characters in a soft-shaded 3D world, a camera that always moves, characters acted part by part on the words, scene lighting, natural narration. Use for any new faceless story video. Starts a git branch per video, finalises story and script with the user, requests image assets and a thumbnail with ready prompts, builds and renders with Remotion + three.js in Docker, then writes the YouTube title, description and hashtags."
 ---
 
-# faceless-video-v3
+# faceless-video-v3 (v4 workflow)
+
+**Version 4.** The base branch is `u/subhajit/faceless-v4` (`config.json` → `BASE_BRANCH`); the folder keeps its
+name so the installed skill entry still finds it. v4 adds the motion system: setups instead of fast cuts, a
+`#### Beats` table per setup, part-by-part character acting, eased camera glides and arcs, transitions, motion
+blur and scene lighting (`references/MOTION.md`). The worked v4 example is `src/episodes/two_cups_both_poisoned/`.
 
 One video = one git branch, one folder `src/episodes/<slug>/`, one line in the v3 registry. The engine
 (`src/engine/v3/`) is shared; an episode is mostly data. You work through ten phases (0-9) in order and
@@ -18,12 +23,14 @@ Read the reference file for a topic before you do that part of the work (in `fac
 | File | Read it before |
 |---|---|
 | `references/SCRIPT_FORMULA.md` | writing the story (phase 1) |
+| `references/MOTION.md` | **writing the shot list and every Beats table; judging motion** (v4 rules) |
 | `references/STYLE.md` | writing the shot list and judging stills |
 | `references/CAMERA.md` | choosing shots and writing `shots.ts` |
-| `references/CHARACTERS.md` | casting, acting, crowds |
-| `references/WORLD.md` | picking locations, adding set pieces |
+| `references/CHARACTERS.md` | casting, acting (part keys, gestures, props, masks), crowds |
+| `references/WORLD.md` | picking locations, lighting, effects, adding set pieces |
 | `references/AUDIO_VOICE.md` | voice, timing, music, SFX (phases 5-6) |
-| `examples/no_treasure_sign/` | the worked example: STORY.md, SCRIPT.md, ASSETS_REQUEST.md, shots.ts |
+| `src/episodes/two_cups_both_poisoned/` | the v4 worked example: SCRIPT.md with Beats tables, shots.ts with part keys, glides, transitions, golden_drama |
+| `examples/no_treasure_sign/` | the older (v3, fast-cut) example: STORY.md, SCRIPT.md, ASSETS_REQUEST.md, shots.ts |
 
 ## Rules (break none of them)
 
@@ -42,6 +49,8 @@ Read the reference file for a topic before you do that part of the work (in `fac
    is git-ignored and stays on disk only: raw and ingested art, thumbnails, voice and mix audio, renders. Commit
    the text files (story, script, shots, asset request, timing JSON); only the shared library art is committed.
 7. Stop at every STOP and show the user the thing to approve.
+8. Motion (MOTION.md): the camera never stops (every setup has ARC + HOLD_PUSH), characters never idle-rock,
+   every gesture and expression lands on a word, every plot action gets a readable coloured effect.
 
 ## Phase 0: branch and preflight
 
@@ -89,16 +98,21 @@ Read the reference file for a topic before you do that part of the work (in `fac
 
 ## Phase 2: script and shot list (STOP)
 
-1. Write `src/episodes/<slug>/SCRIPT.md` in the format of `templates/SCRIPT.md`. Shots cover the narration
-   word for word, with no gaps. Mean shot 1.5-2.2 s (about one shot per 5-7 words; single-word punch shots are
-   fine). Every shot has Look, Location, Imitates, Camera (move names from `references/CAMERA.md`), Cast with
-   actions and word-anchored expressions, World, Motion, VFX, SFX and Callouts.
+1. Write `src/episodes/<slug>/SCRIPT.md` in the format of `templates/SCRIPT.md`. Each `## Shot` is a **setup**: one
+   place and one moving camera, 2.5-4 s (mean about 3 s, about 18-20 setups for a minute). Reframe inside a setup
+   with GLIDE; cut only for a new place, time or point of view, or a punchline. Setups cover the narration word
+   for word, with no gaps. Every setup has Look, Location (with Light), Imitates, Camera (move names from
+   `references/CAMERA.md`), Cast with actions and word-anchored expressions, World, Motion, VFX, SFX, Callouts, and
+   a `#### Beats` table (MOTION.md): one row per event on one track (CAM, LIGHT, ENV, VFX, SFX, OUT, and
+   `<id>.body|head|eyes|brows|mouth|hand_f|hand_b|legs|prop`), in time order. Every setup has a CAM row and the
+   base drift; every plot action has a VFX row; the listener's reaction has its own row.
 2. `docker compose run --rm remotion python3 scripts/v3/script_build.py --slug <slug>` writes `script.json` and
    checks narration coverage, word indices, ids, move names and estimated shot lengths. Fix errors; judge
    warnings.
 3. Decide the assets: reuse a library character, prop or location wherever one fits the role; list only what is
    new under `## Assets`.
-4. Show the shot table (shot, words, camera, cast, location) and the asset list marked reuse or new.
+4. Show the setup table (setup, words, camera, cast, location, light, transition) and the asset list marked reuse
+   or new. Include props a beat needs in a second state (a bitten pepper, an empty cup).
    **STOP.** Iterate. Commit `script: <slug> approved`.
 
 ## Phase 3: asset request (STOP until the files are in place)
@@ -112,7 +126,9 @@ Read the reference file for a topic before you do that part of the work (in `fac
    story's twist. The hero stays calm (bored, smug) against the chaos. It is optional and `--check` ignores it.
 3. If it says nothing new is needed, say so, still give the thumbnail prompt, and go to phase 5.
 4. Tell the user where the file is, and to attach `assets_src/v3/lib/raw/style_master.png` as the style
-   reference to every generation. **STOP.**
+   reference to every generation. **STOP.** (You can generate them yourself with the `ai-studio-images` skill
+   when the user asks: characters at 2:3 1K with a library card as a second, shape reference; props 1:1; a
+   second state of a prop with the first state attached.)
 5. When they say the assets are placed:
    `docker compose run --rm remotion python3 scripts/v3/assets_request.py --slug <slug> --check`.
    If files are missing, list them and **STOP** again.
@@ -146,7 +162,10 @@ Read the reference file for a topic before you do that part of the work (in `fac
    docker compose run --rm tts python scripts/v3/synth_voice.py --slug <slug> --engine <engine>
    docker compose run --rm tts python scripts/v3/align_words.py --slug <slug>
    docker compose run --rm remotion python3 scripts/v3/build_timeline.py --slug <slug>
+   docker compose run --rm remotion python3 scripts/v3/beat_times.py --slug <slug>
    ```
+
+   `beat_times.py` fills the seconds column of every Beats table from the voice timing.
 
 3. Report duration, words per second, shot count, mean shot length and any merged shots. Ask the user to listen
    to `public/audio/<slug>_voice.wav`. **STOP.** On approval, commit `voice: <slug> approved`.
@@ -158,12 +177,14 @@ Never ship it, and say so when you use it.
 
 1. `docker compose run --rm remotion python3 scripts/v3/new_episode.py --slug <slug> --scaffold` writes
    `index.ts`, `cast.ts` and a `shots.ts` skeleton from `script.json` (the script text is copied into comments).
-2. Write `shots.ts` for real: positions, actions, expressions, camera, holes, VFX, objects, callouts. Use word
-   anchors, never raw frame numbers, so a new voice take does not break the timing. Compare with
-   `examples/no_treasure_sign/shots.ts`.
+2. Write `shots.ts` for real, row by row from the Beats tables: positions, actions, expressions, **part keys**
+   (`handF`/`handB`, `head`, `lean`, `eyes`/`brows`/`mouth`, `blink`, `prop` + `propHand`/`propTilt`), camera
+   (`GLIDE`, `ARC`, `HOLD_PUSH`, ...), `out` transitions, `gusts`, `light` and `vignette`, VFX with `color`, objects,
+   callouts. Use word anchors, never raw frame numbers, so a new voice take does not break the timing (anchors
+   cannot chain; compute offsets in code). Compare with `src/episodes/two_cups_both_poisoned/shots.ts`.
 3. New locations: build set pieces in `src/engine/v3/world/` with the set-builder recipe in
    `references/WORLD.md`. New actions or props likewise. Commit engine files on their own as
-   `v3-engine: <piece>`.
+   `v4-engine: <piece>`.
 4. ```powershell
    docker compose run --rm remotion python3 scripts/v3/build_audio.py --slug <slug>
    docker compose run --rm remotion python3 scripts/v3/new_episode.py --slug <slug> --register
@@ -189,15 +210,25 @@ Never ship it, and say so when you use it.
    - captions are one word; callouts are plain white text; no camera shake;
    - crowd shots show at least 10 different outfits;
    - shot lengths are within the rules (12 frames minimum).
-3. Optional motion check on the first 15 s:
+3. Motion QA (v4, required). Stills cannot show timing. Render the draft and pull dense strips of the busiest
+   setups (6-8 frames per second), then check each beat lands on its word, the anticipation and settle are there,
+   and nothing snaps or swings:
+
+   ```powershell
+   docker compose run --rm remotion ffmpeg -v error -y -ss <start s> -t <len s> -i out/<slug>_draft.mp4 -vf "fps=8,scale=200:-1,tile=10x3" -frames:v 1 scratch/strip.jpg
+   ```
+
+   Also check: close-ups keep the whole head in frame (a standing head centre is about y 1.4-1.5 m); eyes sit in
+   a mask's holes; effects are big enough to read on a phone; the main line has the most dramatic light.
+   Then the camera check on the whole draft:
 
    ```powershell
    docker compose --profile gpu run --rm remotion-gpu npx remotion render ./build/site <id>Draft out/qa/<slug>/preview.mp4 --frames=0-449 --gl=angle-egl
    docker compose run --rm remotion python3 scripts/v3/camspeed.py out/qa/<slug>/preview.mp4 --slug <slug>
    ```
 
-   `camspeed.py` flags frozen holds and direction flips. Holds with only the slow push often measure under
-   0.2 thumbnail px per frame; that is normal. Frozen (no push at all) is not.
+   `camspeed.py` flags frozen holds and direction flips. v4 holds (ARC 6-10 + push) measure about 0.07-0.2
+   thumbnail px per frame; under 0.06 means the drift is missing. Whips and pans may flip direction on purpose.
 4. Fix and repeat until the sheet is clean. Show it to the user. Commit `qa: <slug>`.
 
 ## Phase 8: handoff
@@ -205,7 +236,7 @@ Never ship it, and say so when you use it.
 1. Write `src/episodes/<slug>/RENDER.md` from `templates/RENDER.md` with the real slug, id and frame count
    (`total_frames` in `public/audio/<slug>_timeline.json`). Commit `render: <slug> ready`.
 2. Tell the user: the branch name, the commands, expected render time (measure a few frames first and multiply),
-   and the SHAs of any `v3-engine:` commits to cherry-pick onto `<BASE_BRANCH>`
+   and the SHAs of any `v4-engine:` commits to cherry-pick onto `<BASE_BRANCH>`
    (`git switch <BASE_BRANCH>; git cherry-pick <sha>`).
 
 ## Phase 9: YouTube title, description and hashtags
@@ -228,7 +259,12 @@ Never ship it, and say so when you use it.
 | Symptom | Cause and fix |
 |---|---|
 | "PLACEHOLDER ART" watermark | library not ingested (phase 0 step 5) |
-| `bad anchor` or `word N is not in the words file` | anchor grammar is `w13`, `w13-2`, `+10`, `end-4`; rebuild the timeline after a new voice take |
+| `bad anchor` or `word N is not in the words file` | anchor grammar is `w13`, `w13-2`, `+10`, `end-4` (no chaining like `w1-3+6`); rebuild the timeline after a new voice take |
+| a close-up shows the chest, or the head is cut off | aim a standing MCU at y 1.4-1.5 m, about 2.3 m away at fov 30 |
+| a pan to a far subject lands on a nearer character | raise the camera so the line of sight passes over the heads |
+| a held prop is invisible | it is behind another character or held flat by `hold`: use the far hand (`propHand: "back"`) or `idle` + `handF` |
+| pupils vanish in a mask | no `look` or `head.turn` on a masked character; re-ingest the mask so its holes are found |
+| everything looks flat | exteriors in `golden`; the key line in `golden_drama` + `vignette` |
 | `"x" is not in the cast` | add it to `cast.ts` |
 | `unknown sfx` | use a name from `references/AUDIO_VOICE.md` or add `public/audio/sfx/<name>.wav` |
 | Render runs out of memory | use `scripts/render_segments.ps1` (see `templates/RENDER.md`) |

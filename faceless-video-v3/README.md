@@ -1,7 +1,9 @@
-# faceless-video-v3
+# faceless-video-v3 (v4 workflow)
 
-Vertical story Shorts (40-60 s): 2D stick-figure cutout characters in a soft-shaded 3D world, fast cuts, one-word
-captions, a natural narrator. Rendered with Remotion and three.js in Docker.
+Vertical story Shorts (40-60 s): 2D stick-figure cutout characters in a soft-shaded 3D world, a camera that keeps
+moving, characters acted part by part on the words, scene lighting, a natural narrator. Rendered with Remotion and
+three.js in Docker. Version 4 lives on the branch `u/subhajit/faceless-v4` (see `config.json`); the motion rules
+are in `references/MOTION.md`.
 
 ## Use
 

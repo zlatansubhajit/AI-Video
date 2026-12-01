@@ -15,7 +15,11 @@ dof: 6, focus: 2.6,     // on the shot: blur in px at 1080 wide (final render on
 
 Each move takes `at` (start anchor, default the shot start) **or** `ending` (finish exactly there), and an
 optional `dur` in frames (clamped to the end of the shot). Anchors: `w13`, `w13-2`, `+10`, `end-4`.
-HOLD_PUSH is always applied last.
+ARC and HOLD_PUSH are applied last, on top of every other move.
+
+**v4:** the cut grammar is MOTION.md first. A shot is a *setup* (one place, 2.5-4 s) whose camera never stops:
+every setup carries the base drift `ARC` 6-10 degrees + `HOLD_PUSH` 0.002-0.003, and reframes inside the setup
+with `GLIDE` instead of cutting. The SNAP_IN / QUICK_PAN grammar below still works for single stressed words.
 
 ## Moves
 
@@ -33,6 +37,28 @@ HOLD_PUSH is always applied last.
 | HANDHELD_SWAY | `amp` 0.02, `roll` 0.5 | smooth float, never a shake | fear |
 | FOLLOW | `actor` id, `lag` 0.7 | camera x follows a character | walking |
 | DRIFT | `offset` | linear slide over the move's duration or the shot | gentle lateral motion |
+| GLIDE | `to {pos,target,fov}`, `ease` inout/out/in, `arc` m (24) | eased reframe: position, aim and lens travel together; `arc` bows the path sideways for parallax | every reframe inside a setup (18-30 f in-out; 6-10 f `ease: "out"` ending 1 f before a stressed word) |
+| ARC | `deg` (rest of the shot) | orbit about the current target, soft start then constant; layered on top | the base drift of every setup (6-10 degrees, sign alternating between setups) |
+
+Fast moves get **motion blur** automatically (a directional blur from the aim point's screen travel over a
+180-degree shutter). Only moves above about 4 % of the frame per frame blur, so glides stay sharp and whips
+smear. Nothing to author.
+
+## Transitions (`out` on the shot before the cut)
+
+```ts
+{ id: "S23", ..., out: { type: "dip_black", frames: 8 } }   // into a flashback
+```
+
+| type | frames (each side) | use |
+|---|---|---|
+| `dip_black` | 6-8 | new place or time, into and out of a flashback, "you see..." |
+| `dip_white` | 6 | a dream, a flash of memory |
+| `flash` | 5 (after the cut) | an impact or a reveal on a hard cut |
+| `whip` | 5-6, `dir` 1 / -1 | blurred whip out of this shot and into the next |
+| (none) | | hard cut: same place, new point of view, or a punchline |
+
+Inside one place, do not cut at all: GLIDE (or QUICK_PAN for a whip) to the next subject.
 
 ## Lenses and heights
 
@@ -47,7 +73,20 @@ A vertical frame is narrow: width at distance d is about `d x 0.34` at fov 34. P
 depths, not side by side more than about 1.2 m apart in a medium shot. A longer lens than fov 24 on a head tends
 to cut off hats.
 
-## Measured grammar of the reference
+## Lessons from two_cups_both_poisoned (v4)
+
+- A GLIDE into a close-up of a *standing* adult aims at about y 1.4-1.5 m (head centre), not 1.3 (that is the
+  chest). An MCU is about 2.3 m away at fov 30; at 1.4 m the face fills the frame.
+- A QUICK_PAN to a far subject fails when a character stands on the line of sight: raise the camera (y 2.3 looking
+  down at the speaker) so the line to the far subject passes over the foreground heads.
+- FOLLOW comes before GLIDE in the moves list: the glide then lands exactly on its absolute target.
+- Macro cameras must look straight at the object (camera x = object x); off-axis, a mark anchored at its
+  bottom-left corner lands beside the object.
+- Anchors cannot chain (`w1-3+6` is an error): compute the offset in code (`w${w}${off}`).
+- `camspeed.py` on a v4 cut: holds measure 0.07-0.2 px/f with ARC 6-10 + push. Under 0.06 means the drift is
+  missing; a hold above 0.5 is too busy.
+
+## Measured grammar of the older reference (v3 fast-cut style; MOTION.md supersedes it)
 
 | Move | Duration | Size | Seen at (s) |
 |---|---|---|---|

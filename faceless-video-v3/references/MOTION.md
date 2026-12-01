@@ -1,4 +1,4 @@
-# Motion rules
+# Motion rules (v4)
 
 House rules for camera, character and environment motion. Every `#### Beats` table in SCRIPT.md follows them;
 QA checks against them. Numbers are at 30 fps and were measured from the reference Short (a spear-and-shield

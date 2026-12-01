@@ -58,6 +58,17 @@ wraparound windscreen over the moving ocean; hero [-1.5,1.4,2.9] → [0.15,1.05,
 | overcast_bright | cool, soft | `#9fbfe0` → `#e6eef7` | flat, tired scenes |
 | night | blue moon, stars, glowing windows | `#0b1640` → `#24407a` | night; give actors `lantern: true` |
 | interior_warm | warm key and fill | n/a | indoor locations |
+| golden_drama | very low orange sun (8 degrees), dark violet fill, deep shadow side on the cards | `#3f6cc0` → `#ffb070` | the punchline close-up; pair with `vignette: 0.7` |
+
+### Lighting rules (v4, MOTION.md)
+
+- One light mood per setup; characters always take the scene tint. Exteriors default to `golden`, not `day`:
+  the warm low sun reads as "film", flat noon reads as "default".
+- Save the most dramatic light for the main line: `light: "golden_drama"` plus `vignette: 0.7` (0..1, darkened
+  frame edges) on that one setup, with the camera gliding to head and shoulders.
+- Time passing is shown by the light, not a caption: `night` for "years of practice", flashbacks entered and
+  left through `out: { type: "dip_black" }`. A mid-shot switch: `then: { at, light }`.
+- Lantern-lit actors at night: `lit: true` / `lantern: true`.
 
 ## Holes
 
@@ -82,14 +93,24 @@ objects: [
   { type: "prop", id: "prop_shovel", at: [1, 0, 2], length: 1.2, turn: 30, flat: true },
   { type: "lantern", at: [0.5, 0, 1] },
 ],
-vfx: [ { kind: "dust", at: "+4", pos: [0, 0, 1], every: 10, count: 3, scale: 1.2 } ],  // nails clods rocks splinters dust sparkle
+vfx: [ { kind: "dust", at: "+4", pos: [0, 0, 1], every: 10, count: 3, scale: 1.2 } ],  // nails clods rocks splinters dust sparkle steam spark flash
+gusts: ["w32"],                                   // wind gusts peaking at these anchors: the tree leans and shakes
 callouts: [ { text: "$2", at: "w95" } ],
 ```
+
+v4 additions: every `vfx` kind takes `color` (chunks too: red pepper flecks, green poison fumes); `drip` objects take
+`color` (glowing drops) and `count`; world props take `gone` (hidden from an anchor: picked up, eaten).
+
+**Effects that read (MOTION.md):** every plot action gets an effect at least 10 % of the frame, coloured by meaning.
+Poison = three glowing green drips into the cup, a small green `flash` 6 f later, green `steam` 3 f after that.
+Scale effects to the shot: a macro wants `scale` 0.05-0.2, a medium shot 0.15-0.5. A single small white dust
+puff is never enough for a plot point.
 
 ## Background motion
 
 Only these move on their own, all on the global frame: windmill wheel, clouds, chimney smoke, plant sway,
-bunting, lantern flicker, crowd actions, hole growth. Adding anything else that wiggles reads as a bug.
+bunting, lantern flicker, crowd actions, hole growth, the cliff tree. Adding anything else that wiggles reads as a
+bug. Wind is keyed, never random: `gusts` at plot turns (a reveal, a yell, the poisoning).
 
 ## Set pieces
 
