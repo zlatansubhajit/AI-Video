@@ -64,7 +64,7 @@ services:
       - /usr/lib/wsl:/usr/lib/wsl:ro
     working_dir: /app
 
-  # Voice synthesis and word alignment for faceless-video-v3 (see Dockerfile.tts).
+  # Voice synthesis and word alignment for faceless-video-v4 (see Dockerfile.tts).
   #   docker compose run --rm tts python scripts/v3/synth_voice.py --slug <slug>
   tts:
     build:
