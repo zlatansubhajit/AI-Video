@@ -3,6 +3,7 @@ import { FPS } from "./fps";
 import { HD } from "../cutout/types";
 import type { ActionName, CharacterDef, PoseParams } from "../cutout/types";
 import type { ExprName, ExprStep } from "../cutout/face";
+import { emptyParts, PartStyle, PartTracks } from "../cutout/parts";
 import { flapTrack } from "../cutout/face";
 import { ACTION_EVENTS, speedOf } from "../cutout/poses";
 import type { Hole } from "../world/holes";
@@ -61,6 +62,8 @@ export type ResolvedActor = {
   visible: [number, boolean][];
   flap: Uint8Array | null;
   seed: number;
+  /** layered part keys (head, lean, hands, face overrides) */
+  parts: PartTracks;
 };
 
 export type ResolvedObject = { def: ObjectDef; at: V3; frame?: number; /** flame: bloom and out frames; prop: move end */ bloom?: number; out?: number; /** prop: path from `at` to `to` */ path?: V3[] };
@@ -148,6 +151,7 @@ const resolveActor = (def: EpisodeV3Def, actor: ActorDef, span: TimelineShot, at
     start: placeOf(actor.at, holes, first, where),
     segments: [], motions: [], expr: [], facing: [], look: [], prop: [], mask: [], carry: [], visible: [],
     flap: null,
+    parts: emptyParts(),
     seed: actor.seed ?? [...actor.id].reduce((s, c) => (s * 31 + c.charCodeAt(0)) % 9973, 7) + index,
   };
   const keys = [
@@ -202,6 +206,23 @@ const resolveActor = (def: EpisodeV3Def, actor: ActorDef, span: TimelineShot, at
     if (k.mask !== undefined || initial) out.mask.push([frame, k.mask ?? !!character.mask]);
     if (k.carry !== undefined || initial) out.carry.push([frame, !!k.carry]);
     if (k.visible !== undefined || initial) out.visible.push([frame, k.visible ?? true]);
+    // part keys: the initial values hold from the start; later keys arrive at their frame
+    const P = out.parts;
+    const ease = (d: number) => (initial ? 0 : k.ease ?? d);
+    const style = (d: PartStyle): PartStyle => (initial ? "snap" : k.style ?? d);
+    const num = (list: PartTracks["lean"], v: number | undefined) => {
+      if (v !== undefined) list.push({ frame, value: v, ease: ease(6), style: style("smooth") });
+    };
+    num(P.lean, k.lean);
+    num(P.tilt, k.head?.tilt);
+    num(P.nod, k.head?.nod);
+    num(P.turn, k.head?.turn);
+    if (k.handF !== undefined) P.handF.push({ frame, value: k.handF, ease: ease(8), style: style("gesture") });
+    if (k.handB !== undefined) P.handB.push({ frame, value: k.handB, ease: ease(8), style: style("gesture") });
+    if (k.eyes !== undefined) P.eyes.push({ frame, value: k.eyes, ease: 0, style: "snap" });
+    if (k.brows !== undefined) P.brows.push({ frame, value: k.brows, ease: 0, style: "snap" });
+    if (k.mouth !== undefined) P.mouth.push({ frame, value: k.mouth, ease: 0, style: "snap" });
+    if (k.blink) P.blink.push(frame);
   });
   out.segments.sort((a, b) => a.from - b.from);
   if (actor.speaks?.length) {

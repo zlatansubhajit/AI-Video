@@ -28,7 +28,10 @@ const NO_FLIP = new Set<string>(data.noFlipEyes);
 const CLOSED = new Set<string>(data.closedEyes);
 const FLAP = data.flap as Record<string, string[]>;
 
-export const isExpr = (s: string): s is ExprName => s in TABLE;
+/** eye frames of one blink */
+export const BLINK: readonly string[] = data.blink;
+
+export const isExpr =(s: string): s is ExprName => s in TABLE;
 
 const blinkCache = new Map<number, number[]>();
 /** frames on which a spontaneous blink starts: every 45..90 frames, seeded */

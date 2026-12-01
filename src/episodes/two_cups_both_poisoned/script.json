@@ -36,7 +36,8 @@
     }
    ],
    "callouts": [],
-   "speaks": []
+   "speaks": [],
+   "beats": []
   },
   {
    "id": "S02",
@@ -63,7 +64,8 @@
     }
    ],
    "callouts": [],
-   "speaks": []
+   "speaks": [],
+   "beats": []
   },
   {
    "id": "S03",
@@ -96,7 +98,8 @@
     }
    ],
    "callouts": [],
-   "speaks": []
+   "speaks": [],
+   "beats": []
   },
   {
    "id": "S04",
@@ -119,7 +122,8 @@
    "vfx": "none",
    "sfx": [],
    "callouts": [],
-   "speaks": []
+   "speaks": [],
+   "beats": []
   },
   {
    "id": "S05",
@@ -166,7 +170,8 @@
       28
      ]
     }
-   ]
+   ],
+   "beats": []
   },
   {
    "id": "S06",
@@ -201,7 +206,8 @@
       29
      ]
     }
-   ]
+   ],
+   "beats": []
   },
   {
    "id": "S07",
@@ -233,7 +239,8 @@
     }
    ],
    "callouts": [],
-   "speaks": []
+   "speaks": [],
+   "beats": []
   },
   {
    "id": "S08",
@@ -268,7 +275,8 @@
       41
      ]
     }
-   ]
+   ],
+   "beats": []
   },
   {
    "id": "S09",
@@ -299,7 +307,8 @@
       48
      ]
     }
-   ]
+   ],
+   "beats": []
   },
   {
    "id": "S10",
@@ -324,7 +333,8 @@
     }
    ],
    "callouts": [],
-   "speaks": []
+   "speaks": [],
+   "beats": []
   },
   {
    "id": "S11",
@@ -359,7 +369,8 @@
       63
      ]
     }
-   ]
+   ],
+   "beats": []
   },
   {
    "id": "S12",
@@ -384,7 +395,8 @@
     }
    ],
    "callouts": [],
-   "speaks": []
+   "speaks": [],
+   "beats": []
   },
   {
    "id": "S13",
@@ -420,7 +432,8 @@
       80
      ]
     }
-   ]
+   ],
+   "beats": []
   },
   {
    "id": "S14",
@@ -447,7 +460,8 @@
     }
    ],
    "callouts": [],
-   "speaks": []
+   "speaks": [],
+   "beats": []
   },
   {
    "id": "S15",
@@ -486,7 +500,8 @@
       90
      ]
     }
-   ]
+   ],
+   "beats": []
   },
   {
    "id": "S16",
@@ -513,7 +528,8 @@
     }
    ],
    "callouts": [],
-   "speaks": []
+   "speaks": [],
+   "beats": []
   },
   {
    "id": "S17",
@@ -542,7 +558,8 @@
     }
    ],
    "callouts": [],
-   "speaks": []
+   "speaks": [],
+   "beats": []
   },
   {
    "id": "S18",
@@ -570,7 +587,8 @@
     }
    ],
    "callouts": [],
-   "speaks": []
+   "speaks": [],
+   "beats": []
   },
   {
    "id": "S19",
@@ -605,7 +623,8 @@
       107
      ]
     }
-   ]
+   ],
+   "beats": []
   },
   {
    "id": "S20",
@@ -636,7 +655,8 @@
       112
      ]
     }
-   ]
+   ],
+   "beats": []
   },
   {
    "id": "S21",
@@ -666,7 +686,8 @@
       118
      ]
     }
-   ]
+   ],
+   "beats": []
   },
   {
    "id": "S22",
@@ -697,7 +718,8 @@
     }
    ],
    "callouts": [],
-   "speaks": []
+   "speaks": [],
+   "beats": []
   },
   {
    "id": "S23",
@@ -719,7 +741,8 @@
    "vfx": "none",
    "sfx": [],
    "callouts": [],
-   "speaks": []
+   "speaks": [],
+   "beats": []
   },
   {
    "id": "S24",
@@ -746,7 +769,8 @@
     }
    ],
    "callouts": [],
-   "speaks": []
+   "speaks": [],
+   "beats": []
   },
   {
    "id": "S25",
@@ -779,7 +803,8 @@
     }
    ],
    "callouts": [],
-   "speaks": []
+   "speaks": [],
+   "beats": []
   },
   {
    "id": "S26",
@@ -810,7 +835,8 @@
     }
    ],
    "callouts": [],
-   "speaks": []
+   "speaks": [],
+   "beats": []
   },
   {
    "id": "S27",
@@ -843,7 +869,8 @@
     }
    ],
    "callouts": [],
-   "speaks": []
+   "speaks": [],
+   "beats": []
   },
   {
    "id": "S28",
@@ -865,7 +892,8 @@
    "vfx": "none",
    "sfx": [],
    "callouts": [],
-   "speaks": []
+   "speaks": [],
+   "beats": []
   },
   {
    "id": "S29",
@@ -892,7 +920,8 @@
     }
    ],
    "callouts": [],
-   "speaks": []
+   "speaks": [],
+   "beats": []
   },
   {
    "id": "S30",
@@ -927,7 +956,8 @@
     }
    ],
    "callouts": [],
-   "speaks": []
+   "speaks": [],
+   "beats": []
   },
   {
    "id": "S31",
@@ -942,8 +972,8 @@
    "imitates": "R11 (close reaction)",
    "camera": "MCU princess (2.3 m, h 1.2, fov 28) | SNAP_IN ending at w172-2 (fov 24) | HOLD_PUSH 0.003",
    "cast": [
-    "princess_blind seated on the back boulder until w171-2, then princess (blindfold gone); expr neutral@+0, shock@w172-2",
-    "stranger standing beside her, action point (angle 150, hand at her blindfold) at w171-6, lifts it off at w171-2, facing -1"
+    "princess_blind seated on the back boulder until w172-4, then princess (blindfold gone); expr neutral@+0, shock@w172",
+    "stranger standing beside her, action point (angle 150, hand at her blindfold) from the start, lifts it off at w172-4, facing -1"
    ],
    "world": "the cliff edge and valley behind",
    "motion": "clouds, grass sway",
@@ -959,7 +989,8 @@
     }
    ],
    "callouts": [],
-   "speaks": []
+   "speaks": [],
+   "beats": []
   },
   {
    "id": "S32",
@@ -990,7 +1021,8 @@
       179
      ]
     }
-   ]
+   ],
+   "beats": []
   },
   {
    "id": "S33",
@@ -1025,7 +1057,8 @@
       185
      ]
     }
-   ]
+   ],
+   "beats": []
   }
  ],
  "cast": {
@@ -1081,14 +1114,14 @@
     "id": "eye_mask_black",
     "text": "a plain black cloth eye mask, a band across the eyes with two large round eye holes cut out (the holes show the flat background), short tails tied at the side",
     "slot": "glasses",
-    "widthFrac": 0.9,
+    "widthFrac": 1.9,
     "bg": "magenta"
    },
    {
     "id": "blindfold",
     "text": "a wide strip of pale grey-white cloth tied across the eyes, no holes, a small knot and two short tails at one side",
     "slot": "glasses",
-    "widthFrac": 1.0,
+    "widthFrac": 2.1,
     "bg": "magenta"
    }
   ],

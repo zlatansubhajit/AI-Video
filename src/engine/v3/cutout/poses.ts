@@ -81,10 +81,10 @@ export const speedOf = (action: "walk" | "sneak") => stride(action) / ACTION_EVE
 const ACTIONS: Record<ActionName, (c: Ctx) => Pose> = {
   idle: ({ t, seed }) => {
     const p = rest();
-    const w = Math.sin((t / 90 + hash(seed)) * TAU);
-    p.bob = 0.012 * w;
-    p.arm.back = [(-10 - 2 * w) * D, -6 * D];
-    p.arm.front = [(10 + 2 * w) * D, 6 * D];
+    // still by default (MOTION.md): only a faint breath, no arm swing
+    p.bob = 0.004 * Math.sin((t / 90 + hash(seed)) * TAU);
+    p.arm.back = [-10 * D, -6 * D];
+    p.arm.front = [10 * D, 6 * D];
     return p;
   },
   walk: (c) => {
@@ -197,7 +197,7 @@ const ACTIONS: Record<ActionName, (c: Ctx) => Pose> = {
     p.seatHip = 0.95;
     p.leg.front = deg(88, 86);
     p.leg.back = deg(70, 72);
-    p.rock = 3.5 * D * Math.sin((c.t / 60) * TAU);
+    p.rock = 0; // no idle rocking (MOTION.md)
     p.lean = -6 * D;
     frontTo(p, c, 0.75, 0.2);
     backTo(p, c, 0.25, 0.2);
@@ -237,7 +237,7 @@ const ACTIONS: Record<ActionName, (c: Ctx) => Pose> = {
     frontTo(p, c, 0.62, hy);
     backTo(p, c, 0.36, hy - 0.1);
     p.prop = { hand: "front", angle: 0 };
-    p.bob = 0.008 * Math.sin((c.t / 70) * TAU);
+    p.bob = 0.003 * Math.sin((c.t / 90) * TAU);
     return p;
   },
   /** glass held at the mouth (seated unless params.seated is false); small sips every 50 frames */

@@ -9,7 +9,8 @@ import type { Tier } from "../../shot/types";
 import { CutoutRig, characterTextures, featureTextures, RigFrame } from "../cutout/Cutout2D";
 import { CrowdAtlasData, CrowdField } from "../cutout/CrowdAtlas";
 import { blendPose, poseFor, speedOf, withCarry } from "../cutout/poses";
-import { faceAt } from "../cutout/face";
+import { BLINK, faceAt } from "../cutout/face";
+import { applyFaceParts, applyParts } from "../cutout/parts";
 import { HD, AssetSet, Pose } from "../cutout/types";
 import { cardDepthMaterial } from "../cutout/materials";
 import { createMaterials, Mats, Piece, WorldCtx, WorldState, WORLD_TEXTURES } from "../world/materials";
@@ -57,6 +58,9 @@ const actorState = (a: ResolvedActor, frame: number, rig: CutoutRig): ActorState
   };
   let p = pose(i, frame);
   if (i > 0 && t < 4 && seg.action !== "unmask") p = blendPose(pose(i - 1, seg.from - 1), p, (t + 1) / 5);
+  applyParts(p, a.parts, frame, rig.geom);
+  const face = faceAt(a.expr, frame, a.seed, a.flap?.[frame] ?? 0);
+  applyFaceParts(face, a.parts, frame, BLINK);
 
   const authored = trackAt(a.prop, frame);
   const prop = authored === AUTO_PROP ? (carrying ? "prop_shovel" : ACTION_PROPS[seg.action] ?? null) : authored;
@@ -68,7 +72,7 @@ const actorState = (a: ResolvedActor, frame: number, rig: CutoutRig): ActorState
       position: pos,
       facing: trackAt(a.facing, frame),
       pose: p,
-      face: faceAt(a.expr, frame, a.seed, a.flap?.[frame] ?? 0),
+      face,
       masked: trackAt(a.mask, frame),
       prop,
       look: trackAt(a.look, frame),

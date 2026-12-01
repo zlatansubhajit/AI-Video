@@ -74,6 +74,9 @@ export type Pose = {
   maskLift: number;
   /** ink arms hidden */
   noArms?: boolean;
+  /** face features offset on the head, head radii (a head turn / nod in 2D) */
+  faceDx?: number;
+  faceDy?: number;
 };
 
 /** Per-character proportions derived from the bust card, in HD. Origin = hip point. */

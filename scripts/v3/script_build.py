@@ -123,6 +123,39 @@ def parse_sfx(where, text, n_words, known):
     return out
 
 
+BEAT_TRACKS = {"CAM", "ENV", "LIGHT", "VFX", "SFX", "OUT"}
+BEAT_PARTS = {"body", "head", "eyes", "brows", "mouth", "hand_f", "hand_b", "legs", "prop"}
+
+
+def parse_beats(where, body, n_words, cast):
+    """the '#### Beats' table of a shot (references/MOTION.md): [{at, s, track, beat}] in time order"""
+    m = re.search(r"^####\s+Beats\s*$(.*?)(?=^#{1,4}\s|\Z)", body, flags=re.M | re.S)
+    if not m:
+        return []
+    out = []
+    for line in m.group(1).split("\n"):
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if not line.strip().startswith("|") or set("".join(cells)) <= set("-: ") or cells[0].lower() == "at":
+            continue
+        if len(cells) == 3:
+            cells.insert(1, "")
+        if len(cells) != 4:
+            err(where, f"beat row {line.strip()!r} must have the columns at | s | track | beat")
+            continue
+        at, s, track, beat = cells
+        good_anchor(where, at, n_words)
+        if track not in BEAT_TRACKS:
+            who, _, part = track.partition(".")
+            if who not in cast or part not in BEAT_PARTS:
+                err(where, f"beat track {track!r}: use {', '.join(sorted(BEAT_TRACKS))} or <cast id>.<{'|'.join(sorted(BEAT_PARTS))}>")
+        if not beat:
+            err(where, f"beat row at {at} on {track} is empty")
+        out.append({"at": at, "s": s, "track": track, "beat": beat})
+    if out and not any(b["track"] == "CAM" for b in out):
+        warn(where, "the beats have no CAM row: every setup's camera moves (MOTION.md)")
+    return out
+
+
 def parse_callouts(where, text, n_words):
     if empty(text):
         return []
@@ -260,16 +293,16 @@ def build(slug):
         die(f"{rel(path)}: no '## Shot <id>' sections")
 
     # narration first: anchors need the word count
-    shots_raw = [(sid, fields(body)) for sid, body in shot_secs]
+    shots_raw = [(sid, fields(body), body) for sid, body in shot_secs]
     tokens, ranges = [], []
-    for sid, f in shots_raw:
+    for sid, f, _ in shots_raw:
         part = tokenize(one(f, "narration"))
         ranges.append((len(tokens), len(tokens) + len(part) - 1))
         tokens += part
     n = len(tokens)
 
     shots, seen, props_used = [], set(), set()
-    for (sid, f), (a, b) in zip(shots_raw, ranges):
+    for (sid, f, raw), (a, b) in zip(shots_raw, ranges):
         where = f"Shot {sid}"
         if sid in seen:
             err(where, "duplicate shot id")
@@ -345,7 +378,7 @@ def build(slug):
             "cast": cast_lines, "world": one(f, "world"), "motion": one(f, "motion"), "vfx": one(f, "vfx"),
             "sfx": parse_sfx(where, ", ".join(x for x in f.get("sfx", []) if not empty(x)), n, sfx_names),
             "callouts": parse_callouts(where, "; ".join(x for x in f.get("callouts", []) if not empty(x)), n),
-            "speaks": speaks,
+            "speaks": speaks, "beats": parse_beats(where, raw, n, cast),
         }
         shots.append(shot)
 
@@ -378,11 +411,11 @@ def build(slug):
         lengths.append(d)
         if d * 30 < MIN_FRAMES:
             warn(f"Shot {s['id']}", f"about {d * 30:.0f} frames: under {MIN_FRAMES}, build_timeline would merge it")
-        elif d > 4.0:
-            warn(f"Shot {s['id']}", f"about {d:.1f} s: long hold, consider a cut or a second camera move")
+        elif d > 6.0:
+            warn(f"Shot {s['id']}", f"about {d:.1f} s: long setup: glide to a new framing inside it (MOTION.md)")
     mean = sum(lengths) / len(lengths)
-    if not 1.3 <= mean <= 2.3:
-        warn("Rhythm", f"mean shot {mean:.2f} s (aim for 1.5-2.2 s)")
+    if not 2.2 <= mean <= 4.5:
+        warn("Rhythm", f"mean shot {mean:.2f} s (aim for 2.5-4 s setups, MOTION.md)")
 
     header = lambda k, d="": one(head, k, d)  # noqa: E731
     default_cards = {c["id"]: c for c in lib["characters"]}

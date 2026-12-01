@@ -26,6 +26,12 @@ Shot     "## Shot <id>", in order. Every line below Words is required ("none" if
          Speaks     <id> wA-wB  (a character saying those words aloud)
 Anchors  w13, w13-2 (2 frames before word 13), +10 (after the shot starts), end-4
          "w5-6" is word 5 minus 6 frames, not a range
+Beats    "#### Beats" table under each shot: one row per event on one track, in time order, following
+         references/MOTION.md. Columns: at (anchor) | s (seconds, optional, filled once the voice exists) |
+         track | beat. Write durations in frames ("8f") and name the ease.
+         Tracks: CAM, ENV (wind, clouds, particles), LIGHT, VFX, SFX, OUT (transition into the next shot),
+         and per character <id>.body | .head | .eyes | .brows | .mouth | .hand_f | .hand_b | .legs | .prop
+         (hand_f = the hand nearer the camera). A beat moves one or two parts; listeners react 6-10 frames later.
 -->
 
 ## Cast
@@ -84,3 +90,16 @@ VFX: nails and chips on each hammer impact
 SFX: hammer@+10 x3/14
 Callouts: none
 Speaks: none
+
+#### Beats
+| at | s | track | beat |
+|---|---|---|---|
+| +0 | | CAM | MS from the left, dolly in 5 % over the setup, arc 3 degrees right, soft start |
+| +0 | | ENV | light breeze: windmill turning, grass sway small |
+| +0 | | farmer.body | standing still at the sign, hammer raised |
+| w3-3 | | farmer.hand_f | anticipation up 2f, strikes 5f (ease-out), settles 3f |
+| w3-1 | | VFX | nails and chips burst from the strike |
+| w4-2 | | farmer.brows | one brow up (smug), holds |
+| w4 | | farmer.eyes | slide to camera 3f |
+| w5-6 | | CAM | REVEAL_OUT 40f, front-loaded |
+| end-6 | | OUT | dip to dark 6f |

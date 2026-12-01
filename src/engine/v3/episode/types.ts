@@ -8,6 +8,7 @@ import type { LightName3 } from "../world/lights";
 import type { WorldState } from "../world/materials";
 import type { VfxKind } from "../world/Vfx";
 import type { CameraBase, ResolvedMove, V3 } from "../camera/moves";
+import type { HandTarget, PartStyle } from "../cutout/parts";
 
 export type Anchor = string;
 
@@ -32,6 +33,25 @@ export type ActorChange = {
   /** tool on the shoulder while walking */
   carry?: boolean;
   visible?: boolean;
+  // ---- layered part keys (references/MOTION.md). Each ARRIVES at the key's anchor after `ease` frames.
+  /** body lean on top of the action, degrees, + = forward */
+  lean?: number;
+  /** head: tilt degrees (+ = back toward the facing side), nod -1..1 (+ = down), turn -1..1 (face slides toward screen right) */
+  head?: { tilt?: number; nod?: number; turn?: number };
+  /** hand nearer the camera to a named gesture or [x, y] HD from the hip (x forward); null = back to the action's arm */
+  handF?: HandTarget | null;
+  /** far hand, same targets */
+  handB?: HandTarget | null;
+  /** face feature overrides on top of expr: a feature id, or "left/right"; null clears */
+  eyes?: string | null;
+  brows?: string | null;
+  mouth?: string | null;
+  /** a blink starting at this key */
+  blink?: boolean;
+  /** frames the part moves take to arrive (default: hands 8, head and lean 6) */
+  ease?: number;
+  /** gesture = anticipation + overshoot (default for hands), smooth = in-out (default for head and lean), snap */
+  style?: PartStyle;
 };
 
 export type ActorKey = ActorChange & { at: Anchor };

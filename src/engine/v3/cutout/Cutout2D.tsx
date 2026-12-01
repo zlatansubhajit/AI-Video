@@ -272,9 +272,11 @@ export class CutoutRig {
     if (face && f.face && !maskOn) {
       const fs = f.face;
       const sc = face.featureScale;
-      const shift = f.facing === 0 ? 0 : 0.1;
+      // faceDx is authored in screen terms (+ = toward screen right); the mirror group flips x for facing -1
+      const shift = (f.facing === 0 ? 0 : 0.1) + (pose.faceDx ?? 0) * (mirrored ? -1 : 1);
       const look = 0.05 * f.look * (mirrored ? -1 : 1);
-      const eyeY = -face.eyesY, browY = -face.browsY, mouthY = -face.mouthY;
+      const dy = pose.faceDy ?? 0;
+      const eyeY = -face.eyesY + dy, browY = -face.browsY + dy, mouthY = -face.mouthY + dy;
       this.feature("eyeL", fs.eyeL, shift - fs.eyeSpread + look, eyeY, false, sc);
       this.feature("eyeR", fs.eyeR, shift + fs.eyeSpread + look, eyeY, fs.mirrorEyeR, sc);
       this.feature("browL", fs.browL, shift - fs.eyeSpread, browY, false, sc);
@@ -284,8 +286,8 @@ export class CutoutRig {
         const x = this.set.assets[id];
         if (!x) continue;
         if (x.slot === "glasses") this.extraSprite(id, shift, eyeY, Z.extra);
-        else if (x.slot === "beard") this.extraSprite(id, shift * 0.5, -0.95, Z.extra);
-        else this.extraSprite(id, shift, -(face.mouthY - 0.17), Z.extra);
+        else if (x.slot === "beard") this.extraSprite(id, shift * 0.5, -0.95 + dy, Z.extra);
+        else this.extraSprite(id, shift, -(face.mouthY - 0.17) + dy, Z.extra);
       }
       this.emotes(fs);
     }

@@ -9,7 +9,7 @@
   },
   "expressions": {
     "neutral": { "eyeL": "eye_dot", "eyeR": null, "browL": "brow_short", "browR": null, "mouth": "mouth_smile", "emote": null },
-    "smug": { "eyeL": "eye_lidded", "eyeR": null, "browL": "brow_flat", "browR": null, "mouth": "mouth_smirk", "emote": null },
+    "smug": { "eyeL": "eye_lidded", "eyeR": null, "browL": "brow_flat", "browR": "brow_raised", "mouth": "mouth_smirk", "emote": null },
     "determined": { "eyeL": "eye_lidded_angry", "eyeR": null, "browL": "brow_angry", "browR": null, "mouth": "mouth_dash", "emote": null },
     "grin_teeth": { "eyeL": "eye_lidded", "eyeR": null, "browL": "brow_raised", "browR": null, "mouth": "mouth_grin_teeth", "emote": null },
     "happy_closed": { "eyeL": "eye_happy_arc", "eyeR": null, "browL": "brow_raised", "browR": null, "mouth": "mouth_open_happy", "emote": null },
