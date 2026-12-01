@@ -49,13 +49,13 @@ Description: long straight golden-auburn hair parted in the middle, past the sho
 
 ### extra eye_mask_black
 Slot: glasses
-Width: 0.9
+Width: 1.9
 Background: magenta
 Description: a plain black cloth eye mask, a band across the eyes with two large round eye holes cut out (the holes show the flat background), short tails tied at the side
 
 ### extra blindfold
 Slot: glasses
-Width: 1.0
+Width: 2.1
 Background: magenta
 Description: a wide strip of pale grey-white cloth tied across the eyes, no holes, a small knot and two short tails at one side
 
@@ -565,8 +565,8 @@ Look: the stranger slips the blindfold off the princess; her eyes go wide
 Location: cliff_top | Light: day
 Imitates: R11 (close reaction)
 Camera: MCU princess (2.3 m, h 1.2, fov 28) | SNAP_IN ending at w172-2 (fov 24) | HOLD_PUSH 0.003
-Cast: princess_blind seated on the back boulder until w171-2, then princess (blindfold gone); expr neutral@+0, shock@w172-2
-Cast: stranger standing beside her, action point (angle 150, hand at her blindfold) at w171-6, lifts it off at w171-2, facing -1
+Cast: princess_blind seated on the back boulder until w172-4, then princess (blindfold gone); expr neutral@+0, shock@w172
+Cast: stranger standing beside her, action point (angle 150, hand at her blindfold) from the start, lifts it off at w172-4, facing -1
 World: the cliff edge and valley behind
 VFX: none
 SFX: cloth@w171-4, gasp@w172-2

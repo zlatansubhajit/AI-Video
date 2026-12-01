@@ -349,9 +349,10 @@ export const SHOTS: ShotDef[] = [
       moves: [{ type: "SNAP_IN", ending: "w172-2", to: { target: [-1.48, 1.05, -1.3], fov: 29 } }, { type: "HOLD_PUSH", rate: 0.003 }],
     },
     cast: [
-      { id: "princess_blind", at: CLIFF.princessRock, facing: 1, action: "sit_rock", expr: "neutral", keys: [{ at: "w171-2", visible: false }] },
-      { id: "princess", at: CLIFF.princessRock, facing: 1, action: "sit_rock", expr: "neutral", visible: false, keys: [{ at: "w171-2", visible: true }, { at: "w172-2", expr: "shock" }] },
-      { id: "stranger", at: [-1.02, 0, -1.55], facing: -1, action: "idle", expr: "calm_closed", keys: [{ at: "w171-6", action: "point", params: { angle: 150 } }, { at: "w171-2", params: { angle: 165 } }] },
+      // the blindfold must read for about half a second before it comes off (the shot is only ~1 s)
+      { id: "princess_blind", at: CLIFF.princessRock, facing: 1, action: "sit_rock", expr: "neutral", keys: [{ at: "w172-4", visible: false }] },
+      { id: "princess", at: CLIFF.princessRock, facing: 1, action: "sit_rock", expr: "neutral", visible: false, keys: [{ at: "w172-4", visible: true }, { at: "w172", expr: "shock" }] },
+      { id: "stranger", at: [-1.02, 0, -1.55], facing: -1, action: "point", params: { angle: 150 }, expr: "calm_closed", keys: [{ at: "w172-4", params: { angle: 165 } }] },
     ],
   },
   {

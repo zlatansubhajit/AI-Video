@@ -52,7 +52,7 @@
    "bg": "magenta",
    "prompt": "Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.\na plain black cloth eye mask, a band across the eyes with two large round eye holes cut out (the holes show the flat background), short tails tied at the side",
    "slot": "glasses",
-   "widthFrac": 0.9,
+   "widthFrac": 1.9,
    "path": "assets_src/v3/two_cups_both_poisoned/raw/eye_mask_black.png"
   },
   {
@@ -65,7 +65,7 @@
    "bg": "magenta",
    "prompt": "Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.\na strip of off-white linen tied across the eyes, no holes, a small knot and two short tails at one side",
    "slot": "glasses",
-   "widthFrac": 1.0,
+   "widthFrac": 2.1,
    "path": "assets_src/v3/two_cups_both_poisoned/raw/blindfold.png"
   },
   {
