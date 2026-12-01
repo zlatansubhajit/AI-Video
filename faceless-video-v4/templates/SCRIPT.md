@@ -24,6 +24,13 @@ Shot     "## Shot <id>", in order. Every line below Words is required ("none" if
          SFX        name@anchor [xN/period] [gain +-N], comma separated
          Callouts   "TEXT"@anchor, or none
          Speaks     <id> wA-wB  (a character saying those words aloud)
+         Acting     every action verb in the narration -> whose hand does it on which prop (wind-up -> action
+                    -> recoil, a lean of 30-45 degrees into work); the 2-3 faces this setup chains through
+         Sightlines who looks at whom or what (facing, look, head.turn); "lens" only for a deliberate wink
+         Depth      foreground detail / characters with props / tall element in the top third; character
+                    height in frame (35-50 % in medium beats); how the world reacts (gust, dust, light fade)
+                    instead of a floating icon; cutaways staged on a surface of the same set
+Story    "## Light arc" (once, after Cast): which light each act uses and where it fades (then.fade)
 Anchors  w13, w13-2 (2 frames before word 13), +10 (after the shot starts), end-4
          "w5-6" is word 5 minus 6 frames, not a range
 Beats    "#### Beats" table under each shot: one row per event on one track, in time order, following
@@ -36,6 +43,10 @@ Beats    "#### Beats" table under each shot: one row per event on one track, in 
 
 ## Cast
 farmer: farmer
+
+## Light arc
+golden for the setup and the work; fades to golden_drama (then.fade 45) at the turn; golden_drama + vignette on
+the last line
 
 ## Assets
 <!--
@@ -90,6 +101,11 @@ VFX: nails and chips on each hammer impact
 SFX: hammer@+10 x3/14
 Callouts: none
 Speaks: none
+Acting: "hammers" -> farmer.hand_f swings the hammer onto the nail: wind-up 2f, strike 5f, recoil 3f, leaning 15
+  degrees into each blow; faces determined -> effort on the third blow -> smug at w4
+Sightlines: farmer looks at the nail head while hammering, then at the sign on w4 (not the lens)
+Depth: foreground tufts and a dirt path leading in; farmer at about 40 % frame height beside the sign; windmill
+  rising behind; a gust on w4 shakes the sign (world reaction)
 
 #### Beats
 | at | s | track | beat |

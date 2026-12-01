@@ -16,6 +16,11 @@ from common import (ENGINE, PACE_WPS, ROOT, die, episode_dir, library, norm_word
                     tokenize, write_json)
 
 LOCATIONS = ["farm", "porch", "macro_ground", "town_square", "macro_tabletop", "mars_surface", "hab_interior", "mission_control", "bank_lobby", "fbi_office", "mailroom", "plane_cabin", "cockpit", "bank_lobby_b", "cliff_top"]
+DIRECTION_FIELDS = {
+    "acting": "each action verb -> whose hand does it on which prop, with wind-up and recoil; the face chain",
+    "sightlines": "who looks at whom or what (facing, look, head.turn); 'lens' only for a deliberate wink",
+    "depth": "foreground / characters with props / tall element in the top third; how the world reacts",
+}
 SHOT_FIELDS = ["words", "narration", "look", "location", "imitates", "camera", "cast", "world", "motion", "vfx", "sfx", "callouts"]
 MIN_FRAMES = 12
 
@@ -263,6 +268,8 @@ def build(slug):
     in_assets = False
     cast_body = ""
     shot_secs = []
+    if not any(lv == 2 and t.strip().lower() == "light arc" for lv, t, _ in secs):
+        warn("Light arc", "no '## Light arc' section: plan which light each act uses and where it fades (WORLD.md)")
     for lv, title, body in secs:
         if lv == 2:
             in_assets = title.strip().lower() == "assets"
@@ -310,6 +317,10 @@ def build(slug):
         for key in SHOT_FIELDS:
             if key not in f:
                 err(where, f"missing '{key.capitalize()}:' line (write 'none' if there is nothing)")
+        # v4 direction lines (MOTION.md, WORLD.md, CAMERA.md): warnings, so older scripts still build
+        for key, rule in DIRECTION_FIELDS.items():
+            if key not in f:
+                warn(where, f"missing '{key.capitalize()}:' line: {rule}")
         if b < a:
             err(where, "the shot has no narration words")
         m = re.match(r"^w(\d+)(?:\s*-\s*w(\d+))?", one(f, "words"))

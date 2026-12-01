@@ -106,6 +106,18 @@ Read the reference file for a topic before you do that part of the work (in `fac
    a `#### Beats` table (MOTION.md): one row per event on one track (CAM, LIGHT, ENV, VFX, SFX, OUT, and
    `<id>.body|head|eyes|brows|mouth|hand_f|hand_b|legs|prop`), in time order. Every setup has a CAM row and the
    base drift; every plot action has a VFX row; the listener's reaction has its own row.
+   Direction is written out, not left to the build (required; `script_build.py` warns when a line is missing):
+   - `Acting:` every action verb in the narration is done by a character's hand on the prop (wind-up -> action
+     -> recoil, a 30-45 degree lean into work; MOTION.md "Act the verb"), never a prop moving by itself while
+     its owner is in the story; plus the 2-3 faces the setup chains through. Each becomes `.hand_f`/`.body`/
+     `.prop` and face rows in the Beats.
+   - `Sightlines:` who looks at whom or what; `facing: 0` (the lens) only for a deliberate wink.
+   - `Depth:` foreground detail, the characters with human-scale props, a tall element in the top third;
+     character height in frame (35-50 % in medium beats, tighter only for a punch-in; CAMERA.md); how the world
+     reacts (gust, dust, flash light, light fade) instead of a floating icon; explanation cutaways staged on a
+     surface of the same set (WORLD.md). A missing set piece goes on the asset list now, not at build time.
+   - One `## Light arc` section for the whole script: which light each act uses and where it fades
+     (`then: { light, fade }`), sinking as the stakes rise.
 2. `docker compose run --rm remotion python3 scripts/v3/script_build.py --slug <slug>` writes `script.json` and
    checks narration coverage, word indices, ids, move names and estimated shot lengths. Fix errors; judge
    warnings.
@@ -180,7 +192,11 @@ Never ship it, and say so when you use it.
 2. Write `shots.ts` for real, row by row from the Beats tables: positions, actions, expressions, **part keys**
    (`handF`/`handB`, `head`, `lean`, `eyes`/`brows`/`mouth`, `blink`, `prop` + `propHand`/`propTilt`), camera
    (`GLIDE`, `ARC`, `HOLD_PUSH`, ...), `out` transitions, `gusts`, `light` and `vignette`, VFX with `color`, objects,
-   callouts. Use word anchors, never raw frame numbers, so a new voice take does not break the timing (anchors
+   callouts. Every `Acting`, `Sightlines` and `Depth` line and the `## Light arc` become real keys here: the hand
+   reaches the prop (hand targets are in the leaning body's frame; render a still to check contact), `facing`/
+   `look` point at the subject, `then.fade` carries the light arc, world reactions are `gusts` and VFX. Expressions
+   already add their own lean, jolt, tint and shake (CHARACTERS.md); key `lean` only for the action itself, and
+   leave room in a close-up for a forward lean. Use word anchors, never raw frame numbers, so a new voice take does not break the timing (anchors
    cannot chain; compute offsets in code). Compare with `src/episodes/two_cups_both_poisoned/shots.ts`.
 3. New locations: build set pieces in `src/engine/v3/world/` with the set-builder recipe in
    `references/WORLD.md`. New actions or props likewise. Commit engine files on their own as
@@ -209,7 +225,14 @@ Never ship it, and say so when you use it.
    - holes grow and stay; the windmill hub does not move; no ink lines on the world;
    - captions are one word; callouts are plain white text; no camera shake;
    - crowd shots show at least 10 different outfits;
-   - shot lengths are within the rules (12 frames minimum).
+   - shot lengths are within the rules (12 frames minimum);
+   - acting: every action verb shows a hand on its prop (no prop moving by itself while its owner is in the
+     story); spines bend into work and recoil on surprise; a shot over 2 s shows 2-3 different faces;
+   - sightlines: characters look at each other or the prop, not the lens (except a deliberate wink);
+   - depth: medium beats keep the character at about 35-50 % of the frame height with the set around them; wide
+     shots have foreground detail and something tall in the top third, not half the frame bare ground;
+   - world: reactions come from the set (gust, dust, coloured flash light, light fade) before floating icons;
+     cutaways sit in the same set; the light follows the `## Light arc`.
 3. Motion QA (v4, required). Stills cannot show timing. Render the draft and pull dense strips of the busiest
    setups (6-8 frames per second), then check each beat lands on its word, the anticipation and settle are there,
    and nothing snaps or swings:
