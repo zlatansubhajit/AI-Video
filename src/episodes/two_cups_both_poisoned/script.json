@@ -40,49 +40,49 @@
    "beats": [
     {
      "at": "+0",
-     "s": "",
+     "s": "0.00",
      "track": "CAM",
      "beat": "macro, low over G1, dof on the goblets; arc 8 degrees left over the setup, push 0.3 %/frame"
     },
     {
      "at": "+0",
-     "s": "",
+     "s": "0.00",
      "track": "LIGHT",
      "beat": "golden: warm low sun from the left, long soft shadows on the cloth"
     },
     {
      "at": "w1-3",
-     "s": "",
+     "s": "0.20",
      "track": "VFX",
      "beat": "three glowing green drops fall from the tipped vial into G1 (every 3f)"
     },
     {
      "at": "w1+3",
-     "s": "",
+     "s": "0.40",
      "track": "VFX",
      "beat": "green flash on the wine of G1 (6f)"
     },
     {
      "at": "w1+4",
-     "s": "",
+     "s": "0.43",
      "track": "CAM",
      "beat": "GLIDE 12f in-out onto G2, following the vial"
     },
     {
      "at": "w1+4",
-     "s": "",
+     "s": "0.43",
      "track": "ENV",
      "beat": "the vial slides over to G2 (smooth), still tilted"
     },
     {
      "at": "w2-2",
-     "s": "",
+     "s": "0.67",
      "track": "VFX",
      "beat": "three green drops into G2; flash at w2+4; green fumes curl up from both at w1+6, w2+7"
     },
     {
      "at": "w3-2",
-     "s": "",
+     "s": "0.93",
      "track": "VFX",
      "beat": "small green sparkle on G2"
     }
@@ -117,61 +117,61 @@
    "beats": [
     {
      "at": "+0",
-     "s": "",
+     "s": "1.30",
      "track": "CAM",
      "beat": "medium shot of him seated, arc 8 degrees right, slow push"
     },
     {
      "at": "+0",
-     "s": "",
+     "s": "1.30",
      "track": "stranger.hand_f",
      "beat": "goblet at his lips, tipping (sip)"
     },
     {
      "at": "+0",
-     "s": "",
+     "s": "1.30",
      "track": "stranger.eyes",
      "beat": "closed while he drinks"
     },
     {
      "at": "w5+6",
-     "s": "",
+     "s": "1.90",
      "track": "stranger.eyes",
      "beat": "open; expr smug"
     },
     {
      "at": "w6",
-     "s": "",
+     "s": "2.03",
      "track": "stranger.body",
      "beat": "sets the goblet down, stands and walks toward camera-left (walk to w8)"
     },
     {
      "at": "w7-2",
-     "s": "",
+     "s": "2.17",
      "track": "CAM",
      "beat": "GLIDE 20f in-out with him, ending on a close shot as he stops"
     },
     {
      "at": "w8",
-     "s": "",
+     "s": "2.53",
      "track": "stranger.body",
      "beat": "stops, turns to face the camera"
     },
     {
      "at": "w8+6",
-     "s": "",
+     "s": "2.73",
      "track": "stranger.hand_f",
      "beat": "hand to hip (8f, anticipation + settle)"
     },
     {
      "at": "w9-2",
-     "s": "",
+     "s": "2.73",
      "track": "stranger.head",
      "beat": "tilts 7 degrees; expr wink"
     },
     {
      "at": "end-6",
-     "s": "",
+     "s": "3.13",
      "track": "OUT",
      "beat": "dip to dark 6f each side (time jump to \"1987\")"
     }
@@ -216,67 +216,67 @@
    "beats": [
     {
      "at": "+2",
-     "s": "",
+     "s": "3.40",
      "track": "CAM",
      "beat": "REVEAL_OUT 40f, front-loaded: up and back over the whole hilltop and the valley"
     },
     {
      "at": "w10+6",
-     "s": "",
+     "s": "3.60",
      "track": "ENV",
      "beat": "wind gust: the tree leans and shakes, then settles"
     },
     {
      "at": "w12",
-     "s": "",
+     "s": "4.70",
      "track": "stranger.mouth",
      "beat": "expr smug"
     },
     {
      "at": "w13+4",
-     "s": "",
+     "s": "5.23",
      "track": "stranger.eyes",
      "beat": "one slow blink"
     },
     {
      "at": "w16-2",
-     "s": "",
+     "s": "6.13",
      "track": "genius.head",
      "beat": "tilts back 6 degrees; expr grin_teeth (\"tiny genius\" grins)"
     },
     {
      "at": "w18-4",
-     "s": "",
+     "s": "6.80",
      "track": "SFX",
      "beat": "whoosh as the camera starts back in"
     },
     {
      "at": "w20-30",
-     "s": "",
+     "s": "6.17",
      "track": "CAM",
      "beat": "GLIDE 30f in-out down to the two-shot across the cloth, ending at w20"
     },
     {
      "at": "w20",
-     "s": "",
+     "s": "7.17",
      "track": "genius.body",
      "beat": "leans in 7 degrees (8f)"
     },
     {
      "at": "w21",
-     "s": "",
+     "s": "7.50",
      "track": "genius.hand_f",
      "beat": "finger to his temple (\"wits\")"
     },
     {
      "at": "w22-2",
-     "s": "",
+     "s": "7.57",
      "track": "stranger.brows",
      "beat": "one brow up; leans back 3 degrees (listener reacts)"
     },
     {
      "at": "w22+8",
-     "s": "",
+     "s": "7.90",
      "track": "genius.hand_f",
      "beat": "hand back down"
     }
@@ -335,73 +335,73 @@
    "beats": [
     {
      "at": "+0",
-     "s": "",
+     "s": "8.07",
      "track": "CAM",
      "beat": "medium shot of the genius with the plinths behind, soft focus on the busts"
     },
     {
      "at": "+0",
-     "s": "",
+     "s": "8.07",
      "track": "genius.hand_b",
      "beat": "on his hip (held all setup)"
     },
     {
      "at": "w25",
-     "s": "",
+     "s": "8.73",
      "track": "genius.head",
      "beat": "nose up, tilts back 9 degrees; one brow raised (sneer)"
     },
     {
      "at": "w26-2",
-     "s": "",
+     "s": "9.33",
      "track": "genius.hand_f",
      "beat": "points at the busts (8f gesture); expr skeptical"
     },
     {
      "at": "w26-9",
-     "s": "",
+     "s": "9.10",
      "track": "CAM",
      "beat": "GLIDE 8f ease-out onto Plato, ends 1f before the word; \"?\" pops on w26"
     },
     {
      "at": "w27-9",
-     "s": "",
+     "s": "9.73",
      "track": "CAM",
      "beat": "GLIDE 8f onto Aristotle; \"?\" on w27"
     },
     {
      "at": "w27-2",
-     "s": "",
+     "s": "9.97",
      "track": "genius.eyes",
      "beat": "blink; head eases to 4 degrees"
     },
     {
      "at": "w28-9",
-     "s": "",
+     "s": "10.63",
      "track": "CAM",
      "beat": "GLIDE 8f onto Socrates; \"?\" on w28"
     },
     {
      "at": "w28-2",
-     "s": "",
+     "s": "10.87",
      "track": "genius.head",
      "beat": "back to 10 degrees, smug"
     },
     {
      "at": "w29-9",
-     "s": "",
+     "s": "11.47",
      "track": "CAM",
      "beat": "GLIDE 8f ease-out back to a close shot of the genius"
     },
     {
      "at": "w29-3",
-     "s": "",
+     "s": "11.67",
      "track": "genius.hand_f",
      "beat": "both fists up (5f); expr angry_yell; head level"
     },
     {
      "at": "w29",
-     "s": "",
+     "s": "11.77",
      "track": "ENV",
      "beat": "gust: the tree jerks"
     }
@@ -453,121 +453,121 @@
    "beats": [
     {
      "at": "+0",
-     "s": "",
+     "s": "12.43",
      "track": "CAM",
      "beat": "medium-wide: stranger centre, boulder with both goblets behind him (screen left), genius soft in the background right; arc 10 degrees, slow push"
     },
     {
      "at": "+0",
-     "s": "",
+     "s": "12.43",
      "track": "stranger.body",
      "beat": "standing still, facing the genius"
     },
     {
      "at": "+0",
-     "s": "",
+     "s": "12.43",
      "track": "stranger.hand_f",
      "beat": "on his hip, relaxed"
     },
     {
      "at": "+0",
-     "s": "",
+     "s": "12.43",
      "track": "stranger.hand_b",
      "beat": "behind his back holding the vial (drawn behind the body)"
     },
     {
      "at": "+0",
-     "s": "",
+     "s": "12.43",
      "track": "stranger.eyes",
      "beat": "on the genius; smug, one brow raised"
     },
     {
      "at": "w32-6",
-     "s": "",
+     "s": "12.97",
      "track": "stranger.hand_b",
      "beat": "glides down over G1 (6f smooth)"
     },
     {
      "at": "w32-1",
-     "s": "",
+     "s": "13.13",
      "track": "stranger.prop",
      "beat": "vial tips 75 degrees (5f): three green drops"
     },
     {
      "at": "w32",
-     "s": "",
+     "s": "13.17",
      "track": "ENV",
      "beat": "gust: the tree leans"
     },
     {
      "at": "w32+5",
-     "s": "",
+     "s": "13.33",
      "track": "VFX",
      "beat": "green flash in G1, then green fumes"
     },
     {
      "at": "w32+8",
-     "s": "",
+     "s": "13.43",
      "track": "stranger.prop",
      "beat": "vial back upright (4f)"
     },
     {
      "at": "w33+6",
-     "s": "",
+     "s": "13.87",
      "track": "genius.body",
      "beat": "leans in 7 degrees, squinting (listener reacts)"
     },
     {
      "at": "w34+8",
-     "s": "",
+     "s": "14.03",
      "track": "genius.brows",
      "beat": "one up, one down: suspicious"
     },
     {
      "at": "w35-5",
-     "s": "",
+     "s": "13.90",
      "track": "stranger.hand_b",
      "beat": "over G2 (6f); tips at w35-1; flash and fumes at w35+5"
     },
     {
      "at": "w36",
-     "s": "",
+     "s": "14.40",
      "track": "stranger.head",
      "beat": "small satisfied nod; eyes half-lidded"
     },
     {
      "at": "w37+2",
-     "s": "",
+     "s": "14.63",
      "track": "stranger.hand_b",
      "beat": "vial gone up his sleeve, hand back to rest; head level"
     },
     {
      "at": "w38-15",
-     "s": "",
+     "s": "14.53",
      "track": "CAM",
      "beat": "GLIDE 14f in-out into his face"
     },
     {
      "at": "w39",
-     "s": "",
+     "s": "15.33",
      "track": "stranger.hand_f",
      "beat": "open palm toward the genius (\"Where is...\")"
     },
     {
      "at": "w40",
-     "s": "",
+     "s": "15.43",
      "track": "genius.mouth",
      "beat": "expr scheming"
     },
     {
      "at": "w41-7",
-     "s": "",
+     "s": "15.33",
      "track": "CAM",
      "beat": "quick push 6f ease-out to fov 23, ends 1f before \"poison\""
     },
     {
      "at": "w41-2",
-     "s": "",
+     "s": "15.50",
      "track": "stranger.head",
      "beat": "tilts 8 degrees; expr scheming"
     }
@@ -615,67 +615,67 @@
    "beats": [
     {
      "at": "+0",
-     "s": "",
+     "s": "16.13",
      "track": "CAM",
      "beat": "follows the walking genius (lag 0.7), arc 8 degrees left"
     },
     {
      "at": "w43-1",
-     "s": "",
+     "s": "16.33",
      "track": "genius.hand_f",
      "beat": "finger up (\"clever\"), 7f gesture"
     },
     {
      "at": "w43",
-     "s": "",
+     "s": "16.37",
      "track": "genius.legs",
      "beat": "stops walking"
     },
     {
      "at": "w44",
-     "s": "",
+     "s": "16.70",
      "track": "genius.head",
      "beat": "tilts back 6 degrees; expr grin_teeth"
     },
     {
      "at": "w44",
-     "s": "",
+     "s": "16.70",
      "track": "stranger.eyes",
      "beat": "slide to the genius (listener)"
     },
     {
      "at": "w46-1",
-     "s": "",
+     "s": "17.37",
      "track": "genius.hand_f",
      "beat": "hand to his own chest (\"his own\"); expr smug; head level"
     },
     {
      "at": "w48+4",
-     "s": "",
+     "s": "17.90",
      "track": "genius.hand_f",
      "beat": "hand down"
     },
     {
      "at": "w49-2",
-     "s": "",
+     "s": "17.97",
      "track": "CAM",
      "beat": "GLIDE 22f in-out down to a macro of G1, genius soft behind"
     },
     {
      "at": "w53",
-     "s": "",
+     "s": "19.27",
      "track": "stranger.brows",
      "beat": "one brow up"
     },
     {
      "at": "w57-8",
-     "s": "",
+     "s": "19.63",
      "track": "CAM",
      "beat": "quick push 6f to fov 24, ends 2f before \"you\""
     },
     {
      "at": "w57-2",
-     "s": "",
+     "s": "19.83",
      "track": "VFX",
      "beat": "red X pops over G1; ding"
     }
@@ -726,55 +726,55 @@
    "beats": [
     {
      "at": "w58-4",
-     "s": "",
+     "s": "20.10",
      "track": "CAM",
      "beat": "quick pan 6f in-out onto the genius (motion blur)"
     },
     {
      "at": "w58",
-     "s": "",
+     "s": "20.23",
      "track": "genius.body",
      "beat": "spins to face screen right"
     },
     {
      "at": "w60-1",
-     "s": "",
+     "s": "20.53",
      "track": "genius.hand_f",
      "beat": "finger to temple, 8f gesture (\"knew\"); expr scheming"
     },
     {
      "at": "w61",
-     "s": "",
+     "s": "20.77",
      "track": "genius.eyes",
      "beat": "blink"
     },
     {
      "at": "w62",
-     "s": "",
+     "s": "20.93",
      "track": "genius.hand_f",
      "beat": "points at the stranger (\"know\"); head tilts 5; expr determined"
     },
     {
      "at": "w63-6",
-     "s": "",
+     "s": "21.03",
      "track": "CAM",
      "beat": "GLIDE 20f in-out down to a macro of G2"
     },
     {
      "at": "w63+6",
-     "s": "",
+     "s": "21.43",
      "track": "genius.hand_f",
      "beat": "hand down"
     },
     {
      "at": "w71-8",
-     "s": "",
+     "s": "22.80",
      "track": "CAM",
      "beat": "quick push 6f to fov 24"
     },
     {
      "at": "w71-2",
-     "s": "",
+     "s": "23.00",
      "track": "VFX",
      "beat": "red X over G2 (both cups now crossed out); ding"
     }
@@ -818,49 +818,49 @@
    "beats": [
     {
      "at": "+0",
-     "s": "",
+     "s": "23.47",
      "track": "stranger.hand_f",
      "beat": "chin on fist (held); body leans 10 degrees forward; expr tired"
     },
     {
      "at": "w74-6",
-     "s": "",
+     "s": "24.00",
      "track": "stranger.head",
      "beat": "slumps: nod down 0.4 over 10f; eyes tired"
     },
     {
      "at": "w75",
-     "s": "",
+     "s": "24.83",
      "track": "stranger.eyes",
      "beat": "closed (calm_closed)"
     },
     {
      "at": "w77",
-     "s": "",
+     "s": "25.50",
      "track": "stranger.head",
      "beat": "lifts back up over 10f"
     },
     {
      "at": "w79-12",
-     "s": "",
+     "s": "25.40",
      "track": "CAM",
      "beat": "GLIDE 10f closer, ends 2f before \"dizzying\""
     },
     {
      "at": "w79-2",
-     "s": "",
+     "s": "25.73",
      "track": "stranger.brows",
      "beat": "one brow up; expr skeptical"
     },
     {
      "at": "w80-8",
-     "s": "",
+     "s": "26.03",
      "track": "genius.head",
      "beat": "tilts 9 degrees, hand to chest, eyes happy-closed (preens), 8f"
     },
     {
      "at": "w80+6",
-     "s": "",
+     "s": "26.50",
      "track": "genius.hand_b",
      "beat": "to hip"
     }
@@ -916,43 +916,43 @@
    "beats": [
     {
      "at": "w82-8",
-     "s": "",
+     "s": "26.93",
      "track": "genius.hand_f",
      "beat": "arm thrusts out pointing screen left (6f, anticipation back first); leans 6; expr shock"
     },
     {
      "at": "w83",
-     "s": "",
+     "s": "27.60",
      "track": "genius.eyes",
      "beat": "wide"
     },
     {
      "at": "w84-6",
-     "s": "",
+     "s": "27.93",
      "track": "CAM",
      "beat": "whip pan 7f to the empty outcrop, motion blur"
     },
     {
      "at": "w89",
-     "s": "",
+     "s": "28.83",
      "track": "VFX",
      "beat": "\"?\" pops over the outcrop"
     },
     {
      "at": "w91-6",
-     "s": "",
+     "s": "29.20",
      "track": "CAM",
      "beat": "whip pan 7f back to the stranger, motion blur"
     },
     {
      "at": "w92",
-     "s": "",
+     "s": "29.57",
      "track": "stranger.mouth",
      "beat": "expr small_surprise"
     },
     {
      "at": "w93-8",
-     "s": "",
+     "s": "29.70",
      "track": "stranger.head",
      "beat": "turns away to look (face slides 0.4 left, 6f), body turns to screen left, eyes left"
     }
@@ -996,55 +996,55 @@
    "beats": [
     {
      "at": "+0",
-     "s": "",
+     "s": "30.47",
      "track": "CAM",
      "beat": "low macro on the cloth, both seated figures soft behind"
     },
     {
      "at": "w96-2",
-     "s": "",
+     "s": "31.00",
      "track": "ENV",
      "beat": "the goblets slide past each other on curved paths (smooth), land at w98"
     },
     {
      "at": "w98",
-     "s": "",
+     "s": "31.50",
      "track": "VFX",
      "beat": "small dust puff as they land; clink"
     },
     {
      "at": "w98+3",
-     "s": "",
+     "s": "31.60",
      "track": "CAM",
      "beat": "GLIDE 18f in-out up and back to the two-shot"
     },
     {
      "at": "w99-6",
-     "s": "",
+     "s": "31.90",
      "track": "stranger.body",
      "beat": "turns back to face the genius"
     },
     {
      "at": "w99-4",
-     "s": "",
+     "s": "31.97",
      "track": "stranger.hand_f",
      "beat": "picks up his goblet (the cloth goblets go)"
     },
     {
      "at": "w99-4",
-     "s": "",
+     "s": "31.97",
      "track": "genius.hand_f",
      "beat": "picks up his goblet"
     },
     {
      "at": "w100-4",
-     "s": "",
+     "s": "32.17",
      "track": "stranger.hand_f",
      "beat": "both raise and sip at the same moment"
     },
     {
      "at": "w101",
-     "s": "",
+     "s": "32.57",
      "track": "genius.mouth",
      "beat": "expr smug over the rim"
     }
@@ -1088,79 +1088,79 @@
    "beats": [
     {
      "at": "w104-2",
-     "s": "",
+     "s": "33.60",
      "track": "genius.mouth",
      "beat": "expr yell_happy"
     },
     {
      "at": "w104",
-     "s": "",
+     "s": "33.67",
      "track": "genius.hand_f",
      "beat": "points at the stranger (6f); a hop at w105"
     },
     {
      "at": "w106-10",
-     "s": "",
+     "s": "33.97",
      "track": "CAM",
      "beat": "quick push 8f ease-out to MCU, ends 2f before \"switched\""
     },
     {
      "at": "w106-2",
-     "s": "",
+     "s": "34.23",
      "track": "genius.mouth",
      "beat": "expr grin_teeth"
     },
     {
      "at": "w108",
-     "s": "",
+     "s": "35.03",
      "track": "genius.body",
      "beat": "cheers, both arms up"
     },
     {
      "at": "w110-22",
-     "s": "",
+     "s": "34.57",
      "track": "CAM",
      "beat": "GLIDE 22f in-out wide: the stranger sits perfectly calm behind"
     },
     {
      "at": "w111",
-     "s": "",
+     "s": "35.50",
      "track": "genius.eyes",
      "beat": "happy-closed"
     },
     {
      "at": "w112",
-     "s": "",
+     "s": "35.63",
      "track": "stranger.mouth",
      "beat": "expr smug; slow blink at w112+8"
     },
     {
      "at": "w112+2",
-     "s": "",
+     "s": "35.70",
      "track": "genius.legs",
      "beat": "shuffles back to his boulder and sits (w113+2)"
     },
     {
      "at": "w115-18",
-     "s": "",
+     "s": "36.00",
      "track": "CAM",
      "beat": "GLIDE 18f to a close shot of him seated"
     },
     {
      "at": "w114",
-     "s": "",
+     "s": "36.47",
      "track": "genius.hand_f",
      "beat": "finger up, lecturing"
     },
     {
      "at": "w116",
-     "s": "",
+     "s": "36.70",
      "track": "genius.head",
      "beat": "thrown back 12 degrees (6f); hand on hip; eyes happy-closed"
     },
     {
      "at": "w118",
-     "s": "",
+     "s": "37.10",
      "track": "genius.mouth",
      "beat": "expr grin_teeth"
     }
@@ -1199,31 +1199,31 @@
    "beats": [
     {
      "at": "+0",
-     "s": "",
+     "s": "37.77",
      "track": "genius.head",
      "beat": "thrown back 10 degrees, laughing (yell_happy)"
     },
     {
      "at": "w120",
-     "s": "",
+     "s": "38.50",
      "track": "genius.eyes",
      "beat": "the laugh freezes: tiny pupils, worried brows, head level (3f)"
     },
     {
      "at": "w121-6",
-     "s": "",
+     "s": "38.40",
      "track": "CAM",
      "beat": "quick push 6f ease-out"
     },
     {
      "at": "w121",
-     "s": "",
+     "s": "38.60",
      "track": "genius.body",
      "beat": "topples backward off the boulder in 9f, feet up; expr ko; the goblet flies off"
     },
     {
      "at": "w122",
-     "s": "",
+     "s": "38.93",
      "track": "VFX",
      "beat": "dust puff where he lands; thud"
     }
@@ -1258,55 +1258,55 @@
    "beats": [
     {
      "at": "w125-6",
-     "s": "",
+     "s": "39.50",
      "track": "CAM",
      "beat": "GLIDE 14f in-out up from the goblet to a medium shot"
     },
     {
      "at": "w126",
-     "s": "",
+     "s": "40.17",
      "track": "stranger.hand_b",
      "beat": "dabs his mouth (8f gesture)"
     },
     {
      "at": "w128+2",
-     "s": "",
+     "s": "40.97",
      "track": "stranger.hand_b",
      "beat": "back down"
     },
     {
      "at": "w129",
-     "s": "",
+     "s": "41.33",
      "track": "VFX",
      "beat": "\"?\" pops above him"
     },
     {
      "at": "w130",
-     "s": "",
+     "s": "41.63",
      "track": "stranger.eyes",
      "beat": "to the camera"
     },
     {
      "at": "w131",
-     "s": "",
+     "s": "41.77",
      "track": "stranger.body",
      "beat": "slow breath: leans 3 degrees over 10f, eyes closed"
     },
     {
      "at": "w133-12",
-     "s": "",
+     "s": "41.73",
      "track": "CAM",
      "beat": "GLIDE 10f to a close-up"
     },
     {
      "at": "w133-2",
-     "s": "",
+     "s": "42.07",
      "track": "stranger.mouth",
      "beat": "settles back; expr smug, eyes open"
     },
     {
      "at": "end-8",
-     "s": "",
+     "s": "42.47",
      "track": "OUT",
      "beat": "dip to dark 8f each side (into the flashback)"
     }
@@ -1347,25 +1347,25 @@
    "beats": [
     {
      "at": "+0",
-     "s": "",
+     "s": "42.73",
      "track": "CAM",
      "beat": "slides right along the cups, arc 6 degrees"
     },
     {
      "at": "w137",
-     "s": "",
+     "s": "43.67",
      "track": "ENV",
      "beat": "the tilted vial moves along the row, tapping"
     },
     {
      "at": "w137",
-     "s": "",
+     "s": "43.67",
      "track": "VFX",
      "beat": "green sparkle over cup 1; then cup 2 at w139, cup 3 at w141"
     },
     {
      "at": "end-6",
-     "s": "",
+     "s": "44.47",
      "track": "OUT",
      "beat": "dip to dark 6f each side (time moves on)"
     }
@@ -1404,31 +1404,31 @@
    "beats": [
     {
      "at": "+0",
-     "s": "",
+     "s": "44.67",
      "track": "CAM",
      "beat": "medium shot by the lantern, arc 8 degrees right, push 0.3 %/frame"
     },
     {
      "at": "+0",
-     "s": "",
+     "s": "44.67",
      "track": "LIGHT",
      "beat": "night: blue moonlight, warm lantern on his face"
     },
     {
      "at": "+0",
-     "s": "",
+     "s": "44.67",
      "track": "stranger.hand_f",
      "beat": "thimble cup to his lips (sip)"
     },
     {
      "at": "w144",
-     "s": "",
+     "s": "45.17",
      "track": "stranger.eyes",
      "beat": "closed, calm"
     },
     {
      "at": "w145-2",
-     "s": "",
+     "s": "45.17",
      "track": "stranger.head",
      "beat": "small tilt 6 degrees; expr smug; sparkle around him"
     }
@@ -1469,19 +1469,19 @@
    "beats": [
     {
      "at": "+0",
-     "s": "",
+     "s": "45.80",
      "track": "CAM",
      "beat": "top-down, slow arc and push"
     },
     {
      "at": "w149-4",
-     "s": "",
+     "s": "46.53",
      "track": "ENV",
      "beat": "rings drop in one by one (4f each) on w149, w150, w151, w151+6"
     },
     {
      "at": "end-6",
-     "s": "",
+     "s": "47.70",
      "track": "OUT",
      "beat": "dip to dark 6f each side (back to the hilltop)"
     }
@@ -1516,67 +1516,67 @@
    "beats": [
     {
      "at": "+0",
-     "s": "",
+     "s": "47.90",
      "track": "stranger.hand_f",
      "beat": "holds the pepper up, inspecting; expr skeptical"
     },
     {
      "at": "w155",
-     "s": "",
+     "s": "48.43",
      "track": "stranger.head",
      "beat": "tilts 8 degrees (8f), studying it"
     },
     {
      "at": "w157-12",
-     "s": "",
+     "s": "48.33",
      "track": "CAM",
      "beat": "GLIDE 10f closer"
     },
     {
      "at": "w157-2",
-     "s": "",
+     "s": "48.67",
      "track": "stranger.mouth",
      "beat": "expr smug; head level"
     },
     {
      "at": "w160-10",
-     "s": "",
+     "s": "49.17",
      "track": "stranger.hand_f",
      "beat": "pepper up to his mouth, turned so the tip meets his lips (8f gesture); mouth wide open; eyes happy-closed"
     },
     {
      "at": "w160-7",
-     "s": "",
+     "s": "49.27",
      "track": "CAM",
      "beat": "small push 6f ease-out, ends 1f before \"apple\""
     },
     {
      "at": "w160",
-     "s": "",
+     "s": "49.50",
      "track": "stranger.prop",
      "beat": "crunch: swaps to the bitten pepper, a third gone"
     },
     {
      "at": "w160",
-     "s": "",
+     "s": "49.50",
      "track": "VFX",
      "beat": "small red flecks burst off the bite; snap"
     },
     {
      "at": "w160",
-     "s": "",
+     "s": "49.50",
      "track": "stranger.mouth",
      "beat": "chewing: chew / closed grin every 4f, small nod on each, to the end"
     },
     {
      "at": "w160+6",
-     "s": "",
+     "s": "49.70",
      "track": "stranger.hand_f",
      "beat": "lowers to his chest, the bitten end up and visible (7f)"
     },
     {
      "at": "w161",
-     "s": "",
+     "s": "49.60",
      "track": "stranger.eyes",
      "beat": "calm_closed while he chews"
     }
@@ -1619,25 +1619,25 @@
    "beats": [
     {
      "at": "w163-4",
-     "s": "",
+     "s": "50.40",
      "track": "CAM",
      "beat": "quick pan to G2 (5f)"
     },
     {
      "at": "w163",
-     "s": "",
+     "s": "50.53",
      "track": "VFX",
      "beat": "X over G1; ding"
     },
     {
      "at": "w166",
-     "s": "",
+     "s": "51.30",
      "track": "VFX",
      "beat": "X over G2; ding"
     },
     {
      "at": "w167-4",
-     "s": "",
+     "s": "51.70",
      "track": "CAM",
      "beat": "GLIDE 8f ease-out up to the boulder: the genius's legs in the air behind it"
     }
@@ -1686,67 +1686,67 @@
    "beats": [
     {
      "at": "+0",
-     "s": "",
+     "s": "52.60",
      "track": "stranger.hand_f",
      "beat": "at her blindfold (point 150 degrees)"
     },
     {
      "at": "w172-4",
-     "s": "",
+     "s": "53.13",
      "track": "stranger.hand_f",
      "beat": "lifts it off (angle 165): the blindfold is gone"
     },
     {
      "at": "w172-7",
-     "s": "",
+     "s": "53.03",
      "track": "CAM",
      "beat": "quick push 6f ease-out to a close-up of her, ends 1f before \"gasps\""
     },
     {
      "at": "w172",
-     "s": "",
+     "s": "53.27",
      "track": "princess.mouth",
      "beat": "expr shock"
     },
     {
      "at": "w173",
-     "s": "",
+     "s": "53.87",
      "track": "CAM",
      "beat": "GLIDE 20f in-out back to the two-shot"
     },
     {
      "at": "w173",
-     "s": "",
+     "s": "53.87",
      "track": "stranger.hand_f",
      "beat": "now holds his goblet"
     },
     {
      "at": "w175",
-     "s": "",
+     "s": "54.20",
      "track": "princess.hand_f",
      "beat": "points at his goblet (7f gesture)"
     },
     {
      "at": "w176+2",
-     "s": "",
+     "s": "54.47",
      "track": "stranger.head",
      "beat": "looks down at the goblet (nod 0.45, 6f)"
     },
     {
      "at": "w177",
-     "s": "",
+     "s": "54.63",
      "track": "princess.brows",
      "beat": "one angry, one skeptical; expr skeptical"
     },
     {
      "at": "w178+2",
-     "s": "",
+     "s": "54.83",
      "track": "stranger.head",
      "beat": "back up"
     },
     {
      "at": "w179",
-     "s": "",
+     "s": "54.90",
      "track": "stranger.mouth",
      "beat": "expr smug"
     }
@@ -1790,49 +1790,49 @@
    "beats": [
     {
      "at": "+0",
-     "s": "",
+     "s": "55.43",
      "track": "LIGHT",
      "beat": "golden_drama: the sun drops to 8 degrees, warm rim and long shadows; frame edges vignetted"
     },
     {
      "at": "w181-2",
-     "s": "",
+     "s": "55.60",
      "track": "stranger.body",
      "beat": "shrugs (12f); the goblet leaves his hand and arcs over his shoulder"
     },
     {
      "at": "w182",
-     "s": "",
+     "s": "56.33",
      "track": "stranger.mouth",
      "beat": "expr smug, one brow raised"
     },
     {
      "at": "w183",
-     "s": "",
+     "s": "56.50",
      "track": "stranger.eyes",
      "beat": "slow blink"
     },
     {
      "at": "w184-26",
-     "s": "",
+     "s": "55.77",
      "track": "CAM",
      "beat": "GLIDE 26f in-out to head and shoulders as he delivers the line"
     },
     {
      "at": "w184",
-     "s": "",
+     "s": "56.63",
      "track": "stranger.head",
      "beat": "tilts 7 degrees; hand to hip (8f)"
     },
     {
      "at": "w185-7",
-     "s": "",
+     "s": "56.67",
      "track": "CAM",
      "beat": "small push 6f ease-out, ends 1f before \"poisoned\""
     },
     {
      "at": "w185-2",
-     "s": "",
+     "s": "56.83",
      "track": "stranger.eyes",
      "beat": "wink"
     }
@@ -1892,7 +1892,7 @@
     "id": "eye_mask_black",
     "text": "a plain black cloth eye mask, a band across the eyes with two large round eye holes cut out (the holes show the flat background), short tails tied at the side",
     "slot": "glasses",
-    "widthFrac": 1.9,
+    "widthFrac": 2.6,
     "bg": "magenta"
    },
    {
