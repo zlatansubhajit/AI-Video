@@ -1,8 +1,8 @@
 ## Thumbnail (optional, not checked)
 
-Generate after the characters are approved. Attach `assets_src/v3/lib/raw/style_master.png` and
-`assets_src/v3/<slug>/raw/<hero card>.png` so the hero matches the video. Save the chosen image as
-`assets_src/v3/<slug>/thumbnail.png` (outside `raw/`, so ingest ignores it). Add the title text yourself
+Generate after the characters are approved. Attach `assets_src/v4/lib/raw/style_master.png` and
+`assets_src/v4/<slug>/raw/<hero card>.png` so the hero matches the video. Save the chosen image as
+`assets_src/v4/<slug>/thumbnail.png` (outside `raw/`, so ingest ignores it). Add the title text yourself
 afterwards: image models garble lettering.
 
 ### Main prompt (vertical 9:16, 1080x1920)

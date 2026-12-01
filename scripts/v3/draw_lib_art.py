@@ -604,7 +604,7 @@ def render(name, path):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--ids", nargs="*", help="redraw these (default: only the missing files)")
-    ap.add_argument("--out", default="assets_src/v3/lib/raw")
+    ap.add_argument("--out", default="assets_src/v4/lib/raw")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     for name in args.ids or DRAWERS:

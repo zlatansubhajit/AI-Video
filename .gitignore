@@ -46,12 +46,12 @@ public/assets/v3/_placeholder_raw/
 assets_src/**/_jpg_originals/
 
 # faceless-video-v4: per-video media stays on disk, out of git.
-# Tracked per video: src/episodes/<slug>/ (story, script, shots), assets_src/v3/<slug>/ASSETS_REQUEST.md,
+# Tracked per video: src/episodes/<slug>/ (story, script, shots), assets_src/v4/<slug>/ASSETS_REQUEST.md,
 # request.json, overrides.json, and the small timing files public/audio/<slug>_{timeline,words,env,align}.json
-# that the episode imports at compile time. The shared library (assets_src/v3/lib, public/assets/v3/lib) is tracked.
-assets_src/v3/*/raw/
-!assets_src/v3/lib/raw/
-assets_src/v3/*/thumbnail*
+# that the episode imports at compile time. The shared library (assets_src/v4/lib, public/assets/v3/lib) is tracked.
+assets_src/v4/*/raw/
+!assets_src/v4/lib/raw/
+assets_src/v4/*/thumbnail*
 public/assets/v3/*/
 !public/assets/v3/lib/
 public/audio/*.wav

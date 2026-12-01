@@ -1,7 +1,7 @@
 # Assets: no_treasure_sign
 
 Nothing new to generate: every card and prop comes from the shared library.
-The shared library has not been ingested yet: generate it from `assets_src/v3/lib/ASSETS_REQUEST.md` first.
+The shared library has not been ingested yet: generate it from `assets_src/v4/lib/ASSETS_REQUEST.md` first.
 
 ## Already available, no action
 

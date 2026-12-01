@@ -1,6 +1,6 @@
 # Style master (generate first; attach it as the style reference to every other generation)
 
-Save as `assets_src/v3/lib/raw/style_master.png`.
+Save as `assets_src/v4/lib/raw/style_master.png`.
 
 ```
 2D flat vector cartoon, children's animated-story style. A farmer stick figure standing straight, full body, front view, centred.

@@ -3,7 +3,7 @@
 65 required images. Reply **"assets placed"** when they are saved.
 
 ## Rules (read first)
-1. Generate the style master first, approve it, and attach `assets_src/v3/lib/raw/style_master.png` as the style/character reference to every other generation. Keep the same model, aspect ratio and seed if the tool has one.
+1. Generate the style master first, approve it, and attach `assets_src/v4/lib/raw/style_master.png` as the style/character reference to every other generation. Keep the same model, aspect ratio and seed if the tool has one.
 2. Transparent PNG if the tool supports it. Otherwise use a perfectly flat background: magenta #FF00FF by default, green #00FF00 when the entry says so (purple, pink or magenta assets).
 3. Sizes: characters 1024x1536; face sheets, props and extras 1024x1024; tileable textures 2048x2048.
 4. Generate 4 candidates and pick the one closest to the master in line weight, white circle head, flat colours and thin limbs.
@@ -16,76 +16,76 @@ Common failures: if a bust card comes back with arms, legs or a face, move the "
 
 ## Check
 ```
-docker compose run --rm remotion python3 scripts/v3/assets_request.py --check assets_src/v3/lib/ASSETS_REQUEST.md
+docker compose run --rm remotion python3 scripts/v3/assets_request.py --check assets_src/v4/lib/ASSETS_REQUEST.md
 ```
 
 ## Checklist
-- [ ] `assets_src/v3/lib/raw/style_master.png`
-- [ ] `assets_src/v3/lib/raw/ref_expressions.png` (optional)
-- [ ] `assets_src/v3/lib/raw/features_eyes.png`
-- [ ] `assets_src/v3/lib/raw/features_brows.png`
-- [ ] `assets_src/v3/lib/raw/features_mouths.png`
-- [ ] `assets_src/v3/lib/raw/features_emotes.png`
-- [ ] `assets_src/v3/lib/raw/farmer.png`
-- [ ] `assets_src/v3/lib/raw/baker.png`
-- [ ] `assets_src/v3/lib/raw/banker.png`
-- [ ] `assets_src/v3/lib/raw/hooded.png`
-- [ ] `assets_src/v3/lib/raw/neighbor_redcap.png`
-- [ ] `assets_src/v3/lib/raw/neighbor_greencap.png`
-- [ ] `assets_src/v3/lib/raw/bowler_man.png`
-- [ ] `assets_src/v3/lib/raw/grandma.png`
-- [ ] `assets_src/v3/lib/raw/lady_red.png`
-- [ ] `assets_src/v3/lib/raw/boater_gent.png`
-- [ ] `assets_src/v3/lib/raw/redcoat_townsman.png`
-- [ ] `assets_src/v3/lib/raw/bonnet_woman.png`
-- [ ] `assets_src/v3/lib/raw/kid_ginger.png`
-- [ ] `assets_src/v3/lib/raw/oldman_bald.png`
-- [ ] `assets_src/v3/lib/raw/kerchief_woman.png`
-- [ ] `assets_src/v3/lib/raw/flatcap_man.png`
-- [ ] `assets_src/v3/lib/raw/blacksmith.png`
-- [ ] `assets_src/v3/lib/raw/girl_pigtails.png`
-- [ ] `assets_src/v3/lib/raw/mst_farmer_red.png`
-- [ ] `assets_src/v3/lib/raw/mst_banker_grey.png`
-- [ ] `assets_src/v3/lib/raw/mst_baker_brown.png`
-- [ ] `assets_src/v3/lib/raw/mst_bowler_red.png`
-- [ ] `assets_src/v3/lib/raw/mst_greencap_brown.png`
-- [ ] `assets_src/v3/lib/raw/mst_white_walrus.png`
-- [ ] `assets_src/v3/lib/raw/mst_black_handlebar.png`
-- [ ] `assets_src/v3/lib/raw/glasses_round.png`
-- [ ] `assets_src/v3/lib/raw/beard_white.png`
-- [ ] `assets_src/v3/lib/raw/sack_mask_head.png`
-- [ ] `assets_src/v3/lib/raw/sack_mask_hand.png`
-- [ ] `assets_src/v3/lib/raw/prop_shovel.png`
-- [ ] `assets_src/v3/lib/raw/prop_pickaxe.png`
-- [ ] `assets_src/v3/lib/raw/prop_spoon.png`
-- [ ] `assets_src/v3/lib/raw/prop_hammer.png`
-- [ ] `assets_src/v3/lib/raw/prop_lantern.png`
-- [ ] `assets_src/v3/lib/raw/prop_megaphone.png`
-- [ ] `assets_src/v3/lib/raw/prop_paintbrush_yellow.png`
-- [ ] `assets_src/v3/lib/raw/prop_cane.png`
-- [ ] `assets_src/v3/lib/raw/prop_coin.png`
-- [ ] `assets_src/v3/lib/raw/prop_coin_side.png`
-- [ ] `assets_src/v3/lib/raw/prop_cashbox.png`
-- [ ] `assets_src/v3/lib/raw/prop_moneybag.png`
-- [ ] `assets_src/v3/lib/raw/prop_nail.png`
-- [ ] `assets_src/v3/lib/raw/prop_woodchip.png`
-- [ ] `assets_src/v3/lib/raw/prop_rake.png`
-- [ ] `assets_src/v3/lib/raw/prop_bucket.png`
-- [ ] `assets_src/v3/lib/raw/tex_cracked_earth.png`
-- [ ] `assets_src/v3/lib/raw/tex_tilled_soil.png`
-- [ ] `assets_src/v3/lib/raw/tex_grass.png`
-- [ ] `assets_src/v3/lib/raw/tex_roof_tiles_grey.png`
-- [ ] `assets_src/v3/lib/raw/tex_plaster_white.png`
-- [ ] `assets_src/v3/lib/raw/tex_wood_planks.png`
-- [ ] `assets_src/v3/lib/raw/tex_red_brick.png`
-- [ ] `assets_src/v3/lib/raw/tex_barn_boards_red.png`
-- [ ] `assets_src/v3/lib/raw/tex_cobblestone.png`
-- [ ] `assets_src/v3/lib/raw/tex_dirt_path.png`
-- [ ] `assets_src/v3/lib/raw/tex_sign_wood_blank.png`
-- [ ] `assets_src/v3/lib/raw/tex_sunflower_head.png`
-- [ ] `assets_src/v3/lib/raw/tex_leaf.png`
-- [ ] `assets_src/v3/lib/raw/tex_grass_tuft.png`
-- [ ] `assets_src/v3/lib/raw/tex_dead_grass_tuft.png`
+- [ ] `assets_src/v4/lib/raw/style_master.png`
+- [ ] `assets_src/v4/lib/raw/ref_expressions.png` (optional)
+- [ ] `assets_src/v4/lib/raw/features_eyes.png`
+- [ ] `assets_src/v4/lib/raw/features_brows.png`
+- [ ] `assets_src/v4/lib/raw/features_mouths.png`
+- [ ] `assets_src/v4/lib/raw/features_emotes.png`
+- [ ] `assets_src/v4/lib/raw/farmer.png`
+- [ ] `assets_src/v4/lib/raw/baker.png`
+- [ ] `assets_src/v4/lib/raw/banker.png`
+- [ ] `assets_src/v4/lib/raw/hooded.png`
+- [ ] `assets_src/v4/lib/raw/neighbor_redcap.png`
+- [ ] `assets_src/v4/lib/raw/neighbor_greencap.png`
+- [ ] `assets_src/v4/lib/raw/bowler_man.png`
+- [ ] `assets_src/v4/lib/raw/grandma.png`
+- [ ] `assets_src/v4/lib/raw/lady_red.png`
+- [ ] `assets_src/v4/lib/raw/boater_gent.png`
+- [ ] `assets_src/v4/lib/raw/redcoat_townsman.png`
+- [ ] `assets_src/v4/lib/raw/bonnet_woman.png`
+- [ ] `assets_src/v4/lib/raw/kid_ginger.png`
+- [ ] `assets_src/v4/lib/raw/oldman_bald.png`
+- [ ] `assets_src/v4/lib/raw/kerchief_woman.png`
+- [ ] `assets_src/v4/lib/raw/flatcap_man.png`
+- [ ] `assets_src/v4/lib/raw/blacksmith.png`
+- [ ] `assets_src/v4/lib/raw/girl_pigtails.png`
+- [ ] `assets_src/v4/lib/raw/mst_farmer_red.png`
+- [ ] `assets_src/v4/lib/raw/mst_banker_grey.png`
+- [ ] `assets_src/v4/lib/raw/mst_baker_brown.png`
+- [ ] `assets_src/v4/lib/raw/mst_bowler_red.png`
+- [ ] `assets_src/v4/lib/raw/mst_greencap_brown.png`
+- [ ] `assets_src/v4/lib/raw/mst_white_walrus.png`
+- [ ] `assets_src/v4/lib/raw/mst_black_handlebar.png`
+- [ ] `assets_src/v4/lib/raw/glasses_round.png`
+- [ ] `assets_src/v4/lib/raw/beard_white.png`
+- [ ] `assets_src/v4/lib/raw/sack_mask_head.png`
+- [ ] `assets_src/v4/lib/raw/sack_mask_hand.png`
+- [ ] `assets_src/v4/lib/raw/prop_shovel.png`
+- [ ] `assets_src/v4/lib/raw/prop_pickaxe.png`
+- [ ] `assets_src/v4/lib/raw/prop_spoon.png`
+- [ ] `assets_src/v4/lib/raw/prop_hammer.png`
+- [ ] `assets_src/v4/lib/raw/prop_lantern.png`
+- [ ] `assets_src/v4/lib/raw/prop_megaphone.png`
+- [ ] `assets_src/v4/lib/raw/prop_paintbrush_yellow.png`
+- [ ] `assets_src/v4/lib/raw/prop_cane.png`
+- [ ] `assets_src/v4/lib/raw/prop_coin.png`
+- [ ] `assets_src/v4/lib/raw/prop_coin_side.png`
+- [ ] `assets_src/v4/lib/raw/prop_cashbox.png`
+- [ ] `assets_src/v4/lib/raw/prop_moneybag.png`
+- [ ] `assets_src/v4/lib/raw/prop_nail.png`
+- [ ] `assets_src/v4/lib/raw/prop_woodchip.png`
+- [ ] `assets_src/v4/lib/raw/prop_rake.png`
+- [ ] `assets_src/v4/lib/raw/prop_bucket.png`
+- [ ] `assets_src/v4/lib/raw/tex_cracked_earth.png`
+- [ ] `assets_src/v4/lib/raw/tex_tilled_soil.png`
+- [ ] `assets_src/v4/lib/raw/tex_grass.png`
+- [ ] `assets_src/v4/lib/raw/tex_roof_tiles_grey.png`
+- [ ] `assets_src/v4/lib/raw/tex_plaster_white.png`
+- [ ] `assets_src/v4/lib/raw/tex_wood_planks.png`
+- [ ] `assets_src/v4/lib/raw/tex_red_brick.png`
+- [ ] `assets_src/v4/lib/raw/tex_barn_boards_red.png`
+- [ ] `assets_src/v4/lib/raw/tex_cobblestone.png`
+- [ ] `assets_src/v4/lib/raw/tex_dirt_path.png`
+- [ ] `assets_src/v4/lib/raw/tex_sign_wood_blank.png`
+- [ ] `assets_src/v4/lib/raw/tex_sunflower_head.png`
+- [ ] `assets_src/v4/lib/raw/tex_leaf.png`
+- [ ] `assets_src/v4/lib/raw/tex_grass_tuft.png`
+- [ ] `assets_src/v4/lib/raw/tex_dead_grass_tuft.png`
 
 ## Prompts
 
@@ -93,7 +93,7 @@ docker compose run --rm remotion python3 scripts/v3/assets_request.py --check as
 - Type: reference
 - Size: 1024x1536
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/style_master.png`
+- Save as: `assets_src/v4/lib/raw/style_master.png`
 
 ```
 2D flat vector cartoon, children's animated-story style. A farmer stick figure standing straight, full body, front view, centred.
@@ -111,7 +111,7 @@ BACKGROUND: perfectly flat solid magenta #FF00FF, no shadow, no ground, no text,
 - Type: reference (optional)
 - Size: 2048x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/ref_expressions.png`
+- Save as: `assets_src/v4/lib/raw/ref_expressions.png`
 
 ```
 Same art style as the attached reference image. 18 plain white heads in a 3 x 6 grid, each showing one expression (smug, determined, grin with teeth, happy closed eyes, wink, calm closed eyes, neutral, skeptical, small surprise, shock, scared, angry yell, sad crying, tired, effort, happy yell, scheming, dizzy with spiral eyes); flat solid magenta #FF00FF background; no text.
@@ -121,7 +121,7 @@ Same art style as the attached reference image. 18 plain white heads in a 3 x 6 
 - Type: sheet
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/features_eyes.png`
+- Save as: `assets_src/v4/lib/raw/features_eyes.png`
 
 ```
 Same art style as the attached reference image. A sprite sheet of isolated cartoon face features for a plain white round head, drawn in solid black (and white where stated) with the same bold line weight as the reference. Arrange the items in a clean grid of 4 rows and 5 columns with LARGE empty space between items (at least half an item size), every item at the same scale as it would appear on the same head, each item a separate shape that does not touch any other. Flat solid magenta #FF00FF background, no text, no labels, no numbers, no shadows, no face circle.
@@ -132,7 +132,7 @@ Items, left to right and top to bottom: single LEFT eyes only (the right eye is 
 - Type: sheet
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/features_brows.png`
+- Save as: `assets_src/v4/lib/raw/features_brows.png`
 
 ```
 Same art style as the attached reference image. A sprite sheet of isolated cartoon face features for a plain white round head, drawn in solid black (and white where stated) with the same bold line weight as the reference. Arrange the items in a clean grid of 3 rows and 4 columns with LARGE empty space between items (at least half an item size), every item at the same scale as it would appear on the same head, each item a separate shape that does not touch any other. Flat solid magenta #FF00FF background, no text, no labels, no numbers, no shadows, no face circle.
@@ -143,7 +143,7 @@ Items, left to right and top to bottom: single LEFT brows only; leave the last c
 - Type: sheet
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/features_mouths.png`
+- Save as: `assets_src/v4/lib/raw/features_mouths.png`
 
 ```
 Same art style as the attached reference image. A sprite sheet of isolated cartoon face features for a plain white round head, drawn in solid black (and white where stated) with the same bold line weight as the reference. Arrange the items in a clean grid of 4 rows and 6 columns with LARGE empty space between items (at least half an item size), every item at the same scale as it would appear on the same head, each item a separate shape that does not touch any other. Flat solid magenta #FF00FF background, no text, no labels, no numbers, no shadows, no face circle.
@@ -154,7 +154,7 @@ Items, left to right and top to bottom: outlines black, interior dark red #5c222
 - Type: sheet
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/features_emotes.png`
+- Save as: `assets_src/v4/lib/raw/features_emotes.png`
 
 ```
 Same art style as the attached reference image. A sprite sheet of isolated cartoon face features for a plain white round head, drawn in solid black (and white where stated) with the same bold line weight as the reference. Arrange the items in a clean grid of 3 rows and 4 columns with LARGE empty space between items (at least half an item size), every item at the same scale as it would appear on the same head, each item a separate shape that does not touch any other. Flat solid magenta #FF00FF background, no text, no labels, no numbers, no shadows, no face circle.
@@ -166,7 +166,7 @@ Items, left to right and top to bottom: 1) sweat drop (light blue, outlined, whi
 - Size: 1024x1536
 - Background: magenta #FF00FF
 - headwear: low_hat | build: adult | extras: mst_farmer_red
-- Save as: `assets_src/v3/lib/raw/farmer.png`
+- Save as: `assets_src/v4/lib/raw/farmer.png`
 
 ```
 Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
@@ -183,7 +183,7 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Size: 1024x1536
 - Background: magenta #FF00FF
 - headwear: low_hat | build: adult | extras: mst_baker_brown
-- Save as: `assets_src/v3/lib/raw/baker.png`
+- Save as: `assets_src/v4/lib/raw/baker.png`
 
 ```
 Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
@@ -200,7 +200,7 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Size: 1024x1536
 - Background: magenta #FF00FF
 - headwear: low_hat | build: stout | extras: mst_banker_grey
-- Save as: `assets_src/v3/lib/raw/banker.png`
+- Save as: `assets_src/v4/lib/raw/banker.png`
 
 ```
 Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
@@ -217,7 +217,7 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Size: 1024x1536
 - Background: magenta #FF00FF
 - headwear: sack | build: adult | extras: none
-- Save as: `assets_src/v3/lib/raw/hooded.png`
+- Save as: `assets_src/v4/lib/raw/hooded.png`
 
 ```
 Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
@@ -235,7 +235,7 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Size: 1024x1536
 - Background: magenta #FF00FF
 - headwear: low_hat | build: adult | extras: none
-- Save as: `assets_src/v3/lib/raw/neighbor_redcap.png`
+- Save as: `assets_src/v4/lib/raw/neighbor_redcap.png`
 
 ```
 Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
@@ -252,7 +252,7 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Size: 1024x1536
 - Background: magenta #FF00FF
 - headwear: low_hat | build: adult | extras: mst_greencap_brown
-- Save as: `assets_src/v3/lib/raw/neighbor_greencap.png`
+- Save as: `assets_src/v4/lib/raw/neighbor_greencap.png`
 
 ```
 Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
@@ -269,7 +269,7 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Size: 1024x1536
 - Background: magenta #FF00FF
 - headwear: low_hat | build: adult | extras: mst_bowler_red
-- Save as: `assets_src/v3/lib/raw/bowler_man.png`
+- Save as: `assets_src/v4/lib/raw/bowler_man.png`
 
 ```
 Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
@@ -286,7 +286,7 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Size: 1024x1536
 - Background: green #00FF00
 - headwear: hair | build: adult | extras: glasses_round
-- Save as: `assets_src/v3/lib/raw/grandma.png`
+- Save as: `assets_src/v4/lib/raw/grandma.png`
 
 ```
 Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
@@ -303,7 +303,7 @@ BACKGROUND: perfectly flat solid green #00FF00 with nothing else; no shadow, no 
 - Size: 1024x1536
 - Background: magenta #FF00FF
 - headwear: hair | build: adult | extras: none
-- Save as: `assets_src/v3/lib/raw/lady_red.png`
+- Save as: `assets_src/v4/lib/raw/lady_red.png`
 
 ```
 Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
@@ -320,7 +320,7 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Size: 1024x1536
 - Background: magenta #FF00FF
 - headwear: low_hat | build: adult | extras: none
-- Save as: `assets_src/v3/lib/raw/boater_gent.png`
+- Save as: `assets_src/v4/lib/raw/boater_gent.png`
 
 ```
 Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
@@ -337,7 +337,7 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Size: 1024x1536
 - Background: magenta #FF00FF
 - headwear: low_hat | build: adult | extras: none
-- Save as: `assets_src/v3/lib/raw/redcoat_townsman.png`
+- Save as: `assets_src/v4/lib/raw/redcoat_townsman.png`
 
 ```
 Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
@@ -354,7 +354,7 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Size: 1024x1536
 - Background: magenta #FF00FF
 - headwear: low_hat | build: adult | extras: none
-- Save as: `assets_src/v3/lib/raw/bonnet_woman.png`
+- Save as: `assets_src/v4/lib/raw/bonnet_woman.png`
 
 ```
 Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
@@ -371,7 +371,7 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Size: 1024x1536
 - Background: magenta #FF00FF
 - headwear: hair | build: kid | extras: none
-- Save as: `assets_src/v3/lib/raw/kid_ginger.png`
+- Save as: `assets_src/v4/lib/raw/kid_ginger.png`
 
 ```
 Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
@@ -388,7 +388,7 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Size: 1024x1536
 - Background: magenta #FF00FF
 - headwear: hair | build: adult | extras: mst_white_walrus
-- Save as: `assets_src/v3/lib/raw/oldman_bald.png`
+- Save as: `assets_src/v4/lib/raw/oldman_bald.png`
 
 ```
 Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
@@ -405,7 +405,7 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Size: 1024x1536
 - Background: magenta #FF00FF
 - headwear: low_hat | build: adult | extras: none
-- Save as: `assets_src/v3/lib/raw/kerchief_woman.png`
+- Save as: `assets_src/v4/lib/raw/kerchief_woman.png`
 
 ```
 Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
@@ -422,7 +422,7 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Size: 1024x1536
 - Background: magenta #FF00FF
 - headwear: low_hat | build: adult | extras: mst_black_handlebar
-- Save as: `assets_src/v3/lib/raw/flatcap_man.png`
+- Save as: `assets_src/v4/lib/raw/flatcap_man.png`
 
 ```
 Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
@@ -439,7 +439,7 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Size: 1024x1536
 - Background: magenta #FF00FF
 - headwear: hair | build: stout | extras: mst_black_handlebar
-- Save as: `assets_src/v3/lib/raw/blacksmith.png`
+- Save as: `assets_src/v4/lib/raw/blacksmith.png`
 
 ```
 Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
@@ -456,7 +456,7 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Size: 1024x1536
 - Background: magenta #FF00FF
 - headwear: hair | build: kid | extras: none
-- Save as: `assets_src/v3/lib/raw/girl_pigtails.png`
+- Save as: `assets_src/v4/lib/raw/girl_pigtails.png`
 
 ```
 Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
@@ -472,7 +472,7 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Type: extra
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/mst_farmer_red.png`
+- Save as: `assets_src/v4/lib/raw/mst_farmer_red.png`
 
 ```
 Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
@@ -483,7 +483,7 @@ bushy handlebar moustache, dark red with lighter red hair strokes, ends curling 
 - Type: extra
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/mst_banker_grey.png`
+- Save as: `assets_src/v4/lib/raw/mst_banker_grey.png`
 
 ```
 Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
@@ -494,7 +494,7 @@ huge bushy walrus-handlebar moustache, grey-brown with lighter strokes, wider th
 - Type: extra
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/mst_baker_brown.png`
+- Save as: `assets_src/v4/lib/raw/mst_baker_brown.png`
 
 ```
 Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
@@ -505,7 +505,7 @@ small neat brown moustache, two rounded halves
 - Type: extra
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/mst_bowler_red.png`
+- Save as: `assets_src/v4/lib/raw/mst_bowler_red.png`
 
 ```
 Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
@@ -516,7 +516,7 @@ thin red chevron moustache
 - Type: extra
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/mst_greencap_brown.png`
+- Save as: `assets_src/v4/lib/raw/mst_greencap_brown.png`
 
 ```
 Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
@@ -527,7 +527,7 @@ small thin brown moustache
 - Type: extra
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/mst_white_walrus.png`
+- Save as: `assets_src/v4/lib/raw/mst_white_walrus.png`
 
 ```
 Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
@@ -538,7 +538,7 @@ white droopy walrus moustache
 - Type: extra
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/mst_black_handlebar.png`
+- Save as: `assets_src/v4/lib/raw/mst_black_handlebar.png`
 
 ```
 Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
@@ -549,7 +549,7 @@ black handlebar moustache with curled tips
 - Type: extra
 - Size: 1024x1024
 - Background: green #00FF00
-- Save as: `assets_src/v3/lib/raw/glasses_round.png`
+- Save as: `assets_src/v4/lib/raw/glasses_round.png`
 
 ```
 Same art style as the attached reference. A single isolated element, centred, flat solid green #00FF00 background, no shadow, bold black outline, 1024x1024.
@@ -560,7 +560,7 @@ round wire glasses, two black circles with a bridge, lenses left as background c
 - Type: extra
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/beard_white.png`
+- Save as: `assets_src/v4/lib/raw/beard_white.png`
 
 ```
 Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
@@ -571,7 +571,7 @@ white fluffy chin beard shaped to hang below a circle
 - Type: extra
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/sack_mask_head.png`
+- Save as: `assets_src/v4/lib/raw/sack_mask_head.png`
 
 ```
 Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
@@ -582,7 +582,7 @@ brown burlap sack shaped to fit over a round head, rope tie at the bottom, stitc
 - Type: extra
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/sack_mask_hand.png`
+- Save as: `assets_src/v4/lib/raw/sack_mask_hand.png`
 
 ```
 Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
@@ -593,7 +593,7 @@ the same burlap sack crumpled, held up by its top corner
 - Type: prop
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/prop_shovel.png`
+- Save as: `assets_src/v4/lib/raw/prop_shovel.png`
 
 ```
 Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. wooden handle, grey blade, D-grip
@@ -603,7 +603,7 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 - Type: prop
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/prop_pickaxe.png`
+- Save as: `assets_src/v4/lib/raw/prop_pickaxe.png`
 
 ```
 Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a pickaxe with a wooden handle and a grey steel head
@@ -613,7 +613,7 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 - Type: prop
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/prop_spoon.png`
+- Save as: `assets_src/v4/lib/raw/prop_spoon.png`
 
 ```
 Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. large silver soup spoon
@@ -623,7 +623,7 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 - Type: prop
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/prop_hammer.png`
+- Save as: `assets_src/v4/lib/raw/prop_hammer.png`
 
 ```
 Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a claw hammer with a wooden handle
@@ -633,7 +633,7 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 - Type: prop
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/prop_lantern.png`
+- Save as: `assets_src/v4/lib/raw/prop_lantern.png`
 
 ```
 Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. old orange oil lantern, upright, with a wire handle on top
@@ -643,7 +643,7 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 - Type: prop
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/prop_megaphone.png`
+- Save as: `assets_src/v4/lib/raw/prop_megaphone.png`
 
 ```
 Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. brass cone megaphone
@@ -653,7 +653,7 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 - Type: prop
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/prop_paintbrush_yellow.png`
+- Save as: `assets_src/v4/lib/raw/prop_paintbrush_yellow.png`
 
 ```
 Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. paintbrush with yellow paint and a drip
@@ -663,7 +663,7 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 - Type: prop
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/prop_cane.png`
+- Save as: `assets_src/v4/lib/raw/prop_cane.png`
 
 ```
 Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a gentleman's walking cane
@@ -673,7 +673,7 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 - Type: prop
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/prop_coin.png`
+- Save as: `assets_src/v4/lib/raw/prop_coin.png`
 
 ```
 Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a gold coin seen from the front
@@ -683,7 +683,7 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 - Type: prop
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/prop_coin_side.png`
+- Save as: `assets_src/v4/lib/raw/prop_coin_side.png`
 
 ```
 Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a gold coin seen from the side
@@ -693,7 +693,7 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 - Type: prop
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/prop_cashbox.png`
+- Save as: `assets_src/v4/lib/raw/prop_cashbox.png`
 
 ```
 Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. small green open cash box with coins
@@ -703,7 +703,7 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 - Type: prop
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/prop_moneybag.png`
+- Save as: `assets_src/v4/lib/raw/prop_moneybag.png`
 
 ```
 Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. burlap money bag with a $ sign
@@ -713,7 +713,7 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 - Type: prop
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/prop_nail.png`
+- Save as: `assets_src/v4/lib/raw/prop_nail.png`
 
 ```
 Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a single iron nail
@@ -723,7 +723,7 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 - Type: prop
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/prop_woodchip.png`
+- Save as: `assets_src/v4/lib/raw/prop_woodchip.png`
 
 ```
 Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a small splinter of wood
@@ -733,7 +733,7 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 - Type: prop
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/prop_rake.png`
+- Save as: `assets_src/v4/lib/raw/prop_rake.png`
 
 ```
 Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a garden rake with a wooden handle
@@ -743,7 +743,7 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 - Type: prop
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/prop_bucket.png`
+- Save as: `assets_src/v4/lib/raw/prop_bucket.png`
 
 ```
 Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a metal bucket with a wire handle
@@ -753,7 +753,7 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 - Type: texture
 - Size: 2048x2048
 - Background: none (full image)
-- Save as: `assets_src/v3/lib/raw/tex_cracked_earth.png`
+- Save as: `assets_src/v4/lib/raw/tex_cracked_earth.png`
 
 ```
 Seamless tileable texture, top-down orthographic, evenly lit, no object shadows, no perspective, stylised hand-painted look for a bright cartoon 3D animation, saturated but natural colours, crisp, 2048x2048. sun-baked tan-ochre clay plates 10-30 cm with dark brown polygonal cracks, few pebbles
@@ -763,7 +763,7 @@ Seamless tileable texture, top-down orthographic, evenly lit, no object shadows,
 - Type: texture
 - Size: 2048x2048
 - Background: none (full image)
-- Save as: `assets_src/v3/lib/raw/tex_tilled_soil.png`
+- Save as: `assets_src/v4/lib/raw/tex_tilled_soil.png`
 
 ```
 Seamless tileable texture, top-down orthographic, evenly lit, no object shadows, no perspective, stylised hand-painted look for a bright cartoon 3D animation, saturated but natural colours, crisp, 2048x2048. crumbly brown soil, darker moist patches, small stones
@@ -773,7 +773,7 @@ Seamless tileable texture, top-down orthographic, evenly lit, no object shadows,
 - Type: texture
 - Size: 2048x2048
 - Background: none (full image)
-- Save as: `assets_src/v3/lib/raw/tex_grass.png`
+- Save as: `assets_src/v4/lib/raw/tex_grass.png`
 
 ```
 Seamless tileable texture, top-down orthographic, evenly lit, no object shadows, no perspective, stylised hand-painted look for a bright cartoon 3D animation, saturated but natural colours, crisp, 2048x2048. lush short green grass
@@ -783,7 +783,7 @@ Seamless tileable texture, top-down orthographic, evenly lit, no object shadows,
 - Type: texture
 - Size: 2048x2048
 - Background: none (full image)
-- Save as: `assets_src/v3/lib/raw/tex_roof_tiles_grey.png`
+- Save as: `assets_src/v4/lib/raw/tex_roof_tiles_grey.png`
 
 ```
 Seamless tileable texture, top-down orthographic, evenly lit, no object shadows, no perspective, stylised hand-painted look for a bright cartoon 3D animation, saturated but natural colours, crisp, 2048x2048. grey roof tiles in rows
@@ -793,7 +793,7 @@ Seamless tileable texture, top-down orthographic, evenly lit, no object shadows,
 - Type: texture
 - Size: 2048x2048
 - Background: none (full image)
-- Save as: `assets_src/v3/lib/raw/tex_plaster_white.png`
+- Save as: `assets_src/v4/lib/raw/tex_plaster_white.png`
 
 ```
 Seamless tileable texture, top-down orthographic, evenly lit, no object shadows, no perspective, stylised hand-painted look for a bright cartoon 3D animation, saturated but natural colours, crisp, 2048x2048. white painted plaster
@@ -803,7 +803,7 @@ Seamless tileable texture, top-down orthographic, evenly lit, no object shadows,
 - Type: texture
 - Size: 2048x2048
 - Background: none (full image)
-- Save as: `assets_src/v3/lib/raw/tex_wood_planks.png`
+- Save as: `assets_src/v4/lib/raw/tex_wood_planks.png`
 
 ```
 Seamless tileable texture, top-down orthographic, evenly lit, no object shadows, no perspective, stylised hand-painted look for a bright cartoon 3D animation, saturated but natural colours, crisp, 2048x2048. honey-brown floor planks
@@ -813,7 +813,7 @@ Seamless tileable texture, top-down orthographic, evenly lit, no object shadows,
 - Type: texture
 - Size: 2048x2048
 - Background: none (full image)
-- Save as: `assets_src/v3/lib/raw/tex_red_brick.png`
+- Save as: `assets_src/v4/lib/raw/tex_red_brick.png`
 
 ```
 Seamless tileable texture, top-down orthographic, evenly lit, no object shadows, no perspective, stylised hand-painted look for a bright cartoon 3D animation, saturated but natural colours, crisp, 2048x2048. red brick wall with light mortar
@@ -823,7 +823,7 @@ Seamless tileable texture, top-down orthographic, evenly lit, no object shadows,
 - Type: texture
 - Size: 2048x2048
 - Background: none (full image)
-- Save as: `assets_src/v3/lib/raw/tex_barn_boards_red.png`
+- Save as: `assets_src/v4/lib/raw/tex_barn_boards_red.png`
 
 ```
 Seamless tileable texture, top-down orthographic, evenly lit, no object shadows, no perspective, stylised hand-painted look for a bright cartoon 3D animation, saturated but natural colours, crisp, 2048x2048. vertical red boards, white-washed wear
@@ -833,7 +833,7 @@ Seamless tileable texture, top-down orthographic, evenly lit, no object shadows,
 - Type: texture
 - Size: 2048x2048
 - Background: none (full image)
-- Save as: `assets_src/v3/lib/raw/tex_cobblestone.png`
+- Save as: `assets_src/v4/lib/raw/tex_cobblestone.png`
 
 ```
 Seamless tileable texture, top-down orthographic, evenly lit, no object shadows, no perspective, stylised hand-painted look for a bright cartoon 3D animation, saturated but natural colours, crisp, 2048x2048. rounded grey cobblestones
@@ -843,7 +843,7 @@ Seamless tileable texture, top-down orthographic, evenly lit, no object shadows,
 - Type: texture
 - Size: 2048x2048
 - Background: none (full image)
-- Save as: `assets_src/v3/lib/raw/tex_dirt_path.png`
+- Save as: `assets_src/v4/lib/raw/tex_dirt_path.png`
 
 ```
 Seamless tileable texture, top-down orthographic, evenly lit, no object shadows, no perspective, stylised hand-painted look for a bright cartoon 3D animation, saturated but natural colours, crisp, 2048x2048. packed tan dirt path
@@ -853,7 +853,7 @@ Seamless tileable texture, top-down orthographic, evenly lit, no object shadows,
 - Type: texture
 - Size: 2048x1280
 - Background: none (full image)
-- Save as: `assets_src/v3/lib/raw/tex_sign_wood_blank.png`
+- Save as: `assets_src/v4/lib/raw/tex_sign_wood_blank.png`
 
 ```
 Stylised hand-painted look for a bright cartoon 3D animation, evenly lit, front view, no perspective, no text, 2048x1280. dark weathered 3-plank board with frame and 4 nail heads, no text
@@ -863,7 +863,7 @@ Stylised hand-painted look for a bright cartoon 3D animation, evenly lit, front 
 - Type: texture
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/tex_sunflower_head.png`
+- Save as: `assets_src/v4/lib/raw/tex_sunflower_head.png`
 
 ```
 Stylised hand-painted look for a bright cartoon 3D animation, evenly lit, front view, no perspective, no text, 1024x1024. a single sunflower head seen from the front Flat solid magenta #FF00FF background.
@@ -873,7 +873,7 @@ Stylised hand-painted look for a bright cartoon 3D animation, evenly lit, front 
 - Type: texture
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/tex_leaf.png`
+- Save as: `assets_src/v4/lib/raw/tex_leaf.png`
 
 ```
 Stylised hand-painted look for a bright cartoon 3D animation, evenly lit, front view, no perspective, no text, 1024x1024. a single broad green leaf Flat solid magenta #FF00FF background.
@@ -883,7 +883,7 @@ Stylised hand-painted look for a bright cartoon 3D animation, evenly lit, front 
 - Type: texture
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/tex_grass_tuft.png`
+- Save as: `assets_src/v4/lib/raw/tex_grass_tuft.png`
 
 ```
 Stylised hand-painted look for a bright cartoon 3D animation, evenly lit, front view, no perspective, no text, 1024x1024. a single tuft of green grass, side view, sprite Flat solid magenta #FF00FF background.
@@ -893,7 +893,7 @@ Stylised hand-painted look for a bright cartoon 3D animation, evenly lit, front 
 - Type: texture
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/lib/raw/tex_dead_grass_tuft.png`
+- Save as: `assets_src/v4/lib/raw/tex_dead_grass_tuft.png`
 
 ```
 Stylised hand-painted look for a bright cartoon 3D animation, evenly lit, front view, no perspective, no text, 1024x1024. a single tuft of white-ish dry grass, side view, sprite Flat solid magenta #FF00FF background.

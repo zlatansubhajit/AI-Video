@@ -32,7 +32,7 @@ export async function loadAssetSet(slug?: string): Promise<AssetSet> {
   add(lib, "lib");
   if (slug) add(await fetchManifest(slug), slug);
   if (Object.keys(set.assets).length === 0) {
-    throw new Error("No v3 assets found. Generate the library (assets_src/v3/lib/ASSETS_REQUEST.md) and ingest it, or run scripts/v3/make_placeholders.py.");
+    throw new Error("No v3 assets found. Generate the library (assets_src/v4/lib/ASSETS_REQUEST.md) and ingest it, or run scripts/v3/make_placeholders.py.");
   }
   return set;
 }

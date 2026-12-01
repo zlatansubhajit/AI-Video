@@ -3,7 +3,7 @@
 15 required images. Reply **"assets placed"** when they are saved.
 
 ## Rules (read first)
-1. Generate the style master first, approve it, and attach `assets_src/v3/lib/raw/style_master.png` as the style/character reference to every other generation. Keep the same model, aspect ratio and seed if the tool has one.
+1. Generate the style master first, approve it, and attach `assets_src/v4/lib/raw/style_master.png` as the style/character reference to every other generation. Keep the same model, aspect ratio and seed if the tool has one.
 2. Transparent PNG if the tool supports it. Otherwise use a perfectly flat background: magenta #FF00FF by default, green #00FF00 when the entry says so (purple, pink or magenta assets).
 3. Sizes: characters 1024x1536; face sheets, props and extras 1024x1024; tileable textures 2048x2048.
 4. Generate 4 candidates and pick the one closest to the master in line weight, white circle head, flat colours and thin limbs.
@@ -20,22 +20,22 @@ docker compose run --rm remotion python3 scripts/v3/assets_request.py --slug two
 ```
 
 ## Checklist
-- [ ] `assets_src/v3/two_cups_both_poisoned/raw/stranger.png`
-- [ ] `assets_src/v3/two_cups_both_poisoned/raw/genius.png`
-- [ ] `assets_src/v3/two_cups_both_poisoned/raw/princess.png`
-- [ ] `assets_src/v3/two_cups_both_poisoned/raw/eye_mask_black.png`
-- [ ] `assets_src/v3/two_cups_both_poisoned/raw/blindfold.png`
-- [ ] `assets_src/v3/two_cups_both_poisoned/raw/prop_goblet.png`
-- [ ] `assets_src/v3/two_cups_both_poisoned/raw/prop_vial.png`
-- [ ] `assets_src/v3/two_cups_both_poisoned/raw/prop_thimble_cup.png`
-- [ ] `assets_src/v3/two_cups_both_poisoned/raw/prop_bust_plato.png`
-- [ ] `assets_src/v3/two_cups_both_poisoned/raw/prop_bust_aristotle.png`
-- [ ] `assets_src/v3/two_cups_both_poisoned/raw/prop_bust_socrates.png`
-- [ ] `assets_src/v3/two_cups_both_poisoned/raw/prop_jalapeno_sliver.png`
-- [ ] `assets_src/v3/two_cups_both_poisoned/raw/prop_ghost_pepper.png`
-- [ ] `assets_src/v3/two_cups_both_poisoned/raw/prop_ghost_pepper_bitten.png` (attach prop_ghost_pepper.png second: the same pepper with a bite out of the top end)
-- [ ] `assets_src/v3/two_cups_both_poisoned/raw/cliff_top_concept.png`
-- [ ] `assets_src/v3/two_cups_both_poisoned/raw/cliff_top_backdrop.png` (optional)
+- [ ] `assets_src/v4/two_cups_both_poisoned/raw/stranger.png`
+- [ ] `assets_src/v4/two_cups_both_poisoned/raw/genius.png`
+- [ ] `assets_src/v4/two_cups_both_poisoned/raw/princess.png`
+- [ ] `assets_src/v4/two_cups_both_poisoned/raw/eye_mask_black.png`
+- [ ] `assets_src/v4/two_cups_both_poisoned/raw/blindfold.png`
+- [ ] `assets_src/v4/two_cups_both_poisoned/raw/prop_goblet.png`
+- [ ] `assets_src/v4/two_cups_both_poisoned/raw/prop_vial.png`
+- [ ] `assets_src/v4/two_cups_both_poisoned/raw/prop_thimble_cup.png`
+- [ ] `assets_src/v4/two_cups_both_poisoned/raw/prop_bust_plato.png`
+- [ ] `assets_src/v4/two_cups_both_poisoned/raw/prop_bust_aristotle.png`
+- [ ] `assets_src/v4/two_cups_both_poisoned/raw/prop_bust_socrates.png`
+- [ ] `assets_src/v4/two_cups_both_poisoned/raw/prop_jalapeno_sliver.png`
+- [ ] `assets_src/v4/two_cups_both_poisoned/raw/prop_ghost_pepper.png`
+- [ ] `assets_src/v4/two_cups_both_poisoned/raw/prop_ghost_pepper_bitten.png` (attach prop_ghost_pepper.png second: the same pepper with a bite out of the top end)
+- [ ] `assets_src/v4/two_cups_both_poisoned/raw/cliff_top_concept.png`
+- [ ] `assets_src/v4/two_cups_both_poisoned/raw/cliff_top_backdrop.png` (optional)
 
 ## Prompts
 
@@ -44,8 +44,8 @@ docker compose run --rm remotion python3 scripts/v3/assets_request.py --slug two
 - Size: 1024x1536 (generate at 2:3, 1K; resize on save)
 - Background: magenta #FF00FF
 - headwear: low_hat | build: adult | extras: none
-- Attach: `assets_src/v3/lib/raw/style_master.png` (first) and `assets_src/v3/lib/raw/farmer.png` (second; shape example, a small JPEG copy is enough)
-- Save as: `assets_src/v3/two_cups_both_poisoned/raw/stranger.png`
+- Attach: `assets_src/v4/lib/raw/style_master.png` (first) and `assets_src/v4/lib/raw/farmer.png` (second; shape example, a small JPEG copy is enough)
+- Save as: `assets_src/v4/two_cups_both_poisoned/raw/stranger.png`
 - Note: the black eye mask is the separate extra `eye_mask_black` (added by the engine); do not draw it on the card. The outfit is all black, so the inner lines must stay visible.
 
 ```
@@ -64,8 +64,8 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Size: 1024x1536 (generate at 2:3, 1K; resize on save)
 - Background: magenta #FF00FF
 - headwear: hair | build: adult | extras: none
-- Attach: `assets_src/v3/lib/raw/style_master.png` (first) and `assets_src/v3/lib/raw/farmer.png` (second; shape example, a small JPEG copy is enough)
-- Save as: `assets_src/v3/two_cups_both_poisoned/raw/genius.png`
+- Attach: `assets_src/v4/lib/raw/style_master.png` (first) and `assets_src/v4/lib/raw/farmer.png` (second; shape example, a small JPEG copy is enough)
+- Save as: `assets_src/v4/two_cups_both_poisoned/raw/genius.png`
 - Note: the bald head stays the plain white circle (only the brown side fringe is added); the face stays blank. Cast at `scale: 0.8` (short).
 
 ```
@@ -84,8 +84,8 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Size: 1024x1536 (generate at 2:3, 1K; resize on save)
 - Background: magenta #FF00FF
 - headwear: hair | build: adult | extras: none
-- Attach: `assets_src/v3/lib/raw/style_master.png` (first) and `assets_src/v3/lib/raw/farmer.png` (second; shape example, a small JPEG copy is enough)
-- Save as: `assets_src/v3/two_cups_both_poisoned/raw/princess.png`
+- Attach: `assets_src/v4/lib/raw/style_master.png` (first) and `assets_src/v4/lib/raw/farmer.png` (second; shape example, a small JPEG copy is enough)
+- Save as: `assets_src/v4/two_cups_both_poisoned/raw/princess.png`
 - Note: the blindfold is the separate extra `blindfold` (`princess_blind` in the cast); do not draw it on the card.
 
 ```
@@ -103,7 +103,7 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Type: extra
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/two_cups_both_poisoned/raw/eye_mask_black.png`
+- Save as: `assets_src/v4/two_cups_both_poisoned/raw/eye_mask_black.png`
 
 ```
 Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
@@ -114,7 +114,7 @@ a plain black cloth eye mask, a band across the eyes with two large round eye ho
 - Type: extra
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/two_cups_both_poisoned/raw/blindfold.png`
+- Save as: `assets_src/v4/two_cups_both_poisoned/raw/blindfold.png`
 
 ```
 Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
@@ -125,7 +125,7 @@ a wide strip of pale grey-white cloth tied across the eyes, no holes, a small kn
 - Type: prop
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/two_cups_both_poisoned/raw/prop_goblet.png`
+- Save as: `assets_src/v4/two_cups_both_poisoned/raw/prop_goblet.png`
 
 ```
 Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a pewter wine goblet with a short stem and round base, filled near the brim with dark red wine
@@ -135,7 +135,7 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 - Type: prop
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/two_cups_both_poisoned/raw/prop_vial.png`
+- Save as: `assets_src/v4/two_cups_both_poisoned/raw/prop_vial.png`
 
 ```
 Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a tiny clear glass vial with a cork stopper, a little white powder inside
@@ -145,7 +145,7 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 - Type: prop
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/two_cups_both_poisoned/raw/prop_thimble_cup.png`
+- Save as: `assets_src/v4/two_cups_both_poisoned/raw/prop_thimble_cup.png`
 
 ```
 Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a very small pewter cup the size of a thimble, empty
@@ -155,8 +155,8 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 - Type: prop
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Attach: `assets_src/v3/lib/raw/style_master.png` (first) and `assets_src/v3/two_cups_both_poisoned/raw/prop_marble_bust.png` (second; same bust style and base, a small copy is enough)
-- Save as: `assets_src/v3/two_cups_both_poisoned/raw/prop_bust_plato.png`
+- Attach: `assets_src/v4/lib/raw/style_master.png` (first) and `assets_src/v4/two_cups_both_poisoned/raw/prop_marble_bust.png` (second; same bust style and base, a small copy is enough)
+- Save as: `assets_src/v4/two_cups_both_poisoned/raw/prop_bust_plato.png`
 - Note: a real historical likeness after the well-known Roman marble copy; the three must be clearly different people.
 
 ```
@@ -167,8 +167,8 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 - Type: prop
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Attach: `assets_src/v3/lib/raw/style_master.png` (first) and `assets_src/v3/two_cups_both_poisoned/raw/prop_marble_bust.png` (second; same bust style and base, a small copy is enough)
-- Save as: `assets_src/v3/two_cups_both_poisoned/raw/prop_bust_aristotle.png`
+- Attach: `assets_src/v4/lib/raw/style_master.png` (first) and `assets_src/v4/two_cups_both_poisoned/raw/prop_marble_bust.png` (second; same bust style and base, a small copy is enough)
+- Save as: `assets_src/v4/two_cups_both_poisoned/raw/prop_bust_aristotle.png`
 - Note: a real historical likeness after the well-known Roman marble copy; the three must be clearly different people.
 
 ```
@@ -179,8 +179,8 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 - Type: prop
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Attach: `assets_src/v3/lib/raw/style_master.png` (first) and `assets_src/v3/two_cups_both_poisoned/raw/prop_marble_bust.png` (second; same bust style and base, a small copy is enough)
-- Save as: `assets_src/v3/two_cups_both_poisoned/raw/prop_bust_socrates.png`
+- Attach: `assets_src/v4/lib/raw/style_master.png` (first) and `assets_src/v4/two_cups_both_poisoned/raw/prop_marble_bust.png` (second; same bust style and base, a small copy is enough)
+- Save as: `assets_src/v4/two_cups_both_poisoned/raw/prop_bust_socrates.png`
 - Note: a real historical likeness after the well-known Roman marble copy; the three must be clearly different people.
 
 ```
@@ -191,7 +191,7 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 - Type: prop
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/two_cups_both_poisoned/raw/prop_jalapeno_sliver.png`
+- Save as: `assets_src/v4/two_cups_both_poisoned/raw/prop_jalapeno_sliver.png`
 
 ```
 Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. one thin green ring of sliced jalapeño with a pale pith centre and two seeds
@@ -201,7 +201,7 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 - Type: prop
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/two_cups_both_poisoned/raw/prop_ghost_pepper.png`
+- Save as: `assets_src/v4/two_cups_both_poisoned/raw/prop_ghost_pepper.png`
 
 ```
 Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a wrinkled, bumpy fiery red ghost pepper with a green stem, pointed tip
@@ -211,7 +211,7 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 - Type: concept
 - Size: 2048x1152
 - Background: none (full image)
-- Save as: `assets_src/v3/two_cups_both_poisoned/raw/cliff_top_concept.png`
+- Save as: `assets_src/v4/two_cups_both_poisoned/raw/cliff_top_concept.png`
 
 ```
 Bright stylised 3D cartoon environment concept art for a vertical short, soft-shaded like a modern animated film with clean simple textures and NO black outlines on the environment, saturated colours, soft shadows, a wide establishing view of a grassy, rocky hilltop at a cliff edge: a small red-and-white checked picnic cloth between two flat seat boulders, a larger boulder behind for the princess, three short stone plinths, a lone crooked tree, a bare rock outcrop further back, the cliff edge dropping to a green valley, eye level 1.5 m, plus three small inset views: a close detail, a top-down layout sketch with labelled zones (no other text), and the same place at night. 16:9, 2048x1152.
@@ -221,7 +221,7 @@ Bright stylised 3D cartoon environment concept art for a vertical short, soft-sh
 - Type: backdrop (optional)
 - Size: 4096x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/two_cups_both_poisoned/raw/cliff_top_backdrop.png`
+- Save as: `assets_src/v4/two_cups_both_poisoned/raw/cliff_top_backdrop.png`
 
 ```
 Seamless horizontal panorama strip of distant a wide green valley with a river and blue mountains far away as seen from 200-500 m away, soft painterly stylised 3D look, the sky area above the horizon completely flat magenta #FF00FF (it will be removed), the bottom edge fading into flat grass colour, 4096x1024, left and right edges must tile.
@@ -230,9 +230,9 @@ Seamless horizontal panorama strip of distant a wide green valley with a river a
 
 ## Thumbnail (optional, not checked)
 
-Generate after the characters are approved. Attach `assets_src/v3/lib/raw/style_master.png` and
-`assets_src/v3/two_cups_both_poisoned/raw/stranger.png` so the hero matches the video. Save the chosen image as
-`assets_src/v3/two_cups_both_poisoned/thumbnail.png` (outside `raw/`, so ingest ignores it). Add the title text
+Generate after the characters are approved. Attach `assets_src/v4/lib/raw/style_master.png` and
+`assets_src/v4/two_cups_both_poisoned/raw/stranger.png` so the hero matches the video. Save the chosen image as
+`assets_src/v4/two_cups_both_poisoned/thumbnail.png` (outside `raw/`, so ingest ignores it). Add the title text
 yourself afterwards: image models garble lettering.
 
 ### Main prompt (vertical 9:16, 1080x1920)

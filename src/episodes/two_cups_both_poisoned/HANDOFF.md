@@ -47,7 +47,7 @@ that always moves, smooth transitions, hand and face moves timed together, smug 
 ### Assets (phases 3-4)
 - `ASSETS_REQUEST.md` written with a `## Thumbnail` section (`e1c6581`); all 13 images generated in Google AI
   Studio and ingested (`ea88f39`): 3 characters, `eye_mask_black`, `blindfold`, 6 props, `cliff_top_concept`,
-  `cliff_top_backdrop`. Raw art is git-ignored and lives only in `assets_src/v3/two_cups_both_poisoned/raw/`.
+  `cliff_top_backdrop`. Raw art is git-ignored and lives only in `assets_src/v4/two_cups_both_poisoned/raw/`.
 - Fixes made on the way:
   - The first character cards had full-length robes and failed `prepare_cutouts.py` (torso 4.6 head radii, max
     3.2). Regenerated with a library card (`farmer.png`) as a second reference and a "short bean torso" line.
@@ -86,7 +86,7 @@ The QA sheet's characters did not match the scene the user wants:
 - **stranger**: black bandana and black eye mask, black laced shirt (not a hood and cloak)
 - **genius**: bald with a dark fringe, brown embroidered doublet (not a mortarboard and mustard robe)
 
-New prompts are in `assets_src/v3/two_cups_both_poisoned/ASSETS_REQUEST.md` (entries `stranger`, `genius`,
+New prompts are in `assets_src/v4/two_cups_both_poisoned/ASSETS_REQUEST.md` (entries `stranger`, `genius`,
 `princess`); `SCRIPT.md`, `STORY.md` and the thumbnail prompt were updated to match. Faces stay blank cartoon
 heads; the prompts name no film or actor. The `blindfold` description now says pale grey-white cloth; the
 current off-white card is close enough, so regenerating it is optional.
@@ -98,7 +98,7 @@ never overwrites). Then:
 
 ```powershell
 docker compose run --rm remotion python3 scripts/v3/assets_request.py --slug two_cups_both_poisoned --check
-docker compose run --rm remotion python3 scripts/v3/prepare_cutouts.py --in assets_src/v3/two_cups_both_poisoned/raw --out public/assets/v3/two_cups_both_poisoned
+docker compose run --rm remotion python3 scripts/v3/prepare_cutouts.py --in assets_src/v4/two_cups_both_poisoned/raw --out public/assets/v3/two_cups_both_poisoned
 docker compose run --rm remotion python3 scripts/v3/qa_sheet.py --manifest public/assets/v3/two_cups_both_poisoned/manifest.json --out scratch/qa_two_cups_both_poisoned.png
 ```
 
@@ -147,6 +147,6 @@ in the title, tags or hashtags, per the skill).
 
 - `STORY.md`, `SCRIPT.md`, `script.json`: approved story and shot list (S27 cut; new character looks)
 - `shots.ts`, `cast.ts`, `index.ts`: the episode
-- `assets_src/v3/two_cups_both_poisoned/ASSETS_REQUEST.md`: prompts (new character entries) and thumbnail
+- `assets_src/v4/two_cups_both_poisoned/ASSETS_REQUEST.md`: prompts (new character entries) and thumbnail
 - `public/audio/two_cups_both_poisoned_*.json`: timing (committed); voice and mix audio are git-ignored
 - `out/qa/two_cups_both_poisoned/contact_sheet.png`: last QA sheet (old character looks)

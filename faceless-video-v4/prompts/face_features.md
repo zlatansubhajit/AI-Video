@@ -12,4 +12,4 @@ Same art style as the attached reference image. A sprite sheet of isolated carto
 Same art style as the attached reference image. 18 plain white heads in a 3 x 6 grid, each showing one expression (smug, determined, grin with teeth, happy closed eyes, wink, calm closed eyes, neutral, skeptical, small surprise, shock, scared, angry yell, sad crying, tired, effort, happy yell, scheming, dizzy with spiral eyes); flat solid magenta #FF00FF background; no text.
 ```
 
-Save as `assets_src/v3/lib/raw/ref_expressions.png`.
+Save as `assets_src/v4/lib/raw/ref_expressions.png`.

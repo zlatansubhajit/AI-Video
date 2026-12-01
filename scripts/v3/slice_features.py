@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cut the four face-feature sheets into single sprites.
 
-  python3 scripts/v3/slice_features.py [--in assets_src/v3/lib/raw] [--out public/assets/v3/lib]
+  python3 scripts/v3/slice_features.py [--in assets_src/v4/lib/raw] [--out public/assets/v3/lib]
 
 Fails (and writes scratch/feature_debug_<sheet>.png) when a sheet does not hold
 the expected number of items."""
@@ -73,7 +73,7 @@ def debug(rgba, boxes, path):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--in", dest="src", default="assets_src/v3/lib/raw")
+    ap.add_argument("--in", dest="src", default="assets_src/v4/lib/raw")
     ap.add_argument("--out", default="public/assets/v3/lib")
     args = ap.parse_args()
     src, out = os.path.abspath(args.src), os.path.abspath(args.out)

@@ -171,9 +171,9 @@ def main():
     if not args.scaffold and not args.register:
         move_legacy(slug)
         os.makedirs(episode_dir(slug), exist_ok=True)
-        os.makedirs(os.path.join(ROOT, "assets_src", "v3", slug, "raw"), exist_ok=True)
-        write_text(os.path.join(ROOT, "assets_src", "v3", slug, "raw", ".gitkeep"), "")
-        print(f"ready: src/episodes/{slug}/ and assets_src/v3/{slug}/raw/")
+        os.makedirs(os.path.join(ROOT, "assets_src", "v4", slug, "raw"), exist_ok=True)
+        write_text(os.path.join(ROOT, "assets_src", "v4", slug, "raw", ".gitkeep"), "")
+        print(f"ready: src/episodes/{slug}/ and assets_src/v4/{slug}/raw/")
 
 
 if __name__ == "__main__":

@@ -69,11 +69,11 @@ Read the reference file for a topic before you do that part of the work (in `fac
 
 5. Library check. If `public/assets/v3/lib/manifest.json` does not exist, the shared art has not been ingested:
    renders use stand-in art with a "PLACEHOLDER ART" watermark. Tell the user. The request is
-   `assets_src/v3/lib/ASSETS_REQUEST.md`. When the files are in `assets_src/v3/lib/raw/`:
+   `assets_src/v4/lib/ASSETS_REQUEST.md`. When the files are in `assets_src/v4/lib/raw/`:
 
    ```powershell
-   docker compose run --rm remotion python3 scripts/v3/assets_request.py --check assets_src/v3/lib/ASSETS_REQUEST.md
-   docker compose run --rm remotion python3 scripts/v3/prepare_cutouts.py --in assets_src/v3/lib/raw --out public/assets/v3/lib
+   docker compose run --rm remotion python3 scripts/v3/assets_request.py --check assets_src/v4/lib/ASSETS_REQUEST.md
+   docker compose run --rm remotion python3 scripts/v3/prepare_cutouts.py --in assets_src/v4/lib/raw --out public/assets/v3/lib
    docker compose run --rm remotion python3 scripts/v3/slice_features.py
    docker compose run --rm remotion python3 scripts/v3/qa_sheet.py --manifest public/assets/v3/lib/manifest.json --out scratch/qa_lib.png
    docker compose run --rm remotion python3 scripts/v3/bake_crowd.py
@@ -118,14 +118,14 @@ Read the reference file for a topic before you do that part of the work (in `fac
 ## Phase 3: asset request (STOP until the files are in place)
 
 1. `docker compose run --rm remotion python3 scripts/v3/assets_request.py --slug <slug>` writes
-   `assets_src/v3/<slug>/ASSETS_REQUEST.md`: rules, then one entry per new asset (prompt, background, size, file
+   `assets_src/v4/<slug>/ASSETS_REQUEST.md`: rules, then one entry per new asset (prompt, background, size, file
    name), then a checklist. New locations get a concept sheet (a layout and colour reference for you, never
    rendered), their textures, and optionally a backdrop strip.
 2. Append a `## Thumbnail` section to that file, filled in from `templates/THUMBNAIL.md` for this story: the
    hook's action, the hero card, and one or two things wildly out of proportion or out of place, taken from the
    story's twist. The hero stays calm (bored, smug) against the chaos. It is optional and `--check` ignores it.
 3. If it says nothing new is needed, say so, still give the thumbnail prompt, and go to phase 5.
-4. Tell the user where the file is, and to attach `assets_src/v3/lib/raw/style_master.png` as the style
+4. Tell the user where the file is, and to attach `assets_src/v4/lib/raw/style_master.png` as the style
    reference to every generation. **STOP.** (You can generate them yourself with the `ai-studio-images` skill
    when the user asks: characters at 2:3 1K with a library card as a second, shape reference; props 1:1; a
    second state of a prop with the first state attached.)
@@ -136,12 +136,12 @@ Read the reference file for a topic before you do that part of the work (in `fac
 ## Phase 4: ingest and asset QA (STOP)
 
 1. ```powershell
-   docker compose run --rm remotion python3 scripts/v3/prepare_cutouts.py --in assets_src/v3/<slug>/raw --out public/assets/v3/<slug>
+   docker compose run --rm remotion python3 scripts/v3/prepare_cutouts.py --in assets_src/v4/<slug>/raw --out public/assets/v3/<slug>
    docker compose run --rm remotion python3 scripts/v3/qa_sheet.py --manifest public/assets/v3/lib/manifest.json --manifest public/assets/v3/<slug>/manifest.json --out scratch/qa_<slug>.png
    ```
 
 2. If a card fails or looks wrong, say which one and why, and give a corrected prompt. **STOP** until it is
-   replaced. Small measurement errors can be fixed in `assets_src/v3/<slug>/overrides.json` instead
+   replaced. Small measurement errors can be fixed in `assets_src/v4/<slug>/overrides.json` instead
    (see `references/CHARACTERS.md`).
 3. Show the QA sheet. **STOP** for approval. Commit `assets: <slug> ingested`.
 4. If a new asset will be used again, ask whether to promote it to the library:

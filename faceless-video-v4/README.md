@@ -12,8 +12,8 @@ Ask your coding agent: "Use faceless-video-v4 to make a video about <story>." It
 
 ## One-time setup
 
-1. **Shared art.** Generate the images listed in `assets_src/v3/lib/ASSETS_REQUEST.md` into
-   `assets_src/v3/lib/raw/`, then follow phase 0 step 5 of `SKILL.md`. Until then everything renders with
+1. **Shared art.** Generate the images listed in `assets_src/v4/lib/ASSETS_REQUEST.md` into
+   `assets_src/v4/lib/raw/`, then follow phase 0 step 5 of `SKILL.md`. Until then everything renders with
    stand-in art and a "PLACEHOLDER ART" watermark.
 2. **Voice.** Pick an engine (`references/AUDIO_VOICE.md`), set it in `config.json`, and for ElevenLabs add
    `ELEVENLABS_API_KEY=...` to `.env` (git-ignored). Build: `$env:TTS_ENGINE="<engine>"; docker compose build tts`.
@@ -27,7 +27,7 @@ Ask your coding agent: "Use faceless-video-v4 to make a video about <story>." It
 | `src/engine/v3/` | the engine (cutout rig, world, camera, overlays, episode renderer) |
 | `scripts/v3/` | pipeline scripts |
 | `src/episodes/<slug>/` | one video: STORY.md, SCRIPT.md, script.json, cast.ts, shots.ts, index.ts, RENDER.md, PUBLISH.md |
-| `assets_src/v3/` | raw generated images |
+| `assets_src/v4/` | raw generated images |
 | `public/assets/v3/` | ingested images and manifests |
 | `public/audio/<slug>_*` | voice, timings, mix |
 

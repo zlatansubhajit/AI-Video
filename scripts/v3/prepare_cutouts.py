@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Key, trim and measure raw generations; write public PNGs + manifest.json.
 
-  python3 scripts/v3/prepare_cutouts.py --in assets_src/v3/lib/raw --out public/assets/v3/lib
-  python3 scripts/v3/prepare_cutouts.py --in assets_src/v3/<slug>/raw --out public/assets/v3/<slug>
+  python3 scripts/v3/prepare_cutouts.py --in assets_src/v4/lib/raw --out public/assets/v3/lib
+  python3 scripts/v3/prepare_cutouts.py --in assets_src/v4/<slug>/raw --out public/assets/v3/<slug>
   python3 scripts/v3/prepare_cutouts.py --slug <slug> --promote <id>      # move an asset into the library
 
 Handles bust cards, extras, props and textures. Face-feature sheets are cut by
@@ -261,11 +261,11 @@ def promote(slug, asset_id):
     dman["assets"][asset_id] = rec
     write_json(os.path.join(dst_pub, "manifest.json"), dman)
     write_json(os.path.join(src_pub, "manifest.json"), sman)
-    raw = os.path.join(ROOT, "assets_src", "v3", slug, "raw", asset_id + ".png")
+    raw = os.path.join(ROOT, "assets_src", "v4", slug, "raw", asset_id + ".png")
     if os.path.exists(raw):
-        os.makedirs(os.path.join(ROOT, "assets_src", "v3", "lib", "raw"), exist_ok=True)
-        shutil.copy2(raw, os.path.join(ROOT, "assets_src", "v3", "lib", "raw", asset_id + ".png"))
-    req = read_json(os.path.join(ROOT, "assets_src", "v3", slug, "request.json"), default={"entries": []})
+        os.makedirs(os.path.join(ROOT, "assets_src", "v4", "lib", "raw"), exist_ok=True)
+        shutil.copy2(raw, os.path.join(ROOT, "assets_src", "v4", "lib", "raw", asset_id + ".png"))
+    req = read_json(os.path.join(ROOT, "assets_src", "v4", slug, "request.json"), default={"entries": []})
     entry = next((e for e in req["entries"] if e["id"] == asset_id), None)
     if entry:
         lib = library()

@@ -119,7 +119,7 @@ TownSquare, Tabletop, Plow, Barn, Ground, DigHoles. `WorldKit.tsx` assembles the
 
 ## Set-builder recipe (new location)
 
-1. Read its concept sheet (`assets_src/v3/<slug>/raw/<location>_concept.png`): layout, palette, key shapes.
+1. Read its concept sheet (`assets_src/v4/<slug>/raw/<location>_concept.png`): layout, palette, key shapes.
 2. Block it out with primitives in metres (a character is 1.8 m tall). Helpers in `materials.ts`: `box`, `rod`,
    `shadowed`, seeded `rng`; `Piece = { root, update?(ctx) }`.
 3. Texture every surface with library or new textures at real-world scale (`mats.textured(id, tint)`; UVs in

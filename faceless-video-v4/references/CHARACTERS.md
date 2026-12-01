@@ -184,7 +184,7 @@ Keep the far draft crowd at or below about 80 for render time.
 
 Add a `### character <id>` block under `## Assets` in SCRIPT.md (headwear, build, moustache, background,
 description). Ingest measures the head circle, shoulders and hips. If a measurement is off, write
-`assets_src/v3/<slug>/overrides.json` and run `prepare_cutouts.py` again, for example
+`assets_src/v4/<slug>/overrides.json` and run `prepare_cutouts.py` again, for example
 (values in pixels of the ingested PNG):
 
 ```json

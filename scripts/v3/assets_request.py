@@ -4,7 +4,7 @@
   python3 scripts/v3/assets_request.py --lib                 # shared library request
   python3 scripts/v3/assets_request.py --slug <slug>         # per-video request (from script.json)
   python3 scripts/v3/assets_request.py --slug <slug> --check
-  python3 scripts/v3/assets_request.py --check assets_src/v3/lib/ASSETS_REQUEST.md
+  python3 scripts/v3/assets_request.py --check assets_src/v4/lib/ASSETS_REQUEST.md
 
 Each request folder gets ASSETS_REQUEST.md (for the person) and request.json
 (the same entries, read by the ingest scripts)."""
@@ -72,7 +72,7 @@ def sheet_entry(s, folder):
 
 
 def lib_entries():
-    lib, folder = library(), "assets_src/v3/lib"
+    lib, folder = library(), "assets_src/v4/lib"
     out = [dict(id="style_master", type="reference", size=[1024, 1536], bg="magenta", prompt=block("style_master.md"), path=f"{folder}/raw/style_master.png"),
            dict(id="ref_expressions", type="reference", optional=True, size=[2048, 1024], bg="magenta", prompt=block("face_features.md", 1), path=f"{folder}/raw/ref_expressions.png")]
     out += [sheet_entry(s, folder) for s in lib["sheets"]]
@@ -86,7 +86,7 @@ def lib_entries():
 def slug_entries(slug):
     script = read_json(os.path.join(episode_dir(slug), "script.json"))
     assets = script.get("assets", {})
-    lib, folder = library(), f"assets_src/v3/{slug}"
+    lib, folder = library(), f"assets_src/v4/{slug}"
     have = {x["id"] for key in ("characters", "extras", "props", "textures") for x in lib[key]}
     out = []
     for c in assets.get("characters", []):
@@ -184,12 +184,12 @@ def main():
             path = os.path.abspath(args.check)
         else:
             folder = check_slug(args.slug) if args.slug else "lib"
-            path = os.path.join(ROOT, "assets_src", "v3", folder, "ASSETS_REQUEST.md")
+            path = os.path.join(ROOT, "assets_src", "v4", folder, "ASSETS_REQUEST.md")
         sys.exit(check(path))
 
     if args.lib:
         folder, entries, reuse, title = "lib", lib_entries(), [], "shared v3 library"
-        cmd = "python3 scripts/v3/assets_request.py --check assets_src/v3/lib/ASSETS_REQUEST.md"
+        cmd = "python3 scripts/v3/assets_request.py --check assets_src/v4/lib/ASSETS_REQUEST.md"
     elif args.slug:
         folder = check_slug(args.slug)
         entries, reuse = slug_entries(folder)
@@ -198,14 +198,14 @@ def main():
     else:
         ap.error("use --lib, --slug or --check")
 
-    out_dir = os.path.join(ROOT, "assets_src", "v3", folder)
+    out_dir = os.path.join(ROOT, "assets_src", "v4", folder)
     os.makedirs(os.path.join(out_dir, "raw"), exist_ok=True)
     if not entries:
         print(f"No new assets needed for {folder}: everything comes from the library.")
         write_json(os.path.join(out_dir, "request.json"), {"entries": [], "reuse": reuse})
         have_lib = os.path.exists(os.path.join(ROOT, "public", "assets", "v3", "lib", "manifest.json"))
         note = ("The shared library is already ingested (public/assets/v3/lib/)." if have_lib else
-                "The shared library has not been ingested yet: generate it from `assets_src/v3/lib/ASSETS_REQUEST.md` first.")
+                "The shared library has not been ingested yet: generate it from `assets_src/v4/lib/ASSETS_REQUEST.md` first.")
         write_text(os.path.join(out_dir, "ASSETS_REQUEST.md"),
                    f"# Assets: {title}\n\nNothing new to generate: every card and prop comes from the shared library.\n{note}\n\n"
                    "## Already available, no action\n\n" + "".join(f"- {r}\n" for r in reuse))
@@ -213,7 +213,7 @@ def main():
     write_json(os.path.join(out_dir, "request.json"), {"entries": entries, "reuse": reuse})
     write_text(os.path.join(out_dir, "ASSETS_REQUEST.md"), render_md(title, entries, reuse, cmd))
     req = sum(1 for e in entries if not e.get("optional"))
-    print(f"Wrote assets_src/v3/{folder}/ASSETS_REQUEST.md ({req} required, {len(entries) - req} optional).")
+    print(f"Wrote assets_src/v4/{folder}/ASSETS_REQUEST.md ({req} required, {len(entries) - req} optional).")
 
 
 if __name__ == "__main__":
