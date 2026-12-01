@@ -10,6 +10,7 @@
   "browLift": { "shock": 0.12, "scared": 0.07, "small_surprise": 0.05, "yell_happy": 0.06 },
   "shake": ["scared", "angry_yell", "effort"],
   "tint": { "angry_yell": ["#ff6f5e", 0.75], "effort": ["#ff9a7a", 0.45], "scared": ["#c4d6ff", 0.5], "ko": ["#b5dca6", 0.6] },
+  "lean": { "shock": -9, "scared": -7, "small_surprise": -4, "yell_happy": -5, "angry_yell": 10, "effort": 12, "determined": 5, "tired": 8, "sad_cry": 9, "scheming": 4, "smug": -3 },
   "expressions": {
     "neutral": { "eyeL": "eye_dot", "eyeR": null, "browL": "brow_short", "browR": null, "mouth": "mouth_smile", "emote": null },
     "smug": { "eyeL": "eye_lidded", "eyeR": null, "browL": "brow_flat", "browR": "brow_raised", "mouth": "mouth_smirk", "emote": null },

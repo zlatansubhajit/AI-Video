@@ -53,7 +53,8 @@ export const handPos = (sx: number, sy: number, a: [number, number], seg: number
 
 const rest = (): Pose => ({
   rootDx: 0, rootDy: 0, lean: 0, bob: 0,
-  arm: { back: [-11 * D, -5 * D], front: [11 * D, 5 * D] },
+  // soft elbows at rest: the noodle arms hang in a slight arc, not as straight sticks
+  arm: { back: [-11 * D, -20 * D], front: [11 * D, 20 * D] },
   leg: { back: [-5 * D, 0], front: [5 * D, 0] },
   prop: null, headTilt: 0, rock: 0, seatHip: null, maskLift: 0,
 });
@@ -83,22 +84,25 @@ const ACTIONS: Record<ActionName, (c: Ctx) => Pose> = {
     const p = rest();
     // still by default (MOTION.md): only a faint breath, no arm swing
     p.bob = 0.004 * Math.sin((t / 90 + hash(seed)) * TAU);
-    p.arm.back = [-10 * D, -6 * D];
-    p.arm.front = [10 * D, 6 * D];
+    p.arm.back = [-10 * D, -20 * D];
+    p.arm.front = [10 * D, 20 * D];
     return p;
   },
   walk: (c) => {
     const p = rest();
     const u = mod(c.dist / stride("walk") + hash(c.seed), 1) * TAU;
     const co = Math.cos(u), si = Math.sin(u);
-    p.leg.front = [28 * co * D, 35 * Math.max(0, -si) * D];
-    p.leg.back = [-28 * co * D, 35 * Math.max(0, si) * D];
-    p.bob = 0.02 * (1 - Math.abs(co));
+    // 36 degree swing keeps the 2.6 HD stride on the short chibi legs (feet do not skate); knees never lock straight
+    p.leg.front = [36 * co * D, (8 + 40 * Math.max(0, -si)) * D];
+    p.leg.back = [-36 * co * D, (8 + 40 * Math.max(0, si)) * D];
+    // weight: the body rises over the passing leg and drops onto each step, leaning into the walk
+    p.bob = 0.035 * (1 - Math.abs(co));
     // wider on foot contact, taller mid-stride
-    p.squash = -0.025 * Math.cos(2 * u);
-    p.lean = 3.5 * D;
-    p.arm.front = deg(6 - 18 * co, 14);
-    p.arm.back = deg(-6 + 18 * co, 14);
+    p.squash = -0.03 * Math.cos(2 * u);
+    p.lean = 6 * D;
+    p.headTilt = -0.03 * Math.sin(2 * u);
+    p.arm.front = deg(6 - 26 * co, 22);
+    p.arm.back = deg(-6 + 26 * co, 22);
     return p;
   },
   sneak: (c) => {

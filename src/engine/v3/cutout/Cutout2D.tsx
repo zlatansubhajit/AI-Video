@@ -244,7 +244,9 @@ export class CutoutRig {
     this.body.position.set(pose.rootDx * HD, (hipH + pose.rootDy) * HD, 0);
     this.rocker.rotation.z = pose.rock;
     this.upper.position.y = pose.bob * HD;
-    this.upper.rotation.z = -pose.lean;
+    // the spine acts the emotion too: recoil on shock, hunch into rage, slump when tired (face.ts lean)
+    const lean = pose.lean + (f.face?.lean ?? 0);
+    this.upper.rotation.z = -lean;
     // squash and stretch (area kept), plus a ringing jolt when a startled or shouting face starts
     let sq = pose.squash ?? 0;
     if (f.face && JOLT.has(f.face.expr) && f.face.emoteT < 12) {
@@ -282,7 +284,7 @@ export class CutoutRig {
     const card = asset(this.set, this.def.card);
     const face = card.face;
     // the head takes back half of a body lean, so a leaning character still looks at what it leans toward
-    this.head.rotation.z = pose.headTilt + 0.5 * pose.lean;
+    this.head.rotation.z = pose.headTilt + 0.5 * lean;
     const maskOn = f.masked && !!this.def.mask && !this.def.maskShowsFace && pose.maskLift < 0.55;
     if (face && f.face && !maskOn) {
       const fs = f.face;

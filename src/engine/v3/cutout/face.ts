@@ -26,6 +26,8 @@ export type FaceState = {
   jitter: [number, number];
   /** skin tint of the head: colour and 0..1 strength (rage red, ko pale) */
   tint: [string, number] | null;
+  /** body lean the expression adds, radians (+ = forward), eased over 6 frames from the previous expression's */
+  lean: number;
 };
 
 type Row = { eyeL: string; eyeR: string | null; browL: string; browR: string | null; mouth: string; emote: string | null };
@@ -36,6 +38,7 @@ const FLAP = data.flap as Record<string, string[]>;
 const LIFT = data.browLift as Record<string, number>;
 const SHAKE = new Set<string>(data.shake);
 const TINT = data.tint as unknown as Record<string, [string, number]>;
+const LEAN = data.lean as Record<string, number>;
 
 /** eye frames of one blink */
 export const BLINK: readonly string[] = data.blink;
@@ -104,6 +107,11 @@ export const faceAt = (steps: ExprStep[], frame: number, seed: number, flap = 0)
     browLift: LIFT[cur.expr] ?? 0,
     jitter: SHAKE.has(cur.expr) ? [0.03 * (hash(seed, frame >> 1) - 0.5), 0.03 * (hash(seed + 7, frame >> 1) - 0.5)] : [0, 0],
     // the tint creeps in over 12 frames
+    lean: (() => {
+      const prev = i > 0 ? LEAN[steps[i - 1].expr] ?? 0 : LEAN[cur.expr] ?? 0;
+      const u = Math.min(1, Math.max(0, (frame - cur.frame) / 6));
+      return ((prev + ((LEAN[cur.expr] ?? 0) - prev) * u * u * (3 - 2 * u)) * Math.PI) / 180;
+    })(),
     tint: TINT[cur.expr] ? [TINT[cur.expr][0], TINT[cur.expr][1] * Math.min(1, (frame - cur.frame + 1) / 12)] : null,
   };
 };

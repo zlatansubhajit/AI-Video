@@ -52,7 +52,16 @@ they act, and every action lands on a word.
   blink), brows, mouth, front hand, back hand, legs, held prop. A beat moves one or two parts, not all.
 - **Listeners react.** A second character reacts 6-10 frames after the main beat (a glance, a brow, a lean).
 - **Smug** = half-lidded eyes, one brow raised, closed side smile; it holds, with one slow blink.
-- **Expressions change on every phrase** (about every 1-1.5 s for the speaker), never mid-word.
+- **Expressions change on every phrase** (about every 1-1.5 s for the speaker), never mid-word. A shot over 2 s
+  where something happens chains 2-3 faces (squint -> eyes snap wide -> jaw drops), not one held face.
+- **Act the verb.** Every action verb in the narration (slapped, swaps, sips, glued, typed) is done by a
+  character's hand on screen: wind-up -> action -> recoil. A prop never moves by itself while its owner is in
+  the story: put the hand on it (`handF` on the prop, `lean` to reach) and frame the hand. A prop moving alone
+  is only for a hand-less macro insert, and it needs a wider follow-up shot of who did it.
+- **Sightlines.** Characters look at what they talk to or about (`facing` toward the other character or the
+  prop, `look`, `head.turn`). `facing: 0` (into the lens) is only for a deliberate wink or smirk at the viewer.
+- **Bend the spine.** Lean 30-45 degrees into work or inspection (`lean`), back on surprise. Expressions add
+  their own lean automatically (CHARACTERS.md), so key `lean` only for the action itself.
 
 ## Light and environment
 

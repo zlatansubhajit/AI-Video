@@ -167,7 +167,10 @@ phrase (about every 1-1.5 s for the speaker), never mid-word. Override single fe
 | dizzy | spirals | worried | wavy | |
 | ko | crosses | none | tongue out | knocked out or dead |
 
-Automatic on top of the table (expressions.json `browLift`, `shake`, `tint`):
+Automatic on top of the table (expressions.json `lean`, `browLift`, `shake`, `tint`):
+- **Body lean** (eased over 6 frames, added to keyed `lean`): shock -9, scared -7, yell_happy -5,
+  small_surprise -4, smug -3 (back); angry_yell 10, effort 12, sad_cry 9, tired 8, determined 5, scheming 4
+  (forward). In a tight close-up leave room on the facing side for a forward lean.
 - **Jolt:** shock, scared, small_surprise, angry_yell and yell_happy start with a quick stretch of the upper body
   that rings out over 12 frames. Falls (topple) and hops squash on landing; walking squashes on each step.
 - **Floating brows:** shock, scared, small_surprise and yell_happy lift the brows off the eyes.
