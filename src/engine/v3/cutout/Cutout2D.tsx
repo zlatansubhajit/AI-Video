@@ -14,7 +14,10 @@ import expressions from "./expressions.json";
 
 const Z = { backLimb: 0, frontLeg: 0.002, card: 0.004, face: 0.006, extra: 0.008, prop: 0.01, propBehind: -0.001, frontArm: 0.012, emote: 0.014 };
 const K: Record<string, number> = { eyes: 0.24, brows: 0.36, mouths: 0.5, emotes: 0.45 };
-const LEG_HD: Record<Build, number> = { adult: 1.4, stout: 1.4, kid: 1.0 };
+// short chibi legs: the head is about a third of the standing height, so faces read on a phone
+const LEG_HD: Record<Build, number> = { adult: 1.05, stout: 0.95, kid: 0.75 };
+/** expressions that start with a jolt (a stretch that rings out over 12 frames) */
+const JOLT = new Set(["shock", "scared", "small_surprise", "angry_yell", "yell_happy"]);
 const BUILD_SCALE: Record<Build, number> = { adult: 1, stout: 1, kid: 0.8 };
 const PLANE = new THREE.PlaneGeometry(1, 1);
 
@@ -175,14 +178,14 @@ export class CutoutRig {
   }
 
   /** feature sprite on the head, offsets in head radii (+y up) */
-  private feature(slot: string, id: string, x: number, y: number, mirror: boolean, size = 1, z = Z.face) {
+  private feature(slot: string, id: string, x: number, y: number, mirror: boolean, size = 1, z = Z.face, sx = 1) {
     const a = this.set.assets[id];
     if (!a || id === "brow_none") return;
     const r = HD / 2;
     const per = (r * K[a.sheet!] * (size || 0)) / this.set.refSize[a.sheet!];
     const s = this.sprite(slot + ":" + id, id, this.head, z === Z.emote ? 14 : 6);
     s.mesh.position.set(x * r, y * r, z);
-    s.mesh.scale.set(a.w * per * (mirror ? -1 : 1), a.h * per, 1);
+    s.mesh.scale.set(a.w * per * sx * (mirror ? -1 : 1), a.h * per, 1);
   }
 
   private extraSprite(id: string, x: number, y: number, z: number, widthR?: number, rot = 0, parent: THREE.Object3D = this.head) {
@@ -242,6 +245,14 @@ export class CutoutRig {
     this.rocker.rotation.z = pose.rock;
     this.upper.position.y = pose.bob * HD;
     this.upper.rotation.z = -pose.lean;
+    // squash and stretch (area kept), plus a ringing jolt when a startled or shouting face starts
+    let sq = pose.squash ?? 0;
+    if (f.face && JOLT.has(f.face.expr) && f.face.emoteT < 12) {
+      const k = f.face.emoteT / 12;
+      sq += 0.1 * Math.exp(-4 * k) * Math.cos(10 * k);
+    }
+    const sy = Math.min(1.25, Math.max(0.8, 1 + sq));
+    this.upper.scale.set(1 / sy, sy, 1);
 
     const leg = (limb: Limb, x: number, a: [number, number], z: number) => {
       const kx = x + L * Math.sin(a[0]), ky = -L * Math.cos(a[0]);
@@ -270,25 +281,29 @@ export class CutoutRig {
     // face
     const card = asset(this.set, this.def.card);
     const face = card.face;
-    this.head.rotation.z = pose.headTilt;
+    // the head takes back half of a body lean, so a leaning character still looks at what it leans toward
+    this.head.rotation.z = pose.headTilt + 0.5 * pose.lean;
     const maskOn = f.masked && !!this.def.mask && !this.def.maskShowsFace && pose.maskLift < 0.55;
     if (face && f.face && !maskOn) {
       const fs = f.face;
       const sc = face.featureScale;
       // faceDx is authored in screen terms (+ = toward screen right); the mirror group flips x for facing -1
-      const shift = (f.facing === 0 ? 0 : 0.1) + (pose.faceDx ?? 0) * (mirrored ? -1 : 1);
+      const shift = (f.facing === 0 ? 0 : 0.1) + (pose.faceDx ?? 0) * (mirrored ? -1 : 1) + fs.jitter[0];
       const look = 0.05 * f.look * (mirrored ? -1 : 1);
-      const dy = pose.faceDy ?? 0;
-      const eyeY = -face.eyesY + dy, browY = -face.browsY + dy, mouthY = -face.mouthY + dy;
+      const dy = (pose.faceDy ?? 0) + fs.jitter[1];
+      const eyeY = -face.eyesY + dy, browY = -face.browsY + dy + fs.browLift, mouthY = -face.mouthY + dy;
+      // a turned face reads round: eyes closer together, the far eye and brow narrower
+      const turn = Math.min(1, Math.abs(shift) / 0.2);
+      const far = (side: -1 | 1) => (side * shift < 0 ? 1 - 0.28 * turn : 1);
       // a mask or glasses with eye holes sets the eye spacing; otherwise the expression's own (times eyeSpread)
       const holed = this.extras.map((id) => this.set.assets[id]).find((x) => x?.holes?.length === 2 && x.widthFrac);
       const spread = holed
         ? (Math.abs(holed.holes![1][0] - holed.holes![0][0]) / 2) * (holed.widthFrac! / holed.w)
-        : fs.eyeSpread * (this.def.eyeSpread ?? 1);
-      this.feature("eyeL", fs.eyeL, shift - spread + look, eyeY, false, sc);
-      this.feature("eyeR", fs.eyeR, shift + spread + look, eyeY, fs.mirrorEyeR, sc);
-      this.feature("browL", fs.browL, shift - spread, browY, false, sc);
-      this.feature("browR", fs.browR, shift + spread, browY, fs.mirrorBrowR, sc);
+        : fs.eyeSpread * (this.def.eyeSpread ?? 1) * (1 - 0.18 * turn);
+      this.feature("eyeL", fs.eyeL, shift - spread + look, eyeY, false, sc, Z.face, far(-1));
+      this.feature("eyeR", fs.eyeR, shift + spread + look, eyeY, fs.mirrorEyeR, sc, Z.face, far(1));
+      this.feature("browL", fs.browL, shift - spread, browY, false, sc, Z.face, far(-1));
+      this.feature("browR", fs.browR, shift + spread, browY, fs.mirrorBrowR, sc, Z.face, far(1));
       this.feature("mouth", fs.mouth, shift, mouthY, false, sc);
       for (const id of this.extras) {
         const x = this.set.assets[id];
@@ -324,6 +339,12 @@ export class CutoutRig {
 
     const boost = f.boost ?? [1, 1, 1];
     this.card.mat.color.setRGB(boost[0], boost[1], boost[2]);
+    const tint = f.face?.tint;
+    const ut = this.card.mat.userData.uTint.value;
+    if (tint && !maskOn) {
+      const c = new THREE.Color(tint[0]);
+      ut.set(c.r, c.g, c.b, tint[1]);
+    } else ut.w = 0;
     for (const s of this.used) s.mat.color.setRGB(boost[0], boost[1], boost[2]);
     this.blobMat.opacity = f.blob;
   }

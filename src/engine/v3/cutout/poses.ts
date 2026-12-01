@@ -94,6 +94,8 @@ const ACTIONS: Record<ActionName, (c: Ctx) => Pose> = {
     p.leg.front = [28 * co * D, 35 * Math.max(0, -si) * D];
     p.leg.back = [-28 * co * D, 35 * Math.max(0, si) * D];
     p.bob = 0.02 * (1 - Math.abs(co));
+    // wider on foot contact, taller mid-stride
+    p.squash = -0.025 * Math.cos(2 * u);
     p.lean = 3.5 * D;
     p.arm.front = deg(6 - 18 * co, 14);
     p.arm.back = deg(-6 + 18 * co, 14);
@@ -164,6 +166,7 @@ const ACTIONS: Record<ActionName, (c: Ctx) => Pose> = {
     p.arm.front = [lerp(11, 42, u) * D, lerp(5, 92, u) * D];
     p.arm.back = [lerp(-11, -42, u) * D, lerp(-5, -92, u) * D];
     p.headTilt = 0.05 * u;
+    p.squash = 0.05 * Math.sin(Math.PI * Math.min(1, t / 12)) - 0.03 * Math.max(0, Math.sin(Math.PI * Math.min(1, (t - 12) / 6)));
     return p;
   },
   megaphone_yell: (c) => {
@@ -216,6 +219,8 @@ const ACTIONS: Record<ActionName, (c: Ctx) => Pose> = {
     p.leg.back = deg(lerp(70, 55, u), lerp(72, 30, u));
     // one small bounce on landing
     p.rootDy = t > 9 && t < 15 ? 0.05 * Math.sin(((t - 9) / 6) * Math.PI) : 0;
+    // the landing squashes and rings out
+    p.squash = t >= 9 ? -0.15 * Math.exp(-0.5 * (t - 9)) * Math.cos(1.2 * (t - 9)) : 0;
     return p;
   },
   count_coins: (c) => {
@@ -293,6 +298,7 @@ const ACTIONS: Record<ActionName, (c: Ctx) => Pose> = {
     p.arm.front = deg(138 + 8 * w, 22);
     p.arm.back = deg(-138 - 8 * w, -22);
     p.bob = 0.04 * Math.max(0, w);
+    p.squash = 0.04 * w;
     return p;
   },
   peek: (c) => {
@@ -342,7 +348,12 @@ export const poseFor = (action: ActionName, t: number, seed: number, geom: RigGe
     const s = t / 30;
     p.rootDx += 0.012 * (Math.sin(TAU * 5.3 * s) + 0.6 * Math.sin(TAU * 7.1 * s + 1));
   }
-  if (prm.hopAt !== undefined && t >= prm.hopAt && t < prm.hopAt + 4) p.rootDy += 0.08 * Math.sin(((t - prm.hopAt + 0.5) / 4) * Math.PI);
+  if (prm.hopAt !== undefined) {
+    const h = t - prm.hopAt;
+    if (h >= 0 && h < 4) p.rootDy += 0.08 * Math.sin(((h + 0.5) / 4) * Math.PI);
+    // crouch before the take-off, stretch in the air, squash on landing
+    if (h >= -2 && h < 10) p.squash = (p.squash ?? 0) + (h < 0 ? -0.06 : h < 4 ? 0.1 * Math.sin(((h + 0.5) / 4) * Math.PI) : -0.1 * Math.exp(-0.6 * (h - 4)) * Math.cos(1.3 * (h - 4)));
+  }
   return p;
 };
 
@@ -365,5 +376,6 @@ export const blendPose = (a: Pose, b: Pose, u: number): Pose => {
     arm: { back: pair(a.arm.back, b.arm.back), front: pair(a.arm.front, b.arm.front) },
     leg: { back: pair(a.leg.back, b.leg.back), front: pair(a.leg.front, b.leg.front) },
     headTilt: lerp(a.headTilt, b.headTilt, k),
+    squash: lerp(a.squash ?? 0, b.squash ?? 0, k),
   };
 };

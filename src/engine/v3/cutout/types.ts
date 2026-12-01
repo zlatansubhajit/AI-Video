@@ -76,6 +76,8 @@ export type Pose = {
   maskLift: number;
   /** ink arms hidden */
   noArms?: boolean;
+  /** squash and stretch of the upper body about the hip, area kept: + = taller and thinner, - = wider */
+  squash?: number;
   /** face features offset on the head, head radii (a head turn / nod in 2D) */
   faceDx?: number;
   faceDy?: number;

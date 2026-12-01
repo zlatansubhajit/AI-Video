@@ -20,6 +20,12 @@ export type FaceState = {
   emoteT: number;
   /** horizontal eye spacing in head radii */
   eyeSpread: number;
+  /** brows float this far above their slot (head radii): shock, fear */
+  browLift: number;
+  /** face shake (head radii), changes every 2 frames: fear, rage, strain */
+  jitter: [number, number];
+  /** skin tint of the head: colour and 0..1 strength (rage red, ko pale) */
+  tint: [string, number] | null;
 };
 
 type Row = { eyeL: string; eyeR: string | null; browL: string; browR: string | null; mouth: string; emote: string | null };
@@ -27,6 +33,9 @@ const TABLE = data.expressions as unknown as Record<string, Row>;
 const NO_FLIP = new Set<string>(data.noFlipEyes);
 const CLOSED = new Set<string>(data.closedEyes);
 const FLAP = data.flap as Record<string, string[]>;
+const LIFT = data.browLift as Record<string, number>;
+const SHAKE = new Set<string>(data.shake);
+const TINT = data.tint as unknown as Record<string, [string, number]>;
 
 /** eye frames of one blink */
 export const BLINK: readonly string[] = data.blink;
@@ -92,6 +101,10 @@ export const faceAt = (steps: ExprStep[], frame: number, seed: number, flap = 0)
     emote: row.emote,
     emoteT: frame - cur.frame,
     eyeSpread: /shock|scared/.test(row.eyeL) ? 0.36 : 0.32,
+    browLift: LIFT[cur.expr] ?? 0,
+    jitter: SHAKE.has(cur.expr) ? [0.03 * (hash(seed, frame >> 1) - 0.5), 0.03 * (hash(seed + 7, frame >> 1) - 0.5)] : [0, 0],
+    // the tint creeps in over 12 frames
+    tint: TINT[cur.expr] ? [TINT[cur.expr][0], TINT[cur.expr][1] * Math.min(1, (frame - cur.frame + 1) / 12)] : null,
   };
 };
 

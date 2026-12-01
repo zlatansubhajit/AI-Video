@@ -8,8 +8,10 @@ Proportions in head diameters (HD; 1 HD = 0.493 m for an adult, so an adult is a
 - Head: a circle, off-white, a very soft shade on the side away from the light; no nose, ears or cheeks; black
   outline about 0.045 HD.
 - Torso: rounded bean with a drawn outfit, about 1.25 HD tall, 0.85-0.95 wide (stout 1.05); no neck.
-- Limbs: thin black lines; legs about 1.4 HD; arms about 1.1 HD ending in black dot hands.
-- About 3.65 HD plus hat; kids about 2.8 HD.
+- Limbs: thin black "noodle" lines that bend in a smooth arc at elbows and knees; short chibi legs about 1.05 HD
+  (stout 0.95, kids 0.75); arms about 1.1 HD ending in black dot hands.
+- About 3.3 HD plus hat (the head is about a third of the height, so faces read on a phone); kids about 2.5 HD.
+  Seats stay at hip height 0.95 HD, so a seated adult's feet hang a little above the ground.
 - Hats sit LOW, covering the top 25-40 % of the head. Many characters have hair instead.
 - Outline near-black `#121212`, saturated flat colours with one soft shade; patches, stripes, dots and buttons.
 
@@ -164,6 +166,15 @@ phrase (about every 1-1.5 s for the speaker), never mid-word. Override single fe
 | scheming | sly | one raised | wide closed smile | |
 | dizzy | spirals | worried | wavy | |
 | ko | crosses | none | tongue out | knocked out or dead |
+
+Automatic on top of the table (expressions.json `browLift`, `shake`, `tint`):
+- **Jolt:** shock, scared, small_surprise, angry_yell and yell_happy start with a quick stretch of the upper body
+  that rings out over 12 frames. Falls (topple) and hops squash on landing; walking squashes on each step.
+- **Floating brows:** shock, scared, small_surprise and yell_happy lift the brows off the eyes.
+- **Shake:** scared, angry_yell and effort jitter the face every 2 frames.
+- **Skin tint** (creeps in over 12 frames): angry_yell red, effort flushed, scared pale blue, ko sickly green.
+- A turned face (side facing, or `head.turn`) draws the eyes closer and the far eye narrower; a leaning body's
+  head takes back half the lean, so the character keeps looking at what it leans toward.
 
 ## Crowds
 

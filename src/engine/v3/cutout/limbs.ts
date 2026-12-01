@@ -1,9 +1,12 @@
-// Procedural ink limbs: a two-segment ribbon with round joints, rebuilt from the pose every frame
-// (41 vertices). Coordinates are metres in the rig plane.
+// Procedural ink limbs: a "noodle" ribbon, a quadratic curve bent by the joint (elbows and knees bend in a smooth
+// arc instead of a corner), with a round root cap and a hand dot or foot, rebuilt from the pose every frame. Coordinates are metres in the rig plane.
 import * as THREE from "three";
 
 const SEG = 10;
-const VERTS = 8 + 3 * (SEG + 1);
+/** samples along the curve */
+const N = 14;
+const STRIP = 2 * (N + 1);
+const VERTS = STRIP + 2 * (SEG + 1);
 
 export class Limb {
   mesh: THREE.Mesh;
@@ -16,9 +19,10 @@ export class Limb {
     const normals = new Float32Array(VERTS * 3);
     for (let i = 0; i < VERTS; i++) normals[i * 3 + 2] = 1;
     const uv = new Float32Array(VERTS * 2).fill(0.5);
-    const index: number[] = [0, 1, 2, 1, 3, 2, 4, 5, 6, 5, 7, 6];
-    for (let f = 0; f < 3; f++) {
-      const base = 8 + f * (SEG + 1);
+    const index: number[] = [];
+    for (let i = 0; i < N; i++) index.push(2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 1, 2 * i + 3, 2 * i + 2);
+    for (let f = 0; f < 2; f++) {
+      const base = STRIP + f * (SEG + 1);
       for (let k = 0; k < SEG; k++) index.push(base, base + 1 + k, base + 1 + ((k + 1) % SEG));
     }
     g.setAttribute("position", this.pos);
@@ -36,14 +40,19 @@ export class Limb {
     const p = this.pos;
     let v = 0;
     const put = (x: number, y: number) => p.setXYZ(v++, x, y, z);
-    const quad = (x0: number, y0: number, x1: number, y1: number) => {
-      const dx = x1 - x0, dy = y1 - y0, l = Math.hypot(dx, dy) || 1;
-      const nx = (-dy / l) * thick * 0.5, ny = (dx / l) * thick * 0.5;
-      put(x0 + nx, y0 + ny);
-      put(x0 - nx, y0 - ny);
-      put(x1 + nx, y1 + ny);
-      put(x1 - nx, y1 - ny);
-    };
+    // the joint is the control point: a rounded rubber-hose bend that never bulges past the elbow or knee
+    // (forcing the curve through the joint loops wide on sharp bends)
+    const qx = bx, qy = by;
+    const h = thick * 0.5;
+    for (let i = 0; i <= N; i++) {
+      const t = i / N, s = 1 - t;
+      const x = s * s * ax + 2 * s * t * qx + t * t * cx;
+      const y = s * s * ay + 2 * s * t * qy + t * t * cy;
+      const dx = s * (qx - ax) + t * (cx - qx), dy = s * (qy - ay) + t * (cy - qy);
+      const l = Math.hypot(dx, dy) || 1;
+      put(x - (dy / l) * h, y + (dx / l) * h);
+      put(x + (dy / l) * h, y - (dx / l) * h);
+    }
     const fan = (x: number, y: number, r: number) => {
       put(x, y);
       for (let k = 0; k < SEG; k++) {
@@ -51,11 +60,8 @@ export class Limb {
         put(x + r * Math.cos(a), y + r * Math.sin(a));
       }
     };
-    quad(ax, ay, bx, by);
-    quad(bx, by, cx, cy);
-    fan(ax, ay, thick * 0.5);
-    fan(bx, by, thick * 0.5);
-    fan(cx, cy, endR);
+    fan(ax, ay, h);
+    fan(cx, cy, Math.max(endR, h));
     p.needsUpdate = true;
   }
 }
