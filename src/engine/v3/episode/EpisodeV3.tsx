@@ -57,6 +57,9 @@ export const EpisodeV3: React.FC<{ def: EpisodeV3Def }> = ({ def }) => {
           <Stage ep={ep} assets={assets} atlas={atlas} frame={frame} tier={tier} />
         </ThreeCanvas>
       ) : null}
+      {shot.def.vignette ? (
+        <AbsoluteFill style={{ background: `radial-gradient(ellipse 75% 60% at 50% 42%, rgba(0,0,0,0) 45%, rgba(12,6,20,${shot.def.vignette}) 100%)` }} />
+      ) : null}
       {veil.alpha > 0 ? <AbsoluteFill style={{ background: veil.color, opacity: veil.alpha }} /> : null}
       {assets && def.captions !== false ? <Captions words={def.words} /> : null}
       {assets ? <Callouts list={shot.callouts} /> : null}

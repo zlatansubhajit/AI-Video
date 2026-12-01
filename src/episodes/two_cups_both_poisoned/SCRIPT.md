@@ -109,6 +109,12 @@ Axis: diagonal
 Background: magenta
 Description: a wrinkled, bumpy fiery red ghost pepper with a green stem, pointed tip
 
+### prop prop_ghost_pepper_bitten
+Length: 0.5
+Axis: diagonal
+Background: magenta
+Description: the same wrinkled red ghost pepper with a big crescent bite taken out of its top end (tooth notches, pale flesh and a few seeds showing), green stem intact
+
 ### location cliff_top
 Description: a grassy, rocky hilltop at a cliff edge: a small red-and-white checked picnic cloth between two flat seat boulders, a larger boulder behind for the princess, three short stone plinths, a lone crooked tree, a bare rock outcrop further back, the cliff edge dropping to a green valley
 Second time: night
@@ -573,11 +579,11 @@ Motion: none
 ## Shot S28
 Words: w152-w161
 Narration: until you can chew a ghost pepper like an apple.
-Look: the stranger holds up a fat red ghost pepper, inspects it, then takes a huge crunchy bite
+Look: the stranger holds up a fat red ghost pepper, inspects it, brings the tip to his open mouth and bites a third of it off; he chews, grinning, the bitten pepper lowered so the missing end shows
 Location: cliff_top | Light: golden
 Imitates: ref 38.4-40.6 s (push in, the action lands on the word)
-Camera: MS stranger seated (2.4 m, h 1.15, fov 30) | GLIDE ending w157-2 dur 10 fov 25 | GLIDE ending w160-1 dur 6 fov 21 | ARC 8 | HOLD_PUSH 0.002
-Cast: stranger seated, action hold with prop_ghost_pepper raised; sip at w159 (bite); expr skeptical@+0, smug@w157-2, happy_closed@w159, calm_closed@w161
+Camera: MS stranger seated (2.4 m, h 1.15, fov 30) | GLIDE ending w157-2 dur 10 fov 25 | GLIDE ending w160-1 dur 6 fov 27 | ARC 8 | HOLD_PUSH 0.002
+Cast: stranger seated, action hold with prop_ghost_pepper raised, prop_ghost_pepper_bitten from w160; expr skeptical@+0, smug@w157-2, happy_closed@w160-2, calm_closed@w161
 World: the genius lying behind his boulder
 VFX: red flecks off the bite at w160
 SFX: snap@w160
@@ -592,10 +598,13 @@ Motion: clouds
 | w155 | 48.43 | stranger.head | tilts 8 degrees (8f), studying it |
 | w157-12 | 48.33 | CAM | GLIDE 10f closer |
 | w157-2 | 48.67 | stranger.mouth | expr smug; head level |
-| w159 | 49.33 | stranger.hand_f | pepper to mouth (sip); expr happy_closed |
-| w160-7 | 49.27 | CAM | quick push 6f ease-out, ends 1f before "apple" |
-| w160 | 49.50 | VFX | red flecks burst off the bite; snap |
-| w161 | 49.60 | stranger.mouth | chewing; expr calm_closed |
+| w160-10 | 49.17 | stranger.hand_f | pepper up to his mouth, turned so the tip meets his lips (8f gesture); mouth wide open; eyes happy-closed |
+| w160-7 | 49.27 | CAM | small push 6f ease-out, ends 1f before "apple" |
+| w160 | 49.50 | stranger.prop | crunch: swaps to the bitten pepper, a third gone |
+| w160 | 49.50 | VFX | small red flecks burst off the bite; snap |
+| w160 | 49.50 | stranger.mouth | chewing: chew / closed grin every 4f, small nod on each, to the end |
+| w160+6 | 49.70 | stranger.hand_f | lowers to his chest, the bitten end up and visible (7f) |
+| w161 | 49.60 | stranger.eyes | calm_closed while he chews |
 
 ## Shot S30
 Words: w162-w169
@@ -656,10 +665,11 @@ Motion: clouds
 Words: w180-w185
 Narration: He shrugs. "They were both poisoned."
 Look: the stranger shrugs, tosses the goblet over his shoulder and lands the line with a wink
-Location: cliff_top | Light: golden
+Location: cliff_top | Light: golden_drama
 Imitates: ref 41-43 s (close final beat with a small punch-in)
-Camera: MS stranger standing, the fallen genius behind (3.7 m, h 1.3, fov 32) | PUNCH_IN_SMALL 1.12 ending w185-2 | ARC 8 | HOLD_PUSH 0.002
+Camera: MS stranger standing, the fallen genius behind (3.4 m, h 1.4, fov 34) | GLIDE ending w184 dur 26 to MCU (head and shoulders) | GLIDE ending w185-1 dur 6 fov 27 | ARC 6 | HOLD_PUSH 0.002
 Cast: stranger standing, action sip with prop_goblet; shrug at w181-2; idle at w182; expr calm_closed@+0, smug@w182, wink@w185-2
+World: low orange sun raking from the left, long shadows, deep violet shadow side, vignette 0.7
 Cast: genius lying behind his boulder; expr ko@+0
 World: the goblet arcs over his shoulder and lands behind him
 VFX: none
@@ -671,8 +681,11 @@ Motion: clouds, tree sway
 #### Beats
 | at | s | track | beat |
 |---|---|---|---|
+| +0 | 55.43 | LIGHT | golden_drama: the sun drops to 8 degrees, warm rim and long shadows; frame edges vignetted |
 | w181-2 | 55.60 | stranger.body | shrugs (12f); the goblet leaves his hand and arcs over his shoulder |
-| w182 | 56.33 | stranger.mouth | expr smug |
-| w184 | 56.63 | stranger.head | tilts 6 degrees; hand to hip (7f) |
-| w185-6 | 56.70 | CAM | small punch-in 4f, ends 2f before the last word |
+| w182 | 56.33 | stranger.mouth | expr smug, one brow raised |
+| w183 | 56.50 | stranger.eyes | slow blink |
+| w184-26 | 55.77 | CAM | GLIDE 26f in-out to head and shoulders as he delivers the line |
+| w184 | 56.63 | stranger.head | tilts 7 degrees; hand to hip (8f) |
+| w185-7 | 56.67 | CAM | small push 6f ease-out, ends 1f before "poisoned" |
 | w185-2 | 56.83 | stranger.eyes | wink |

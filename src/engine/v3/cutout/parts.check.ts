@@ -1,6 +1,6 @@
 // Self-check of the part-key easing (run: npx esbuild src/engine/v3/cutout/parts.check.ts --bundle --platform=node | node)
 import assert from "node:assert/strict";
-import { handAt, numAt, partEase } from "./parts";
+import { handAt, handPoint, numAt, partEase } from "./parts";
 import type { RigGeom } from "./types";
 
 const geom: RigGeom = { shoulderX: 0.25, shoulderY: 0.6, headY: 1.1, headR: 0.5, legSeg: 0.72, armSeg: 0.55 };
@@ -28,4 +28,6 @@ assert.equal(at.w, 1);
 assert.ok(Math.abs(at.x - 0.5) < 1e-9 && Math.abs(at.y - 1.18) < 1e-9, "on the temple");
 assert.ok(handAt(hk, 27, geom).w > 0 && handAt(hk, 27, geom).w < 1, "releasing");
 assert.equal(handAt(hk, 31, geom).w, 0);
+const hp = handPoint(["mouth", 0.4, 0.1], geom);
+assert.ok(Math.abs(hp[0] - 0.74) < 1e-9 && Math.abs(hp[1] - 0.98) < 1e-9, "gesture plus offset");
 console.log("parts.check: ok");

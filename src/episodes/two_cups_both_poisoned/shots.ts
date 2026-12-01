@@ -382,7 +382,7 @@ export const SHOTS: ShotDef[] = [
       pos: [-0.45, 1.15, 2.7], target: [-0.48, 1.0, 0.3], fov: 30,
       moves: [
         { type: "GLIDE", ending: "w157-2", dur: 10, to: { target: [-0.5, 1.12, 0.3], fov: 25 } },
-        { type: "GLIDE", ending: "w160-1", dur: 6, ease: "out", to: { fov: 21 } },
+        { type: "GLIDE", ending: "w160-1", dur: 6, ease: "out", to: { target: [-0.42, 1.1, 0.3], fov: 27 } },
         ...drift(8),
       ],
     },
@@ -391,11 +391,20 @@ export const SHOTS: ShotDef[] = [
       keys: [
         { at: "w155", head: { tilt: 8 }, ease: 8 },
         { at: "w157-2", expr: "smug", head: { tilt: 0 } },
-        { at: "w159", action: "sip", expr: "happy_closed" },
-        { at: "w161", expr: "calm_closed", mouth: "mouth_chew" },
+        // the bite: the pepper tip comes to his open mouth, snaps to the bitten pepper on "apple", then he chews
+        // with the bitten pepper lowered so the missing end shows
+        // hand one pepper-length in front of the mouth, the pepper turned back so its tip meets the lips
+        { at: "w160-2", handF: ["mouth", 0.48, -0.14], propTilt: -172, mouth: "mouth_O_big", expr: "happy_closed", ease: 8 },
+        { at: "w160", prop: "prop_ghost_pepper_bitten", mouth: "mouth_chew" },
+        { at: "w160+4", mouth: "mouth_closed_smile_wide", head: { nod: 0.12 }, ease: 3 },
+        { at: "w160+6", handF: ["chest", 0.25, 0.05], propTilt: -60, ease: 7 },
+        { at: "w160+8", mouth: "mouth_chew", head: { nod: 0 }, ease: 3 },
+        { at: "w161", mouth: "mouth_closed_smile_wide", head: { nod: 0.12 }, expr: "calm_closed", ease: 3 },
+        { at: "w161+4", mouth: "mouth_chew", head: { nod: 0 }, ease: 3 },
+        { at: "w161+8", mouth: "mouth_closed_smile_wide", head: { nod: 0.1 }, ease: 3 },
       ],
     }), geniusDown],
-    vfx: [{ kind: "splinters", at: "w160", pos: [-0.45, 1.22, 0.4], count: 1, scale: 0.6, color: "#d8302a" }],
+    vfx: [{ kind: "splinters", at: "w160", pos: [-0.36, 1.08, 0.42], count: 1, scale: 0.3, color: "#ff2a18" }],
   },
   {
     id: "S30", location: "cliff_top", light: "golden", dof: 5, focus: 1.1,
@@ -445,18 +454,24 @@ export const SHOTS: ShotDef[] = [
   },
   {
     // he shrugs, tosses the goblet over his shoulder and lands the line with a wink
-    id: "S33", location: "cliff_top", light: "golden",
+    // the punchline: low raking sun, deep shadow side, vignette; the camera settles on his face for the line
+    id: "S33", location: "cliff_top", light: "golden_drama", vignette: 0.7,
     camera: {
-      pos: [-1.0, 1.3, 3.4], target: [0.35, 1.05, 0.8], fov: 32,
-      moves: [{ type: "PUNCH_IN_SMALL", scale: 1.12, ending: "w185-2" }, ...drift(8)],
+      pos: [-0.75, 1.4, 3.4], target: [0.25, 1.2, 1.0], fov: 34,
+      moves: [
+        { type: "GLIDE", ending: "w184", dur: 26, to: { pos: [-0.35, 1.55, 3.3], target: [0.2, 1.4, 1.0], fov: 30 } },
+        { type: "GLIDE", ending: "w185-1", dur: 6, ease: "out", to: { fov: 27 } },
+        ...drift(6),
+      ],
     },
     cast: [
       { id: "stranger", at: [0.2, 0, 1.0], facing: 1, action: "sip", params: { seated: false }, prop: "prop_goblet", expr: "calm_closed", speaks: [[182, 185]],
         keys: [
           { at: "w181-2", action: "shrug", prop: null },
-          { at: "w182", action: "idle", expr: "smug" },
-          { at: "w184", head: { tilt: 6 }, handF: "hip", ease: 7 },
-          { at: "w185-2", expr: "wink" },
+          { at: "w182", action: "idle", expr: "smug", brows: "brow_flat/brow_raised" },
+          { at: "w183", blink: true },
+          { at: "w184", head: { tilt: 7 }, handF: "hip", ease: 8 },
+          { at: "w185-2", expr: "wink", brows: null },
         ] },
       geniusDown,
     ],

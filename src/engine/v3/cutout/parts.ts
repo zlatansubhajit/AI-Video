@@ -25,7 +25,8 @@ export const partEase = (u: number, style: PartStyle): number => {
 /** named hand targets, HD from the hip point (x = forward, y = up) */
 export const HAND_GESTURES = ["hip", "chest", "chin", "mouth", "temple", "raise", "point", "point_up", "offer", "forward", "behind", "low"] as const;
 export type HandGesture = (typeof HAND_GESTURES)[number];
-export type HandTarget = HandGesture | [number, number];
+/** a named gesture, a point [x, y] in HD from the hip, or a gesture shifted by [dx, dy] HD */
+export type HandTarget = HandGesture | [number, number] | [HandGesture, number, number];
 
 const gesturePoint = (g: HandGesture, geom: RigGeom): [number, number] => {
   const hy = geom.headY, sy = geom.shoulderY;
@@ -45,7 +46,14 @@ const gesturePoint = (g: HandGesture, geom: RigGeom): [number, number] => {
   }
 };
 
-export const handPoint = (t: HandTarget, geom: RigGeom): [number, number] => (Array.isArray(t) ? t : gesturePoint(t, geom));
+export const handPoint = (t: HandTarget, geom: RigGeom): [number, number] => {
+  if (!Array.isArray(t)) return gesturePoint(t, geom);
+  if (typeof t[0] === "string") {
+    const [x, y] = gesturePoint(t[0], geom);
+    return [x + (t[1] as number), y + (t[2] as number)];
+  }
+  return [t[0], t[1] as number];
+};
 
 /** one keyed value: arrives at `frame` after `ease` frames */
 export type PartKey<T> = { frame: number; value: T; ease: number; style: PartStyle };

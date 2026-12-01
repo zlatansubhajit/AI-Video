@@ -181,6 +181,20 @@
    "path": "assets_src/v3/two_cups_both_poisoned/raw/prop_ghost_pepper.png"
   },
   {
+   "id": "prop_ghost_pepper_bitten",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. the same wrinkled red ghost pepper with a big crescent bite taken out of its top end (tooth notches, pale flesh and a few seeds showing), green stem intact",
+   "lengthHD": 0.5,
+   "axis": "diagonal",
+   "noMirror": false,
+   "path": "assets_src/v3/two_cups_both_poisoned/raw/prop_ghost_pepper_bitten.png"
+  },
+  {
    "id": "cliff_top_concept",
    "type": "concept",
    "size": [

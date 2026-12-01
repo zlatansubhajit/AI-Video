@@ -158,6 +158,8 @@ export type ShotDef = {
   /** transition into the next shot (MOTION.md): dip through dark or white, a light flash on the cut, or a
    *  blurred whip pan out of this shot and into the next (`dir` 1 = toward screen right). Default: hard cut */
   out?: Transition;
+  /** darkened frame edges, 0..1 (a dramatic close-up) */
+  vignette?: number;
   /** wind gusts peaking at these anchors (MOTION.md: keyed to beats, never random) */
   gusts?: Anchor[];
 };

@@ -5,7 +5,7 @@ import { CHAR, untone } from "../../look/shade";
 import { V3K } from "../cutout/materials";
 import type { LightName } from "../../shot/types";
 
-export type LightName3 = "day" | "sunrise" | "golden" | "overcast_bright" | "night" | "interior_warm" | "mars" | "alarm" | "control_room";
+export type LightName3 = "day" | "sunrise" | "golden" | "golden_drama" | "overcast_bright" | "night" | "interior_warm" | "mars" | "alarm" | "control_room";
 
 type RGB = [number, number, number];
 
@@ -65,6 +65,14 @@ export const LIGHTS3: Record<LightName3, LightPreset3> = {
     hemi: { sky: "#fff0dd", ground: "#6b5444", intensity: 1.2 },
     skyTop: "#5a4030", skyHor: "#8a6448", fog: { color: "#6a4a36", near: 20, far: 80 }, grade: "day", gradeAmount: 0.35,
     char: { ...dayChar, tint: [1.0, 0.9, 0.78] }, cloud: "#ffffff", night: false, glow: 1, blob: 0.3,
+  },
+  /** the punchline light: a very low orange sun raking across, long shadows, a dark violet fill so the shadow
+   *  side of a face goes deep (MOTION.md: one light mood per setup) */
+  golden_drama: {
+    sun: { color: "#ffb064", intensity: 3.6, elev: 8, az: -72 },
+    hemi: { sky: "#8a84c8", ground: "#4e3a30", intensity: 0.85 },
+    skyTop: "#3f6cc0", skyHor: "#ffb070", fog: { color: "#e4ab80", near: 35, far: 210 }, grade: "golden", gradeAmount: 0.65,
+    char: { ...dayChar, tint: [1.0, 0.78, 0.58], tintK: 0.75, shade: 0.6, grad: 0.2, bodyGrad: 0.42, side: [0.72, 0.68, 0.95] }, cloud: "#ffd2a8", night: false, glow: 0, blob: 0.5,
   },
   /** Mars afternoon: butterscotch sky, warm low sun, rusty bounce */
   mars: {

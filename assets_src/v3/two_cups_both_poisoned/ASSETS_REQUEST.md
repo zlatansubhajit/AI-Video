@@ -1,6 +1,6 @@
 # Asset request: two_cups_both_poisoned
 
-14 required images. Reply **"assets placed"** when they are saved.
+15 required images. Reply **"assets placed"** when they are saved.
 
 ## Rules (read first)
 1. Generate the style master first, approve it, and attach `assets_src/v3/lib/raw/style_master.png` as the style/character reference to every other generation. Keep the same model, aspect ratio and seed if the tool has one.
@@ -33,6 +33,7 @@ docker compose run --rm remotion python3 scripts/v3/assets_request.py --slug two
 - [ ] `assets_src/v3/two_cups_both_poisoned/raw/prop_bust_socrates.png`
 - [ ] `assets_src/v3/two_cups_both_poisoned/raw/prop_jalapeno_sliver.png`
 - [ ] `assets_src/v3/two_cups_both_poisoned/raw/prop_ghost_pepper.png`
+- [ ] `assets_src/v3/two_cups_both_poisoned/raw/prop_ghost_pepper_bitten.png` (attach prop_ghost_pepper.png second: the same pepper with a bite out of the top end)
 - [ ] `assets_src/v3/two_cups_both_poisoned/raw/cliff_top_concept.png`
 - [ ] `assets_src/v3/two_cups_both_poisoned/raw/cliff_top_backdrop.png` (optional)
 

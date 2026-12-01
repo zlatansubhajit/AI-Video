@@ -43,7 +43,8 @@ export const buildVfx = (events: () => VfxEvent[]): Piece => {
   const kinds = solids();
   const meshes = Object.fromEntries(
     Object.entries(kinds).map(([k, s]) => {
-      const m = new THREE.InstancedMesh(s.geo, new THREE.MeshStandardMaterial({ color: s.color, metalness: s.metal, roughness: 0.75 }), POOL);
+      // white material, colour per instance: an event colour (VfxDef.color) overrides the kind's own
+      const m = new THREE.InstancedMesh(s.geo, new THREE.MeshStandardMaterial({ color: "#ffffff", metalness: s.metal, roughness: 0.75 }), POOL);
       m.castShadow = true;
       m.frustumCulled = false;
       m.count = 0;
@@ -63,6 +64,7 @@ export const buildVfx = (events: () => VfxEvent[]): Piece => {
     return sprites[i];
   };
 
+  const tint = new THREE.Color();
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), s = new THREE.Vector3();
   const update = (ctx: WorldCtx) => {
     for (const mesh of Object.values(meshes)) mesh.count = 0;
@@ -151,6 +153,7 @@ export const buildVfx = (events: () => VfxEvent[]): Piece => {
       if (t >= kind.life) return;
       const mesh = meshes[ev.kind as keyof typeof kinds];
       const sec = t / 30;
+      tint.set(ev.color ?? kind.color);
       for (let i = 0; i < kind.count && mesh.count < POOL; i++) {
         const a = r() * 6.28, v = (0.35 + 0.65 * r()) * kind.speed, up = (0.5 + 0.5 * r()) * kind.up;
         const size = (kind.size[0] + r() * (kind.size[1] - kind.size[0])) * scale * Math.min(1, (kind.life - t) / 4);
@@ -158,10 +161,14 @@ export const buildVfx = (events: () => VfxEvent[]): Piece => {
         const y = y0 + up * sec - 4.9 * sec * sec;
         p.set(x0 + (Math.cos(a) * v + dir[0]) * sec, Math.max(0.01, y), z0 + (Math.sin(a) * v * 0.6 + dir[1]) * sec);
         e.set(sec * (4 + r() * 12), a, sec * (3 + r() * 9));
+        mesh.setColorAt(mesh.count, tint);
         mesh.setMatrixAt(mesh.count++, m.compose(p, q.setFromEuler(e), s.setScalar(size)));
       }
     });
-    for (const mesh of Object.values(meshes)) mesh.instanceMatrix.needsUpdate = true;
+    for (const mesh of Object.values(meshes)) {
+      mesh.instanceMatrix.needsUpdate = true;
+      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+    }
     for (let i = used; i < sprites.length; i++) sprites[i].visible = false;
   };
   return { root, update };
