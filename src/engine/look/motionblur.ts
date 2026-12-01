@@ -22,10 +22,12 @@ export class MotionBlurEffect extends Effect {
   constructor() {
     super("MotionBlurEffect", frag, { attributes: EffectAttribute.CONVOLUTION, uniforms: new Map([["uDir", new Uniform(new Vector2())]]) });
   }
-  /** blur vector in UV units (screen travel during the shutter); below about 0.4 % of the frame it is off */
+  /** blur vector in UV units (screen travel during the shutter). Only fast moves blur (MOTION.md: above about
+   *  4 % of the frame per frame): the first 1.2 % of travel per half frame is ignored, so glides stay sharp. */
   set dir(d: Vector2) {
     const u = this.uniforms.get("uDir")!.value as Vector2;
-    if (d.length() < 0.004) u.set(0, 0);
-    else u.copy(d).clampLength(0, 0.12);
+    const len = d.length() - 0.012;
+    if (len <= 0.002) u.set(0, 0);
+    else u.copy(d).setLength(Math.min(len, 0.12));
   }
 }

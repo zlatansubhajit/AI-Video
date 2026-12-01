@@ -111,18 +111,46 @@
    "path": "assets_src/v3/two_cups_both_poisoned/raw/prop_thimble_cup.png"
   },
   {
-   "id": "prop_marble_bust",
+   "id": "prop_bust_plato",
    "type": "prop",
    "size": [
     1024,
     1024
    ],
    "bg": "magenta",
-   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a white marble bust of a generic bearded ancient philosopher with blank eyes, on a short square base",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a white marble bust of the ancient Greek philosopher Plato, modelled on the famous Roman copy: a long full wavy beard and moustache, thick wavy hair held by a thin band (fillet) across the forehead, straight nose, heavy brow, calm and serious, blank eyes, on a short square base",
    "lengthHD": 0.9,
    "axis": "upright_top",
    "noMirror": false,
-   "path": "assets_src/v3/two_cups_both_poisoned/raw/prop_marble_bust.png"
+   "path": "assets_src/v3/two_cups_both_poisoned/raw/prop_bust_plato.png"
+  },
+  {
+   "id": "prop_bust_aristotle",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a white marble bust of the ancient Greek philosopher Aristotle, modelled on the famous Roman copy: short receding hair combed forward, a short neatly trimmed beard, a thin face with a long straight nose and deep-set eyes, blank eyes, on a short square base",
+   "lengthHD": 0.9,
+   "axis": "upright_top",
+   "noMirror": false,
+   "path": "assets_src/v3/two_cups_both_poisoned/raw/prop_bust_aristotle.png"
+  },
+  {
+   "id": "prop_bust_socrates",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a white marble bust of the ancient Greek philosopher Socrates, modelled on the famous Roman copy: a bald domed head with a little hair at the sides, a broad snub nose, a wide round face, bulging brow, a full bushy curly beard and moustache, blank eyes, on a short square base",
+   "lengthHD": 0.9,
+   "axis": "upright_top",
+   "noMirror": false,
+   "path": "assets_src/v3/two_cups_both_poisoned/raw/prop_bust_socrates.png"
   },
   {
    "id": "prop_jalapeno_sliver",

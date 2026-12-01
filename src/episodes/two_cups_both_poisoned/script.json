@@ -16,15 +16,15 @@
     3
    ],
    "narration": "He poisoned both cups,",
-   "look": "macro on the cloth; a tiny vial dips in from above, taps white powder into one goblet, slides over, taps into the other",
+   "look": "macro on the cloth; a vial tips green poison into one goblet, glides over, tips into the other; fumes rise",
    "location": "cliff_top",
-   "light": "day",
-   "imitates": "R13 (macro track slide onto the object)",
-   "camera": "macro low on the cloth (0.9 m from G1, h 0.35, fov 30) | TRACK_SLIDE right 0.45 m from +0 | HOLD_PUSH 0.003",
+   "light": "golden",
+   "imitates": "ref 0-6.4 s (one set, the camera glides between framings)",
+   "camera": "macro on G1 (0.9 m, h 0.36, fov 30) | GLIDE at w1+5 dur 12 onto G2 | ARC -3 | HOLD_PUSH 0.003",
    "cast": [],
-   "world": "goblets G1 and G2 on the cloth; prop_vial slides from above G1 (+0) to above G2 (until w2); powder puffs into G1 at w1, into G2 at w2",
-   "motion": "grass sway, clouds",
-   "vfx": "dust (white, small) at w1 and w2 above each goblet; sparkle on the wine at w3-2",
+   "world": "goblets G1 and G2 on the cloth; prop_vial in the air, tilted to pour",
+   "motion": "clouds, tree sway",
+   "vfx": "green drops, a green flash and green fumes at each goblet; green sparkle at w3-2",
    "sfx": [
     {
      "name": "pop",
@@ -37,7 +37,56 @@
    ],
    "callouts": [],
    "speaks": [],
-   "beats": []
+   "beats": [
+    {
+     "at": "+0",
+     "s": "",
+     "track": "CAM",
+     "beat": "macro, low over G1, dof on the goblets; arc 3 degrees left over the setup, push 0.3 %/frame"
+    },
+    {
+     "at": "+0",
+     "s": "",
+     "track": "LIGHT",
+     "beat": "golden: warm low sun from the left, long soft shadows on the cloth"
+    },
+    {
+     "at": "w1-3",
+     "s": "",
+     "track": "VFX",
+     "beat": "three glowing green drops fall from the tipped vial into G1 (every 3f)"
+    },
+    {
+     "at": "w1+3",
+     "s": "",
+     "track": "VFX",
+     "beat": "green flash on the wine of G1 (6f)"
+    },
+    {
+     "at": "w1+4",
+     "s": "",
+     "track": "CAM",
+     "beat": "GLIDE 12f in-out onto G2, following the vial"
+    },
+    {
+     "at": "w1+4",
+     "s": "",
+     "track": "ENV",
+     "beat": "the vial slides over to G2 (smooth), still tilted"
+    },
+    {
+     "at": "w2-2",
+     "s": "",
+     "track": "VFX",
+     "beat": "three green drops into G2; flash at w2+4; green fumes curl up from both at w1+6, w2+7"
+    },
+    {
+     "at": "w3-2",
+     "s": "",
+     "track": "VFX",
+     "beat": "small green sparkle on G2"
+    }
+   ]
   },
   {
    "id": "S02",
@@ -46,16 +95,16 @@
     9
    ],
    "narration": "drank one, and walked away alive.",
-   "look": "the stranger drains a goblet, sets it down, stands and strolls past the camera",
+   "look": "the stranger drains a goblet, sets it down, stands and strolls toward the camera; a wink",
    "location": "cliff_top",
-   "light": "day",
-   "imitates": "R2 (medium shot, snap-in on the key word)",
-   "camera": "MS stranger seated (2.4 m, h 1.2, fov 34) | SNAP_IN ending at w9-2 to MCU (fov 24) | HOLD_PUSH 0.002",
+   "light": "golden",
+   "imitates": "ref 38.4-40.6 s (slow push, a gesture on each word)",
+   "camera": "MS seated stranger (2.5 m, h 1.3, fov 34) | GLIDE at w7-2 dur 20 to a close shot of him standing | ARC 3 | HOLD_PUSH 0.002",
    "cast": [
-    "stranger seated on his boulder, action sip from +0 holding prop_goblet; at w6 stands (idle), walks toward camera-left until end; expr calm_closed@+0, smug@w6, wink@w9-2"
+    "stranger seated, action sip with prop_goblet; walk at w6 to (-0.95, 0.95) until w8, idle at w8; expr smug@w5, wink@w9-2"
    ],
-   "world": "as S01; G2 still full on the cloth",
-   "motion": "grass sway, clouds, tree sway",
+   "world": "G2 on the cloth; G1 set back down at w6",
+   "motion": "clouds, tree sway",
    "vfx": "none",
    "sfx": [
     {
@@ -65,27 +114,88 @@
    ],
    "callouts": [],
    "speaks": [],
-   "beats": []
+   "beats": [
+    {
+     "at": "+0",
+     "s": "",
+     "track": "CAM",
+     "beat": "medium shot of him seated, arc 3 degrees right, slow push"
+    },
+    {
+     "at": "+0",
+     "s": "",
+     "track": "stranger.hand_f",
+     "beat": "goblet at his lips, tipping (sip)"
+    },
+    {
+     "at": "+0",
+     "s": "",
+     "track": "stranger.eyes",
+     "beat": "closed while he drinks"
+    },
+    {
+     "at": "w5+6",
+     "s": "",
+     "track": "stranger.eyes",
+     "beat": "open; expr smug"
+    },
+    {
+     "at": "w6",
+     "s": "",
+     "track": "stranger.body",
+     "beat": "sets the goblet down, stands and walks toward camera-left (walk to w8)"
+    },
+    {
+     "at": "w7-2",
+     "s": "",
+     "track": "CAM",
+     "beat": "GLIDE 20f in-out with him, ending on a close shot as he stops"
+    },
+    {
+     "at": "w8",
+     "s": "",
+     "track": "stranger.body",
+     "beat": "stops, turns to face the camera"
+    },
+    {
+     "at": "w8+6",
+     "s": "",
+     "track": "stranger.hand_f",
+     "beat": "hand to hip (8f, anticipation + settle)"
+    },
+    {
+     "at": "w9-2",
+     "s": "",
+     "track": "stranger.head",
+     "beat": "tilts 7 degrees; expr wink"
+    },
+    {
+     "at": "end-6",
+     "s": "",
+     "track": "OUT",
+     "beat": "dip to dark 6f each side (time jump to \"1987\")"
+    }
+   ]
   },
   {
    "id": "S03",
    "words": [
     10,
-    17
+    22
    ],
-   "narration": "1987. A masked stranger challenges a tiny genius",
-   "look": "big reveal of the hilltop: two tiny figures across a picnic cloth at the cliff edge, valley behind",
+   "narration": "1987. A masked stranger challenges a tiny genius to a battle of wits.",
+   "look": "close on the picnic, then a big reveal of the hilltop over the valley; glide back in to the two-shot across the cloth",
    "location": "cliff_top",
-   "light": "day",
-   "imitates": "R1b (reveal-out)",
-   "camera": "base MS on the cloth (3 m, h 1.4, fov 34) | REVEAL_OUT at +2 dur 40 to WS (12 m back, h 4.5, fov 44) | HOLD_PUSH 0.0015",
+   "light": "golden",
+   "imitates": "ref 9-13 s (crane out over the set, then back down)",
+   "camera": "MS picnic (3 m, h 1.3, fov 34) | REVEAL_OUT at +2 dur 40 to the wide hilltop | GLIDE ending w20 dur 30 to the two-shot | ARC 4 | HOLD_PUSH 0.0015",
    "cast": [
-    "stranger seated on his boulder, idle; expr calm_closed@+0, neutral@w13",
-    "genius seated on his boulder, idle, look -1; expr smug@+0, grin_teeth@w17-2",
+    "stranger seated, idle; expr smug@w12",
+    "genius seated, look -1; expr grin_teeth@w16-2",
     "princess_blind seated on the back boulder, idle; expr neutral@+0"
    ],
-   "world": "cloth, both goblets, busts on plinths, far outcrop",
-   "motion": "clouds, grass sway, tree sway",
+   "world": "goblets on the cloth, the three busts on their plinths",
+   "motion": "clouds, tree sway, a gust at w10+6",
    "vfx": "none",
    "sfx": [
     {
@@ -95,53 +205,100 @@
     {
      "name": "birds",
      "at": "+0"
+    },
+    {
+     "name": "whoosh",
+     "at": "w18-4"
     }
    ],
    "callouts": [],
    "speaks": [],
-   "beats": []
-  },
-  {
-   "id": "S04",
-   "words": [
-    18,
-    22
-   ],
-   "narration": "to a battle of wits.",
-   "look": "two-shot across the cloth, the goblets between them",
-   "location": "cliff_top",
-   "light": "day",
-   "imitates": "R7 (medium two-shot, slow drift)",
-   "camera": "MS from the cloth's front edge (2.8 m, h 1.1, fov 36) | DRIFT right 0.25 m | HOLD_PUSH 0.0025",
-   "cast": [
-    "stranger seated, idle, facing 1; expr calm_closed@w18, skeptical@w22-2",
-    "genius seated, idle, facing -1, lean 6 from w20; expr scheming@w18, grin_teeth@w22-2"
-   ],
-   "world": "as S03",
-   "motion": "clouds, grass sway",
-   "vfx": "none",
-   "sfx": [],
-   "callouts": [],
-   "speaks": [],
-   "beats": []
+   "beats": [
+    {
+     "at": "+2",
+     "s": "",
+     "track": "CAM",
+     "beat": "REVEAL_OUT 40f, front-loaded: up and back over the whole hilltop and the valley"
+    },
+    {
+     "at": "w10+6",
+     "s": "",
+     "track": "ENV",
+     "beat": "wind gust: the tree leans and shakes, then settles"
+    },
+    {
+     "at": "w12",
+     "s": "",
+     "track": "stranger.mouth",
+     "beat": "expr smug"
+    },
+    {
+     "at": "w13+4",
+     "s": "",
+     "track": "stranger.eyes",
+     "beat": "one slow blink"
+    },
+    {
+     "at": "w16-2",
+     "s": "",
+     "track": "genius.head",
+     "beat": "tilts back 6 degrees; expr grin_teeth (\"tiny genius\" grins)"
+    },
+    {
+     "at": "w18-4",
+     "s": "",
+     "track": "SFX",
+     "beat": "whoosh as the camera starts back in"
+    },
+    {
+     "at": "w20-30",
+     "s": "",
+     "track": "CAM",
+     "beat": "GLIDE 30f in-out down to the two-shot across the cloth, ending at w20"
+    },
+    {
+     "at": "w20",
+     "s": "",
+     "track": "genius.body",
+     "beat": "leans in 7 degrees (8f)"
+    },
+    {
+     "at": "w21",
+     "s": "",
+     "track": "genius.hand_f",
+     "beat": "finger to his temple (\"wits\")"
+    },
+    {
+     "at": "w22-2",
+     "s": "",
+     "track": "stranger.brows",
+     "beat": "one brow up; leans back 3 degrees (listener reacts)"
+    },
+    {
+     "at": "w22+8",
+     "s": "",
+     "track": "genius.hand_f",
+     "beat": "hand back down"
+    }
+   ]
   },
   {
    "id": "S05",
    "words": [
     23,
-    28
+    29
    ],
-   "narration": "The genius sneers: \"Plato? Aristotle? Socrates?",
-   "look": "the genius stands in front of three marble busts; a \"?\" pops over each name",
+   "narration": "The genius sneers: \"Plato? Aristotle? Socrates? Morons!\"",
+   "look": "the genius before the busts of Plato, Aristotle and Socrates; the camera flicks to each bust on its name (\"?\" over each), then snaps back onto his yell",
    "location": "cliff_top",
-   "light": "day",
-   "imitates": "R12 (quick pan along subjects)",
-   "camera": "MS genius (3 m, h 1.3, fov 34) | QUICK_PAN at w26-4 toTarget bust 1 | QUICK_PAN at w27-4 toTarget bust 2 | QUICK_PAN at w28-4 toTarget bust 3 | HOLD_PUSH 0.002",
+   "light": "golden",
+   "imitates": "ref 3.2-4.6 s (quick reframes along the set)",
+   "camera": "MS genius by the plinths (3 m, h 1.3, fov 34) | GLIDE ending w26-1 dur 8 to bust 1 | GLIDE ending w27-1 dur 8 to bust 2 | GLIDE ending w28-1 dur 8 to bust 3 | GLIDE ending w29-1 dur 8 to MCU genius | ARC 2 | HOLD_PUSH 0.002",
    "cast": [
-    "genius standing by the plinths, action point at w26 (angle 70), facing 1; expr smug@w23, skeptical@w26, skeptical@w27, skeptical@w28"
+    "genius standing by the plinths, idle, facing 1; expr smug@+0, skeptical@w26-2, angry_yell@w29-3"
    ],
-   "world": "prop_marble_bust on each plinth; mark \"?\" over bust 1 at w26, bust 2 at w27, bust 3 at w28",
-   "motion": "clouds, grass sway",
+   "world": "prop_bust_plato, prop_bust_aristotle, prop_bust_socrates on plinths 1-3; mark \"?\" over bust 1 at w26, bust 2 at w27, bust 3 at w28",
+   "motion": "clouds, tree sway, a gust at w29",
    "vfx": "none",
    "sfx": [
     {
@@ -159,39 +316,7 @@
     {
      "name": "pop",
      "at": "w28"
-    }
-   ],
-   "callouts": [],
-   "speaks": [
-    {
-     "id": "genius",
-     "words": [
-      26,
-      28
-     ]
-    }
-   ],
-   "beats": []
-  },
-  {
-   "id": "S06",
-   "words": [
-    29,
-    29
-   ],
-   "narration": "Morons!\"",
-   "look": "punch close-up, the genius yells; the three busts behind him",
-   "location": "cliff_top",
-   "light": "day",
-   "imitates": "R15 (single-word punch shot)",
-   "camera": "MCU genius (2.2 m, h 1.25, fov 26) | HOLD_PUSH 0.0035",
-   "cast": [
-    "genius standing, action cheer from w29-4; expr angry_yell@w29-2"
-   ],
-   "world": "busts behind, slightly out of focus",
-   "motion": "clouds",
-   "vfx": "none",
-   "sfx": [
+    },
     {
      "name": "sting",
      "at": "w29-2"
@@ -202,68 +327,117 @@
     {
      "id": "genius",
      "words": [
-      29,
+      26,
       29
      ]
     }
    ],
-   "beats": []
+   "beats": [
+    {
+     "at": "+0",
+     "s": "",
+     "track": "CAM",
+     "beat": "medium shot of the genius with the plinths behind, soft focus on the busts"
+    },
+    {
+     "at": "+0",
+     "s": "",
+     "track": "genius.hand_b",
+     "beat": "on his hip (held all setup)"
+    },
+    {
+     "at": "w25",
+     "s": "",
+     "track": "genius.head",
+     "beat": "nose up, tilts back 9 degrees; one brow raised (sneer)"
+    },
+    {
+     "at": "w26-2",
+     "s": "",
+     "track": "genius.hand_f",
+     "beat": "points at the busts (8f gesture); expr skeptical"
+    },
+    {
+     "at": "w26-9",
+     "s": "",
+     "track": "CAM",
+     "beat": "GLIDE 8f ease-out onto Plato, ends 1f before the word; \"?\" pops on w26"
+    },
+    {
+     "at": "w27-9",
+     "s": "",
+     "track": "CAM",
+     "beat": "GLIDE 8f onto Aristotle; \"?\" on w27"
+    },
+    {
+     "at": "w27-2",
+     "s": "",
+     "track": "genius.eyes",
+     "beat": "blink; head eases to 4 degrees"
+    },
+    {
+     "at": "w28-9",
+     "s": "",
+     "track": "CAM",
+     "beat": "GLIDE 8f onto Socrates; \"?\" on w28"
+    },
+    {
+     "at": "w28-2",
+     "s": "",
+     "track": "genius.head",
+     "beat": "back to 10 degrees, smug"
+    },
+    {
+     "at": "w29-9",
+     "s": "",
+     "track": "CAM",
+     "beat": "GLIDE 8f ease-out back to a close shot of the genius"
+    },
+    {
+     "at": "w29-3",
+     "s": "",
+     "track": "genius.hand_f",
+     "beat": "both fists up (5f); expr angry_yell; head level"
+    },
+    {
+     "at": "w29",
+     "s": "",
+     "track": "ENV",
+     "beat": "gust: the tree jerks"
+    }
+   ]
   },
   {
    "id": "S07",
    "words": [
     30,
-    37
+    41
    ],
-   "narration": "The stranger poisons the wine behind his back:",
-   "look": "the stranger holds both goblets behind his back and grins at the genius",
+   "narration": "The stranger poisons the wine behind his back: \"Where is the poison?\"",
+   "look": "standing by his seat boulder, smiling at the genius, the stranger's hidden hand tips the vial over both goblets behind him; the camera glides into his face for the question",
    "location": "cliff_top",
-   "light": "day",
-   "imitates": "R4 (medium, slow push)",
-   "camera": "MS stranger (2.6 m, h 1.2, fov 32) | HOLD_PUSH 0.003",
+   "light": "golden",
+   "imitates": "ref 28-33 s (one hold, slow push, the face changes on each phrase)",
+   "camera": "MS stranger with the boulder behind him and the genius in the background (3.7 m, h 1.2, fov 38) | GLIDE ending w38-1 dur 14 to MCU | GLIDE ending w41-1 dur 6 fov 23 | ARC 4 | HOLD_PUSH 0.002",
    "cast": [
-    "stranger standing, action hands_back from +0 (goblets hidden behind him), look +1; expr scheming@w30, smug@w36",
-    "genius seated in the background right, idle, look -1; expr skeptical@w30"
+    "stranger standing, action idle, look 1, prop_vial in the far hand behind his back; expr smug@+0, scheming@w41-2",
+    "genius seated in the background, look -1; expr skeptical@+0, scheming@w40"
    ],
-   "world": "cloth empty of goblets",
-   "motion": "clouds, grass sway",
-   "vfx": "dust (white, small) puffing from behind the stranger's back at w32 and w35",
+   "world": "both goblets on the stranger's seat boulder, behind him",
+   "motion": "clouds, tree sway, a gust at w32",
+   "vfx": "green drops, a green flash and green fumes at each goblet as he pours",
    "sfx": [
     {
-     "name": "cloth",
+     "name": "pop",
      "at": "w32"
     },
     {
      "name": "pop",
      "at": "w35"
-    }
-   ],
-   "callouts": [],
-   "speaks": [],
-   "beats": []
-  },
-  {
-   "id": "S08",
-   "words": [
-    38,
-    41
-   ],
-   "narration": "\"Where is the poison?\"",
-   "look": "the stranger sets the goblets down and leans in; close on his masked face",
-   "location": "cliff_top",
-   "light": "day",
-   "imitates": "R2 (snap-in on the key word)",
-   "camera": "MS stranger seated (2.3 m, h 1.15, fov 32) | SNAP_IN ending at w41-2 to MCU (fov 22) | HOLD_PUSH 0.002",
-   "cast": [
-    "stranger seated, action hold from +0 (seated true) with prop_goblet, then idle at w39; lean 8 from w40; expr smug@w38, determined@w41-2"
-   ],
-   "world": "goblets G1 and G2 back on the cloth from w39",
-   "motion": "clouds",
-   "vfx": "none",
-   "sfx": [
+    },
     {
-     "name": "clink",
-     "at": "w39"
+     "name": "whoosh",
+     "at": "w38-14"
     }
    ],
    "callouts": [],
@@ -276,88 +450,267 @@
      ]
     }
    ],
-   "beats": []
+   "beats": [
+    {
+     "at": "+0",
+     "s": "",
+     "track": "CAM",
+     "beat": "medium-wide: stranger centre, boulder with both goblets behind him (screen left), genius soft in the background right; arc 4 degrees, slow push"
+    },
+    {
+     "at": "+0",
+     "s": "",
+     "track": "stranger.body",
+     "beat": "standing still, facing the genius"
+    },
+    {
+     "at": "+0",
+     "s": "",
+     "track": "stranger.hand_f",
+     "beat": "on his hip, relaxed"
+    },
+    {
+     "at": "+0",
+     "s": "",
+     "track": "stranger.hand_b",
+     "beat": "behind his back holding the vial (drawn behind the body)"
+    },
+    {
+     "at": "+0",
+     "s": "",
+     "track": "stranger.eyes",
+     "beat": "on the genius; smug, one brow raised"
+    },
+    {
+     "at": "w32-6",
+     "s": "",
+     "track": "stranger.hand_b",
+     "beat": "glides down over G1 (6f smooth)"
+    },
+    {
+     "at": "w32-1",
+     "s": "",
+     "track": "stranger.prop",
+     "beat": "vial tips 75 degrees (5f): three green drops"
+    },
+    {
+     "at": "w32",
+     "s": "",
+     "track": "ENV",
+     "beat": "gust: the tree leans"
+    },
+    {
+     "at": "w32+5",
+     "s": "",
+     "track": "VFX",
+     "beat": "green flash in G1, then green fumes"
+    },
+    {
+     "at": "w32+8",
+     "s": "",
+     "track": "stranger.prop",
+     "beat": "vial back upright (4f)"
+    },
+    {
+     "at": "w33+6",
+     "s": "",
+     "track": "genius.body",
+     "beat": "leans in 7 degrees, squinting (listener reacts)"
+    },
+    {
+     "at": "w34+8",
+     "s": "",
+     "track": "genius.brows",
+     "beat": "one up, one down: suspicious"
+    },
+    {
+     "at": "w35-5",
+     "s": "",
+     "track": "stranger.hand_b",
+     "beat": "over G2 (6f); tips at w35-1; flash and fumes at w35+5"
+    },
+    {
+     "at": "w36",
+     "s": "",
+     "track": "stranger.head",
+     "beat": "small satisfied nod; eyes half-lidded"
+    },
+    {
+     "at": "w37+2",
+     "s": "",
+     "track": "stranger.hand_b",
+     "beat": "vial gone up his sleeve, hand back to rest; head level"
+    },
+    {
+     "at": "w38-15",
+     "s": "",
+     "track": "CAM",
+     "beat": "GLIDE 14f in-out into his face"
+    },
+    {
+     "at": "w39",
+     "s": "",
+     "track": "stranger.hand_f",
+     "beat": "open palm toward the genius (\"Where is...\")"
+    },
+    {
+     "at": "w40",
+     "s": "",
+     "track": "genius.mouth",
+     "beat": "expr scheming"
+    },
+    {
+     "at": "w41-7",
+     "s": "",
+     "track": "CAM",
+     "beat": "quick push 6f ease-out to fov 23, ends 1f before \"poison\""
+    },
+    {
+     "at": "w41-2",
+     "s": "",
+     "track": "stranger.head",
+     "beat": "tilts 8 degrees; expr scheming"
+    }
+   ]
   },
   {
    "id": "S09",
    "words": [
     42,
-    48
-   ],
-   "narration": "A clever man poisons his own cup,",
-   "look": "the genius springs up and paces, one finger in the air",
-   "location": "cliff_top",
-   "light": "day",
-   "imitates": "R6 (walk across, lateral drift)",
-   "camera": "MS genius (3.2 m, h 1.3, fov 34) | FOLLOW genius lag 0.7",
-   "cast": [
-    "genius walks from his boulder 1.2 m screen left until w48, action point (angle 150, finger up) at w43; expr scheming@w42, grin_teeth@w44, smug@w47",
-    "stranger seated in the background, idle; expr calm_closed@w42"
-   ],
-   "world": "as S08",
-   "motion": "clouds, grass sway",
-   "vfx": "none",
-   "sfx": [],
-   "callouts": [],
-   "speaks": [
-    {
-     "id": "genius",
-     "words": [
-      42,
-      48
-     ]
-    }
-   ],
-   "beats": []
-  },
-  {
-   "id": "S10",
-   "words": [
-    49,
     57
    ],
-   "narration": "so \"clearly not the wine in front of you.\"",
-   "look": "macro on goblet G1 in front of the stranger; a red X pops over it",
+   "narration": "A clever man poisons his own cup, so \"clearly not the wine in front of you.\"",
+   "look": "the genius paces and lectures with a finger up; the camera follows him, then glides down onto the stranger's goblet: a red X",
    "location": "cliff_top",
-   "light": "day",
-   "imitates": "R13 (macro slide onto the object)",
-   "camera": "macro low (0.8 m from G1, h 0.3, fov 30) | TRACK_SLIDE left 0.3 m from +0 | SNAP_IN ending at w57-2 (fov 22) | HOLD_PUSH 0.002",
-   "cast": [],
-   "world": "G1 in focus, the stranger's knees behind it; mark \"X\" (red) over G1 at w57-2",
-   "motion": "grass sway",
+   "light": "golden",
+   "imitates": "ref 13-21 s (camera travels with the subject, then settles on the object)",
+   "camera": "MS genius walking (3.3 m, h 1.3, fov 34) | FOLLOW genius | GLIDE at w49-2 dur 22 down to macro G1 | GLIDE ending w57-2 dur 6 fov 24 | ARC -3 | HOLD_PUSH 0.002",
+   "cast": [
+    "genius walks from (0.95, -0.3) to (-0.15, -0.35) until w43, facing -1; expr scheming@+0, grin_teeth@w44, smug@w46-1",
+    "stranger seated, idle; expr calm_closed@+0"
+   ],
+   "world": "goblets on the cloth; red X over G1 at w57-2",
+   "motion": "clouds, tree sway",
    "vfx": "none",
    "sfx": [
+    {
+     "name": "whoosh",
+     "at": "w49-2"
+    },
     {
      "name": "ding",
      "at": "w57-2"
     }
    ],
    "callouts": [],
-   "speaks": [],
-   "beats": []
+   "speaks": [
+    {
+     "id": "genius",
+     "words": [
+      42,
+      57
+     ]
+    }
+   ],
+   "beats": [
+    {
+     "at": "+0",
+     "s": "",
+     "track": "CAM",
+     "beat": "follows the walking genius (lag 0.7), arc 3 degrees left"
+    },
+    {
+     "at": "w43-1",
+     "s": "",
+     "track": "genius.hand_f",
+     "beat": "finger up (\"clever\"), 7f gesture"
+    },
+    {
+     "at": "w43",
+     "s": "",
+     "track": "genius.legs",
+     "beat": "stops walking"
+    },
+    {
+     "at": "w44",
+     "s": "",
+     "track": "genius.head",
+     "beat": "tilts back 6 degrees; expr grin_teeth"
+    },
+    {
+     "at": "w44",
+     "s": "",
+     "track": "stranger.eyes",
+     "beat": "slide to the genius (listener)"
+    },
+    {
+     "at": "w46-1",
+     "s": "",
+     "track": "genius.hand_f",
+     "beat": "hand to his own chest (\"his own\"); expr smug; head level"
+    },
+    {
+     "at": "w48+4",
+     "s": "",
+     "track": "genius.hand_f",
+     "beat": "hand down"
+    },
+    {
+     "at": "w49-2",
+     "s": "",
+     "track": "CAM",
+     "beat": "GLIDE 22f in-out down to a macro of G1, genius soft behind"
+    },
+    {
+     "at": "w53",
+     "s": "",
+     "track": "stranger.brows",
+     "beat": "one brow up"
+    },
+    {
+     "at": "w57-8",
+     "s": "",
+     "track": "CAM",
+     "beat": "quick push 6f to fov 24, ends 2f before \"you\""
+    },
+    {
+     "at": "w57-2",
+     "s": "",
+     "track": "VFX",
+     "beat": "red X pops over G1; ding"
+    }
+   ]
   },
   {
    "id": "S11",
    "words": [
     58,
-    63
+    71
    ],
-   "narration": "But you knew I'd know, so",
-   "look": "the genius spins around, taps his temple, eyes narrowed",
+   "narration": "But you knew I'd know, so \"clearly not the wine in front of me.\"",
+   "look": "the genius spins round and taps his temple; the camera drops onto his own goblet: a second X",
    "location": "cliff_top",
-   "light": "day",
-   "imitates": "R9 (closer on the speaker)",
-   "camera": "MCU genius (2.4 m, h 1.25, fov 28) | QUICK_PAN at w58-4 toTarget genius | HOLD_PUSH 0.003",
+   "light": "golden",
+   "imitates": "ref 31-33 s (close on the speaker, gestures on each stressed word)",
+   "camera": "MCU genius (2.4 m, h 1.2, fov 28) | QUICK_PAN at w58-4 dur 6 onto the genius | GLIDE at w63-6 dur 20 down to macro G2 | GLIDE ending w71-2 dur 6 fov 24 | ARC 3 | HOLD_PUSH 0.002",
    "cast": [
-    "genius standing, facing flips -1 to 1 at w58, action point (angle 165, finger to temple) at w59; expr skeptical@w58, scheming@w60, determined@w62"
+    "genius standing, idle, facing -1 then 1 at w58; expr skeptical@+0, scheming@w60-1, determined@w62"
    ],
-   "world": "as S09",
+   "world": "goblets on the cloth; X on G1 from the start, X on G2 at w71-2",
    "motion": "clouds",
    "vfx": "none",
    "sfx": [
     {
      "name": "whoosh",
      "at": "w58-4"
+    },
+    {
+     "name": "whoosh",
+     "at": "w63-6"
+    },
+    {
+     "name": "ding",
+     "at": "w71-2"
     }
    ],
    "callouts": [],
@@ -366,37 +719,66 @@
      "id": "genius",
      "words": [
       58,
-      63
+      71
      ]
     }
    ],
-   "beats": []
-  },
-  {
-   "id": "S12",
-   "words": [
-    64,
-    71
-   ],
-   "narration": "\"clearly not the wine in front of me.\"",
-   "look": "macro on goblet G2 in front of the genius; a second red X pops, now both cups are crossed out",
-   "location": "cliff_top",
-   "light": "day",
-   "imitates": "R13 (macro slide onto the object)",
-   "camera": "macro low (0.8 m from G2, h 0.3, fov 30) | TRACK_SLIDE right 0.3 m from +0 | SNAP_IN ending at w71-2 (fov 22) | HOLD_PUSH 0.002",
-   "cast": [],
-   "world": "G2 in focus, G1 soft behind with its X; mark \"X\" (red) over G2 at w71-2",
-   "motion": "grass sway",
-   "vfx": "none",
-   "sfx": [
+   "beats": [
     {
-     "name": "ding",
-     "at": "w71-2"
+     "at": "w58-4",
+     "s": "",
+     "track": "CAM",
+     "beat": "quick pan 6f in-out onto the genius (motion blur)"
+    },
+    {
+     "at": "w58",
+     "s": "",
+     "track": "genius.body",
+     "beat": "spins to face screen right"
+    },
+    {
+     "at": "w60-1",
+     "s": "",
+     "track": "genius.hand_f",
+     "beat": "finger to temple, 8f gesture (\"knew\"); expr scheming"
+    },
+    {
+     "at": "w61",
+     "s": "",
+     "track": "genius.eyes",
+     "beat": "blink"
+    },
+    {
+     "at": "w62",
+     "s": "",
+     "track": "genius.hand_f",
+     "beat": "points at the stranger (\"know\"); head tilts 5; expr determined"
+    },
+    {
+     "at": "w63-6",
+     "s": "",
+     "track": "CAM",
+     "beat": "GLIDE 20f in-out down to a macro of G2"
+    },
+    {
+     "at": "w63+6",
+     "s": "",
+     "track": "genius.hand_f",
+     "beat": "hand down"
+    },
+    {
+     "at": "w71-8",
+     "s": "",
+     "track": "CAM",
+     "beat": "quick push 6f to fov 24"
+    },
+    {
+     "at": "w71-2",
+     "s": "",
+     "track": "VFX",
+     "beat": "red X over G2 (both cups now crossed out); ding"
     }
-   ],
-   "callouts": [],
-   "speaks": [],
-   "beats": []
+   ]
   },
   {
    "id": "S13",
@@ -405,17 +787,17 @@
     80
    ],
    "narration": "The stranger sighs: \"Truly, you have a dizzying intellect.\"",
-   "look": "the stranger, chin on fist, bored; behind him the genius preens as if praised",
+   "look": "the stranger, chin on his fist, bored; behind him the genius takes it as praise and preens",
    "location": "cliff_top",
-   "light": "day",
-   "imitates": "R2 (medium, snap-in on the key word)",
-   "camera": "MS stranger seated (2.5 m, h 1.15, fov 32) | SNAP_IN ending at w79-2 to MCU (fov 24) | HOLD_PUSH 0.002",
+   "light": "golden",
+   "imitates": "ref 28-33 s (listener reacts behind the speaker)",
+   "camera": "MS stranger seated, genius behind (2.7 m, h 1.15, fov 32) | GLIDE ending w79-2 dur 10 to MCU (fov 24) | ARC 3 | HOLD_PUSH 0.002",
    "cast": [
-    "stranger seated, idle, lean 10 from +0; expr tired@w72, calm_closed@w75, skeptical@w79-2",
-    "genius standing in the background right, action cheer at w79; expr happy_closed@w79"
+    "stranger seated, idle; expr tired@+0, calm_closed@w75, skeptical@w79-2",
+    "genius standing behind, idle, facing -1; expr smug@+0, happy_closed@w80"
    ],
-   "world": "both goblets on the cloth with their X marks faded out",
-   "motion": "clouds, grass sway",
+   "world": "goblets on the cloth",
+   "motion": "clouds",
    "vfx": "none",
    "sfx": [
     {
@@ -433,62 +815,92 @@
      ]
     }
    ],
-   "beats": []
+   "beats": [
+    {
+     "at": "+0",
+     "s": "",
+     "track": "stranger.hand_f",
+     "beat": "chin on fist (held); body leans 10 degrees forward; expr tired"
+    },
+    {
+     "at": "w74-6",
+     "s": "",
+     "track": "stranger.head",
+     "beat": "slumps: nod down 0.4 over 10f; eyes tired"
+    },
+    {
+     "at": "w75",
+     "s": "",
+     "track": "stranger.eyes",
+     "beat": "closed (calm_closed)"
+    },
+    {
+     "at": "w77",
+     "s": "",
+     "track": "stranger.head",
+     "beat": "lifts back up over 10f"
+    },
+    {
+     "at": "w79-12",
+     "s": "",
+     "track": "CAM",
+     "beat": "GLIDE 10f closer, ends 2f before \"dizzying\""
+    },
+    {
+     "at": "w79-2",
+     "s": "",
+     "track": "stranger.brows",
+     "beat": "one brow up; expr skeptical"
+    },
+    {
+     "at": "w80-8",
+     "s": "",
+     "track": "genius.head",
+     "beat": "tilts 9 degrees, hand to chest, eyes happy-closed (preens), 8f"
+    },
+    {
+     "at": "w80+6",
+     "s": "",
+     "track": "genius.hand_b",
+     "beat": "to hip"
+    }
+   ]
   },
   {
    "id": "S14",
    "words": [
     81,
-    83
+    93
    ],
-   "narration": "The genius points:",
-   "look": "the genius thrusts his arm out at something far behind the stranger, eyes huge",
+   "narration": "The genius points: \"What in the world can that be?\" The stranger turns.",
+   "look": "the genius thrusts his arm out; whip to the empty outcrop (\"?\"); whip back as the stranger turns to look",
    "location": "cliff_top",
-   "light": "day",
-   "imitates": "R9 (speaker close)",
-   "camera": "MCU genius (2.3 m, h 1.25, fov 28) | PUNCH_IN_SMALL 1.12 ending at w83-2 | HOLD_PUSH 0.003",
+   "light": "golden",
+   "imitates": "ref 9-12 s (fast moves between subjects, blurred)",
+   "camera": "MCU genius (2.7 m, h 1.35, fov 28) | QUICK_PAN at w84-6 dur 7 to the outcrop | QUICK_PAN at w91-6 dur 7 to the stranger | ARC 2 | HOLD_PUSH 0.002",
    "cast": [
-    "genius standing, action point (angle 95) at w82-2, facing -1; expr shock@w82-2"
+    "genius standing, idle, facing -1; expr scheming@+0, shock@w82-2",
+    "stranger seated; expr neutral@+0, small_surprise@w92"
    ],
-   "world": "as S13",
-   "motion": "clouds",
+   "world": "goblets on the cloth; mark \"?\" over the outcrop at w89",
+   "motion": "clouds, tree sway",
    "vfx": "none",
    "sfx": [
     {
      "name": "whoosh",
-     "at": "w82-3"
-    }
-   ],
-   "callouts": [],
-   "speaks": [],
-   "beats": []
-  },
-  {
-   "id": "S15",
-   "words": [
-    84,
-    90
-   ],
-   "narration": "\"What in the world can that be?\"",
-   "look": "whip pan from the genius's arm to the empty rock outcrop; a \"?\" pops over it",
-   "location": "cliff_top",
-   "light": "day",
-   "imitates": "R12 (quick pan to the reveal)",
-   "camera": "MS over the genius's shoulder (3 m, h 1.4, fov 36) | QUICK_PAN at w86-4 toTarget the far outcrop | HOLD_PUSH 0.002",
-   "cast": [
-    "genius standing in the foreground, action point (angle 95), facing -1; expr shock@w84"
-   ],
-   "world": "far outcrop, nothing on it; mark \"?\" over the outcrop at w89",
-   "motion": "clouds, grass sway, tree sway",
-   "vfx": "none",
-   "sfx": [
-    {
-     "name": "whoosh",
-     "at": "w86-4"
+     "at": "w84-6"
     },
     {
      "name": "pop",
      "at": "w89"
+    },
+    {
+     "name": "whoosh",
+     "at": "w91-6"
+    },
+    {
+     "name": "cloth",
+     "at": "w93-2"
     }
    ],
    "callouts": [],
@@ -501,52 +913,70 @@
      ]
     }
    ],
-   "beats": []
-  },
-  {
-   "id": "S16",
-   "words": [
-    91,
-    93
-   ],
-   "narration": "The stranger turns.",
-   "look": "the stranger twists on his boulder to look away, toward the outcrop",
-   "location": "cliff_top",
-   "light": "day",
-   "imitates": "R3 (static beat)",
-   "camera": "MS stranger seated (2.5 m, h 1.15, fov 32) | HOLD_PUSH 0.003",
-   "cast": [
-    "stranger seated, idle, facing 1 then -1 at w93-2, look -1; expr small_surprise@w92"
-   ],
-   "world": "as S13",
-   "motion": "clouds, grass sway",
-   "vfx": "none",
-   "sfx": [
+   "beats": [
     {
-     "name": "cloth",
-     "at": "w93-2"
+     "at": "w82-8",
+     "s": "",
+     "track": "genius.hand_f",
+     "beat": "arm thrusts out pointing screen left (6f, anticipation back first); leans 6; expr shock"
+    },
+    {
+     "at": "w83",
+     "s": "",
+     "track": "genius.eyes",
+     "beat": "wide"
+    },
+    {
+     "at": "w84-6",
+     "s": "",
+     "track": "CAM",
+     "beat": "whip pan 7f to the empty outcrop, motion blur"
+    },
+    {
+     "at": "w89",
+     "s": "",
+     "track": "VFX",
+     "beat": "\"?\" pops over the outcrop"
+    },
+    {
+     "at": "w91-6",
+     "s": "",
+     "track": "CAM",
+     "beat": "whip pan 7f back to the stranger, motion blur"
+    },
+    {
+     "at": "w92",
+     "s": "",
+     "track": "stranger.mouth",
+     "beat": "expr small_surprise"
+    },
+    {
+     "at": "w93-8",
+     "s": "",
+     "track": "stranger.head",
+     "beat": "turns away to look (face slides 0.4 left, 6f), body turns to screen left, eyes left"
     }
-   ],
-   "callouts": [],
-   "speaks": [],
-   "beats": []
+   ]
   },
   {
    "id": "S17",
    "words": [
     94,
-    98
+    101
    ],
-   "narration": "The genius swaps the cups.",
-   "look": "macro on the cloth: the two goblets slide past each other and trade places",
+   "narration": "The genius swaps the cups. They both drink.",
+   "look": "macro on the cloth: the two goblets slide past each other and trade places; pull back as both pick one up and drink",
    "location": "cliff_top",
-   "light": "day",
-   "imitates": "R22 (macro object, snap-in)",
-   "camera": "macro low centred between G1 and G2 (1.0 m, h 0.35, fov 32) | SNAP_IN ending at w96-2 (fov 26) | HOLD_PUSH 0.002",
-   "cast": [],
-   "world": "prop G1 moves from (-0.22,0,0.42) to (0.24,0,0.42) via (0,0,0.55) from w96-2 until w98; prop G2 moves the other way via (0,0,0.3)",
-   "motion": "grass sway",
-   "vfx": "dust (small) on the cloth as they land at w98",
+   "light": "golden",
+   "imitates": "ref 0-6.4 s (one set, the camera travels from a close detail to the wide)",
+   "camera": "low macro on the cloth (1.6 m, h 0.45, fov 34) | GLIDE at w98+3 dur 18 back to the two-shot | ARC -3 | HOLD_PUSH 0.002",
+   "cast": [
+    "stranger seated, facing -1 (still looking away), look -1; hold prop_goblet at w99-4, sip at w100-4; expr neutral@+0",
+    "genius seated; hold prop_goblet at w99-4, sip at w100-4; expr scheming@+0, smug@w101"
+   ],
+   "world": "the goblets on the cloth slide past each other (w96-2 to w98), gone at w99-4 (picked up)",
+   "motion": "clouds",
+   "vfx": "dust on the cloth at w98",
    "sfx": [
     {
      "name": "whoosh",
@@ -555,32 +985,7 @@
     {
      "name": "clink",
      "at": "w98"
-    }
-   ],
-   "callouts": [],
-   "speaks": [],
-   "beats": []
-  },
-  {
-   "id": "S18",
-   "words": [
-    99,
-    101
-   ],
-   "narration": "They both drink.",
-   "look": "two-shot, both seated, goblets raised, sipping at the same moment",
-   "location": "cliff_top",
-   "light": "day",
-   "imitates": "R7 (medium two-shot)",
-   "camera": "MS two-shot (2.8 m, h 1.1, fov 36) | HOLD_PUSH 0.0025",
-   "cast": [
-    "stranger seated, action sip from w100-4 with prop_goblet, facing 1; expr calm_closed@w100",
-    "genius seated, action sip from w100-4 with prop_goblet, facing -1, look -1; expr scheming@w99, smug@w101"
-   ],
-   "world": "cloth without goblets (both in hand)",
-   "motion": "clouds, grass sway",
-   "vfx": "none",
-   "sfx": [
+    },
     {
      "name": "clink",
      "at": "w100"
@@ -588,24 +993,80 @@
    ],
    "callouts": [],
    "speaks": [],
-   "beats": []
+   "beats": [
+    {
+     "at": "+0",
+     "s": "",
+     "track": "CAM",
+     "beat": "low macro on the cloth, both seated figures soft behind"
+    },
+    {
+     "at": "w96-2",
+     "s": "",
+     "track": "ENV",
+     "beat": "the goblets slide past each other on curved paths (smooth), land at w98"
+    },
+    {
+     "at": "w98",
+     "s": "",
+     "track": "VFX",
+     "beat": "small dust puff as they land; clink"
+    },
+    {
+     "at": "w98+3",
+     "s": "",
+     "track": "CAM",
+     "beat": "GLIDE 18f in-out up and back to the two-shot"
+    },
+    {
+     "at": "w99-6",
+     "s": "",
+     "track": "stranger.body",
+     "beat": "turns back to face the genius"
+    },
+    {
+     "at": "w99-4",
+     "s": "",
+     "track": "stranger.hand_f",
+     "beat": "picks up his goblet (the cloth goblets go)"
+    },
+    {
+     "at": "w99-4",
+     "s": "",
+     "track": "genius.hand_f",
+     "beat": "picks up his goblet"
+    },
+    {
+     "at": "w100-4",
+     "s": "",
+     "track": "stranger.hand_f",
+     "beat": "both raise and sip at the same moment"
+    },
+    {
+     "at": "w101",
+     "s": "",
+     "track": "genius.mouth",
+     "beat": "expr smug over the rim"
+    }
+   ]
   },
   {
    "id": "S19",
    "words": [
     102,
-    107
+    118
    ],
-   "narration": "The genius howls: \"I switched glasses",
-   "look": "the genius jumps to his feet laughing, pointing at the stranger",
+   "narration": "The genius howls: \"I switched glasses when your back was turned!\" \"Never go in against a Sicilian...\"",
+   "look": "the genius jumps up cackling and points; wider to the calm stranger behind; then back on his boulder, head thrown back, boasting",
    "location": "cliff_top",
-   "light": "day",
-   "imitates": "R9 (closer on the shouting speaker)",
-   "camera": "MS genius (2.6 m, h 1.25, fov 30) | SNAP_IN ending at w106-2 to MCU (fov 24) | HOLD_PUSH 0.003",
+   "light": "golden",
+   "imitates": "ref 38.4-40.6 s (one set, the camera reframes between the speaker and the listener)",
+   "camera": "MS genius standing (2.6 m, h 1.2, fov 30) | GLIDE ending w106-2 dur 8 to MCU | GLIDE ending w110 dur 22 to the wide two-shot | GLIDE ending w115 dur 18 to MCU genius seated | ARC 3 | HOLD_PUSH 0.002",
    "cast": [
-    "genius standing, action point (angle 80) at w104, hopAt w105, facing -1; expr yell_happy@w104-2, grin_teeth@w106-2"
+    "genius standing at (0.75, 0.6), idle, facing -1; cheer at w108; walk at w112+2 to his seat until w113+2; sit_rock at w113+2; expr yell_happy@w104-2, grin_teeth@w106-2, yell_happy@w108, happy_closed@w111, happy_closed@w116, grin_teeth@w118",
+    "stranger seated, action hold with prop_goblet; expr smug@w112"
    ],
-   "world": "cliff behind",
+   "world": "none",
    "motion": "clouds",
    "vfx": "none",
    "sfx": [
@@ -620,74 +1081,90 @@
      "id": "genius",
      "words": [
       105,
-      107
-     ]
-    }
-   ],
-   "beats": []
-  },
-  {
-   "id": "S20",
-   "words": [
-    108,
-    112
-   ],
-   "narration": "when your back was turned!\"",
-   "look": "wider: the genius cackles in the foreground, the stranger sits perfectly calm behind him",
-   "location": "cliff_top",
-   "light": "day",
-   "imitates": "R7 (depth two-shot)",
-   "camera": "MS over the genius (3.2 m, h 1.3, fov 34) | DRIFT left 0.2 m | HOLD_PUSH 0.002",
-   "cast": [
-    "genius standing in the foreground right, action cheer, facing -1; expr yell_happy@w108, happy_closed@w111",
-    "stranger seated behind, idle with prop_goblet, facing 1; expr calm_closed@w108, smug@w112"
-   ],
-   "world": "as S18",
-   "motion": "clouds, grass sway",
-   "vfx": "none",
-   "sfx": [],
-   "callouts": [],
-   "speaks": [
-    {
-     "id": "genius",
-     "words": [
-      108,
-      112
-     ]
-    }
-   ],
-   "beats": []
-  },
-  {
-   "id": "S21",
-   "words": [
-    113,
-    118
-   ],
-   "narration": "\"Never go in against a Sicilian...\"",
-   "look": "the genius, back on his boulder, throws his head back mid-boast",
-   "location": "cliff_top",
-   "light": "day",
-   "imitates": "R11 (close-up)",
-   "camera": "MCU genius seated (2.2 m, h 1.0, fov 26) | HOLD_PUSH 0.0035",
-   "cast": [
-    "genius seated, action sit_rock, lean -8 from w116, facing -1; expr yell_happy@w113, happy_closed@w116, grin_teeth@w118"
-   ],
-   "world": "cliff and valley behind",
-   "motion": "clouds",
-   "vfx": "none",
-   "sfx": [],
-   "callouts": [],
-   "speaks": [
-    {
-     "id": "genius",
-     "words": [
-      113,
       118
      ]
     }
    ],
-   "beats": []
+   "beats": [
+    {
+     "at": "w104-2",
+     "s": "",
+     "track": "genius.mouth",
+     "beat": "expr yell_happy"
+    },
+    {
+     "at": "w104",
+     "s": "",
+     "track": "genius.hand_f",
+     "beat": "points at the stranger (6f); a hop at w105"
+    },
+    {
+     "at": "w106-10",
+     "s": "",
+     "track": "CAM",
+     "beat": "quick push 8f ease-out to MCU, ends 2f before \"switched\""
+    },
+    {
+     "at": "w106-2",
+     "s": "",
+     "track": "genius.mouth",
+     "beat": "expr grin_teeth"
+    },
+    {
+     "at": "w108",
+     "s": "",
+     "track": "genius.body",
+     "beat": "cheers, both arms up"
+    },
+    {
+     "at": "w110-22",
+     "s": "",
+     "track": "CAM",
+     "beat": "GLIDE 22f in-out wide: the stranger sits perfectly calm behind"
+    },
+    {
+     "at": "w111",
+     "s": "",
+     "track": "genius.eyes",
+     "beat": "happy-closed"
+    },
+    {
+     "at": "w112",
+     "s": "",
+     "track": "stranger.mouth",
+     "beat": "expr smug; slow blink at w112+8"
+    },
+    {
+     "at": "w112+2",
+     "s": "",
+     "track": "genius.legs",
+     "beat": "shuffles back to his boulder and sits (w113+2)"
+    },
+    {
+     "at": "w115-18",
+     "s": "",
+     "track": "CAM",
+     "beat": "GLIDE 18f to a close shot of him seated"
+    },
+    {
+     "at": "w114",
+     "s": "",
+     "track": "genius.hand_f",
+     "beat": "finger up, lecturing"
+    },
+    {
+     "at": "w116",
+     "s": "",
+     "track": "genius.head",
+     "beat": "thrown back 12 degrees (6f); hand on hip; eyes happy-closed"
+    },
+    {
+     "at": "w118",
+     "s": "",
+     "track": "genius.mouth",
+     "beat": "expr grin_teeth"
+    }
+   ]
   },
   {
    "id": "S22",
@@ -698,15 +1175,15 @@
    "narration": "Mid-laugh, he drops dead.",
    "look": "the laugh freezes, then he tips straight over backward off the boulder, feet up",
    "location": "cliff_top",
-   "light": "day",
-   "imitates": "R24 (static, then the gag lands)",
-   "camera": "MS genius seated (2.8 m, h 1.1, fov 32) | HOLD_PUSH 0.002",
+   "light": "golden",
+   "imitates": "ref 39.3 s (the beat lands with a punch-in)",
+   "camera": "MS genius seated (3.1 m, h 1.1, fov 36) | GLIDE ending w121 dur 6 fov 31 | ARC -2 | HOLD_PUSH 0.002",
    "cast": [
-    "genius seated, action sit_rock, frozen from w120 (no breathing, no blink); action topple from w121; expr yell_happy@w119, ko@w121"
+    "genius seated, action hold with prop_goblet; topple at w121; expr yell_happy@+0, ko@w121"
    ],
-   "world": "his goblet drops onto the cloth at w121",
-   "motion": "clouds, grass sway",
-   "vfx": "dust puff where he lands at w122",
+   "world": "his goblet flies off as he falls",
+   "motion": "clouds",
+   "vfx": "dust where he lands at w122",
    "sfx": [
     {
      "name": "sting",
@@ -719,48 +1196,56 @@
    ],
    "callouts": [],
    "speaks": [],
-   "beats": []
+   "beats": [
+    {
+     "at": "+0",
+     "s": "",
+     "track": "genius.head",
+     "beat": "thrown back 10 degrees, laughing (yell_happy)"
+    },
+    {
+     "at": "w120",
+     "s": "",
+     "track": "genius.eyes",
+     "beat": "the laugh freezes: tiny pupils, worried brows, head level (3f)"
+    },
+    {
+     "at": "w121-6",
+     "s": "",
+     "track": "CAM",
+     "beat": "quick push 6f ease-out"
+    },
+    {
+     "at": "w121",
+     "s": "",
+     "track": "genius.body",
+     "beat": "topples backward off the boulder in 9f, feet up; expr ko; the goblet flies off"
+    },
+    {
+     "at": "w122",
+     "s": "",
+     "track": "VFX",
+     "beat": "dust puff where he lands; thud"
+    }
+   ]
   },
   {
    "id": "S23",
    "words": [
     123,
-    128
-   ],
-   "narration": "But the stranger drank poison too.",
-   "look": "macro of the stranger's empty goblet, tilt up to the stranger dabbing his mouth, unbothered",
-   "location": "cliff_top",
-   "light": "day",
-   "imitates": "R21 (quick tilt to the subject)",
-   "camera": "macro on the stranger's goblet in his lap (1.0 m, h 0.6, fov 30) | QUICK_TILT at w125-4 toTarget the stranger's face | HOLD_PUSH 0.002",
-   "cast": [
-    "stranger seated, action hold (seated true) with prop_goblet, facing 0; expr calm_closed@w123, neutral@w127"
-   ],
-   "world": "the genius's feet stick up behind his boulder, soft",
-   "motion": "grass sway",
-   "vfx": "none",
-   "sfx": [],
-   "callouts": [],
-   "speaks": [],
-   "beats": []
-  },
-  {
-   "id": "S24",
-   "words": [
-    129,
     133
    ],
-   "narration": "Why is he still breathing?",
-   "look": "close on the stranger breathing slowly; a \"?\" pops above his hood",
+   "narration": "But the stranger drank poison too. Why is he still breathing?",
+   "look": "low on his empty goblet, rise to the stranger dabbing his mouth, push in as he breathes slowly; a \"?\" pops above him",
    "location": "cliff_top",
-   "light": "day",
-   "imitates": "R2 (snap-in on the key word)",
-   "camera": "MS stranger (2.4 m, h 1.15, fov 30) | SNAP_IN ending at w133-2 to MCU (fov 22) | HOLD_PUSH 0.002",
+   "light": "golden",
+   "imitates": "ref 28-33 s (slow push on a still face)",
+   "camera": "low macro on his goblet (1.3 m, h 0.74, fov 32) | GLIDE at w125-6 dur 14 up to MS | GLIDE ending w133-2 dur 10 to CU (fov 22) | ARC 3 | HOLD_PUSH 0.002",
    "cast": [
-    "stranger seated, idle, facing 0; expr neutral@w129, calm_closed@w132, smug@w133-2"
+    "stranger seated, action hold with prop_goblet; expr neutral@+0, smug@w133-2"
    ],
-   "world": "mark \"?\" above the stranger at w129",
-   "motion": "clouds, grass sway",
+   "world": "the genius lying behind his boulder, feet up; mark \"?\" above the stranger at w129",
+   "motion": "clouds",
    "vfx": "none",
    "sfx": [
     {
@@ -770,7 +1255,62 @@
    ],
    "callouts": [],
    "speaks": [],
-   "beats": []
+   "beats": [
+    {
+     "at": "w125-6",
+     "s": "",
+     "track": "CAM",
+     "beat": "GLIDE 14f in-out up from the goblet to a medium shot"
+    },
+    {
+     "at": "w126",
+     "s": "",
+     "track": "stranger.hand_b",
+     "beat": "dabs his mouth (8f gesture)"
+    },
+    {
+     "at": "w128+2",
+     "s": "",
+     "track": "stranger.hand_b",
+     "beat": "back down"
+    },
+    {
+     "at": "w129",
+     "s": "",
+     "track": "VFX",
+     "beat": "\"?\" pops above him"
+    },
+    {
+     "at": "w130",
+     "s": "",
+     "track": "stranger.eyes",
+     "beat": "to the camera"
+    },
+    {
+     "at": "w131",
+     "s": "",
+     "track": "stranger.body",
+     "beat": "slow breath: leans 3 degrees over 10f, eyes closed"
+    },
+    {
+     "at": "w133-12",
+     "s": "",
+     "track": "CAM",
+     "beat": "GLIDE 10f to a close-up"
+    },
+    {
+     "at": "w133-2",
+     "s": "",
+     "track": "stranger.mouth",
+     "beat": "settles back; expr smug, eyes open"
+    },
+    {
+     "at": "end-8",
+     "s": "",
+     "track": "OUT",
+     "beat": "dip to dark 8f each side (into the flashback)"
+    }
+   ]
   },
   {
    "id": "S25",
@@ -779,15 +1319,15 @@
     141
    ],
    "narration": "You see, he'd spent the last few years",
-   "look": "on a plank table, a row of thimble cups; the vial taps one grain of powder into the nearest",
+   "look": "on a plank table, a row of thimble cups; the tilted vial taps a grain of green powder into each in turn",
    "location": "macro_tabletop",
-   "light": "day",
-   "imitates": "R13 (macro track slide)",
-   "camera": "macro low along the row of cups (1.1 m, h 0.95, fov 32) | TRACK_SLIDE right 0.5 m from +0 | HOLD_PUSH 0.002",
+   "light": "golden",
+   "imitates": "ref 33.5-36 s (slow slide over a table detail)",
+   "camera": "macro along the table (0.6 m, h 0.9, fov 32) | DRIFT right 0.32 m | ARC 2 | HOLD_PUSH 0.002",
    "cast": [],
-   "world": "five prop_thimble_cup in a row; prop_vial tips over the front cup at w137, w139 and w141",
+   "world": "five thimble cups in a row; prop_vial slides along them from w137 to w141",
    "motion": "none",
-   "vfx": "sparkle (small) at each tap",
+   "vfx": "green sparkle at each tap (w137, w139, w141)",
    "sfx": [
     {
      "name": "pop",
@@ -804,7 +1344,32 @@
    ],
    "callouts": [],
    "speaks": [],
-   "beats": []
+   "beats": [
+    {
+     "at": "+0",
+     "s": "",
+     "track": "CAM",
+     "beat": "slides right along the cups, arc 2 degrees"
+    },
+    {
+     "at": "w137",
+     "s": "",
+     "track": "ENV",
+     "beat": "the tilted vial moves along the row, tapping"
+    },
+    {
+     "at": "w137",
+     "s": "",
+     "track": "VFX",
+     "beat": "green sparkle over cup 1; then cup 2 at w139, cup 3 at w141"
+    },
+    {
+     "at": "end-6",
+     "s": "",
+     "track": "OUT",
+     "beat": "dip to dark 6f each side (time moves on)"
+    }
+   ]
   },
   {
    "id": "S26",
@@ -816,14 +1381,14 @@
    "look": "night on the hilltop, the stranger alone by a lantern, downs a thimble cup and doesn't flinch",
    "location": "cliff_top",
    "light": "night",
-   "imitates": "R10 (night, lantern pool)",
-   "camera": "MS stranger seated (2.6 m, h 1.15, fov 32) | HOLD_PUSH 0.003",
+   "imitates": "ref 26-28 s (night exterior, warm lamp against blue moonlight)",
+   "camera": "MS stranger seated by the lantern (2.7 m, h 1.15, fov 32) | ARC 3 | HOLD_PUSH 0.003",
    "cast": [
-    "stranger seated on his boulder, action sip with prop_thimble_cup, lit; expr determined@w142, calm_closed@w144, smug@w145-2"
+    "stranger seated, action sip with prop_thimble_cup, lit by the lantern; expr determined@+0, calm_closed@w144, smug@w145-2"
    ],
-   "world": "a lantern on the cloth; stars, moon",
-   "motion": "clouds, lantern flicker, grass sway",
-   "vfx": "sparkle around the stranger at w145-2",
+   "world": "a lantern on the ground beside him",
+   "motion": "stars, lantern flicker",
+   "vfx": "sparkle around him at w145-2",
    "sfx": [
     {
      "name": "shimmer",
@@ -836,7 +1401,38 @@
    ],
    "callouts": [],
    "speaks": [],
-   "beats": []
+   "beats": [
+    {
+     "at": "+0",
+     "s": "",
+     "track": "CAM",
+     "beat": "medium shot by the lantern, arc 3 degrees right, push 0.3 %/frame"
+    },
+    {
+     "at": "+0",
+     "s": "",
+     "track": "LIGHT",
+     "beat": "night: blue moonlight, warm lantern on his face"
+    },
+    {
+     "at": "+0",
+     "s": "",
+     "track": "stranger.hand_f",
+     "beat": "thimble cup to his lips (sip)"
+    },
+    {
+     "at": "w144",
+     "s": "",
+     "track": "stranger.eyes",
+     "beat": "closed, calm"
+    },
+    {
+     "at": "w145-2",
+     "s": "",
+     "track": "stranger.head",
+     "beat": "small tilt 6 degrees; expr smug; sparkle around him"
+    }
+   ]
   },
   {
    "id": "S27",
@@ -847,11 +1443,11 @@
    "narration": "Picture a sliver of jalapeño daily,",
    "look": "one jalapeño ring alone on the table; more rings drop in beside it, one by one",
    "location": "macro_tabletop",
-   "light": "day",
-   "imitates": "R26 (macro, things piling up)",
-   "camera": "macro top-down-ish (1.0 m, h 1.4, fov 32) | HOLD_PUSH 0.003",
+   "light": "golden",
+   "imitates": "ref 33.5-36 s (top-down detail)",
+   "camera": "top-down on the table (1.6 m, fov 36) | ARC -3 | HOLD_PUSH 0.003",
    "cast": [],
-   "world": "prop_jalapeno_sliver at the centre from +0; four more drop in at w149, w150, w151, w151+6",
+   "world": "a jalapeño ring; more drop in at w149, w150, w151, w151+2",
    "motion": "none",
    "vfx": "none",
    "sfx": [
@@ -870,49 +1466,45 @@
    ],
    "callouts": [],
    "speaks": [],
-   "beats": []
+   "beats": [
+    {
+     "at": "+0",
+     "s": "",
+     "track": "CAM",
+     "beat": "top-down, slow arc and push"
+    },
+    {
+     "at": "w149-4",
+     "s": "",
+     "track": "ENV",
+     "beat": "rings drop in one by one (4f each) on w149, w150, w151, w151+6"
+    },
+    {
+     "at": "end-6",
+     "s": "",
+     "track": "OUT",
+     "beat": "dip to dark 6f each side (back to the hilltop)"
+    }
+   ]
   },
   {
    "id": "S28",
    "words": [
     152,
-    158
-   ],
-   "narration": "until you can chew a ghost pepper",
-   "look": "the stranger, back on the hilltop, holds up a fat red ghost pepper and inspects it",
-   "location": "cliff_top",
-   "light": "day",
-   "imitates": "R19 (medium with a prop)",
-   "camera": "MS stranger seated (2.4 m, h 1.15, fov 30) | SNAP_IN ending at w157-2 to MCU (fov 24) | HOLD_PUSH 0.002",
-   "cast": [
-    "stranger seated, action hold (seated true) with prop_ghost_pepper, facing 0; expr skeptical@w152, smug@w157-2"
-   ],
-   "world": "the genius's feet still up behind his boulder",
-   "motion": "clouds, grass sway",
-   "vfx": "none",
-   "sfx": [],
-   "callouts": [],
-   "speaks": [],
-   "beats": []
-  },
-  {
-   "id": "S29",
-   "words": [
-    159,
     161
    ],
-   "narration": "like an apple.",
-   "look": "he takes a huge crunchy bite, totally relaxed",
+   "narration": "until you can chew a ghost pepper like an apple.",
+   "look": "the stranger holds up a fat red ghost pepper, inspects it, then takes a huge crunchy bite",
    "location": "cliff_top",
-   "light": "day",
-   "imitates": "R28 (punch-in on the wink)",
-   "camera": "MCU stranger (2.1 m, h 1.2, fov 24) | PUNCH_IN_SMALL 1.12 ending at w161-2 | HOLD_PUSH 0.002",
+   "light": "golden",
+   "imitates": "ref 38.4-40.6 s (push in, the action lands on the word)",
+   "camera": "MS stranger seated (2.4 m, h 1.15, fov 30) | GLIDE ending w157-2 dur 10 fov 25 | GLIDE ending w160-1 dur 6 fov 21 | ARC 3 | HOLD_PUSH 0.002",
    "cast": [
-    "stranger seated, action sip with prop_ghost_pepper (pepper to the mouth), facing 0; expr happy_closed@w159, calm_closed@w161"
+    "stranger seated, action hold with prop_ghost_pepper raised; sip at w159 (bite); expr skeptical@+0, smug@w157-2, happy_closed@w159, calm_closed@w161"
    ],
-   "world": "as S28",
+   "world": "the genius lying behind his boulder",
    "motion": "clouds",
-   "vfx": "woodchip-style red flecks off the bite at w160 (splinters, tinted red)",
+   "vfx": "red flecks off the bite at w160",
    "sfx": [
     {
      "name": "snap",
@@ -921,7 +1513,56 @@
    ],
    "callouts": [],
    "speaks": [],
-   "beats": []
+   "beats": [
+    {
+     "at": "+0",
+     "s": "",
+     "track": "stranger.hand_f",
+     "beat": "holds the pepper up, inspecting; expr skeptical"
+    },
+    {
+     "at": "w155",
+     "s": "",
+     "track": "stranger.head",
+     "beat": "tilts 8 degrees (8f), studying it"
+    },
+    {
+     "at": "w157-12",
+     "s": "",
+     "track": "CAM",
+     "beat": "GLIDE 10f closer"
+    },
+    {
+     "at": "w157-2",
+     "s": "",
+     "track": "stranger.mouth",
+     "beat": "expr smug; head level"
+    },
+    {
+     "at": "w159",
+     "s": "",
+     "track": "stranger.hand_f",
+     "beat": "pepper to mouth (sip); expr happy_closed"
+    },
+    {
+     "at": "w160-7",
+     "s": "",
+     "track": "CAM",
+     "beat": "quick push 6f ease-out, ends 1f before \"apple\""
+    },
+    {
+     "at": "w160",
+     "s": "",
+     "track": "VFX",
+     "beat": "red flecks burst off the bite; snap"
+    },
+    {
+     "at": "w161",
+     "s": "",
+     "track": "stranger.mouth",
+     "beat": "chewing; expr calm_closed"
+    }
+   ]
   },
   {
    "id": "S30",
@@ -930,16 +1571,16 @@
     169
    ],
    "narration": "Whichever cup the genius took, he was dead.",
-   "look": "both goblets in the foreground; quick pan from one to the other, a red X on each, the genius's feet up behind",
+   "look": "both goblets in the foreground; quick pan from one to the other, a red X on each; rise to the genius's feet up behind the boulder",
    "location": "cliff_top",
-   "light": "day",
-   "imitates": "R12 (quick pans between subjects)",
-   "camera": "macro low (1.1 m, h 0.35, fov 32) on G1 | QUICK_PAN at w163-4 toTarget G2 | QUICK_PAN at w167-4 toTarget the genius's feet | HOLD_PUSH 0.002",
+   "light": "golden",
+   "imitates": "ref 3.2-4.6 s (quick reframes)",
+   "camera": "macro G1 (1.2 m, h 0.35, fov 32) | QUICK_PAN at w163-4 to G2 | GLIDE at w167-4 dur 8 up to the boulder | ARC -2 | HOLD_PUSH 0.002",
    "cast": [
-    "genius lying behind his boulder, feet up (as S22 end); expr ko@+0"
+    "genius lying behind his boulder, feet up; expr ko@+0"
    ],
-   "world": "goblets on the cloth; mark \"X\" (red) over G1 at w163, over G2 at w166",
-   "motion": "grass sway, clouds",
+   "world": "goblets on the cloth; X on G1 at w163, X on G2 at w166",
+   "motion": "clouds",
    "vfx": "none",
    "sfx": [
     {
@@ -957,61 +1598,63 @@
    ],
    "callouts": [],
    "speaks": [],
-   "beats": []
+   "beats": [
+    {
+     "at": "w163-4",
+     "s": "",
+     "track": "CAM",
+     "beat": "quick pan to G2 (5f)"
+    },
+    {
+     "at": "w163",
+     "s": "",
+     "track": "VFX",
+     "beat": "X over G1; ding"
+    },
+    {
+     "at": "w166",
+     "s": "",
+     "track": "VFX",
+     "beat": "X over G2; ding"
+    },
+    {
+     "at": "w167-4",
+     "s": "",
+     "track": "CAM",
+     "beat": "GLIDE 8f ease-out up to the boulder: the genius's legs in the air behind it"
+    }
+   ]
   },
   {
    "id": "S31",
    "words": [
     170,
-    172
+    179
    ],
-   "narration": "The princess gasps:",
-   "look": "the stranger slips the blindfold off the princess; her eyes go wide",
+   "narration": "The princess gasps: \"It was your cup that was poisoned.\"",
+   "look": "the stranger slips the blindfold off the princess; her eyes go wide; pull back as she points at his goblet and he looks down at it",
    "location": "cliff_top",
-   "light": "day",
-   "imitates": "R11 (close reaction)",
-   "camera": "MCU princess (2.3 m, h 1.2, fov 28) | SNAP_IN ending at w172-2 (fov 24) | HOLD_PUSH 0.003",
+   "light": "golden",
+   "imitates": "ref 28-33 s (close reaction, then wider for the reply)",
+   "camera": "two-shot princess seated, stranger behind (2.3 m, h 1.2, fov 40) | GLIDE ending w172-1 dur 6 to CU princess | GLIDE at w173 dur 20 back to the two-shot | ARC -3 | HOLD_PUSH 0.002",
    "cast": [
-    "princess_blind seated on the back boulder until w172-4, then princess (blindfold gone); expr neutral@+0, shock@w172",
-    "stranger standing beside her, action point (angle 150, hand at her blindfold) from the start, lifts it off at w172-4, facing -1"
+    "princess_blind seated on the back boulder until w172-4; expr neutral@+0",
+    "princess seated (blindfold gone) from w172-4; expr shock@w172, skeptical@w177",
+    "stranger standing behind her, action point at her blindfold, then hold with prop_goblet at w173; expr calm_closed@+0, smug@w179"
    ],
-   "world": "the cliff edge and valley behind",
-   "motion": "clouds, grass sway",
+   "world": "none",
+   "motion": "clouds",
    "vfx": "none",
    "sfx": [
     {
      "name": "cloth",
-     "at": "w171-4"
+     "at": "w172-6"
     },
     {
      "name": "gasp",
      "at": "w172-2"
     }
    ],
-   "callouts": [],
-   "speaks": [],
-   "beats": []
-  },
-  {
-   "id": "S32",
-   "words": [
-    173,
-    179
-   ],
-   "narration": "\"It was your cup that was poisoned.\"",
-   "look": "she points at the stranger's goblet, then at him; he looks down at it",
-   "location": "cliff_top",
-   "light": "day",
-   "imitates": "R7 (depth two-shot)",
-   "camera": "MS two-shot, princess front-left, stranger behind-right (3 m, h 1.25, fov 34) | DRIFT right 0.2 m | HOLD_PUSH 0.002",
-   "cast": [
-    "princess standing, action point (angle 60) at w175, facing 1; expr shock@w173, skeptical@w177",
-    "stranger standing, idle with prop_goblet, facing -1, look -1 at w176; expr neutral@w173, smug@w179"
-   ],
-   "world": "as S31",
-   "motion": "clouds, grass sway",
-   "vfx": "none",
-   "sfx": [],
    "callouts": [],
    "speaks": [
     {
@@ -1022,7 +1665,74 @@
      ]
     }
    ],
-   "beats": []
+   "beats": [
+    {
+     "at": "+0",
+     "s": "",
+     "track": "stranger.hand_f",
+     "beat": "at her blindfold (point 150 degrees)"
+    },
+    {
+     "at": "w172-4",
+     "s": "",
+     "track": "stranger.hand_f",
+     "beat": "lifts it off (angle 165): the blindfold is gone"
+    },
+    {
+     "at": "w172-7",
+     "s": "",
+     "track": "CAM",
+     "beat": "quick push 6f ease-out to a close-up of her, ends 1f before \"gasps\""
+    },
+    {
+     "at": "w172",
+     "s": "",
+     "track": "princess.mouth",
+     "beat": "expr shock"
+    },
+    {
+     "at": "w173",
+     "s": "",
+     "track": "CAM",
+     "beat": "GLIDE 20f in-out back to the two-shot"
+    },
+    {
+     "at": "w173",
+     "s": "",
+     "track": "stranger.hand_f",
+     "beat": "now holds his goblet"
+    },
+    {
+     "at": "w175",
+     "s": "",
+     "track": "princess.hand_f",
+     "beat": "points at his goblet (7f gesture)"
+    },
+    {
+     "at": "w176+2",
+     "s": "",
+     "track": "stranger.head",
+     "beat": "looks down at the goblet (nod 0.45, 6f)"
+    },
+    {
+     "at": "w177",
+     "s": "",
+     "track": "princess.brows",
+     "beat": "one angry, one skeptical; expr skeptical"
+    },
+    {
+     "at": "w178+2",
+     "s": "",
+     "track": "stranger.head",
+     "beat": "back up"
+    },
+    {
+     "at": "w179",
+     "s": "",
+     "track": "stranger.mouth",
+     "beat": "expr smug"
+    }
+   ]
   },
   {
    "id": "S33",
@@ -1033,14 +1743,15 @@
    "narration": "He shrugs. \"They were both poisoned.\"",
    "look": "the stranger shrugs, tosses the goblet over his shoulder and lands the line with a wink",
    "location": "cliff_top",
-   "light": "day",
-   "imitates": "R28 (hero ends on a wink, punch-in)",
-   "camera": "MS stranger (2.4 m, h 1.25, fov 30) | PUNCH_IN_SMALL 1.12 ending at w185-2 | HOLD_PUSH 0.002",
+   "light": "golden",
+   "imitates": "ref 41-43 s (close final beat with a small punch-in)",
+   "camera": "MS stranger standing, the fallen genius behind (3.7 m, h 1.3, fov 32) | PUNCH_IN_SMALL 1.12 ending w185-2 | ARC 3 | HOLD_PUSH 0.002",
    "cast": [
-    "stranger standing, action shrug at w181-2, then idle at w182; expr calm_closed@w180, smug@w182, wink@w185-2"
+    "stranger standing, action sip with prop_goblet; shrug at w181-2; idle at w182; expr calm_closed@+0, smug@w182, wink@w185-2",
+    "genius lying behind his boulder; expr ko@+0"
    ],
-   "world": "valley behind; the genius's feet up at frame edge",
-   "motion": "clouds, grass sway",
+   "world": "the goblet arcs over his shoulder and lands behind him",
+   "motion": "clouds, tree sway",
    "vfx": "none",
    "sfx": [
     {
@@ -1058,7 +1769,38 @@
      ]
     }
    ],
-   "beats": []
+   "beats": [
+    {
+     "at": "w181-2",
+     "s": "",
+     "track": "stranger.body",
+     "beat": "shrugs (12f); the goblet leaves his hand and arcs over his shoulder"
+    },
+    {
+     "at": "w182",
+     "s": "",
+     "track": "stranger.mouth",
+     "beat": "expr smug"
+    },
+    {
+     "at": "w184",
+     "s": "",
+     "track": "stranger.head",
+     "beat": "tilts 6 degrees; hand to hip (7f)"
+    },
+    {
+     "at": "w185-6",
+     "s": "",
+     "track": "CAM",
+     "beat": "small punch-in 4f, ends 2f before the last word"
+    },
+    {
+     "at": "w185-2",
+     "s": "",
+     "track": "stranger.eyes",
+     "beat": "wink"
+    }
+   ]
   }
  ],
  "cast": {
@@ -1148,8 +1890,22 @@
     "bg": "magenta"
    },
    {
-    "id": "prop_marble_bust",
-    "text": "a white marble bust of a generic bearded ancient philosopher with blank eyes, on a short square base",
+    "id": "prop_bust_plato",
+    "text": "a white marble bust of the ancient Greek philosopher Plato, modelled on the famous Roman copy: a long full wavy beard and moustache, thick wavy hair held by a thin band (fillet) across the forehead, straight nose, heavy brow, calm and serious, blank eyes, on a short square base",
+    "lengthHD": 0.9,
+    "axis": "upright_top",
+    "bg": "magenta"
+   },
+   {
+    "id": "prop_bust_aristotle",
+    "text": "a white marble bust of the ancient Greek philosopher Aristotle, modelled on the famous Roman copy: short receding hair combed forward, a short neatly trimmed beard, a thin face with a long straight nose and deep-set eyes, blank eyes, on a short square base",
+    "lengthHD": 0.9,
+    "axis": "upright_top",
+    "bg": "magenta"
+   },
+   {
+    "id": "prop_bust_socrates",
+    "text": "a white marble bust of the ancient Greek philosopher Socrates, modelled on the famous Roman copy: a bald domed head with a little hair at the sides, a broad snub nose, a wide round face, bulging brow, a full bushy curly beard and moustache, blank eyes, on a short square base",
     "lengthHD": 0.9,
     "axis": "upright_top",
     "bg": "magenta"
@@ -1187,10 +1943,11 @@
   "stranger"
  ],
  "propsUsed": [
+  "prop_bust_aristotle",
+  "prop_bust_plato",
+  "prop_bust_socrates",
   "prop_ghost_pepper",
   "prop_goblet",
-  "prop_jalapeno_sliver",
-  "prop_marble_bust",
   "prop_thimble_cup",
   "prop_vial"
  ]

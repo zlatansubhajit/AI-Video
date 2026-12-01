@@ -106,9 +106,13 @@ export type PartTracks = {
   brows: PartKey<string | null>[];
   mouth: PartKey<string | null>[];
   blink: number[];
+  /** held prop: which hand, tilt in degrees (+ = tips forward, eased), drawn behind the body */
+  propHand: PartKey<"front" | "back">[];
+  propTilt: PartKey<number>[];
+  propBehind: PartKey<boolean>[];
 };
 
-export const emptyParts = (): PartTracks => ({ lean: [], tilt: [], nod: [], turn: [], handF: [], handB: [], eyes: [], brows: [], mouth: [], blink: [] });
+export const emptyParts = (): PartTracks => ({ lean: [], tilt: [], nod: [], turn: [], handF: [], handB: [], eyes: [], brows: [], mouth: [], blink: [], propHand: [], propTilt: [], propBehind: [] });
 
 /** apply the body channels to a pose (in place) */
 export const applyParts = (p: Pose, t: PartTracks, frame: number, geom: RigGeom) => {
@@ -121,11 +125,20 @@ export const applyParts = (p: Pose, t: PartTracks, frame: number, geom: RigGeom)
     const h = handAt(keys, frame, geom);
     if (h.w <= 0) return;
     const sx = (side === "front" ? 1 : -1) * geom.shoulderX;
-    const ik = reach(sx, geom.shoulderY, h.x, h.y, geom.armSeg, -1);
+    // elbows hang down: flip the bend when the hand reaches behind the shoulder
+    const ik = reach(sx, geom.shoulderY, h.x, h.y, geom.armSeg, h.x >= sx ? -1 : 1);
     p.arm[side] = mixAngles(p.arm[side], ik, h.w);
   };
   arm(t.handF, "front");
   arm(t.handB, "back");
+  if (t.propHand.length || t.propTilt.length || t.propBehind.length) {
+    const base = p.prop ?? { hand: "front" as const, angle: -Math.PI / 2 };
+    p.prop = {
+      hand: stepAt(t.propHand, frame) ?? base.hand,
+      angle: base.angle - numAt(t.propTilt, frame) * D,
+      behind: stepAt(t.propBehind, frame) ?? base.behind,
+    };
+  }
 };
 
 /** apply feature overrides ("id" or "left/right") and keyed blinks to a face (in place) */

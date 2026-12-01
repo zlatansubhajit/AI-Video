@@ -312,7 +312,7 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
   for (const list of stage.things.values()) for (const t of list) t.piece.root.visible = false;
   stage.objects(shot).forEach((t, i) => {
     const o = shot.objects[i];
-    t.piece.root.visible = true;
+    t.piece.root.visible = o.gone === undefined || frame < o.gone;
     if (o.def.type === "plow" && o.def.with) {
       const a = shot.actors.find((x) => x.id === (o.def as { with?: string }).with);
       if (a) {

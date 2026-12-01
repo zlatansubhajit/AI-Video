@@ -66,7 +66,7 @@ export type ResolvedActor = {
   parts: PartTracks;
 };
 
-export type ResolvedObject = { def: ObjectDef; at: V3; frame?: number; /** flame: bloom and out frames; prop: move end */ bloom?: number; out?: number; /** prop: path from `at` to `to` */ path?: V3[] };
+export type ResolvedObject = { def: ObjectDef; at: V3; frame?: number; /** prop: hidden from this frame */ gone?: number; /** flame: bloom and out frames; prop: move end */ bloom?: number; out?: number; /** prop: path from `at` to `to` */ path?: V3[] };
 
 export type ResolvedShot = {
   def: ShotDef;
@@ -225,6 +225,9 @@ const resolveActor = (def: EpisodeV3Def, actor: ActorDef, span: TimelineShot, at
     if (k.brows !== undefined) P.brows.push({ frame, value: k.brows, ease: 0, style: "snap" });
     if (k.mouth !== undefined) P.mouth.push({ frame, value: k.mouth, ease: 0, style: "snap" });
     if (k.blink) P.blink.push(frame);
+    if (k.propHand !== undefined) P.propHand.push({ frame, value: k.propHand, ease: 0, style: "snap" });
+    if (k.propBehind !== undefined) P.propBehind.push({ frame, value: k.propBehind, ease: 0, style: "snap" });
+    num(P.propTilt, k.propTilt);
   });
   out.segments.sort((a, b) => a.from - b.from);
   if (actor.speaks?.length) {
@@ -334,6 +337,7 @@ export const resolveEpisode = (def: EpisodeV3Def): ResolvedEpisode => {
         r.frame = at(o.from ?? "+0", span, where);
         r.out = at(o.until ?? "end", span, where);
       }
+      if (o.type === "prop" && o.gone) r.gone = at(o.gone, span, where);
       if (o.type === "mark") {
         r.frame = at(o.from ?? "+0", span, where);
         if (o.until) r.out = at(o.until, span, where);

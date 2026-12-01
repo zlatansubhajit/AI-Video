@@ -1,6 +1,6 @@
 # Asset request: two_cups_both_poisoned
 
-12 required images. Reply **"assets placed"** when they are saved.
+14 required images. Reply **"assets placed"** when they are saved.
 
 ## Rules (read first)
 1. Generate the style master first, approve it, and attach `assets_src/v3/lib/raw/style_master.png` as the style/character reference to every other generation. Keep the same model, aspect ratio and seed if the tool has one.
@@ -28,7 +28,9 @@ docker compose run --rm remotion python3 scripts/v3/assets_request.py --slug two
 - [ ] `assets_src/v3/two_cups_both_poisoned/raw/prop_goblet.png`
 - [ ] `assets_src/v3/two_cups_both_poisoned/raw/prop_vial.png`
 - [ ] `assets_src/v3/two_cups_both_poisoned/raw/prop_thimble_cup.png`
-- [ ] `assets_src/v3/two_cups_both_poisoned/raw/prop_marble_bust.png`
+- [ ] `assets_src/v3/two_cups_both_poisoned/raw/prop_bust_plato.png`
+- [ ] `assets_src/v3/two_cups_both_poisoned/raw/prop_bust_aristotle.png`
+- [ ] `assets_src/v3/two_cups_both_poisoned/raw/prop_bust_socrates.png`
 - [ ] `assets_src/v3/two_cups_both_poisoned/raw/prop_jalapeno_sliver.png`
 - [ ] `assets_src/v3/two_cups_both_poisoned/raw/prop_ghost_pepper.png`
 - [ ] `assets_src/v3/two_cups_both_poisoned/raw/cliff_top_concept.png`
@@ -148,14 +150,40 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a very small pewter cup the size of a thimble, empty
 ```
 
-### prop_marble_bust
+### prop_bust_plato
 - Type: prop
 - Size: 1024x1024
 - Background: magenta #FF00FF
-- Save as: `assets_src/v3/two_cups_both_poisoned/raw/prop_marble_bust.png`
+- Attach: `assets_src/v3/lib/raw/style_master.png` (first) and `assets_src/v3/two_cups_both_poisoned/raw/prop_marble_bust.png` (second; same bust style and base, a small copy is enough)
+- Save as: `assets_src/v3/two_cups_both_poisoned/raw/prop_bust_plato.png`
+- Note: a real historical likeness after the well-known Roman marble copy; the three must be clearly different people.
 
 ```
-Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a white marble bust of a generic bearded ancient philosopher with blank eyes, on a short square base
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a white marble bust of the ancient Greek philosopher Plato, modelled on the famous Roman copy: a long full wavy beard and moustache, thick wavy hair held by a thin band (fillet) across the forehead, straight nose, heavy brow, calm and serious, blank eyes, on a short square base
+```
+
+### prop_bust_aristotle
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Attach: `assets_src/v3/lib/raw/style_master.png` (first) and `assets_src/v3/two_cups_both_poisoned/raw/prop_marble_bust.png` (second; same bust style and base, a small copy is enough)
+- Save as: `assets_src/v3/two_cups_both_poisoned/raw/prop_bust_aristotle.png`
+- Note: a real historical likeness after the well-known Roman marble copy; the three must be clearly different people.
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a white marble bust of the ancient Greek philosopher Aristotle, modelled on the famous Roman copy: short receding hair combed forward, a short neatly trimmed beard, a thin face with a long straight nose and deep-set eyes, blank eyes, on a short square base
+```
+
+### prop_bust_socrates
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Attach: `assets_src/v3/lib/raw/style_master.png` (first) and `assets_src/v3/two_cups_both_poisoned/raw/prop_marble_bust.png` (second; same bust style and base, a small copy is enough)
+- Save as: `assets_src/v3/two_cups_both_poisoned/raw/prop_bust_socrates.png`
+- Note: a real historical likeness after the well-known Roman marble copy; the three must be clearly different people.
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a white marble bust of the ancient Greek philosopher Socrates, modelled on the famous Roman copy: a bald domed head with a little hair at the sides, a broad snub nose, a wide round face, bulging brow, a full bushy curly beard and moustache, blank eyes, on a short square base
 ```
 
 ### prop_jalapeno_sliver

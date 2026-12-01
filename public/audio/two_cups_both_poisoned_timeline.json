@@ -18,71 +18,36 @@
   {
    "id": "S03",
    "start": 100,
-   "end": 206,
-   "firstWord": 10,
-   "lastWord": 17
-  },
-  {
-   "id": "S04",
-   "start": 206,
    "end": 242,
-   "firstWord": 18,
+   "firstWord": 10,
    "lastWord": 22
   },
   {
    "id": "S05",
    "start": 242,
-   "end": 351,
-   "firstWord": 23,
-   "lastWord": 28
-  },
-  {
-   "id": "S06",
-   "start": 351,
    "end": 373,
-   "firstWord": 29,
+   "firstWord": 23,
    "lastWord": 29
   },
   {
    "id": "S07",
    "start": 373,
-   "end": 449,
-   "firstWord": 30,
-   "lastWord": 37
-  },
-  {
-   "id": "S08",
-   "start": 449,
    "end": 484,
-   "firstWord": 38,
+   "firstWord": 30,
    "lastWord": 41
   },
   {
    "id": "S09",
    "start": 484,
-   "end": 539,
-   "firstWord": 42,
-   "lastWord": 48
-  },
-  {
-   "id": "S10",
-   "start": 539,
    "end": 605,
-   "firstWord": 49,
+   "firstWord": 42,
    "lastWord": 57
   },
   {
    "id": "S11",
    "start": 605,
-   "end": 649,
-   "firstWord": 58,
-   "lastWord": 63
-  },
-  {
-   "id": "S12",
-   "start": 649,
    "end": 704,
-   "firstWord": 64,
+   "firstWord": 58,
    "lastWord": 71
   },
   {
@@ -95,57 +60,22 @@
   {
    "id": "S14",
    "start": 809,
-   "end": 842,
-   "firstWord": 81,
-   "lastWord": 83
-  },
-  {
-   "id": "S15",
-   "start": 842,
-   "end": 880,
-   "firstWord": 84,
-   "lastWord": 90
-  },
-  {
-   "id": "S16",
-   "start": 880,
    "end": 914,
-   "firstWord": 91,
+   "firstWord": 81,
    "lastWord": 93
   },
   {
    "id": "S17",
    "start": 914,
-   "end": 961,
-   "firstWord": 94,
-   "lastWord": 98
-  },
-  {
-   "id": "S18",
-   "start": 961,
    "end": 989,
-   "firstWord": 99,
+   "firstWord": 94,
    "lastWord": 101
   },
   {
    "id": "S19",
    "start": 989,
-   "end": 1049,
-   "firstWord": 102,
-   "lastWord": 107
-  },
-  {
-   "id": "S20",
-   "start": 1049,
-   "end": 1083,
-   "firstWord": 108,
-   "lastWord": 112
-  },
-  {
-   "id": "S21",
-   "start": 1083,
    "end": 1133,
-   "firstWord": 113,
+   "firstWord": 102,
    "lastWord": 118
   },
   {
@@ -158,15 +88,8 @@
   {
    "id": "S23",
    "start": 1181,
-   "end": 1238,
-   "firstWord": 123,
-   "lastWord": 128
-  },
-  {
-   "id": "S24",
-   "start": 1238,
    "end": 1282,
-   "firstWord": 129,
+   "firstWord": 123,
    "lastWord": 133
   },
   {
@@ -193,15 +116,8 @@
   {
    "id": "S28",
    "start": 1437,
-   "end": 1478,
-   "firstWord": 152,
-   "lastWord": 158
-  },
-  {
-   "id": "S29",
-   "start": 1478,
    "end": 1500,
-   "firstWord": 159,
+   "firstWord": 152,
    "lastWord": 161
   },
   {
@@ -214,15 +130,8 @@
   {
    "id": "S31",
    "start": 1578,
-   "end": 1614,
-   "firstWord": 170,
-   "lastWord": 172
-  },
-  {
-   "id": "S32",
-   "start": 1614,
    "end": 1663,
-   "firstWord": 173,
+   "firstWord": 170,
    "lastWord": 179
   },
   {

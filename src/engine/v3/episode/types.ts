@@ -48,6 +48,10 @@ export type ActorChange = {
   mouth?: string | null;
   /** a blink starting at this key */
   blink?: boolean;
+  /** the held prop: in which hand, tilted by degrees (+ = tips forward, eased), drawn behind the body */
+  propHand?: "front" | "back";
+  propTilt?: number;
+  propBehind?: boolean;
   /** frames the part moves take to arrive (default: hands 8, head and lean 6) */
   ease?: number;
   /** gesture = anticipation + overshoot (default for hands), smooth = in-out (default for head and lean), snap */
@@ -94,6 +98,8 @@ export type ObjectDef =
       to?: Place; via?: Place[]; from?: Anchor; until?: Anchor;
       /** red dashes left along the travelled path */
       trail?: boolean;
+      /** hidden from this anchor on (picked up, eaten) */
+      gone?: Anchor;
     }
   /** painted text (or a plain patch with text ""): pops in at `from`; with `wipe`, a cover that wipes off
    *  left to right between `from` and `until` instead. `size` = letter height in metres */
