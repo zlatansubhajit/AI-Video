@@ -9,7 +9,24 @@ It replaces the earlier cloud-session handoff (that one stopped before the voice
 | Branch | `video/two_cups_both_poisoned` (local; nothing pushed), GPU infra from `u/subhajit/faceless-v3` merged in |
 | Narration | 186 words, voice 57.4 s, timeline 1738 frames (57.9 s), 33 shots, mean 1.76 s |
 | Voice | ElevenLabs "Liam" (`TX3LPaxmHKxFdv7VOQHJ`), model `eleven_multilingual_v2`, speed 1.08 |
-| Phase | 0-7 done (QA committed). **Open:** the three character cards must be regenerated (new looks, below), then re-ingest, re-QA, render (phase 8), publish copy (phase 9) |
+| Phase | Motion pass done (2026-12-01): new character looks and busts ingested, 20 setups with Beats, draft rendered. **Open:** user review of the draft, then the final render (phase 8) and publish copy (phase 9) |
+
+## 0. Motion pass (2026-12-01), read this first
+
+After the first draft the user asked for the look of a reference Short (youtube.com/shorts/PLe2Gu3FDuA): a camera
+that always moves, smooth transitions, hand and face moves timed together, smug faces, scene lighting.
+- `faceless-video-v3/references/MOTION.md`: the rules, measured frame by frame from that reference.
+- SCRIPT.md: the 33 cuts are now **20 setups**; each has a `#### Beats` table (at | s | track | beat) with
+  camera, light, environment, effects and per-body-part character tracks. `scripts/v3/beat_times.py` fills the
+  seconds; `script_build.py` validates the tables.
+- Engine (all on this branch): layered part keys on actors (`handF`/`handB` to named gestures or points, `head`
+  tilt/nod/turn, `lean`, `eyes`/`brows`/`mouth` overrides, `blink`, `propHand`/`propTilt`/`propBehind`), easing
+  with anticipation and overshoot; no idle rocking; camera `GLIDE` and `ARC`; motion blur on fast moves;
+  `ShotDef.out` transitions (dip_black, dip_white, flash, whip); `ShotDef.gusts`; coloured drips; props `gone`.
+- Story fixes: the poisoning is now visible (green drops, flash and fumes; the vial tipped behind his back);
+  the busts are Plato, Aristotle and Socrates (new assets `prop_bust_*`); eye mask and blindfold sized to the face.
+- Light is `golden` on the hilltop. The tabletop flashback is entered and left through dips to dark.
+- Plan after approval: move the engine and skill changes into a **v4 skill on a new branch**.
 
 ## 1. What was done
 
