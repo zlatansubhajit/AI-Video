@@ -345,21 +345,21 @@ export const SHOTS: ShotDef[] = [
   {
     id: "S31", location: "cliff_top", light: "day",
     camera: {
-      pos: [-1.3, 1.15, 1.0], target: [-1.3, 1.0, -1.3], fov: 28,
-      moves: [{ type: "SNAP_IN", ending: "w172-2", to: { target: [-1.4, 1.1, -1.3], fov: 24 } }, { type: "HOLD_PUSH", rate: 0.003 }],
+      pos: [-1.36, 1.2, 1.0], target: [-1.36, 1.05, -1.3], fov: 40,
+      moves: [{ type: "SNAP_IN", ending: "w172-2", to: { target: [-1.48, 1.05, -1.3], fov: 29 } }, { type: "HOLD_PUSH", rate: 0.003 }],
     },
     cast: [
       { id: "princess_blind", at: CLIFF.princessRock, facing: 1, action: "sit_rock", expr: "neutral", keys: [{ at: "w171-2", visible: false }] },
       { id: "princess", at: CLIFF.princessRock, facing: 1, action: "sit_rock", expr: "neutral", visible: false, keys: [{ at: "w171-2", visible: true }, { at: "w172-2", expr: "shock" }] },
-      { id: "stranger", at: [-1.0, 0, -1.05], facing: -1, action: "idle", expr: "calm_closed", keys: [{ at: "w171-6", action: "point", params: { angle: 150 } }, { at: "w171-2", params: { angle: 165 } }] },
+      { id: "stranger", at: [-1.02, 0, -1.55], facing: -1, action: "idle", expr: "calm_closed", keys: [{ at: "w171-6", action: "point", params: { angle: 150 } }, { at: "w171-2", params: { angle: 165 } }] },
     ],
   },
   {
     id: "S32", location: "cliff_top", light: "day",
-    camera: { pos: [-0.8, 1.25, 2.3], target: [-0.85, 1.0, -0.9], fov: 34, moves: [{ type: "DRIFT", offset: [0.2, 0, 0] }, { type: "HOLD_PUSH", rate: 0.002 }] },
+    camera: { pos: [-0.78, 1.25, 2.3], target: [-0.78, 1.0, -0.9], fov: 38, moves: [{ type: "HOLD_PUSH", rate: 0.002 }] },
     cast: [
-      { id: "princess", at: [-1.15, 0, -0.6], facing: 1, action: "idle", expr: "shock", speaks: [[173, 179]], keys: [{ at: "w175", action: "point", params: { angle: 60 } }, { at: "w177", expr: "skeptical" }] },
-      { id: "stranger", at: [-0.5, 0, -1.2], facing: -1, action: "hold", prop: "prop_goblet", expr: "neutral", keys: [{ at: "w176", look: -1 }, { at: "w179", expr: "smug" }] },
+      { id: "princess", at: [-1.1, 0, -0.6], facing: 1, action: "idle", expr: "shock", speaks: [[173, 179]], keys: [{ at: "w175", action: "point", params: { angle: 60 } }, { at: "w177", expr: "skeptical" }] },
+      { id: "stranger", at: [-0.42, 0, -1.2], facing: -1, action: "hold", prop: "prop_goblet", expr: "neutral", keys: [{ at: "w176", look: -1 }, { at: "w179", expr: "smug" }] },
     ],
   },
   {
