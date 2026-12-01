@@ -5,6 +5,10 @@ description: "Produce reference-quality vertical story Shorts (40-60 s): 2D stic
 
 # faceless-video-v3
 
+> **Superseded.** This branch holds the v3 workflow. New videos use **v4** on the branch
+> `u/subhajit/faceless-v4` (`config.json` → `BASE_BRANCH` already points there). Before anything else:
+> `git switch u/subhajit/faceless-v4`, then read `faceless-video-v3/SKILL.md` again from that branch and follow it.
+
 One video = one git branch, one folder `src/episodes/<slug>/`, one line in the v3 registry. The engine
 (`src/engine/v3/`) is shared; an episode is mostly data. You work through ten phases (0-9) in order and
 stop for the user where a phase says STOP: end your turn there and wait.
