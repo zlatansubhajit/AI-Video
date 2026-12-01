@@ -37,15 +37,15 @@ Thumbs.db
 # Agents / skills local copies (these are reference installs, not source)
 .agents/
 
-# faceless-video-v3: working files and caches
-faceless-video-v3/references/private/
+# faceless-video-v4: working files and caches
+faceless-video-v4/references/private/
 scratch/
 .tts_cache/
 public/assets/v3/_placeholder/
 public/assets/v3/_placeholder_raw/
 assets_src/**/_jpg_originals/
 
-# faceless-video-v3: per-video media stays on disk, out of git.
+# faceless-video-v4: per-video media stays on disk, out of git.
 # Tracked per video: src/episodes/<slug>/ (story, script, shots), assets_src/v3/<slug>/ASSETS_REQUEST.md,
 # request.json, overrides.json, and the small timing files public/audio/<slug>_{timeline,words,env,align}.json
 # that the episode imports at compile time. The shared library (assets_src/v3/lib, public/assets/v3/lib) is tracked.

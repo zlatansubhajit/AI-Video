@@ -1,4 +1,4 @@
-# Voice service of faceless-video-v3. Build with the engine you use:
+# Voice service of faceless-video-v4. Build with the engine you use:
 #   docker compose build --build-arg TTS_ENGINE=elevenlabs tts      (default: small, API based)
 #   docker compose build --build-arg TTS_ENGINE=chatterbox|qwen|kokoro tts
 # Local engines pull CPU PyTorch; model weights are cached in ./.tts_cache.

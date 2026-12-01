@@ -1,7 +1,7 @@
 {
   "name": "ai-video-remotion",
   "version": "1.0.0",
-  "description": "Remotion Three.js animated shorts with the faceless-video-v3 skill",
+  "description": "Remotion Three.js animated shorts with the faceless-video-v4 skill",
   "scripts": {
     "preview": "remotion preview",
     "render": "remotion render",

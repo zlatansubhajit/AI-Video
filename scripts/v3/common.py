@@ -1,4 +1,4 @@
-"""Shared helpers for the faceless-video-v3 scripts: paths, narration tokens,
+"""Shared helpers for the faceless-video-v4 scripts: paths, narration tokens,
 word anchors and the asset library definitions. No third-party imports here."""
 import json
 import math
@@ -9,7 +9,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FPS = 30
 PACE_WPS = 3.3
-SKILL_DIR = os.path.join(ROOT, "faceless-video-v3")
+SKILL_DIR = os.path.join(ROOT, "faceless-video-v4")
 PROMPTS = os.path.join(SKILL_DIR, "prompts")
 ENGINE = os.path.join(ROOT, "src", "engine", "v3")
 

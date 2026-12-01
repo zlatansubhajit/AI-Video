@@ -4,7 +4,7 @@
   python3 scripts/v3/script_build.py --slug <slug>
 
 Reads src/episodes/<slug>/SCRIPT.md (and STORY.md when present). Errors stop the build; warnings do not.
-The format is documented in faceless-video-v3/templates/SCRIPT.md.
+The format is documented in faceless-video-v4/templates/SCRIPT.md.
 """
 import argparse
 import json

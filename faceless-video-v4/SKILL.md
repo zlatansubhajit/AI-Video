@@ -1,12 +1,12 @@
 ---
-name: faceless-video-v3
+name: faceless-video-v4
 description: "Produce reference-quality vertical story Shorts (40-60 s): 2D stick-figure cutout characters in a soft-shaded 3D world, a camera that always moves, characters acted part by part on the words, scene lighting, natural narration. Use for any new faceless story video. Starts a git branch per video, finalises story and script with the user, requests image assets and a thumbnail with ready prompts, builds and renders with Remotion + three.js in Docker, then writes the YouTube title, description and hashtags."
 ---
 
-# faceless-video-v3 (v4 workflow)
+# faceless-video-v4
 
-**Version 4.** The base branch is `u/subhajit/faceless-v4` (`config.json` → `BASE_BRANCH`); the folder keeps its
-name so the installed skill entry still finds it. v4 adds the motion system: setups instead of fast cuts, a
+**Version 4.** The base branch is `u/subhajit/faceless-v4` (`config.json` → `BASE_BRANCH`).
+v4 adds the motion system: setups instead of fast cuts, a
 `#### Beats` table per setup, part-by-part character acting, eased camera glides and arcs, transitions, motion
 blur and scene lighting (`references/MOTION.md`). The worked v4 example is `src/episodes/two_cups_both_poisoned/`.
 
@@ -14,11 +14,11 @@ One video = one git branch, one folder `src/episodes/<slug>/`, one line in the v
 (`src/engine/v3/`) is shared; an episode is mostly data. You work through ten phases (0-9) in order and
 stop for the user where a phase says STOP: end your turn there and wait.
 
-All paths below are from the repo root. The tracked folder `faceless-video-v3/` is the source of truth: edit
+All paths below are from the repo root. The tracked folder `faceless-video-v4/` is the source of truth: edit
 `config.json` there (not in an installed copy under `.agents/`), and note that the scripts read `prompts/` and
 `templates/` from it.
 
-Read the reference file for a topic before you do that part of the work (in `faceless-video-v3/`):
+Read the reference file for a topic before you do that part of the work (in `faceless-video-v4/`):
 
 | File | Read it before |
 |---|---|
@@ -44,7 +44,7 @@ Read the reference file for a topic before you do that part of the work (in `fac
 4. Composition ids are hyphenated: `<slug-with-hyphens>` (1080x1920) and `<slug-with-hyphens>Draft` (540x960).
    Folder slugs use underscores. Bundle to `./build/site`.
 5. Never clone the reference narrator's voice, or any voice the user does not own or license. Reference frames
-   and audio stay only in `faceless-video-v3/references/private/` (git-ignored).
+   and audio stay only in `faceless-video-v4/references/private/` (git-ignored).
 6. Commit at the points named below, with the given message. Never push unless the user asks. Per-video media
    is git-ignored and stays on disk only: raw and ingested art, thumbnails, voice and mix audio, renders. Commit
    the text files (story, script, shots, asset request, timing JSON); only the shared library art is committed.
@@ -55,7 +55,7 @@ Read the reference file for a topic before you do that part of the work (in `fac
 ## Phase 0: branch and preflight
 
 1. `git status --porcelain` must print nothing. If it does not, ask the user to commit or stash, and stop.
-2. `git switch <BASE_BRANCH>` (from `faceless-video-v3/config.json`), then `git switch -c video/<slug>`.
+2. `git switch <BASE_BRANCH>` (from `faceless-video-v4/config.json`), then `git switch -c video/<slug>`.
    `slug`: lowercase words joined by underscores, from the working title (ask the user to confirm the title only
    if none was given). If the branch exists, ask: reuse it, or use `video/<slug>-2`.
 3. `docker compose run --rm remotion node -v` checks Docker. If `engine` in `config.json` is already set and the

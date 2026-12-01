@@ -1,4 +1,4 @@
-# faceless-video-v3 (v4 workflow)
+# faceless-video-v4
 
 Vertical story Shorts (40-60 s): 2D stick-figure cutout characters in a soft-shaded 3D world, a camera that keeps
 moving, characters acted part by part on the words, scene lighting, a natural narrator. Rendered with Remotion and
@@ -7,7 +7,7 @@ are in `references/MOTION.md`.
 
 ## Use
 
-Ask your coding agent: "Use faceless-video-v3 to make a video about <story>." It works through the phases in
+Ask your coding agent: "Use faceless-video-v4 to make a video about <story>." It works through the phases in
 `SKILL.md` and stops for your approval of the story, the script, the art, the voice and the QA stills.
 
 ## One-time setup
@@ -23,7 +23,7 @@ Ask your coding agent: "Use faceless-video-v3 to make a video about <story>." It
 
 | path | what |
 |---|---|
-| `faceless-video-v3/` | this skill: instructions, references, prompts, templates, example, `config.json` |
+| `faceless-video-v4/` | this skill: instructions, references, prompts, templates, example, `config.json` |
 | `src/engine/v3/` | the engine (cutout rig, world, camera, overlays, episode renderer) |
 | `scripts/v3/` | pipeline scripts |
 | `src/episodes/<slug>/` | one video: STORY.md, SCRIPT.md, script.json, cast.ts, shots.ts, index.ts, RENDER.md, PUBLISH.md |
@@ -37,7 +37,7 @@ The tracked folder is the source of truth; scripts read `config.json`, `prompts/
 discover the copy under `.agents/skills/`, so reinstall after editing:
 
 ```powershell
-docker compose run --rm remotion sh -c "rm -rf .agents/skills/faceless-video-v3 && mkdir -p .agents/skills && cp -r faceless-video-v3 .agents/skills/faceless-video-v3"
+docker compose run --rm remotion sh -c "rm -rf .agents/skills/faceless-video-v4 && mkdir -p .agents/skills && cp -r faceless-video-v4 .agents/skills/faceless-video-v4"
 ```
 
 ## Fonts

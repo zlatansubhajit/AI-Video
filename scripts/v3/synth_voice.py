@@ -126,7 +126,7 @@ def main():
     cfg = config()
     name = args.engine or cfg.get("engine")
     if not name:
-        die("no engine chosen: pass --engine or set \"engine\" in faceless-video-v3/config.json")
+        die("no engine chosen: pass --engine or set \"engine\" in faceless-video-v4/config.json")
 
     script = read_json(f"{episode_dir(args.slug)}/script.json")
     narration = script["narration"]

@@ -44,7 +44,7 @@ class ElevenLabs:
             die("put ELEVENLABS_API_KEY=... in the .env file at the repo root")
         self.voice = cfg.get("voice_id")
         if not self.voice:
-            die('set voice.elevenlabs.voice_id in faceless-video-v3/config.json (or pass --voice); list voices with --list-voices')
+            die('set voice.elevenlabs.voice_id in faceless-video-v4/config.json (or pass --voice); list voices with --list-voices')
         self.model = cfg.get("model_id") or "eleven_multilingual_v2"
         self.speed = speed or cfg.get("speed") or 1.08
         self.name = self.voice
