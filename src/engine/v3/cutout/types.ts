@@ -19,6 +19,8 @@ export type CharacterDef = {
   maskShowsFace?: boolean;
   /** extra uniform scale on top of the build */
   scale?: number;
+  /** eye (and brow) spacing multiplier, e.g. to keep the eyes in the holes of a wide mask */
+  eyeSpread?: number;
 };
 
 export type ActionName =

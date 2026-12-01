@@ -277,10 +277,11 @@ export class CutoutRig {
       const look = 0.05 * f.look * (mirrored ? -1 : 1);
       const dy = pose.faceDy ?? 0;
       const eyeY = -face.eyesY + dy, browY = -face.browsY + dy, mouthY = -face.mouthY + dy;
-      this.feature("eyeL", fs.eyeL, shift - fs.eyeSpread + look, eyeY, false, sc);
-      this.feature("eyeR", fs.eyeR, shift + fs.eyeSpread + look, eyeY, fs.mirrorEyeR, sc);
-      this.feature("browL", fs.browL, shift - fs.eyeSpread, browY, false, sc);
-      this.feature("browR", fs.browR, shift + fs.eyeSpread, browY, fs.mirrorBrowR, sc);
+      const spread = fs.eyeSpread * (this.def.eyeSpread ?? 1);
+      this.feature("eyeL", fs.eyeL, shift - spread + look, eyeY, false, sc);
+      this.feature("eyeR", fs.eyeR, shift + spread + look, eyeY, fs.mirrorEyeR, sc);
+      this.feature("browL", fs.browL, shift - spread, browY, false, sc);
+      this.feature("browR", fs.browR, shift + spread, browY, fs.mirrorBrowR, sc);
       this.feature("mouth", fs.mouth, shift, mouthY, false, sc);
       for (const id of this.extras) {
         const x = this.set.assets[id];
