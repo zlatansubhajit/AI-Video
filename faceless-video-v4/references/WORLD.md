@@ -67,7 +67,10 @@ wraparound windscreen over the moving ocean; hero [-1.5,1.4,2.9] → [0.15,1.05,
 - Save the most dramatic light for the main line: `light: "golden_drama"` plus `vignette: 0.7` (0..1, darkened
   frame edges) on that one setup, with the camera gliding to head and shoulders.
 - Time passing is shown by the light, not a caption: `night` for "years of practice", flashbacks entered and
-  left through `out: { type: "dip_black" }`. A mid-shot switch: `then: { at, light }`.
+  left through `out: { type: "dip_black" }`. A mid-shot switch: `then: { at, light }` (a cut in the light:
+  alarm, lamp); a change of time or mood inside a setup: `then: { at, light, fade: 30-60 }` blends the two
+  presets. Let the light follow the story arc: sink `golden` -> `golden_drama` as the stakes rise (the drink,
+  the fall) and fade back when the tension releases.
 - Lantern-lit actors at night: `lit: true` / `lantern: true`.
 
 ## Holes
@@ -104,12 +107,27 @@ v4 additions: every `vfx` kind takes `color` (chunks too: red pepper flecks, gre
 **Effects that read (MOTION.md):** every plot action gets an effect at least 10 % of the frame, coloured by meaning.
 Poison = three glowing green drips into the cup, a small green `flash` 6 f later, green `steam` 3 f after that.
 Scale effects to the shot: a macro wants `scale` 0.05-0.2, a medium shot 0.15-0.5. A single small white dust
-puff is never enough for a plot point.
+puff is never enough for a plot point. A `flash` also lights the ground, cloth and rocks around it in its colour
+(not the cards).
+
+**The world reacts, not icons.** Before reaching for a floating mark (`?`, `X`, sparkle), make the set answer the
+line: a gust and dust off the rocks when the camera whips to an empty spot, dust shaking off the busts on an
+insult, a light fade as tension builds. Keep marks for what the world cannot show (a logic step being crossed off).
+
+**Cutaways stay in the world.** An explanation insert (props, a demonstration, an analogy) is staged on a
+surface of the same set (the picnic cloth, a crate, a bench) with the set behind it, not on a separate blank
+location. Use a separate macro location only when the story leaves the place.
+
+**Fill the frame in depth.** A vertical frame has three zones: foreground ground with detail (rocks, flowers,
+tufts, a path leading in) in the bottom 15-25 %, the characters with human-scale props in the middle, and
+something tall (trees, a column, a cliff, banners) rising into the top third. A wide shot with half the frame
+bare lawn needs set dressing, not a different angle.
 
 ## Background motion
 
 Only these move on their own, all on the global frame: windmill wheel, clouds, chimney smoke, plant sway,
-bunting, lantern flicker, crowd actions, hole growth, the cliff tree. Adding anything else that wiggles reads as a
+grass tufts (every `*grass_tuft` card sways, and leans with each gust), bunting, lantern flicker, crowd actions,
+hole growth, the cliff tree. Adding anything else that wiggles reads as a
 bug. Wind is keyed, never random: `gusts` at plot turns (a reveal, a yell, the poisoning).
 
 ## Set pieces

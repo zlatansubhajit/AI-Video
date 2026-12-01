@@ -97,6 +97,21 @@ export const LIGHTS3: Record<LightName3, LightPreset3> = {
   },
 };
 
+/** a light part-way between two presets (time passing inside one setup): numbers and colours blend, names and
+ *  switches (grade, night) flip half-way */
+export const mixLight3 = (a: LightPreset3, b: LightPreset3, k: number): LightPreset3 => {
+  const ca = new THREE.Color(), cb = new THREE.Color();
+  const mix = (x: unknown, y: unknown): unknown => {
+    if (typeof x === "number" && typeof y === "number") return x + (y - x) * k;
+    if (typeof x === "string" && typeof y === "string" && x[0] === "#" && y[0] === "#") return "#" + ca.set(x).lerp(cb.set(y), k).getHexString();
+    if (Array.isArray(x) && Array.isArray(y)) return x.map((v, i) => mix(v, y[i]));
+    if (x && y && typeof x === "object" && typeof y === "object")
+      return Object.fromEntries(Object.keys(y).map((key) => [key, mix((x as Record<string, unknown>)[key], (y as Record<string, unknown>)[key])]));
+    return k < 0.5 ? x : y;
+  };
+  return mix(a, b) as LightPreset3;
+};
+
 export type LightRig3 = { group: THREE.Group; sun: THREE.DirectionalLight; hemi: THREE.HemisphereLight; sky: THREE.Mesh; stars: THREE.Points; moon: THREE.Group; fog: THREE.Fog };
 
 const skyMaterial = () =>

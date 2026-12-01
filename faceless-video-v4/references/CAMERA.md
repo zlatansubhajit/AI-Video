@@ -69,6 +69,11 @@ Inside one place, do not cut at all: GLIDE (or QUICK_PAN for a whip) to the next
 | wide | 40-48 | 3-6 m | 8-20 m |
 | aerial | 50-55 | 14-25 m | looking down 30-60 degrees |
 
+Keep the place in the picture: in medium beats a character fills about 35-50 % of the frame height, so the set,
+props and sky stay around them. Tighter than about 55 % (a head filling the frame) only for the punch-in on a
+stressed line or the final wink, and glide back out after it. Between lines, orbit (`GLIDE` with `arc`, or ARC
+20-60 degrees) around the characters instead of cutting between front-on close-ups.
+
 A vertical frame is narrow: width at distance d is about `d x 0.34` at fov 34. Put two characters at different
 depths, not side by side more than about 1.2 m apart in a medium shot. A longer lens than fov 24 on a head tends
 to cut off hats.

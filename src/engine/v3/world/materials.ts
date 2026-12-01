@@ -7,6 +7,32 @@ import type { AssetSet } from "../cutout/types";
 
 export type Piece = { root: THREE.Object3D; update?: (ctx: WorldCtx) => void };
 
+/** wind for swaying grass: x = seconds on the global frame, y = gust 0..1 (Stage writes it every frame) */
+export const WIND = { value: new THREE.Vector2() };
+
+/** bend a card's top with the wind (after instancing, so neighbours sway together and gusts all lean one way) */
+const sway = (m: THREE.Material) => {
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.uWind = WIND;
+    sh.vertexShader = sh.vertexShader
+      .replace("#include <common>", "#include <common>\nuniform vec2 uWind;")
+      .replace(
+        "#include <project_vertex>",
+        `vec4 mvPosition = vec4( transformed, 1.0 );
+        #ifdef USE_INSTANCING
+        mvPosition = instanceMatrix * mvPosition;
+        #endif
+        float bend = max( position.y, 0.0 );
+        vec2 wp = mvPosition.xz;
+        mvPosition.x += bend * ( 0.16 * sin( uWind.x * 1.6 + wp.x * 0.8 + wp.y * 0.5 ) + 0.5 * uWind.y );
+        mvPosition.z += bend * 0.08 * sin( uWind.x * 1.3 + wp.y * 0.7 );
+        mvPosition = modelViewMatrix * mvPosition;
+        gl_Position = projectionMatrix * mvPosition;`,
+      );
+  };
+  m.customProgramCacheKey = () => "sway1";
+};
+
 export type WorldState = {
   /** 0..1: the whole field turned to tilled soil */
   fieldTilled?: number;
@@ -93,6 +119,8 @@ export const createMaterials = (set: AssetSet, bank: TextureBank) => {
     if (!m) {
       const t = bank.get(id) ?? null;
       m = new THREE.MeshStandardMaterial({ map: t, color: t ? "#ffffff" : fallback, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.95, metalness: 0 });
+      // grass is never frozen (MOTION.md): every tuft card sways
+      if (id.includes("grass_tuft")) sway(m);
       std.set(key, m);
     }
     return m;

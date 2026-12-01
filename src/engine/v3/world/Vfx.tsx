@@ -53,6 +53,13 @@ export const buildVfx = (events: () => VfxEvent[]): Piece => {
     }),
   ) as unknown as Record<keyof ReturnType<typeof solids>, THREE.InstancedMesh>;
 
+  // a flash lights the world around it (cloth, ground, rocks) in its colour; two lights always exist (intensity
+  // 0 when idle) so the shaders never recompile mid-shot. Cards are not lit by them (they read the scene tint).
+  const glows = [0, 1].map(() => {
+    const l = new THREE.PointLight("#ffffff", 0, 1, 2);
+    root.add(l);
+    return l;
+  });
   const puff = puffTexture(), star = starTexture();
   const sprites: THREE.Sprite[] = [];
   const sprite = (i: number) => {
@@ -68,7 +75,8 @@ export const buildVfx = (events: () => VfxEvent[]): Piece => {
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), s = new THREE.Vector3();
   const update = (ctx: WorldCtx) => {
     for (const mesh of Object.values(meshes)) mesh.count = 0;
-    let used = 0;
+    for (const l of glows) l.intensity = 0;
+    let used = 0, lit = 0;
     events().forEach((ev, n) => {
       const t = ctx.frame - ev.frame;
       if (t < 0) return;
@@ -88,6 +96,13 @@ export const buildVfx = (events: () => VfxEvent[]): Piece => {
         mat.color.set(ev.color ?? "#ffffff").multiplyScalar(3);
         mat.opacity = 1 - u * u;
         mat.needsUpdate = true;
+        if (lit < glows.length) {
+          const l = glows[lit++], k = 1 - u;
+          l.position.set(x0, y0 + 0.05, z0);
+          l.color.set(ev.color ?? "#ffffff");
+          l.distance = 1.6 * scale + 0.6;
+          l.intensity = 3 * k * k;
+        }
         return;
       }
       if (ev.kind === "steam") {

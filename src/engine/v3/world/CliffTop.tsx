@@ -7,6 +7,7 @@ import { CLIFF } from "./anchors";
 import { buildClouds } from "./Clouds";
 import { buildBackdrop } from "./Backdrop";
 import { buildHills } from "./Hills";
+import { buildTrees } from "./Trees";
 
 const checker = () =>
   canvasTexture(256, 256, (g) => {
@@ -52,8 +53,12 @@ const place = (o: THREE.Object3D, x: number, z: number, ry = 0) => {
 export const buildCliffTop = (mats: Mats): Piece => {
   const root = new THREE.Group();
   const E = CLIFF.edgeZ;
+  // shortcut: boulders stay flat grey (tex_cracked_earth reads as brown mud on them); give them a real stone
+  // texture when the library has one
   const stone = mats.flat("#a9a49a", { roughness: 0.95 });
   const stoneDark = mats.flat("#8c877e", { roughness: 0.95 });
+  // laid-stone plinths: more surface detail than the flat cartoon cards, so the busts and cards pop forward
+  const masonry = mats.textured("tex_cobblestone", "#d8d2c6");
   const cliffFace = mats.textured("tex_cracked_earth", "#9c9588");
   const grass = mats.textured("tex_grass", "#b4d88c");
 
@@ -108,7 +113,7 @@ export const buildCliffTop = (mats: Mats): Piece => {
 
   // plinths
   for (const [x, , z] of CLIFF.plinths) {
-    box(root, stone, 0.38, CLIFF.plinthY, 0.38, x, CLIFF.plinthY / 2, z, 0.8);
+    box(root, masonry, 0.38, CLIFF.plinthY, 0.38, x, CLIFF.plinthY / 2, z, 0.8);
     box(root, stoneDark, 0.46, 0.06, 0.46, x, CLIFF.plinthY + 0.03, z, 0.8);
     box(root, stoneDark, 0.46, 0.08, 0.46, x, 0.04, z, 0.8);
   }
@@ -133,13 +138,34 @@ export const buildCliffTop = (mats: Mats): Piece => {
   tree.position.set(...CLIFF.tree);
   root.add(tree);
 
+  // tall trees at the sides of the plateau rise through the top third of wide shots (vertical anchors)
+  const tall = buildTrees(mats, [[-5.4, -3.4, 5.2], [-7.4, -1.6, 4.4], [5.9, -2.2, 5.6], [7.0, -0.4, 4.6]], 31);
+  root.add(tall.root);
+
+  // foreground for wide shots: small rocks and wildflowers between the picnic and the far camera positions,
+  // kept out of the corridor where the close cameras stand (|x| < 2.2 for z < 5.2)
+  const fr = rng(41);
+  const flowers: Parameters<typeof instances>[2][] = [[], [], []];
+  for (let i = 0; i < 46; i++) {
+    const x = -7 + fr() * 14, z = 2.2 + fr() * 9;
+    if (Math.abs(x) < 2.2 && z < 5.2) continue;
+    if (fr() < 0.35) root.add(place(rock(fr() > 0.5 ? stone : stoneDark, 300 + i, 0.12 + fr() * 0.25, 0.08 + fr() * 0.14, 0.12 + fr() * 0.2), x, z, fr() * 3));
+    else for (let k = 0; k < 7; k++) {
+      const s = 0.03 + fr() * 0.025;
+      flowers[k % 3].push({ p: [x + (fr() - 0.5) * 0.7, 0.06 + fr() * 0.05, z + (fr() - 0.5) * 0.5], s: [s, s * 0.8, s] });
+    }
+  }
+  const dot = new THREE.IcosahedronGeometry(1, 1);
+  ["#f6e04a", "#f4f1ea", "#d77ac9"].forEach((c, i) => root.add(instances(dot, mats.flat(c, { roughness: 0.9 }), flowers[i], false)));
+
   // grass tufts, kept off the cloth and the seats
   const tuftGeo = new THREE.PlaneGeometry(0.34, 0.24);
   tuftGeo.translate(0, 0.11, 0);
   const tr = rng(77);
   const tufts: Parameters<typeof instances>[2] = [];
-  for (let i = 0; i < 360; i++) {
-    const x = -12 + tr() * 24, z = E + 0.6 + tr() * 16;
+  for (let i = 0; i < 620; i++) {
+    // the last 260 thicken the foreground zone seen by wide shots
+    const x = i < 360 ? -12 + tr() * 24 : -7 + tr() * 14, z = i < 360 ? E + 0.6 + tr() * 16 : 2 + tr() * 9;
     const near = (a: [number, number, number], r: number) => Math.hypot(x - a[0], z - a[2]) < r;
     if (near(CLIFF.cloth, 1.4) || near(CLIFF.princessRock, 0.8) || near(CLIFF.outcrop, 1.3) || CLIFF.plinths.some((q) => near(q, 0.4))) continue;
     const a = tr() * Math.PI, s = 0.7 + tr() * 0.6;

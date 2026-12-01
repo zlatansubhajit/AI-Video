@@ -13,9 +13,9 @@ import { BLINK, faceAt } from "../cutout/face";
 import { applyFaceParts, applyParts } from "../cutout/parts";
 import { HD, AssetSet, Pose } from "../cutout/types";
 import { cardDepthMaterial } from "../cutout/materials";
-import { createMaterials, Mats, Piece, WorldCtx, WorldState, WORLD_TEXTURES } from "../world/materials";
+import { createMaterials, Mats, Piece, WIND, WorldCtx, WorldState, WORLD_TEXTURES } from "../world/materials";
 import { buildLocation, setOf } from "../world/WorldKit";
-import { applyLight3, createRig3, LIGHTS3 } from "../world/lights";
+import { applyLight3, createRig3, LIGHTS3, mixLight3 } from "../world/lights";
 import { buildVfx, createLantern, VfxEvent } from "../world/Vfx";
 import { buildCoinRain, buildGlobe, buildGoldRock, buildMark, PathAt, trailDashes } from "../world/inserts";
 import { buildPlow } from "../world/Plow";
@@ -228,8 +228,15 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
   const def = shot.def;
   const local = frame - shot.start;
   const switched = def.then && shot.thenAt !== undefined && frame >= shot.thenAt ? def.then : null;
-  const preset = LIGHTS3[switched?.light ?? def.light];
-  if (!preset) throw new Error(`shot ${shot.id}: unknown light "${def.light}"`);
+  const base = LIGHTS3[def.light];
+  if (!base) throw new Error(`shot ${shot.id}: unknown light "${def.light}"`);
+  let preset = base;
+  if (def.then?.light && shot.thenAt !== undefined && frame >= shot.thenAt) {
+    const to = LIGHTS3[def.then.light];
+    if (!to) throw new Error(`shot ${shot.id}: unknown light "${def.then.light}"`);
+    const k = def.then.fade ? Math.min(1, (frame - shot.thenAt) / def.then.fade) : 1;
+    preset = k >= 1 ? to : mixLight3(base, to, k * k * (3 - 2 * k));
+  }
 
   // camera
   const camAt = (lf: number) => {
@@ -293,6 +300,7 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
     const e = d < -6 ? 0 : d < 0 ? 1 - (d / -6) ** 2 : Math.exp(-d / 18);
     gust = Math.max(gust, e);
   }
+  WIND.value.set(frame / fps, gust);
   const state: WorldState = { ...def.state, ...switched?.state, signShake, chairRock, gust };
   const ctx: WorldCtx = { frame, camera: cam, night: preset.night, glow: preset.glow, cloud: preset.cloud, state };
 
