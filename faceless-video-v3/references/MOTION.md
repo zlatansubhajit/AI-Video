@@ -20,7 +20,7 @@ they act, and every action lands on a word.
 
 | Move | Frames | Size | Ease |
 |---|---|---|---|
-| base drift (every setup) | whole setup | dolly 3-8 % closer per 3 s, plus an arc of 2-5 degrees around the subject | linear, soft start |
+| base drift (every setup) | whole setup | push 0.2-0.3 % per frame plus an arc of 6-10 degrees around the subject (camspeed.py about 0.07-0.2 px/f on holds: quieter than the older handheld reference in CAMERA.md) | linear, soft start |
 | glide to a new framing | 18-30 | any; position, target and lens together | in-out (smootherstep) |
 | quick reframe on a stressed word | 6-10 | up to 1.6x closer | out (cubic), ends 1 frame before the word |
 | whip to a new subject | 5-8 | 20-60 degrees | in-out, with motion blur |

@@ -120,7 +120,7 @@ Narration: He poisoned both cups,
 Look: macro on the cloth; a vial tips green poison into one goblet, glides over, tips into the other; fumes rise
 Location: cliff_top | Light: golden
 Imitates: ref 0-6.4 s (one set, the camera glides between framings)
-Camera: macro on G1 (0.9 m, h 0.36, fov 30) | GLIDE at w1+5 dur 12 onto G2 | ARC -3 | HOLD_PUSH 0.003
+Camera: macro on G1 (0.9 m, h 0.36, fov 30) | GLIDE at w1+5 dur 12 onto G2 | ARC -8 | HOLD_PUSH 0.003
 Cast: none
 World: goblets G1 and G2 on the cloth; prop_vial in the air, tilted to pour
 VFX: green drops, a green flash and green fumes at each goblet; green sparkle at w3-2
@@ -132,7 +132,7 @@ Motion: clouds, tree sway
 #### Beats
 | at | s | track | beat |
 |---|---|---|---|
-| +0 | 0.00 | CAM | macro, low over G1, dof on the goblets; arc 3 degrees left over the setup, push 0.3 %/frame |
+| +0 | 0.00 | CAM | macro, low over G1, dof on the goblets; arc 8 degrees left over the setup, push 0.3 %/frame |
 | +0 | 0.00 | LIGHT | golden: warm low sun from the left, long soft shadows on the cloth |
 | w1-3 | 0.20 | VFX | three glowing green drops fall from the tipped vial into G1 (every 3f) |
 | w1+3 | 0.40 | VFX | green flash on the wine of G1 (6f) |
@@ -147,7 +147,7 @@ Narration: drank one, and walked away alive.
 Look: the stranger drains a goblet, sets it down, stands and strolls toward the camera; a wink
 Location: cliff_top | Light: golden
 Imitates: ref 38.4-40.6 s (slow push, a gesture on each word)
-Camera: MS seated stranger (2.5 m, h 1.3, fov 34) | GLIDE at w7-2 dur 20 to a close shot of him standing | ARC 3 | HOLD_PUSH 0.002
+Camera: MS seated stranger (2.5 m, h 1.3, fov 34) | GLIDE at w7-2 dur 20 to a close shot of him standing | ARC 8 | HOLD_PUSH 0.002
 Cast: stranger seated, action sip with prop_goblet; walk at w6 to (-0.95, 0.95) until w8, idle at w8; expr smug@w5, wink@w9-2
 World: G2 on the cloth; G1 set back down at w6
 VFX: none
@@ -159,7 +159,7 @@ Motion: clouds, tree sway
 #### Beats
 | at | s | track | beat |
 |---|---|---|---|
-| +0 | 1.30 | CAM | medium shot of him seated, arc 3 degrees right, slow push |
+| +0 | 1.30 | CAM | medium shot of him seated, arc 8 degrees right, slow push |
 | +0 | 1.30 | stranger.hand_f | goblet at his lips, tipping (sip) |
 | +0 | 1.30 | stranger.eyes | closed while he drinks |
 | w5+6 | 1.90 | stranger.eyes | open; expr smug |
@@ -176,7 +176,7 @@ Narration: 1987. A masked stranger challenges a tiny genius to a battle of wits.
 Look: close on the picnic, then a big reveal of the hilltop over the valley; glide back in to the two-shot across the cloth
 Location: cliff_top | Light: golden
 Imitates: ref 9-13 s (crane out over the set, then back down)
-Camera: MS picnic (3 m, h 1.3, fov 34) | REVEAL_OUT at +2 dur 40 to the wide hilltop | GLIDE ending w20 dur 30 to the two-shot | ARC 4 | HOLD_PUSH 0.0015
+Camera: MS picnic (3 m, h 1.3, fov 34) | REVEAL_OUT at +2 dur 40 to the wide hilltop | GLIDE ending w20 dur 30 to the two-shot | ARC 10 | HOLD_PUSH 0.0015
 Cast: stranger seated, idle; expr smug@w12
 Cast: genius seated, look -1; expr grin_teeth@w16-2
 Cast: princess_blind seated on the back boulder, idle; expr neutral@+0
@@ -208,7 +208,7 @@ Narration: The genius sneers: "Plato? Aristotle? Socrates? Morons!"
 Look: the genius before the busts of Plato, Aristotle and Socrates; the camera flicks to each bust on its name ("?" over each), then snaps back onto his yell
 Location: cliff_top | Light: golden
 Imitates: ref 3.2-4.6 s (quick reframes along the set)
-Camera: MS genius by the plinths (3 m, h 1.3, fov 34) | GLIDE ending w26-1 dur 8 to bust 1 | GLIDE ending w27-1 dur 8 to bust 2 | GLIDE ending w28-1 dur 8 to bust 3 | GLIDE ending w29-1 dur 8 to MCU genius | ARC 2 | HOLD_PUSH 0.002
+Camera: MS genius by the plinths (3 m, h 1.3, fov 34) | GLIDE ending w26-1 dur 8 to bust 1 | GLIDE ending w27-1 dur 8 to bust 2 | GLIDE ending w28-1 dur 8 to bust 3 | GLIDE ending w29-1 dur 8 to MCU genius | ARC 6 | HOLD_PUSH 0.002
 Cast: genius standing by the plinths, idle, facing 1; expr smug@+0, skeptical@w26-2, angry_yell@w29-3
 World: prop_bust_plato, prop_bust_aristotle, prop_bust_socrates on plinths 1-3; mark "?" over bust 1 at w26, bust 2 at w27, bust 3 at w28
 VFX: none
@@ -239,7 +239,7 @@ Narration: The stranger poisons the wine behind his back: "Where is the poison?"
 Look: standing by his seat boulder, smiling at the genius, the stranger's hidden hand tips the vial over both goblets behind him; the camera glides into his face for the question
 Location: cliff_top | Light: golden
 Imitates: ref 28-33 s (one hold, slow push, the face changes on each phrase)
-Camera: MS stranger with the boulder behind him and the genius in the background (3.7 m, h 1.2, fov 38) | GLIDE ending w38-1 dur 14 to MCU | GLIDE ending w41-1 dur 6 fov 23 | ARC 4 | HOLD_PUSH 0.002
+Camera: MS stranger with the boulder behind him and the genius in the background (3.7 m, h 1.2, fov 38) | GLIDE ending w38-1 dur 14 to MCU | GLIDE ending w41-1 dur 6 fov 23 | ARC 10 | HOLD_PUSH 0.002
 Cast: stranger standing, action idle, look 1, prop_vial in the far hand behind his back; expr smug@+0, scheming@w41-2
 Cast: genius seated in the background, look -1; expr skeptical@+0, scheming@w40
 World: both goblets on the stranger's seat boulder, behind him
@@ -252,7 +252,7 @@ Motion: clouds, tree sway, a gust at w32
 #### Beats
 | at | s | track | beat |
 |---|---|---|---|
-| +0 | 12.43 | CAM | medium-wide: stranger centre, boulder with both goblets behind him (screen left), genius soft in the background right; arc 4 degrees, slow push |
+| +0 | 12.43 | CAM | medium-wide: stranger centre, boulder with both goblets behind him (screen left), genius soft in the background right; arc 10 degrees, slow push |
 | +0 | 12.43 | stranger.body | standing still, facing the genius |
 | +0 | 12.43 | stranger.hand_f | on his hip, relaxed |
 | +0 | 12.43 | stranger.hand_b | behind his back holding the vial (drawn behind the body) |
@@ -279,7 +279,7 @@ Narration: A clever man poisons his own cup, so "clearly not the wine in front o
 Look: the genius paces and lectures with a finger up; the camera follows him, then glides down onto the stranger's goblet: a red X
 Location: cliff_top | Light: golden
 Imitates: ref 13-21 s (camera travels with the subject, then settles on the object)
-Camera: MS genius walking (3.3 m, h 1.3, fov 34) | FOLLOW genius | GLIDE at w49-2 dur 22 down to macro G1 | GLIDE ending w57-2 dur 6 fov 24 | ARC -3 | HOLD_PUSH 0.002
+Camera: MS genius walking (3.3 m, h 1.3, fov 34) | FOLLOW genius | GLIDE at w49-2 dur 22 down to macro G1 | GLIDE ending w57-2 dur 6 fov 24 | ARC -8 | HOLD_PUSH 0.002
 Cast: genius walks from (0.95, -0.3) to (-0.15, -0.35) until w43, facing -1; expr scheming@+0, grin_teeth@w44, smug@w46-1
 Cast: stranger seated, idle; expr calm_closed@+0
 World: goblets on the cloth; red X over G1 at w57-2
@@ -292,7 +292,7 @@ Motion: clouds, tree sway
 #### Beats
 | at | s | track | beat |
 |---|---|---|---|
-| +0 | 16.13 | CAM | follows the walking genius (lag 0.7), arc 3 degrees left |
+| +0 | 16.13 | CAM | follows the walking genius (lag 0.7), arc 8 degrees left |
 | w43-1 | 16.33 | genius.hand_f | finger up ("clever"), 7f gesture |
 | w43 | 16.37 | genius.legs | stops walking |
 | w44 | 16.70 | genius.head | tilts back 6 degrees; expr grin_teeth |
@@ -310,7 +310,7 @@ Narration: But you knew I'd know, so "clearly not the wine in front of me."
 Look: the genius spins round and taps his temple; the camera drops onto his own goblet: a second X
 Location: cliff_top | Light: golden
 Imitates: ref 31-33 s (close on the speaker, gestures on each stressed word)
-Camera: MCU genius (2.4 m, h 1.2, fov 28) | QUICK_PAN at w58-4 dur 6 onto the genius | GLIDE at w63-6 dur 20 down to macro G2 | GLIDE ending w71-2 dur 6 fov 24 | ARC 3 | HOLD_PUSH 0.002
+Camera: MCU genius (2.4 m, h 1.2, fov 28) | QUICK_PAN at w58-4 dur 6 onto the genius | GLIDE at w63-6 dur 20 down to macro G2 | GLIDE ending w71-2 dur 6 fov 24 | ARC 8 | HOLD_PUSH 0.002
 Cast: genius standing, idle, facing -1 then 1 at w58; expr skeptical@+0, scheming@w60-1, determined@w62
 World: goblets on the cloth; X on G1 from the start, X on G2 at w71-2
 VFX: none
@@ -338,7 +338,7 @@ Narration: The stranger sighs: "Truly, you have a dizzying intellect."
 Look: the stranger, chin on his fist, bored; behind him the genius takes it as praise and preens
 Location: cliff_top | Light: golden
 Imitates: ref 28-33 s (listener reacts behind the speaker)
-Camera: MS stranger seated, genius behind (2.7 m, h 1.15, fov 32) | GLIDE ending w79-2 dur 10 to MCU (fov 24) | ARC 3 | HOLD_PUSH 0.002
+Camera: MS stranger seated, genius behind (2.7 m, h 1.15, fov 32) | GLIDE ending w79-2 dur 10 to MCU (fov 24) | ARC 8 | HOLD_PUSH 0.002
 Cast: stranger seated, idle; expr tired@+0, calm_closed@w75, skeptical@w79-2
 Cast: genius standing behind, idle, facing -1; expr smug@+0, happy_closed@w80
 World: goblets on the cloth
@@ -366,7 +366,7 @@ Narration: The genius points: "What in the world can that be?" The stranger turn
 Look: the genius thrusts his arm out; whip to the empty outcrop ("?"); whip back as the stranger turns to look
 Location: cliff_top | Light: golden
 Imitates: ref 9-12 s (fast moves between subjects, blurred)
-Camera: MCU genius (2.7 m, h 1.35, fov 28) | QUICK_PAN at w84-6 dur 7 to the outcrop | QUICK_PAN at w91-6 dur 7 to the stranger | ARC 2 | HOLD_PUSH 0.002
+Camera: MCU genius (2.7 m, h 1.35, fov 28) | QUICK_PAN at w84-6 dur 7 to the outcrop | QUICK_PAN at w91-6 dur 7 to the stranger | ARC 6 | HOLD_PUSH 0.002
 Cast: genius standing, idle, facing -1; expr scheming@+0, shock@w82-2
 Cast: stranger seated; expr neutral@+0, small_surprise@w92
 World: goblets on the cloth; mark "?" over the outcrop at w89
@@ -393,7 +393,7 @@ Narration: The genius swaps the cups. They both drink.
 Look: macro on the cloth: the two goblets slide past each other and trade places; pull back as both pick one up and drink
 Location: cliff_top | Light: golden
 Imitates: ref 0-6.4 s (one set, the camera travels from a close detail to the wide)
-Camera: low macro on the cloth (1.6 m, h 0.45, fov 34) | GLIDE at w98+3 dur 18 back to the two-shot | ARC -3 | HOLD_PUSH 0.002
+Camera: low macro on the cloth (1.6 m, h 0.45, fov 34) | GLIDE at w98+3 dur 18 back to the two-shot | ARC -8 | HOLD_PUSH 0.002
 Cast: stranger seated, facing -1 (still looking away), look -1; hold prop_goblet at w99-4, sip at w100-4; expr neutral@+0
 Cast: genius seated; hold prop_goblet at w99-4, sip at w100-4; expr scheming@+0, smug@w101
 World: the goblets on the cloth slide past each other (w96-2 to w98), gone at w99-4 (picked up)
@@ -422,7 +422,7 @@ Narration: The genius howls: "I switched glasses when your back was turned!" "Ne
 Look: the genius jumps up cackling and points; wider to the calm stranger behind; then back on his boulder, head thrown back, boasting
 Location: cliff_top | Light: golden
 Imitates: ref 38.4-40.6 s (one set, the camera reframes between the speaker and the listener)
-Camera: MS genius standing (2.6 m, h 1.2, fov 30) | GLIDE ending w106-2 dur 8 to MCU | GLIDE ending w110 dur 22 to the wide two-shot | GLIDE ending w115 dur 18 to MCU genius seated | ARC 3 | HOLD_PUSH 0.002
+Camera: MS genius standing (2.6 m, h 1.2, fov 30) | GLIDE ending w106-2 dur 8 to MCU | GLIDE ending w110 dur 22 to the wide two-shot | GLIDE ending w115 dur 18 to MCU genius seated | ARC 8 | HOLD_PUSH 0.002
 Cast: genius standing at (0.75, 0.6), idle, facing -1; cheer at w108; walk at w112+2 to his seat until w113+2; sit_rock at w113+2; expr yell_happy@w104-2, grin_teeth@w106-2, yell_happy@w108, happy_closed@w111, happy_closed@w116, grin_teeth@w118
 Cast: stranger seated, action hold with prop_goblet; expr smug@w112
 World: none
@@ -455,7 +455,7 @@ Narration: Mid-laugh, he drops dead.
 Look: the laugh freezes, then he tips straight over backward off the boulder, feet up
 Location: cliff_top | Light: golden
 Imitates: ref 39.3 s (the beat lands with a punch-in)
-Camera: MS genius seated (3.1 m, h 1.1, fov 36) | GLIDE ending w121 dur 6 fov 31 | ARC -2 | HOLD_PUSH 0.002
+Camera: MS genius seated (3.1 m, h 1.1, fov 36) | GLIDE ending w121 dur 6 fov 31 | ARC -6 | HOLD_PUSH 0.002
 Cast: genius seated, action hold with prop_goblet; topple at w121; expr yell_happy@+0, ko@w121
 World: his goblet flies off as he falls
 VFX: dust where he lands at w122
@@ -479,7 +479,7 @@ Narration: But the stranger drank poison too. Why is he still breathing?
 Look: low on his empty goblet, rise to the stranger dabbing his mouth, push in as he breathes slowly; a "?" pops above him
 Location: cliff_top | Light: golden
 Imitates: ref 28-33 s (slow push on a still face)
-Camera: low macro on his goblet (1.3 m, h 0.74, fov 32) | GLIDE at w125-6 dur 14 up to MS | GLIDE ending w133-2 dur 10 to CU (fov 22) | ARC 3 | HOLD_PUSH 0.002
+Camera: low macro on his goblet (1.3 m, h 0.74, fov 32) | GLIDE at w125-6 dur 14 up to MS | GLIDE ending w133-2 dur 10 to CU (fov 22) | ARC 8 | HOLD_PUSH 0.002
 Cast: stranger seated, action hold with prop_goblet; expr neutral@+0, smug@w133-2
 World: the genius lying behind his boulder, feet up; mark "?" above the stranger at w129
 VFX: none
@@ -507,7 +507,7 @@ Narration: You see, he'd spent the last few years
 Look: on a plank table, a row of thimble cups; the tilted vial taps a grain of green powder into each in turn
 Location: macro_tabletop | Light: golden
 Imitates: ref 33.5-36 s (slow slide over a table detail)
-Camera: macro along the table (0.6 m, h 0.9, fov 32) | DRIFT right 0.32 m | ARC 2 | HOLD_PUSH 0.002
+Camera: macro along the table (0.6 m, h 0.9, fov 32) | DRIFT right 0.14 m | ARC 6 | HOLD_PUSH 0.002
 Cast: none
 World: five thimble cups in a row; prop_vial slides along them from w137 to w141
 VFX: green sparkle at each tap (w137, w139, w141)
@@ -519,7 +519,7 @@ Motion: none
 #### Beats
 | at | s | track | beat |
 |---|---|---|---|
-| +0 | 42.73 | CAM | slides right along the cups, arc 2 degrees |
+| +0 | 42.73 | CAM | slides right along the cups, arc 6 degrees |
 | w137 | 43.67 | ENV | the tilted vial moves along the row, tapping |
 | w137 | 43.67 | VFX | green sparkle over cup 1; then cup 2 at w139, cup 3 at w141 |
 | end-6 | 44.47 | OUT | dip to dark 6f each side (time moves on) |
@@ -530,7 +530,7 @@ Narration: building up an immunity.
 Look: night on the hilltop, the stranger alone by a lantern, downs a thimble cup and doesn't flinch
 Location: cliff_top | Light: night
 Imitates: ref 26-28 s (night exterior, warm lamp against blue moonlight)
-Camera: MS stranger seated by the lantern (2.7 m, h 1.15, fov 32) | ARC 3 | HOLD_PUSH 0.003
+Camera: MS stranger seated by the lantern (2.7 m, h 1.15, fov 32) | ARC 8 | HOLD_PUSH 0.003
 Cast: stranger seated, action sip with prop_thimble_cup, lit by the lantern; expr determined@+0, calm_closed@w144, smug@w145-2
 World: a lantern on the ground beside him
 VFX: sparkle around him at w145-2
@@ -542,7 +542,7 @@ Motion: stars, lantern flicker
 #### Beats
 | at | s | track | beat |
 |---|---|---|---|
-| +0 | 44.67 | CAM | medium shot by the lantern, arc 3 degrees right, push 0.3 %/frame |
+| +0 | 44.67 | CAM | medium shot by the lantern, arc 8 degrees right, push 0.3 %/frame |
 | +0 | 44.67 | LIGHT | night: blue moonlight, warm lantern on his face |
 | +0 | 44.67 | stranger.hand_f | thimble cup to his lips (sip) |
 | w144 | 45.17 | stranger.eyes | closed, calm |
@@ -554,7 +554,7 @@ Narration: Picture a sliver of jalapeño daily,
 Look: one jalapeño ring alone on the table; more rings drop in beside it, one by one
 Location: macro_tabletop | Light: golden
 Imitates: ref 33.5-36 s (top-down detail)
-Camera: top-down on the table (1.6 m, fov 36) | ARC -3 | HOLD_PUSH 0.003
+Camera: top-down on the table (1.6 m, fov 36) | ARC -8 | HOLD_PUSH 0.003
 Cast: none
 World: a jalapeño ring; more drop in at w149, w150, w151, w151+2
 VFX: none
@@ -576,7 +576,7 @@ Narration: until you can chew a ghost pepper like an apple.
 Look: the stranger holds up a fat red ghost pepper, inspects it, then takes a huge crunchy bite
 Location: cliff_top | Light: golden
 Imitates: ref 38.4-40.6 s (push in, the action lands on the word)
-Camera: MS stranger seated (2.4 m, h 1.15, fov 30) | GLIDE ending w157-2 dur 10 fov 25 | GLIDE ending w160-1 dur 6 fov 21 | ARC 3 | HOLD_PUSH 0.002
+Camera: MS stranger seated (2.4 m, h 1.15, fov 30) | GLIDE ending w157-2 dur 10 fov 25 | GLIDE ending w160-1 dur 6 fov 21 | ARC 8 | HOLD_PUSH 0.002
 Cast: stranger seated, action hold with prop_ghost_pepper raised; sip at w159 (bite); expr skeptical@+0, smug@w157-2, happy_closed@w159, calm_closed@w161
 World: the genius lying behind his boulder
 VFX: red flecks off the bite at w160
@@ -603,7 +603,7 @@ Narration: Whichever cup the genius took, he was dead.
 Look: both goblets in the foreground; quick pan from one to the other, a red X on each; rise to the genius's feet up behind the boulder
 Location: cliff_top | Light: golden
 Imitates: ref 3.2-4.6 s (quick reframes)
-Camera: macro G1 (1.2 m, h 0.35, fov 32) | QUICK_PAN at w163-4 to G2 | GLIDE at w167-4 dur 8 up to the boulder | ARC -2 | HOLD_PUSH 0.002
+Camera: macro G1 (1.2 m, h 0.35, fov 32) | QUICK_PAN at w163-4 to G2 | GLIDE at w167-4 dur 8 up to the boulder | ARC -6 | HOLD_PUSH 0.002
 Cast: genius lying behind his boulder, feet up; expr ko@+0
 World: goblets on the cloth; X on G1 at w163, X on G2 at w166
 VFX: none
@@ -626,7 +626,7 @@ Narration: The princess gasps: "It was your cup that was poisoned."
 Look: the stranger slips the blindfold off the princess; her eyes go wide; pull back as she points at his goblet and he looks down at it
 Location: cliff_top | Light: golden
 Imitates: ref 28-33 s (close reaction, then wider for the reply)
-Camera: two-shot princess seated, stranger behind (2.3 m, h 1.2, fov 40) | GLIDE ending w172-1 dur 6 to CU princess | GLIDE at w173 dur 20 back to the two-shot | ARC -3 | HOLD_PUSH 0.002
+Camera: two-shot princess seated, stranger behind (2.3 m, h 1.2, fov 40) | GLIDE ending w172-1 dur 6 to CU princess | GLIDE at w173 dur 20 back to the two-shot | ARC -8 | HOLD_PUSH 0.002
 Cast: princess_blind seated on the back boulder until w172-4; expr neutral@+0
 Cast: princess seated (blindfold gone) from w172-4; expr shock@w172, skeptical@w177
 Cast: stranger standing behind her, action point at her blindfold, then hold with prop_goblet at w173; expr calm_closed@+0, smug@w179
@@ -658,7 +658,7 @@ Narration: He shrugs. "They were both poisoned."
 Look: the stranger shrugs, tosses the goblet over his shoulder and lands the line with a wink
 Location: cliff_top | Light: golden
 Imitates: ref 41-43 s (close final beat with a small punch-in)
-Camera: MS stranger standing, the fallen genius behind (3.7 m, h 1.3, fov 32) | PUNCH_IN_SMALL 1.12 ending w185-2 | ARC 3 | HOLD_PUSH 0.002
+Camera: MS stranger standing, the fallen genius behind (3.7 m, h 1.3, fov 32) | PUNCH_IN_SMALL 1.12 ending w185-2 | ARC 8 | HOLD_PUSH 0.002
 Cast: stranger standing, action sip with prop_goblet; shrug at w181-2; idle at w182; expr calm_closed@+0, smug@w182, wink@w185-2
 Cast: genius lying behind his boulder; expr ko@+0
 World: the goblet arcs over his shoulder and lands behind him

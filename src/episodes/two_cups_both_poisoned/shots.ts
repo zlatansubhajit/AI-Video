@@ -59,7 +59,7 @@ export const SHOTS: ShotDef[] = [
     id: "S01", location: "cliff_top", light: "golden", dof: 6, focus: 0.95,
     camera: {
       pos: [-0.42, 0.36, 1.3], target: [-0.2, 0.17, 0.42], fov: 30,
-      moves: [{ type: "GLIDE", at: "w1+5", dur: 12, to: { pos: [0.04, 0.37, 1.3], target: [0.24, 0.17, 0.42] } }, ...drift(-3, 0.003)],
+      moves: [{ type: "GLIDE", at: "w1+5", dur: 12, to: { pos: [0.04, 0.37, 1.3], target: [0.24, 0.17, 0.42] } }, ...drift(-8, 0.003)],
     },
     objects: [
       ...GOBLETS,
@@ -73,7 +73,7 @@ export const SHOTS: ShotDef[] = [
     id: "S02", location: "cliff_top", light: "golden", out: { type: "dip_black", frames: 6 },
     camera: {
       pos: [-0.3, 1.3, 2.9], target: [-0.6, 1.05, 0.45], fov: 34,
-      moves: [{ type: "GLIDE", at: "w7-2", dur: 20, to: { pos: [-0.75, 1.35, 2.85], target: [-0.95, 1.35, 0.95], fov: 26 } }, ...drift(3)],
+      moves: [{ type: "GLIDE", at: "w7-2", dur: 20, to: { pos: [-0.75, 1.35, 2.85], target: [-0.95, 1.35, 0.95], fov: 26 } }, ...drift(8)],
     },
     cast: [stranger({
       action: "sip", prop: "prop_goblet", eyes: "eye_closed_line",
@@ -96,7 +96,7 @@ export const SHOTS: ShotDef[] = [
       moves: [
         { type: "REVEAL_OUT", at: "+2", dur: 40, to: { pos: [1.4, 4.6, 12.5], target: [-0.6, 0.4, -2.2], fov: 44 } },
         { type: "GLIDE", ending: "w20", dur: 30, to: { pos: [0, 1.15, 4.5], target: [0.02, 0.8, 0.3], fov: 36 } },
-        ...drift(4, 0.0015),
+        ...drift(10, 0.0015),
       ],
     },
     cast: [
@@ -116,7 +116,7 @@ export const SHOTS: ShotDef[] = [
         { type: "GLIDE", ending: "w27-1", dur: 8, ease: "out", to: { target: [1.8, 1.3, -1.6] } },
         { type: "GLIDE", ending: "w28-1", dur: 8, ease: "out", to: { target: [2.3, 1.3, -1.6] } },
         { type: "GLIDE", ending: "w29-1", dur: 8, ease: "out", to: { pos: [1.0, 1.2, 1.15], target: [0.95, 1.1, -1.05], fov: 26 } },
-        ...drift(2),
+        ...drift(6),
       ],
     },
     cast: [{
@@ -140,7 +140,7 @@ export const SHOTS: ShotDef[] = [
       moves: [
         { type: "GLIDE", ending: "w38-1", dur: 14, to: { pos: [-0.2, 1.3, 2.0], target: [-0.15, 1.3, 0.62], fov: 28 } },
         { type: "GLIDE", ending: "w41-1", dur: 6, ease: "out", to: { fov: 23 } },
-        ...drift(4),
+        ...drift(10),
       ],
     },
     cast: [
@@ -175,7 +175,7 @@ export const SHOTS: ShotDef[] = [
         { type: "FOLLOW", actor: "genius", lag: 0.7 },
         { type: "GLIDE", at: "w49-2", dur: 22, to: { pos: [-0.22, 0.32, 1.35], target: [-0.22, 0.16, 0.42], fov: 30 } },
         { type: "GLIDE", ending: "w57-2", dur: 6, ease: "out", to: { fov: 24 } },
-        ...drift(-3),
+        ...drift(-8),
       ],
     },
     cast: [
@@ -199,7 +199,7 @@ export const SHOTS: ShotDef[] = [
         { type: "QUICK_PAN", at: "w58-4", dur: 6, toTarget: [-0.15, 1.12, -0.35] },
         { type: "GLIDE", at: "w63-6", dur: 20, to: { pos: [0.24, 0.32, 1.35], target: [0.24, 0.16, 0.42], fov: 30 } },
         { type: "GLIDE", ending: "w71-2", dur: 6, ease: "out", to: { fov: 24 } },
-        ...drift(3),
+        ...drift(8),
       ],
     },
     cast: [{
@@ -219,7 +219,7 @@ export const SHOTS: ShotDef[] = [
     id: "S13", location: "cliff_top", light: "golden",
     camera: {
       pos: [-1.6, 1.15, 2.5], target: [-0.45, 0.95, 0.25], fov: 32,
-      moves: [{ type: "GLIDE", ending: "w79-2", dur: 10, to: { target: [-0.5, 1.15, 0.25], fov: 24 } }, ...drift(3)],
+      moves: [{ type: "GLIDE", ending: "w79-2", dur: 10, to: { target: [-0.5, 1.15, 0.25], fov: 24 } }, ...drift(8)],
     },
     cast: [
       stranger({
@@ -245,7 +245,7 @@ export const SHOTS: ShotDef[] = [
       moves: [
         { type: "QUICK_PAN", at: "w84-6", dur: 7, toTarget: [-2.6, 0.9, -4.5] },
         { type: "QUICK_PAN", at: "w91-6", dur: 7, toTarget: [-0.55, 1.0, 0.3] },
-        ...drift(2),
+        ...drift(6),
       ],
     },
     cast: [
@@ -260,7 +260,7 @@ export const SHOTS: ShotDef[] = [
     id: "S17", location: "cliff_top", light: "golden", dof: 6, focus: 1.6,
     camera: {
       pos: [0.01, 0.45, 2.0], target: [0.01, 0.15, 0.42], fov: 34,
-      moves: [{ type: "GLIDE", at: "w98+3", dur: 18, to: { pos: [0.02, 1.15, 4.9], target: [0.02, 0.85, 0.3], fov: 36 } }, ...drift(-3)],
+      moves: [{ type: "GLIDE", at: "w98+3", dur: 18, to: { pos: [0.02, 1.15, 4.9], target: [0.02, 0.85, 0.3], fov: 36 } }, ...drift(-8)],
     },
     cast: [
       stranger({ facing: -1, look: -1, expr: "neutral", keys: [{ at: "w99-6", facing: 1, look: 0 }, { at: "w99-4", action: "hold", params: { seated: true }, prop: "prop_goblet" }, { at: "w100-4", action: "sip" }] }),
@@ -282,7 +282,7 @@ export const SHOTS: ShotDef[] = [
         { type: "GLIDE", ending: "w106-2", dur: 8, ease: "out", to: { target: [0.75, 1.05, 0.6], fov: 24 } },
         { type: "GLIDE", ending: "w110", dur: 22, to: { pos: [1.1, 1.3, 4.4], target: [0.3, 0.95, 0.6], fov: 34 } },
         { type: "GLIDE", ending: "w115", dur: 18, to: { pos: [0.75, 1.15, 2.8], target: [0.6, 1.0, 0.3], fov: 28 } },
-        ...drift(3),
+        ...drift(8),
       ],
     },
     cast: [
@@ -307,7 +307,7 @@ export const SHOTS: ShotDef[] = [
     id: "S22", location: "cliff_top", light: "golden",
     camera: {
       pos: [1.0, 1.1, 3.4], target: [0.95, 0.65, 0.3], fov: 36,
-      moves: [{ type: "GLIDE", ending: "w121", dur: 6, ease: "out", to: { fov: 31 } }, ...drift(-2)],
+      moves: [{ type: "GLIDE", ending: "w121", dur: 6, ease: "out", to: { fov: 31 } }, ...drift(-6)],
     },
     cast: [genius({
       action: "hold", params: { seated: true }, prop: "prop_goblet", expr: "yell_happy", head: { tilt: -10 },
@@ -328,7 +328,7 @@ export const SHOTS: ShotDef[] = [
       moves: [
         { type: "GLIDE", at: "w125-6", dur: 14, to: { pos: [-0.45, 1.15, 2.3], target: [-0.55, 1.1, 0.3], fov: 28 } },
         { type: "GLIDE", ending: "w133-2", dur: 10, to: { target: [-0.55, 1.18, 0.3], fov: 22 } },
-        ...drift(3),
+        ...drift(8),
       ],
     },
     cast: [
@@ -348,7 +348,7 @@ export const SHOTS: ShotDef[] = [
   },
   {
     id: "S25", location: "macro_tabletop", light: "golden", dof: 6, focus: 0.55, out: { type: "dip_black", frames: 6 },
-    camera: { pos: [-0.42, 0.9, 0.55], target: [-0.36, 0.8, 0], fov: 32, moves: [{ type: "DRIFT", offset: [0.32, 0, 0] }, ...drift(2)] },
+    camera: { pos: [-0.42, 0.9, 0.55], target: [-0.36, 0.8, 0], fov: 32, moves: [{ type: "DRIFT", offset: [0.14, 0, 0] }, ...drift(6)] },
     objects: [
       ...[-0.4, -0.2, 0, 0.2, 0.4].map((x): ObjectDef => ({ type: "prop", id: "prop_thimble_cup", at: [x, TABLE_Y, 0] })),
       { type: "prop", id: "prop_vial", at: [-0.4, TABLE_Y + 0.1, 0.02], to: [0, TABLE_Y + 0.1, 0.02], via: [[-0.2, TABLE_Y + 0.13, 0.02]], from: "w137", until: "w141", turn: -40 },
@@ -357,7 +357,7 @@ export const SHOTS: ShotDef[] = [
   },
   {
     id: "S26", location: "cliff_top", light: "night",
-    camera: { pos: [-0.35, 1.15, 2.9], target: [-0.55, 0.95, 0.3], fov: 32, moves: drift(3, 0.003) },
+    camera: { pos: [-0.35, 1.15, 2.9], target: [-0.55, 0.95, 0.3], fov: 32, moves: drift(8, 0.003) },
     cast: [stranger({
       action: "sip", prop: "prop_thimble_cup", lit: true, expr: "determined",
       keys: [{ at: "w144", expr: "calm_closed" }, { at: "w145-2", expr: "smug", head: { tilt: 6 }, ease: 6 }],
@@ -367,7 +367,7 @@ export const SHOTS: ShotDef[] = [
   },
   {
     id: "S27", location: "macro_tabletop", light: "golden", dof: 4, focus: 0.95, out: { type: "dip_black", frames: 6 },
-    camera: { pos: [-0.06, 1.5, 0.62], target: [-0.06, TABLE_Y, 0], fov: 36, moves: drift(-3, 0.003) },
+    camera: { pos: [-0.06, 1.5, 0.62], target: [-0.06, TABLE_Y, 0], fov: 36, moves: drift(-8, 0.003) },
     objects: [
       { type: "prop", id: "prop_jalapeno_sliver", at: [0, TABLE_Y, 0], flat: true },
       ...([[-0.14, 0.05, "w149-4", "w149"], [0.13, -0.06, "w150-4", "w150"], [0.02, 0.15, "w151-4", "w151"], [-0.06, -0.15, "w151+2", "w151+6"]] as const).map(
@@ -383,7 +383,7 @@ export const SHOTS: ShotDef[] = [
       moves: [
         { type: "GLIDE", ending: "w157-2", dur: 10, to: { target: [-0.5, 1.12, 0.3], fov: 25 } },
         { type: "GLIDE", ending: "w160-1", dur: 6, ease: "out", to: { fov: 21 } },
-        ...drift(3),
+        ...drift(8),
       ],
     },
     cast: [stranger({
@@ -404,7 +404,7 @@ export const SHOTS: ShotDef[] = [
       moves: [
         { type: "QUICK_PAN", at: "w163-4", toTarget: [0.24, 0.15, 0.42] },
         { type: "GLIDE", at: "w167-4", dur: 8, ease: "out", to: { pos: [0.45, 1.0, 2.8], target: [0.85, 0.6, 0.3], fov: 32 } },
-        ...drift(-2),
+        ...drift(-6),
       ],
     },
     cast: [geniusDown],
@@ -419,7 +419,7 @@ export const SHOTS: ShotDef[] = [
       moves: [
         { type: "GLIDE", ending: "w172-1", dur: 6, ease: "out", to: { target: [-1.48, 1.05, -1.3], fov: 29 } },
         { type: "GLIDE", at: "w173", dur: 20, to: { pos: [-1.1, 1.2, 1.5], target: [-1.15, 0.95, -1.4], fov: 44 } },
-        ...drift(-3),
+        ...drift(-8),
       ],
     },
     cast: [
@@ -448,7 +448,7 @@ export const SHOTS: ShotDef[] = [
     id: "S33", location: "cliff_top", light: "golden",
     camera: {
       pos: [-1.0, 1.3, 3.4], target: [0.35, 1.05, 0.8], fov: 32,
-      moves: [{ type: "PUNCH_IN_SMALL", scale: 1.12, ending: "w185-2" }, ...drift(3)],
+      moves: [{ type: "PUNCH_IN_SMALL", scale: 1.12, ending: "w185-2" }, ...drift(8)],
     },
     cast: [
       { id: "stranger", at: [0.2, 0, 1.0], facing: 1, action: "sip", params: { seated: false }, prop: "prop_goblet", expr: "calm_closed", speaks: [[182, 185]],
