@@ -349,6 +349,46 @@ export const resolveEpisode = (def: EpisodeV3Def): ResolvedEpisode => {
   return { def, total: def.timeline.total_frames, shots, holes };
 };
 
+const TRANSITION_FRAMES = { dip_black: 7, dip_white: 6, flash: 5, whip: 6 } as const;
+
+/** colour overlay of a dip or flash at this frame (alpha 0 = none) */
+export const overlayAt = (ep: ResolvedEpisode, frame: number): { color: string; alpha: number } => {
+  for (const s of ep.shots) {
+    const t = s.def.out;
+    if (!t || t.type === "whip") continue;
+    const n = t.frames ?? TRANSITION_FRAMES[t.type];
+    const d = frame - s.end;
+    if (t.type === "flash") {
+      if (d >= 0 && d < n) return { color: "#fff8e8", alpha: 0.85 * Math.pow(1 - d / n, 2) };
+      continue;
+    }
+    const a = 1 - Math.abs(d + 0.5) / (n + 0.5);
+    if (a > 0) return { color: t.type === "dip_black" ? "#05060a" : "#ffffff", alpha: a * a * (3 - 2 * a) };
+  }
+  return { color: "#000", alpha: 0 };
+};
+
+/** whip pan yaw in degrees at this frame: out of a shot whose `out` is a whip, and into the shot after it */
+export const whipYawAt = (ep: ResolvedEpisode, frame: number): number => {
+  const i = ep.shots.findIndex((s) => s.start <= frame && frame < s.end);
+  if (i < 0) return 0;
+  const s = ep.shots[i], prev = ep.shots[i - 1];
+  const MAX = 55;
+  const out = s.def.out?.type === "whip" ? s.def.out : null;
+  if (out) {
+    const n = out.frames ?? TRANSITION_FRAMES.whip;
+    const u = (frame - (s.end - n)) / n;
+    if (u > 0) return (out.dir ?? 1) * MAX * Math.pow(Math.min(1, u), 3);
+  }
+  const inn = prev?.def.out?.type === "whip" ? prev.def.out : null;
+  if (inn) {
+    const n = inn.frames ?? TRANSITION_FRAMES.whip;
+    const u = (frame - s.start + 1) / n;
+    if (u < 1) return -(inn.dir ?? 1) * MAX * Math.pow(1 - Math.max(0, u), 3);
+  }
+  return 0;
+};
+
 export const shotAtFrame = (ep: ResolvedEpisode, frame: number): ResolvedShot => {
   let cur = ep.shots[0];
   for (const s of ep.shots) if (s.start <= frame) cur = s;

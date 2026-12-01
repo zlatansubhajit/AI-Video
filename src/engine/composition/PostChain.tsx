@@ -10,6 +10,7 @@ import { BlendFunction, BloomEffect, ToneMappingEffect, ToneMappingMode } from "
 import { InkPass, noInkFallback } from "../look/ink";
 import { LensBlur } from "../look/lensblur";
 import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor } from "../look/grade";
+import { MotionBlurEffect } from "../look/motionblur";
 import type { LightName, Tier } from "../shot/types";
 
 // Ensure NeutralToneMapping GLSL chunk is available across all Three.js releases
@@ -59,7 +60,9 @@ export const PostChain: React.FC<{
   world: THREE.Object3D;
   /** 0..1 share of the colour grade (default: the preset's own strength) */
   gradeAmount?: number;
-}> = ({ scene, camera, light, dof, focus, tier, toggles, world, gradeAmount }) => {
+  /** camera motion blur vector in UV units; giving the prop (even zero) adds the pass */
+  motionBlur?: THREE.Vector2;
+}> = ({ scene, camera, light, dof, focus, tier, toggles, world, gradeAmount, motionBlur }) => {
   const on = useMemo(() => ({ ink: true, lens: true, pre: true, bloom: true, grade: true, grain: false, ao: false, ...toggles }), [toggles]);
   const fx = useMemo(() => ({
     ink: new InkPass(scene, camera),
@@ -68,7 +71,10 @@ export const PostChain: React.FC<{
     tone: new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL }),
     grade: new GradeEffect(GRADES.day, GRADE_STRENGTH.day),
     grain: null as null,
+    mblur: new MotionBlurEffect(),
   }), [camera, scene, tier]);
+  const useBlur = motionBlur !== undefined;
+  if (motionBlur) fx.mblur.dir = motionBlur;
 
   useEffect(() => () => {
     const ink = fx.ink as unknown as { dispose?: () => void; disposePass?: () => void };
@@ -100,9 +106,10 @@ export const PostChain: React.FC<{
         {on.bloom ? <primitive object={fx.bloom} dispose={null} /> : null}
         <primitive object={fx.tone} dispose={null} />
         {on.grade ? <primitive object={fx.grade} dispose={null} /> : null}
+        {useBlur ? <primitive object={fx.mblur} dispose={null} /> : null}
       </>
     ),
-    [fx, on.ink, on.ao, on.pre, on.bloom, on.grade, useLens],
+    [fx, on.ink, on.ao, on.pre, on.bloom, on.grade, useLens, useBlur],
   );
   return <EffectComposer multisampling={tier === "draft" ? 2 : 4}>{passes}</EffectComposer>;
 };

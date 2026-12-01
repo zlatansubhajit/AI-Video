@@ -26,13 +26,27 @@ export type ResolvedMove = Timing &
     | { type: "HANDHELD_SWAY"; amp?: number; roll?: number }
     | { type: "FOLLOW"; actor: string; lag?: number }
     | { type: "DRIFT"; offset: V3 }
+    /** reframe inside a setup (MOTION.md): position, target and lens travel together; `arc` bows the path
+     *  sideways by that many metres (+ = camera right) for parallax */
+    | { type: "GLIDE"; to: Pose; ease?: "inout" | "out" | "in"; arc?: number }
+    /** slow orbit about the current target, degrees (+ = camera moves right); applied on top of every move */
+    | { type: "ARC"; deg: number }
   );
 
 export type MoveType = ResolvedMove["type"];
 
 export const DEFAULT_DUR: Partial<Record<MoveType, number>> = {
   SNAP_IN: 6, PUNCH_IN_SMALL: 4, REVEAL_OUT: 40, QUICK_PAN: 5, QUICK_TILT: 4, TRACK_SLIDE: 25, CRANE_DOWN: 45, FLY_THROUGH: 38,
+  GLIDE: 24,
 };
+
+/** drift curve: eases in over the first 15 %, then constant speed (a setup's camera never stops) */
+export const softStart = (u: number) => {
+  const x = clamp01(u), a = 0.15;
+  return x < a ? (x * x) / (2 * a) / (1 - a / 2) : (x - a / 2) / (1 - a / 2);
+};
+/** moves applied after all others, on top of the framing they produced */
+const LAYERED: MoveType[] = ["ARC", "HOLD_PUSH"];
 
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 export const smootherstep = (u: number) => { const x = clamp01(u); return x * x * x * (x * (6 * x - 15) + 10); };
@@ -147,6 +161,30 @@ const apply = (s: CameraState, m: ResolvedMove, env: Env) => {
       s.target.x += dx;
       break;
     }
+    case "GLIDE": {
+      if (t <= 0) break;
+      const k = m.ease === "out" ? easeOutCubic(u) : m.ease === "in" ? u * u * u : smootherstep(u);
+      if (m.to.pos) {
+        const a = s.pos.clone(), b = v(m.to.pos);
+        const p = a.clone().lerp(b, k);
+        if (m.arc) {
+          const side = b.clone().sub(a).cross(new THREE.Vector3(0, 1, 0)).normalize();
+          // side = travel x up: camera right when travelling forward
+          p.addScaledVector(side, m.arc * 4 * k * (1 - k));
+        }
+        s.pos.copy(p);
+      }
+      if (m.to.target) s.target.lerp(v(m.to.target), k);
+      if (m.to.fov !== undefined) s.fov += (m.to.fov - s.fov) * k;
+      break;
+    }
+    case "ARC": {
+      const ang = ((m.deg * Math.PI) / 180) * softStart(u);
+      const d = s.pos.clone().sub(s.target);
+      d.applyAxisAngle(new THREE.Vector3(0, 1, 0), ang);
+      s.pos.copy(s.target).add(d);
+      break;
+    }
     case "HANDHELD_SWAY": {
       const sec = env.frame / env.fps;
       const d = s.pos.distanceTo(s.target);
@@ -164,7 +202,7 @@ const apply = (s: CameraState, m: ResolvedMove, env: Env) => {
 
 export const evalCamera = (base: CameraBase, moves: ResolvedMove[], env: Env): CameraState => {
   const s: CameraState = { pos: v(base.pos), target: v(base.target), fov: base.fov, roll: base.roll ?? 0 };
-  const ordered = [...moves.filter((m) => m.type !== "HOLD_PUSH"), ...moves.filter((m) => m.type === "HOLD_PUSH")];
+  const ordered = [...moves.filter((m) => !LAYERED.includes(m.type)), ...LAYERED.flatMap((t) => moves.filter((m) => m.type === t))];
   for (const m of ordered) apply(s, m, env);
   return s;
 };

@@ -7,7 +7,7 @@ import { CrowdAtlasData, loadCrowdAtlas } from "../cutout/CrowdAtlas";
 import { Captions } from "../overlays/Captions";
 import { Callouts } from "../overlays/Callouts";
 import { crowdNeeded, episodeTextures, Stage } from "./Stage";
-import { resolveEpisode, shotAtFrame } from "./resolve";
+import { overlayAt, resolveEpisode, shotAtFrame } from "./resolve";
 import { useV3Assets } from "./useAssets";
 import type { EpisodeV3Def } from "./types";
 
@@ -40,6 +40,7 @@ export const EpisodeV3: React.FC<{ def: EpisodeV3Def }> = ({ def }) => {
   const atlas = useCrowdAtlas(crowdNeeded(ep));
   const tier = tierForWidth(width);
   const shot = shotAtFrame(ep, frame);
+  const veil = overlayAt(ep, frame);
   const audio = def.audio === undefined ? `${def.slug}_mix.mp3` : def.audio;
   const k = width / 1080;
 
@@ -56,6 +57,7 @@ export const EpisodeV3: React.FC<{ def: EpisodeV3Def }> = ({ def }) => {
           <Stage ep={ep} assets={assets} atlas={atlas} frame={frame} tier={tier} />
         </ThreeCanvas>
       ) : null}
+      {veil.alpha > 0 ? <AbsoluteFill style={{ background: veil.color, opacity: veil.alpha }} /> : null}
       {assets && def.captions !== false ? <Captions words={def.words} /> : null}
       {assets ? <Callouts list={shot.callouts} /> : null}
       {assets?.set.placeholder ? (

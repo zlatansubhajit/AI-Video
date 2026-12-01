@@ -22,7 +22,11 @@ import { buildPlow } from "../world/Plow";
 import { buildDrip, buildFlame } from "../world/Flame";
 import { ANCHORS } from "../world/anchors";
 import { evalCamera, placeCamera } from "../camera/moves";
-import { ACTION_PROPS, AUTO_PROP, motionAt, ResolvedActor, ResolvedEpisode, ResolvedShot, shotAtFrame, trackAt } from "./resolve";
+import { ACTION_PROPS, AUTO_PROP, motionAt, ResolvedActor, ResolvedEpisode, ResolvedShot, shotAtFrame, trackAt, whipYawAt } from "./resolve";
+
+const UP = new THREE.Vector3(0, 1, 0);
+/** scratch camera for motion-blur probes */
+const probe = new THREE.PerspectiveCamera();
 import type { V3Assets } from "./useAssets";
 
 /** every texture the episode can show */
@@ -228,16 +232,33 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
   if (!preset) throw new Error(`shot ${shot.id}: unknown light "${def.light}"`);
 
   // camera
-  const camState = evalCamera(def.camera, shot.moves, {
-    frame: local,
-    shotLength: shot.end - shot.start,
-    fps,
-    aspect: width / height,
-    actorX: (id, f) => {
-      const a = shot.actors.find((x) => x.id === id);
-      return a ? motionAt(a.start, a.motions, shot.start + f).pos[0] : 0;
-    },
-  });
+  const camAt = (lf: number) => {
+    const s = evalCamera(def.camera, shot.moves, {
+      frame: lf,
+      shotLength: shot.end - shot.start,
+      fps,
+      aspect: width / height,
+      actorX: (id, f) => {
+        const a = shot.actors.find((x) => x.id === id);
+        return a ? motionAt(a.start, a.motions, shot.start + f).pos[0] : 0;
+      },
+    });
+    const yaw = whipYawAt(ep, shot.start + lf);
+    if (yaw) s.target.sub(s.pos).applyAxisAngle(UP, (-yaw * Math.PI) / 180).add(s.pos);
+    return s;
+  };
+  const camState = camAt(local);
+  // motion blur: screen travel of the aim point over a 180-degree shutter (half a frame), never across a cut
+  const ndc = (lf: number) => {
+    placeCamera(probe, camAt(lf));
+    probe.aspect = width / height;
+    probe.updateProjectionMatrix();
+    const p = camState.target.clone().project(probe);
+    return new THREE.Vector2(p.x, p.y);
+  };
+  const t0 = Math.max(0, local - 0.25), t1 = Math.min(shot.end - shot.start - 0.001, local + 0.25);
+  // NDC -> UV is x0.5; the probes span (t1 - t0) frames, rescaled to the half-frame shutter
+  const blur = t1 > t0 ? ndc(t1).sub(ndc(t0)).multiplyScalar((0.5 * 0.5) / (t1 - t0)) : new THREE.Vector2();
   placeCamera(cam, camState);
   cam.aspect = width / height;
   cam.updateProjectionMatrix();
@@ -324,6 +345,7 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
         toggles={{ ink: false, lens: tier === "final", bloom: true, grade: true, ao: true }}
         world={stage.world}
         gradeAmount={preset.gradeAmount}
+        motionBlur={blur}
       />
     </>
   );

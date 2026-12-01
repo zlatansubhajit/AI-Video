@@ -149,7 +149,12 @@ export type ShotDef = {
   vfx?: VfxDef[];
   objects?: ObjectDef[];
   callouts?: CalloutDef[];
+  /** transition into the next shot (MOTION.md): dip through dark or white, a light flash on the cut, or a
+   *  blurred whip pan out of this shot and into the next (`dir` 1 = toward screen right). Default: hard cut */
+  out?: Transition;
 };
+
+export type Transition = { type: "dip_black" | "dip_white" | "flash" | "whip"; /** frames each side (flash: after the cut) */ frames?: number; dir?: 1 | -1 };
 
 export type HoleDef = {
   id: string;
