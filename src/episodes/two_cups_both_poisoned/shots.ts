@@ -138,8 +138,8 @@ export const SHOTS: ShotDef[] = [
     camera: {
       pos: [-0.12, 1.2, 4.0], target: [-0.05, 0.85, 0.3], fov: 41,
       moves: [
-        { type: "GLIDE", ending: "w38-1", dur: 14, to: { pos: [-0.2, 1.3, 2.0], target: [-0.15, 1.3, 0.62], fov: 28 } },
-        { type: "GLIDE", ending: "w41-1", dur: 6, ease: "out", to: { fov: 23 } },
+        { type: "GLIDE", ending: "w38-1", dur: 14, to: { pos: [-0.2, 1.5, 2.9], target: [-0.15, 1.38, 0.62], fov: 30 } },
+        { type: "GLIDE", ending: "w41-1", dur: 6, ease: "out", to: { fov: 25 } },
         ...drift(10),
       ],
     },
