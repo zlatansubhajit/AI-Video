@@ -30,11 +30,13 @@ import { buildFbiOffice } from "./FbiOffice";
 import { buildMailroom } from "./Mailroom";
 import { buildCockpit, buildPlaneCabin } from "./PlaneCabin";
 import { buildCliffTop } from "./CliffTop";
+import { buildCityWall } from "./CityWall";
+import { buildDarkAlley } from "./DarkAlley";
 
-export type LocationId = "farm" | "porch" | "macro_ground" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "bank_lobby_b" | "fbi_office" | "mailroom" | "plane_cabin" | "cockpit" | "cliff_top";
+export type LocationId = "farm" | "porch" | "macro_ground" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "bank_lobby_b" | "fbi_office" | "mailroom" | "plane_cabin" | "cockpit" | "cliff_top" | "city_wall" | "city_plain" | "dark_alley";
 
-type SetId = "farm" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "bank_lobby_b" | "fbi_office" | "mailroom" | "plane_cabin" | "cockpit" | "cliff_top";
-const OWN_SETS: SetId[] = ["town_square", "macro_tabletop", "mars_surface", "hab_interior", "mission_control", "bank_lobby", "bank_lobby_b", "fbi_office", "mailroom", "plane_cabin", "cockpit", "cliff_top"];
+type SetId = "farm" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "bank_lobby_b" | "fbi_office" | "mailroom" | "plane_cabin" | "cockpit" | "cliff_top" | "city" | "dark_alley";
+const OWN_SETS: SetId[] = ["town_square", "macro_tabletop", "mars_surface", "hab_interior", "mission_control", "bank_lobby", "bank_lobby_b", "fbi_office", "mailroom", "plane_cabin", "cockpit", "cliff_top", "city", "dark_alley"];
 
 export type LocationOpts = {
   signText?: string;
@@ -43,7 +45,7 @@ export type LocationOpts = {
 };
 
 /** locations that share one 3D set */
-export const setOf = (id: string): SetId => (OWN_SETS.includes(id as SetId) ? (id as SetId) : "farm");
+export const setOf = (id: string): SetId => (id === "city_wall" || id === "city_plain" ? "city" : OWN_SETS.includes(id as SetId) ? (id as SetId) : "farm");
 
 const FARM_LAWNS: Lawn[] = [
   { x: 7.6, z: -8.2, rx: 7, rz: 5.6 },
@@ -180,5 +182,7 @@ export const buildLocation = (mats: Mats, id: string, opts: LocationOpts = {}): 
   if (set === "plane_cabin") return buildPlaneCabin(mats);
   if (set === "cockpit") return buildCockpit(mats);
   if (set === "cliff_top") return buildCliffTop(mats);
+  if (set === "city") return buildCityWall(mats);
+  if (set === "dark_alley") return buildDarkAlley(mats);
   return buildFarm(mats, opts);
 };

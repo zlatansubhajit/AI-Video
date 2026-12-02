@@ -69,6 +69,19 @@ export const CLIFF = {
   tree: [3.4, 0, -4.9] as [number, number, number],
 };
 
+/** city: wall line z, gate x half-width, well; the plain commander spot; the alley lamp and bill spot */
+export const CITY = {
+  wallZ: -6,
+  well: [-3, 0, 4] as [number, number, number],
+  wallSeat: [2.6, 6, -5.6] as [number, number, number],
+  kneel: [-1.2, 0, 1.5] as [number, number, number],
+  sweep: [0, 0, -3.2] as [number, number, number],
+  commander: [3.5, 0, -42] as [number, number, number],
+};
+
+/** dark alley: half lane width, the street lamp (arm end 0.3 m toward -x) and the spot of light on the ground */
+export const ALLEY = { halfWidth: 1.5, lamp: [0.6, 3.2, -1] as [number, number, number], bill: [0, 0, 0] as [number, number, number] };
+
 export const ANCHORS: Record<string, [number, number, number]> = {
   sign: [0, 0, 0],
   porch_chair: [PORCH_AT.x + CHAIR.x, DECK_Y, PORCH_AT.z + CHAIR.z],

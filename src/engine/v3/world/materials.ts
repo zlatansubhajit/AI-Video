@@ -56,6 +56,8 @@ export type WorldState = {
   neighbor?: boolean;
   /** 0..1 wind gust right now (ShotDef.gusts): trees lean and shake */
   gust?: number;
+  /** city: 0 closed .. 1 wide open */
+  gateOpen?: number;
 };
 
 export type WorldCtx = {
