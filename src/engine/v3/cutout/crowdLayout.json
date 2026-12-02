@@ -1,12 +1,53 @@
 {
-  "_comment": "Crowd sprite atlas layout, shared by CrowdAtlasBake, CrowdAtlas and scripts/v3/bake_crowd.py. One row per library outfit (bust ids sorted by name).",
-  "cols": 16,
-  "cellPx": [128, 192],
-  "cellWorld": [1.7, 2.55],
-  "pivot": [0.43, 0.09],
+  "_comment": "Crowd sprite atlas layout, shared by CrowdAtlasBake, CrowdAtlas and scripts/v3/bake_crowd.py. One row per library outfit (bust ids sorted by name). pose = the rig action baked (walk cycles use one stride per period).",
+  "cols": 32,
+  "cellPx": [
+    128,
+    192
+  ],
+  "cellWorld": [
+    1.7,
+    2.55
+  ],
+  "pivot": [
+    0.43,
+    0.09
+  ],
   "actions": {
-    "dig": { "start": 0, "count": 8, "period": 24, "prop": "prop_shovel" },
-    "spoon_dig": { "start": 8, "count": 4, "period": 14, "prop": "prop_spoon" },
-    "swing_pick": { "start": 12, "count": 4, "period": 26, "prop": "prop_pickaxe" }
+    "dig": {
+      "start": 0,
+      "count": 8,
+      "period": 24,
+      "prop": "prop_shovel",
+      "pose": "dig"
+    },
+    "spoon_dig": {
+      "start": 8,
+      "count": 4,
+      "period": 14,
+      "prop": "prop_spoon",
+      "pose": "spoon_dig"
+    },
+    "swing_pick": {
+      "start": 12,
+      "count": 4,
+      "period": 26,
+      "prop": "prop_pickaxe",
+      "pose": "swing_pick"
+    },
+    "march": {
+      "start": 16,
+      "count": 8,
+      "period": 20,
+      "prop": null,
+      "pose": "walk"
+    },
+    "flee": {
+      "start": 24,
+      "count": 8,
+      "period": 11,
+      "prop": null,
+      "pose": "walk"
+    }
   }
 }

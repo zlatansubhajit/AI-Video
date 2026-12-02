@@ -18,6 +18,11 @@ export type CrowdMember = {
   /** global frame from which the member is present */
   from?: number;
   until?: number;
+  /** atlas outfit by id (wins over `outfit`) */
+  outfitName?: string;
+  /** m per frame from `from` (marching), and the frame it turns and flees instead */
+  vel?: [number, number];
+  turn?: { at: number; vel: [number, number] };
 };
 
 export type CrowdAtlasData = { texture: THREE.Texture; outfits: string[] };
@@ -44,6 +49,21 @@ const patch = (shader: { uniforms: Record<string, unknown>; vertexShader: string
   shader.vertexShader = shader.vertexShader
     .replace("#include <common>", "#include <common>\nattribute vec2 aCell; uniform vec2 uGrid;")
     .replace("#include <uv_vertex>", "#include <uv_vertex>\n#ifdef USE_MAP\n vMapUv = vec2((uv.x + aCell.x) / uGrid.x, 1.0 - (aCell.y + 1.0 - uv.y) / uGrid.y);\n#endif");
+};
+
+/** metres travelled by frame: marching from `from`, then fleeing after the turn */
+const travel = (c: CrowdMember, frame: number): [number, number] => {
+  let x = 0, z = 0;
+  if (c.vel) {
+    const d = Math.max(0, Math.min(frame, c.turn?.at ?? Infinity) - (c.from ?? 0));
+    x += c.vel[0] * d;
+    z += c.vel[1] * d;
+  }
+  if (c.turn && frame > c.turn.at) {
+    x += c.turn.vel[0] * (frame - c.turn.at);
+    z += c.turn.vel[1] * (frame - c.turn.at);
+  }
+  return [x, z];
 };
 
 export class CrowdField {
@@ -80,14 +100,17 @@ export class CrowdField {
     let n = 0;
     for (const c of this.members) {
       if ((c.from ?? 0) > frame || (c.until ?? Infinity) <= frame) continue;
-      const a = layout.actions[c.action];
+      const fled = !!c.turn && frame >= c.turn.at;
+      const a = layout.actions[fled ? "flee" : c.action];
       const local = (((frame + c.phase) % a.period) + a.period) % a.period;
       const col = a.start + Math.min(a.count - 1, Math.floor((local * a.count) / a.period));
-      const row = Math.floor(c.outfit) % this.atlas.outfits.length;
-      pos.set(c.x, 0, c.z);
-      q.setFromAxisAngle(up, Math.atan2(camera.position.x - c.x, camera.position.z - c.z));
+      const named = c.outfitName ? this.atlas.outfits.indexOf(c.outfitName) : -1;
+      const row = named >= 0 ? named : Math.floor(c.outfit) % this.atlas.outfits.length;
+      const [mx, mz] = travel(c, frame);
+      pos.set(c.x + mx, 0, c.z + mz);
+      q.setFromAxisAngle(up, Math.atan2(camera.position.x - pos.x, camera.position.z - pos.z));
       const s = 0.95 + 0.1 * hash(c.x, c.z);
-      scale.set(c.facing * s, s, s);
+      scale.set((fled ? -c.facing : c.facing) * s, s, s);
       m.compose(pos, q, scale);
       this.mesh.setMatrixAt(n, m);
       this.cell.setXY(n, col, row);

@@ -1587,6 +1587,33 @@
    },
    "extras": [],
    "outlineRatio": 0.0326
+  },
+  "soldier": {
+   "file": "soldier.png",
+   "w": 585,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "low_hat",
+   "head": {
+    "cx": 270.0,
+    "cy": 277.9,
+    "r": 177.7
+   },
+   "shoulders": {
+    "y": 648.5,
+    "left": 71.8,
+    "right": 513.2
+   },
+   "hipY": 977.7,
+   "face": {
+    "eyesY": 0.0,
+    "browsY": -0.28,
+    "mouthY": 0.45,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "outlineRatio": 0.0159
   }
  },
  "refSize": {

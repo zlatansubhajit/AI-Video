@@ -133,6 +133,12 @@ export type CrowdDef = {
   /** one digger beside every hole whose id starts with this */
   holes?: string;
   actions?: CrowdActionName[];
+  /** atlas outfit ids to draw from (e.g. ["soldier"]); default: all */
+  outfits?: string[];
+  /** ranks: columns across `area.x`, rows through `area.z` (then `count` fills them) */
+  ranks?: { cols: number };
+  /** march: metres per SECOND along [x, z] from the shot start; at `turnAt` they flee along `fleeVel` (m/s) */
+  march?: { vel: [number, number]; turnAt?: Anchor; fleeVel?: [number, number] };
   seed?: number;
 };
 

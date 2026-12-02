@@ -51,8 +51,9 @@ const Scene: React.FC<{ assets: V3Assets }> = ({ assets }) => {
           Array.from({ length: a.count }, (_, k) => ({
             row,
             col: a.start + k,
-            action: action as ActionName,
+            action: a.pose as ActionName,
             t: Math.floor((k * a.period) / a.count),
+            dist: (k / a.count) * 2.6,
             prop: a.prop,
             rig: new CutoutRig({ card: id }, assets.set, assets.bank),
           })),
@@ -69,7 +70,7 @@ const Scene: React.FC<{ assets: V3Assets }> = ({ assets }) => {
       position,
       facing: 1,
       camera: { position: new THREE.Vector3(x, y, 100) } as THREE.Camera,
-      pose: poseFor(c.action, c.t, 0, c.rig.geom),
+      pose: poseFor(c.action, c.t, 0, c.rig.geom, {}, c.dist),
       face: faceAt([{ frame: 0, expr: FACES[c.row % FACES.length] }], 0, c.row),
       masked: false,
       prop: c.prop,
@@ -93,7 +94,7 @@ export const V3CrowdAtlasBake: React.FC = () => {
   const { width, height } = useVideoConfig();
   const assets = useV3Assets(undefined, (set) => [
     ...outfitsOf(set).flatMap((id) => characterTextures({ card: id }, set)),
-    ...Object.values(layout.actions).map((a) => a.prop),
+    ...Object.values(layout.actions).flatMap((a) => (a.prop ? [a.prop] : [])),
     ...featureTextures(set),
   ]);
   if (!assets) return null;

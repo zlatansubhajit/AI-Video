@@ -162,6 +162,14 @@
    "bg": "magenta",
    "extras": [],
    "text": "CHARACTER: small girl (child proportions). HAIR: two brown pigtails with green ribbons. TORSO: green dress with a white collar and three white buttons."
+  },
+  {
+   "id": "soldier",
+   "bg": "magenta",
+   "headwear": "low_hat",
+   "build": "adult",
+   "extras": [],
+   "text": "Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.\nDraw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).\nHEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).\nHead about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.\nBold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.\nan ancient Chinese enemy infantryman: a simple rounded bronze helmet, a red tunic under a brown leather lamellar vest, a black belt; plain and repeatable (used for the far army crowd)\nBACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark."
   }
  ],
  "extras": [

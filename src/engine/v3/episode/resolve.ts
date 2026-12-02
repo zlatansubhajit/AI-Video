@@ -269,7 +269,7 @@ const actionEvents = (actor: ResolvedActor, end: number, vfx: VfxEvent[], signHi
 
 const CROWD_ACTIONS: CrowdActionName[] = ["dig", "dig", "swing_pick", "spoon_dig"];
 
-const buildCrowd = (shot: ShotDef, holes: Hole[]): CrowdMember[] => {
+const buildCrowd = (shot: ShotDef, holes: Hole[], span: { start: number; end: number }, at: At, where: string): CrowdMember[] => {
   const out: CrowdMember[] = [];
   (shot.crowd ?? []).forEach((c, ci) => {
     const actions = c.actions ?? CROWD_ACTIONS;
@@ -281,6 +281,9 @@ const buildCrowd = (shot: ShotDef, holes: Hole[]): CrowdMember[] => {
     const member = (i: number, x: number, z: number, from?: number): CrowdMember => ({
       x, z, outfit: Math.floor(rnd(i, 1) * 1000), action: actions[Math.floor(rnd(i, 2) * actions.length)],
       phase: Math.floor(rnd(i, 3) * 97), facing: rnd(i, 4) < 0.5 ? 1 : -1, from,
+      ...(c.outfits ? { outfitName: c.outfits[Math.floor(rnd(i, 7) * c.outfits.length)] } : {}),
+      ...(c.march ? { vel: [c.march.vel[0] / FPS, c.march.vel[1] / FPS] as [number, number], from: span.start, action: "march" as const } : {}),
+      ...(c.march?.turnAt ? { turn: { at: at(c.march.turnAt, span, where), vel: (c.march.fleeVel ?? [0, 0]).map((q) => q / FPS) as [number, number] } } : {}),
     });
     if (c.holes) {
       holes.filter((h) => h.id.startsWith(c.holes!)).forEach((h, i) => {
@@ -291,6 +294,15 @@ const buildCrowd = (shot: ShotDef, holes: Hole[]): CrowdMember[] => {
       return;
     }
     const area = c.area ?? { x: [-14, 14], z: [-2, 20] };
+    if (c.ranks) {
+      const n = c.count ?? 40, rows = Math.ceil(n / c.ranks.cols);
+      for (let i = 0; i < n; i++) {
+        const x = area.x[0] + (((i % c.ranks.cols) + 0.5 + (rnd(i, 5) - 0.5) * 0.5) / c.ranks.cols) * (area.x[1] - area.x[0]);
+        const z = area.z[0] + ((Math.floor(i / c.ranks.cols) + 0.5 + (rnd(i, 6) - 0.5) * 0.5) / rows) * (area.z[1] - area.z[0]);
+        out.push(member(i, x, z));
+      }
+      return;
+    }
     const placed: [number, number][] = [];
     for (let i = 0; placed.length < (c.count ?? 40) && i < 4000; i++) {
       const x = area.x[0] + rnd(i, 5) * (area.x[1] - area.x[0]), z = area.z[0] + rnd(i, 6) * (area.z[1] - area.z[0]);
@@ -354,7 +366,7 @@ export const resolveEpisode = (def: EpisodeV3Def): ResolvedEpisode => {
     const thenAt = shot.then ? at(shot.then.at, span, where) : undefined;
     const gusts = (shot.gusts ?? []).map((g) => at(g, span, where));
     const shakes = (shot.shake ?? []).map((k) => ({ frame: at(k.at, span, where), amp: k.amp ?? 0.04, frames: Math.min(8, k.frames ?? 8) }));
-    return { def: shot, id: span.id, start: span.start, end: span.end, moves, actors, objects, vfx, signHits, crowd: buildCrowd(shot, holes), callouts, thenAt, gusts, shakes };
+    return { def: shot, id: span.id, start: span.start, end: span.end, moves, actors, objects, vfx, signHits, crowd: buildCrowd(shot, holes, span, at, where), callouts, thenAt, gusts, shakes };
   });
   return { def, total: def.timeline.total_frames, shots, holes };
 };

@@ -17,9 +17,10 @@
   "neighbor_greencap",
   "neighbor_redcap",
   "oldman_bald",
-  "redcoat_townsman"
+  "redcoat_townsman",
+  "soldier"
  ],
- "cols": 16,
+ "cols": 32,
  "cellPx": [
   128,
   192
