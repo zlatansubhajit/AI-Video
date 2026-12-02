@@ -148,6 +148,22 @@ export type CrowdDef = {
   seed?: number;
 };
 
+/** a packed army (cutout/Army.ts): soldier cards in a tight grid filling `area`, legs on the front row (the
+ *  largest z) only. Marching rows bob in a wave while the block advances `march` m/s toward +z; at `turnAt` it
+ *  flees toward -z at `flee` m/s */
+export type ArmyDef = {
+  area: { x: [number, number]; z: [number, number] };
+  /** metres between columns and rows (default [0.85, 1.2]) */
+  spacing?: [number, number];
+  march?: number;
+  turnAt?: Anchor;
+  flee?: number;
+  /** bust card (default "soldier") */
+  card?: string;
+  /** banner poles (prop_banner) carried in the block */
+  banners?: number;
+};
+
 export type CalloutDef = { text: string; at: Anchor };
 
 export type ShotDef = {
@@ -166,6 +182,7 @@ export type ShotDef = {
     fade?: number };
   cast?: ActorDef[];
   crowd?: CrowdDef[];
+  army?: ArmyDef;
   vfx?: VfxDef[];
   objects?: ObjectDef[];
   callouts?: CalloutDef[];

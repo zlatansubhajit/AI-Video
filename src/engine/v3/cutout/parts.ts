@@ -142,6 +142,7 @@ export const applyParts = (p: Pose, t: PartTracks, frame: number, geom: RigGeom)
   if (t.propHand.length || t.propTilt.length || t.propBehind.length) {
     const base = p.prop ?? { hand: "front" as const, angle: -Math.PI / 2 };
     p.prop = {
+      ...base,
       hand: stepAt(t.propHand, frame) ?? base.hand,
       angle: base.angle - numAt(t.propTilt, frame) * D,
       behind: stepAt(t.propBehind, frame) ?? base.behind,

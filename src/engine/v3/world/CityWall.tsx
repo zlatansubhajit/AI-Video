@@ -4,10 +4,9 @@
 //   (plain) edge, low rail on the +z edge. Gate 4 m wide x 4.5 m high at x 0 (leaves swing inward with
 //   state.gateOpen 0..1). A two-tier red-pillar gate tower stands on the walkway at x 0 (roof ridge y 11.5).
 //   Inside (z > -4.5): 6 m cobbled street, timber houses at x +-5.5, lanterns, a well, two empty stalls.
-//   Outside (z < -7.5): dusty plain, dirt road, dry tufts; the painted army backdrop covers the -z half only.
+//   Outside (z < -7.5): dusty plain, dirt road, dry tufts, open to the gradient sky and clouds (the army is ShotDef.army).
 import * as THREE from "three";
 import { Mats, Piece, WorldCtx, box, instances, rng, shadowed } from "./materials";
-import { buildBackdrop } from "./Backdrop";
 import { buildClouds } from "./Clouds";
 import { CITY } from "./anchors";
 
@@ -181,9 +180,6 @@ export const buildCityWall = (mats: Mats): Piece => {
 
   const clouds = buildClouds();
   root.add(clouds.root);
-  // painted army on the plain side only (the half cylinder behind -z); 4:1 strip over a 160 degree arc
-  const backdrop = buildBackdrop(mats, "city_plain_backdrop", 230, 160, [Math.PI - 1.4, 2.8]);
-  root.add(backdrop.root);
 
   const update = (ctx: WorldCtx) => {
     const open = Math.max(0, Math.min(1, ctx.state.gateOpen ?? 0)) * 1.5;
@@ -191,7 +187,6 @@ export const buildCityWall = (mats: Mats): Piece => {
     leaves[1].rotation.y = open;
     lanterns.forEach((l, i) => { l.rotation.z = 0.05 * Math.sin(ctx.frame / 30 + i * 1.7); });
     clouds.update?.(ctx);
-    backdrop.update?.(ctx);
   };
   return { root, update };
 };

@@ -71,6 +71,27 @@ def debug(rgba, boxes, path):
     base.convert("RGB").save(path)
 
 
+def add_code_features(feat_dir, manifest):
+    """Sprites drawn here instead of cut from a sheet: brow_none (empty) and mouth_sip (pursed lips at a cup rim,
+    a small "3" that pushes toward the facing side)."""
+    Image.new("RGBA", (1, 1), (0, 0, 0, 0)).save(os.path.join(feat_dir, "brow_none.png"))
+    manifest["assets"]["brow_none"] = {"file": "features/brow_none.png", "w": 1, "h": 1, "cx": 0.5, "cy": 0.5, "kind": "feature", "sheet": "brows"}
+    k, ink = 4, (30, 6, 20, 255)
+    w, h = 54, 64
+    img = Image.new("RGBA", (w * k, h * k), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    lw = 8 * k
+    for cy in (19, 45):  # two lip bumps, each a right half-ellipse
+        d.arc([(6) * k, (cy - 13) * k, (40) * k, (cy + 13) * k], -100, 100, fill=ink, width=lw)
+    for cy in (6, 58):  # round caps on the outer ends
+        d.ellipse([(21 - 4) * k, (cy - 4) * k, (21 + 4) * k, (cy + 4) * k], fill=ink)
+    img = img.resize((w, h), Image.LANCZOS)
+    pad = Image.new("RGBA", (w + 16, h + 16), (0, 0, 0, 0))
+    pad.paste(img, (8, 8))
+    pad.save(os.path.join(feat_dir, "mouth_sip.png"))
+    manifest["assets"]["mouth_sip"] = {"file": "features/mouth_sip.png", "w": w + 16, "h": h + 16, "cx": (w + 16) / 2, "cy": (h + 16) / 2, "kind": "feature", "sheet": "mouths"}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--in", dest="src", default="assets_src/v4/lib/raw")
@@ -108,9 +129,7 @@ def main():
         ref = manifest["assets"][sheet["ref"]]
         manifest["refSize"][sheet["sheet"]] = (ref["h"] if sheet["refDim"] == "h" else ref["w"]) - 16
         print(f"OK      {sheet['id']}: {len(items)} sprites")
-    # brow_none: a 1x1 transparent sprite created here
-    Image.new("RGBA", (1, 1), (0, 0, 0, 0)).save(os.path.join(feat_dir, "brow_none.png"))
-    manifest["assets"]["brow_none"] = {"file": "features/brow_none.png", "w": 1, "h": 1, "cx": 0.5, "cy": 0.5, "kind": "feature", "sheet": "brows"}
+    add_code_features(feat_dir, manifest)
     write_json(os.path.join(out, "manifest.json"), manifest)
     sys.exit(1 if failed else 0)
 

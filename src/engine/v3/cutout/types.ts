@@ -25,8 +25,8 @@ export type CharacterDef = {
 
 export type ActionName =
   | "idle" | "walk" | "sneak" | "dig" | "swing_pick" | "spoon_dig" | "hammer" | "shrug" | "megaphone_yell"
-  | "lantern_hold" | "tremble" | "sit_rock" | "count_coins" | "plow_push" | "unmask" | "point" | "wave"
-  | "cheer" | "peek" | "crouch" | "hands_back" | "carry" | "sip" | "hold" | "topple";
+  | "lantern_hold" | "tremble" | "sit_rock" | "ride" | "count_coins" | "plow_push" | "unmask" | "point" | "wave"
+  | "cheer" | "peek" | "crouch" | "hands_back" | "carry" | "sip" | "hold" | "topple" | "play_lute" | "sip_tea";
 
 export type PoseParams = {
   /** point: arm angle in degrees (90 = level) */
@@ -47,6 +47,10 @@ export type PoseParams = {
   down?: boolean;
   /** upward hop in HD for 4 frames starting at this local frame */
   hopAt?: number;
+  /** play_lute: the strumming hand rests on the strings and the lute sinks across the lap (the music stops) */
+  muted?: boolean;
+  /** sip_tea: a prop left resting across the lap (the lute he just played) */
+  lap?: string;
 };
 
 export type PropHold = {
@@ -55,6 +59,8 @@ export type PropHold = {
   /** world angle of the prop axis in the rig plane, radians counter-clockwise from "forward" */
   angle: number;
   behind?: boolean;
+  /** grip resting at this point (HD from the hip) instead of in the hand: an instrument on the lap */
+  at?: [number, number];
 };
 
 export type Pose = {
@@ -76,6 +82,12 @@ export type Pose = {
   maskLift: number;
   /** ink arms hidden */
   noArms?: boolean;
+  /** the far leg is hidden (it hangs down the far side of a mount) */
+  noBackLeg?: boolean;
+  /** the far arm crosses in front of the body and the held prop (plucking a lute) */
+  backArmFront?: boolean;
+  /** a second prop resting on the body, not in a hand: id, grip point (HD from the hip), axis angle */
+  lap?: { id: string; at: [number, number]; angle: number };
   /** squash and stretch of the upper body about the hip, area kept: + = taller and thinner, - = wider */
   squash?: number;
   /** face features offset on the head, head radii (a head turn / nod in 2D) */

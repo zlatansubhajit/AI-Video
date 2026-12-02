@@ -72,6 +72,10 @@ const twoHanded = (p: Pose, c: Ctx, gx: number, gy: number, angle: number, sprea
   p.prop = { hand: "back", angle, behind: angle > 70 * D };
 };
 
+/** the lute bowl on the lap (HD from the hip) and its resting angle once the music stops */
+const LUTE_GRIP: V = [-0.25, 0.25];
+const LUTE_REST = 18;
+
 const frontTo = (p: Pose, c: Ctx, x: number, y: number, bend = -1) => { p.arm.front = reach(c.geom.shoulderX, c.geom.shoulderY, x, y, c.geom.armSeg, bend); };
 const backTo = (p: Pose, c: Ctx, x: number, y: number, bend = -1) => { p.arm.back = reach(-c.geom.shoulderX, c.geom.shoulderY, x, y, c.geom.armSeg, bend); };
 
@@ -210,6 +214,16 @@ const ACTIONS: Record<ActionName, (c: Ctx) => Pose> = {
     backTo(p, c, 0.25, 0.2);
     return p;
   },
+  /** astride a side-view mount: hip on the saddle, the near leg hangs down the flank to the stirrup, the far leg is
+   *  hidden behind the horse; hands forward on the reins */
+  ride: (c) => {
+    const p = ACTIONS.sit_rock(c);
+    p.lean = 0;
+    p.leg.front = deg(14, 22);
+    p.leg.back = deg(14, 22);
+    p.noBackLeg = true;
+    return p;
+  },
   /** seated, then tips over backward off the seat in 9 frames and stays down, feet in the air (seated false: from standing) */
   topple: (c) => {
     const p = c.params.seated === false ? rest() : ACTIONS.sit_rock(c);
@@ -260,6 +274,45 @@ const ACTIONS: Record<ActionName, (c: Ctx) => Pose> = {
     backTo(p, c, 0.25, 0.25);
     p.prop = { hand: "front", angle: (-90 + 22 * tip) * D };
     p.headTilt = -0.06 * tip;
+    return p;
+  },
+  /** a tea cup at the lips (seated unless params.seated is false): the rim rests on the mouth corner, the hand
+   *  under the cup; it tips up into a slow sip every 60 frames while the head tips back a little */
+  sip_tea: (c) => {
+    const p = c.params.seated === false ? rest() : ACTIONS.sit_rock(c);
+    const g = c.geom;
+    p.rock = 0;
+    const tip = 0.5 - 0.5 * Math.cos((mod(c.t, 60) / 60) * TAU);
+    // the cup comes up from the table at his side to the lips over the first 14 frames
+    const lift = smooth(c.t / 14);
+    const rim: V = [lerp(0.95, 0.07, lift), lerp(0.55, g.headY - 0.24, lift)];
+    const a = (-90 + 18 * lift + 22 * tip) * D;
+    if (c.params.lap) p.lap = { id: c.params.lap, at: LUTE_GRIP, angle: LUTE_REST * D };
+    p.prop = { hand: "front", angle: a, at: rim };
+    frontTo(p, c, rim[0] + 0.2 * Math.cos(a) + 0.07, rim[1] + 0.2 * Math.sin(a));
+    backTo(p, c, 0.3, 0.3);
+    p.headTilt = 0.05 * tip;
+    return p;
+  },
+  /** seated lute (pipa) player: the bowl on the lap, the neck up past the front shoulder. The near hand holds the
+   *  neck and steps along it; the far hand crosses in front of the body and strums every 12 frames
+   *  (params.muted: it rests flat on the strings, the music has stopped) */
+  play_lute: (c) => {
+    const p = ACTIONS.sit_rock(c);
+    p.rock = 0;
+    // muted: the neck sinks from 52 degrees to rest across the lap over 10 frames
+    const a = (c.params.muted ? lerp(52, LUTE_REST, smooth(c.t / 10)) : 52) * D, ax = Math.cos(a), ay = Math.sin(a);
+    const [gx, gy] = LUTE_GRIP;
+    p.prop = { hand: "front", angle: a, at: [gx, gy] };
+    const along = (d: number, side = 0): V => [gx + d * ax - side * ay, gy + d * ay + side * ax];
+    const fret = c.params.muted ? 1.5 : 1.5 + 0.06 * Math.sin((c.t / 36 + hash(c.seed)) * TAU);
+    frontTo(p, c, ...along(fret, 0.02));
+    // strum: a quick stroke across the strings (4 frames), a slower return (8 frames)
+    const u = mod(c.t, 12) / 12;
+    const s = c.params.muted ? 0 : u < 0.33 ? lerp(0.12, -0.12, smooth(u / 0.33)) : lerp(-0.12, 0.12, smooth((u - 0.33) / 0.67));
+    backTo(p, c, ...along(0.62, s + 0.03));
+    p.backArmFront = true;
+    p.headTilt = c.params.muted ? 0 : 0.035 * Math.sin((c.t / 48) * TAU);
     return p;
   },
   plow_push: (c) => {

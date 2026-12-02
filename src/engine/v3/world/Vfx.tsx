@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { Piece, WorldCtx, canvasTexture, rng } from "./materials";
 import { starTexture } from "./inserts";
 
-export type VfxKind = "nails" | "clods" | "rocks" | "splinters" | "dust" | "sparkle" | "steam" | "spark" | "flash";
+export type VfxKind = "nails" | "clods" | "rocks" | "splinters" | "dust" | "sparkle" | "steam" | "spark" | "flash" | "notes";
 export type VfxEvent = {
   kind: VfxKind;
   /** tint of dust, steam, sparkle and spark */
@@ -36,6 +36,51 @@ const puffTexture = () =>
     g.fillRect(0, 0, 128, 128);
   });
 
+/** music glyphs for "notes": an eighth note, two beamed notes and a sound-wave arc, dark ink with a cream rim */
+const noteTextures = () => {
+  const ink = "#2e1a10", rim = "#fff3d6";
+  const paint = (draw: (g: CanvasRenderingContext2D) => void) =>
+    canvasTexture(128, 128, (g) => {
+      g.lineCap = "round";
+      g.lineJoin = "round";
+      // the same strokes twice: wide in cream (the rim), then narrow in ink
+      for (const [color, width] of [[rim, 19], [ink, 9]] as const) {
+        g.strokeStyle = g.fillStyle = color;
+        g.save();
+        g.lineWidth = width;
+        draw(g);
+        g.restore();
+      }
+    });
+  const head = (g: CanvasRenderingContext2D, x: number, y: number) => {
+    g.save();
+    g.translate(x, y);
+    g.rotate(-0.4);
+    g.beginPath();
+    g.ellipse(0, 0, 17, 12, 0, 0, Math.PI * 2);
+    g.fill();
+    g.stroke();
+    g.restore();
+  };
+  const eighth = paint((g) => {
+    head(g, 46, 96);
+    g.beginPath(); g.moveTo(61, 92); g.lineTo(61, 22); g.stroke();
+    g.beginPath(); g.moveTo(61, 22); g.quadraticCurveTo(92, 36, 86, 66); g.stroke();
+  });
+  const beamed = paint((g) => {
+    head(g, 30, 98);
+    head(g, 88, 88);
+    g.beginPath(); g.moveTo(45, 94); g.lineTo(45, 30); g.stroke();
+    g.beginPath(); g.moveTo(103, 84); g.lineTo(103, 20); g.stroke();
+    g.save(); g.lineWidth += 8; g.beginPath(); g.moveTo(45, 30); g.lineTo(103, 20); g.stroke(); g.restore();
+  });
+  const wave = paint((g) => {
+    g.beginPath(); g.arc(30, 64, 46, -0.75, 0.75); g.stroke();
+    g.beginPath(); g.arc(30, 64, 26, -0.7, 0.7); g.stroke();
+  });
+  return [eighth, beamed, wave];
+};
+
 const POOL = 240;
 
 export const buildVfx = (events: () => VfxEvent[]): Piece => {
@@ -60,7 +105,7 @@ export const buildVfx = (events: () => VfxEvent[]): Piece => {
     root.add(l);
     return l;
   });
-  const puff = puffTexture(), star = starTexture();
+  const puff = puffTexture(), star = starTexture(), notes = noteTextures();
   const sprites: THREE.Sprite[] = [];
   const sprite = (i: number) => {
     while (sprites.length <= i) {
@@ -68,6 +113,7 @@ export const buildVfx = (events: () => VfxEvent[]): Piece => {
       root.add(s);
       sprites.push(s);
     }
+    sprites[i].material.rotation = 0; // only notes spin; a reused sprite starts upright
     return sprites[i];
   };
 
@@ -102,6 +148,30 @@ export const buildVfx = (events: () => VfxEvent[]): Piece => {
           l.color.set(ev.color ?? "#ffffff");
           l.distance = 1.6 * scale + 0.6;
           l.intensity = 3 * k * k;
+        }
+        return;
+      }
+      if (ev.kind === "notes") {
+        // three glyphs float from the source (`at` + dir as an [x, z] offset in metres, raised a little) into
+        // `at` (an ear) on a wavy path, shrinking and fading as they go in
+        const life = 30;
+        const [dx, dz] = ev.dir ?? [0.6, 0];
+        for (let i = 0; i < 3; i++) {
+          const delay = i * 7 + r() * 3, kind = Math.floor(r() * 3), wob = (r() - 0.5) * 0.25;
+          const u = (t - delay) / life;
+          if (u < 0 || u >= 1) continue;
+          const k = 1 - (1 - u) * (1 - u);
+          const sp = sprite(used++);
+          const mat = sp.material;
+          sp.visible = true;
+          sp.position.set(x0 + dx * (1 - k), y0 + (0.35 * scale + wob) * (1 - k) + 0.06 * scale * Math.sin(u * Math.PI * 3 + i), z0 + dz * (1 - k));
+          sp.scale.setScalar(0.24 * scale * (1 - 0.55 * u));
+          mat.map = notes[kind];
+          mat.blending = THREE.NormalBlending;
+          mat.color.set("#ffffff");
+          mat.rotation = 0.25 * Math.sin(u * 6 + i);
+          mat.opacity = Math.min(1, u * 6) * Math.min(1, (1 - u) * 4);
+          mat.needsUpdate = true;
         }
         return;
       }

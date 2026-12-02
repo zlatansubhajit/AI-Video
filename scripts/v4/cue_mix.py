@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Mix the voice with hand-made music/SFX cue files placed at AUDIO_CUES.md times.
+
+  python3 scripts/v4/cue_mix.py --slug stopping_150000_soldiers_with_a_lute --cues public/audio/cues/stopping_150000
+
+A cue shorter than its span is looped (crossfaded) to fill it. Music sits MUSIC_BELOW_VOICE under the voice and is
+ducked under speech (build_audio.py rules); SFX levels are relative to the voice's loudness. Writes <slug>_mix.mp3.
+"""
+import argparse
+import os
+import sys
+import tempfile
+
+import numpy as np
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "v3"))
+import build_audio as ba  # noqa: E402
+import dsp  # noqa: E402
+from common import audio_path, read_json, rel  # noqa: E402
+from voice_lib import SR, decode, write_wav16  # noqa: E402
+
+# music: (file, start s, end s, dB vs the music level, options). off = start offset in the file, lp = low-pass Hz
+MUSIC = [
+    ("m1_pipa_calm", 0.0, 17.8, 0, {}),
+    ("m2_war_drums", 5.3, 11.1, -13, {"fin": 1.5}),            # soft drum pulse under the pipa
+    ("m2_war_drums", 11.1, 17.8, -8, {"off": 5.8, "fin": 0.6}),  # advisors kneel: drums a little louder
+    ("m2_war_drums", 17.8, 24.8, 1, {"off": 4.0, "fin": 0.2}),
+    ("m1_pipa_calm", 23.7, 24.8, -9, {"off": 6.0, "fin": 0.5}),  # "And he keeps playing."
+    ("m3_pipa_curious", 24.8, 37.7, 0, {}),
+    ("m3_pipa_curious", 37.7, 45.0, -5, {"off": 2.9, "lp": 1100, "fin": 0.6}),  # night alley version
+    ("m4_pipa_dread", 45.0, 47.8, 0, {"lp": 3000, "fout": 0.05}),  # then dead silence to 48.3
+    ("m4b_retreat_drums_horn", 48.4, 50.7, 2, {"fin": 0.02, "fout": 0.03}),  # hard stop on "stops"
+    ("m5_button", 53.0, None, 0, {"fin": 0.02, "fout": 0.5}),
+]
+
+# sfx: (file, start s, end s or None, dB vs voice, options). count/period repeat, pan -1..1
+SFX = [
+    ("sfx01_sword_clink", 1.7, None, -10, {}),
+    ("sfx02_wind_dust", 4.8, None, -14, {}),
+    ("sfx03_army_march", 5.3, 8.1, -12, {}),
+    ("sfx04_commander_shout", 7.1, None, -8, {}),
+    ("sfx05_gate_creak", 8.5, 9.3, -9, {}),
+    ("sfx06_wind_whoosh_dust", 8.8, None, -13, {}),
+    ("sfx07_gate_thud", 9.2, None, -7, {}),
+    ("sfx08_whoosh", 9.4, None, -13, {}),
+    ("sfx09_knee_thud", 11.8, None, -11, {"pan": -0.3}),
+    ("sfx09_knee_thud", 12.1, None, -11, {"pan": 0.3}),
+    ("sfx10_gasp", 12.9, None, -10, {}),
+    ("sfx11_rumble_hooves", 17.9, 20.9, -9, {"fin": 1.2}),
+    ("sfx12_rock_rattle", 19.1, None, -12, {}),
+    ("sfx13_broom_sweep", 21.1, None, -15, {"count": 5, "period": 0.47, "pan": -0.5}),
+    ("sfx13_broom_sweep", 21.26, None, -16, {"count": 5, "period": 0.47, "pan": 0.0}),
+    ("sfx13_broom_sweep", 21.41, None, -15, {"count": 5, "period": 0.47, "pan": 0.5}),
+    ("sfx14_airy_whoosh", 24.8, 28.2, -12, {}),
+    ("sfx15_idea_ding", 30.0, None, -11, {}),
+    ("sfx16_commander_hmm", 32.8, None, -10, {}),
+    ("sfx17_crickets", 34.6, 36.0, -14, {}),
+    ("sfx18_orchestral_sting", 36.7, None, -7, {}),
+    ("sfx19_alley_ambience", 37.7, 45.0, -20, {"fin": 0.5, "fout": 0.6}),
+    ("sfx20_shimmer", 39.1, None, -13, {}),
+    ("sfx21_small_gasp", 41.6, None, -11, {}),
+    ("sfx22_footsteps", 42.0, 42.9, -13, {}),
+    ("sfx23_trap_snap", 44.0, None, -8, {}),
+    ("sfx25_heartbeat_drip", 46.9, None, -9, {}),
+    ("sfx26_horse_whinny", 48.4, None, -9, {}),
+    ("sfx27_stampede", 49.2, 50.4, -9, {"fout": 0.3}),
+    ("sfx28_lute_pluck_mute", 50.6, None, -10, {}),
+    ("sfx29_wind_room_tone", 50.7, 53.0, -18, {"fin": 0.2}),
+    ("sfx30_porcelain_clink", 51.3, None, -12, {}),
+    ("sfx31_tea_sip", 52.2, None, -11, {}),
+    ("sfx32_army_fade_birds", 53.0, None, -13, {}),
+]
+
+
+def fill(x, n):
+    """x (2, m) looped with short crossfades until it is n samples long"""
+    xf = min(SR, x.shape[1] // 4)
+    ramp = np.linspace(0, 1, xf)
+    while x.shape[1] < n:
+        x = np.concatenate([x[:, :-xf], x[:, -xf:] * (1 - ramp) + x[:, :xf] * ramp, x[:, xf:]], axis=1)
+    return x[:, :n]
+
+
+def clip(src, start, end, total, opt):
+    x = src[:, int(opt.get("off", 0) * SR):]
+    n = min(total, int(round(end * SR))) - int(round(start * SR)) if end is not None else x.shape[1]
+    x = fill(x, n).copy()
+    if "lp" in opt:
+        x = dsp.lp(x, opt["lp"])
+    fi, fo = int(opt.get("fin", 0.3) * SR), int(opt.get("fout", 0.3 if end is not None else 0.02) * SR)
+    x[:, :fi] *= np.linspace(0, 1, fi)
+    x[:, x.shape[1] - fo:] *= np.linspace(1, 0, fo)
+    return x
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--slug", required=True)
+    ap.add_argument("--cues", required=True)
+    args = ap.parse_args()
+
+    timeline = read_json(audio_path(args.slug, "timeline.json"))
+    words = read_json(audio_path(args.slug, "words.json"))
+    n = int(round(timeline["total_frames"] / ba.FPS * SR))
+    voice = dsp.st(ba.fit(decode(audio_path(args.slug, "voice.wav")), n))
+    v = ba.lufs(voice)
+    files = {}
+
+    def load(name):
+        if name not in files:
+            files[name] = decode(os.path.join(args.cues, name + ".wav"), 2)
+        return files[name]
+
+    music = np.zeros((2, n))
+    for name, a, b, db, opt in MUSIC:
+        x = clip(load(name), a, b, n, opt)
+        ref = ba.lufs(fill(load(name), max(load(name).shape[1], 3 * SR)))  # level of the whole file, not the faded clip
+        dsp.place(music, x, a, 10 ** ((v - ba.MUSIC_BELOW_VOICE + db - ref) / 20))
+    music *= ba.duck(words, n)[None, :]
+
+    sfx = np.zeros((2, n))
+    for name, a, b, db, opt in SFX:
+        x = clip(load(name), a, b, n, opt)
+        peak = dsp.momentary_max(np.pad(x, ((0, 0), (0, max(0, int(0.4 * SR) - x.shape[1])))))
+        if not np.isfinite(peak):
+            continue
+        for k in range(opt.get("count", 1)):
+            dsp.place(sfx, dsp.pan(x.mean(axis=0), opt["pan"]) if "pan" in opt else x,
+                      a + k * opt.get("period", 0), 10 ** ((v + db - peak) / 20))
+
+    mix = ba.compress(voice + music + sfx)
+    out, ceil = audio_path(args.slug, "mix.mp3"), ba.CEIL
+    with tempfile.TemporaryDirectory() as tmp:
+        wav = os.path.join(tmp, "mix.wav")
+        for _ in range(3):
+            write_wav16(wav, ba.master(mix, ceil))
+            ba.subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-c:a", "libmp3lame", "-b:a", "192k", out], check=True)
+            i, peak = ba.measure(out)
+            if peak is None or peak <= -1.0:
+                break
+            ceil -= peak + 1.0 + 0.1
+    speech = np.zeros(n, bool)
+    for w in words:
+        speech[int(w["start_s"] * SR): int(w["end_s"] * SR)] = True
+    ratio = 10 * np.log10((voice[:, speech] ** 2).mean() / ((music[:, speech] ** 2).mean() + 1e-12))
+    print(f"wrote {rel(out)}: {n / SR:.1f} s, {i} LUFS, true peak {peak} dBTP, speech-to-music {ratio:.1f} dB")
+
+
+if __name__ == "__main__":
+    main()

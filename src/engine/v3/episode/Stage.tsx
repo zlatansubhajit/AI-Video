@@ -8,6 +8,7 @@ import { PostChain } from "../../composition/PostChain";
 import type { Tier } from "../../shot/types";
 import { CutoutRig, characterTextures, featureTextures, RigFrame } from "../cutout/Cutout2D";
 import { CrowdAtlasData, CrowdField } from "../cutout/CrowdAtlas";
+import { ArmyField } from "../cutout/Army";
 import { blendPose, poseFor, speedOf, withCarry } from "../cutout/poses";
 import { BLINK, faceAt } from "../cutout/face";
 import { applyFaceParts, applyParts } from "../cutout/parts";
@@ -40,6 +41,7 @@ export const episodeTextures = (ep: ResolvedEpisode, set: AssetSet): string[] =>
     ids.push(`${s.def.location}_backdrop`); // a new location's painted panorama (kept only if the asset exists)
     for (const a of s.actors) for (const [, p] of a.prop) if (p && p !== AUTO_PROP) ids.push(p);
     for (const o of s.objects) if (o.def.type === "prop") ids.push(o.def.id);
+    if (s.army) ids.push(s.army.card, ...(s.army.banners ? ["prop_banner"] : []));
     if (s.objects.some((o) => o.def.type === "lantern")) ids.push("prop_lantern");
   }
   return ids.filter((id) => set.assets[id]);
@@ -168,6 +170,22 @@ const buildStage = (ep: ResolvedEpisode, assets: V3Assets, atlas: CrowdAtlasData
     return c;
   };
 
+  const armies = new Map<string, ArmyField>();
+  const army = (shot: ResolvedShot) => {
+    if (!shot.army) return null;
+    let a = armies.get(shot.id);
+    if (!a) {
+      const tex = assets.bank.get(shot.army.card);
+      if (!tex) throw new Error(`shot ${shot.id}: army card "${shot.army.card}" was not preloaded`);
+      const flag = assets.bank.get("prop_banner");
+      const banner = flag && assets.set.assets.prop_banner ? { rec: assets.set.assets.prop_banner, image: flag.image as CanvasImageSource } : undefined;
+      a = new ArmyField(shot.army, assets.set.assets[shot.army.card], tex.image as CanvasImageSource, banner);
+      armies.set(shot.id, a);
+      world.add(a.root);
+    }
+    return a;
+  };
+
   const things = new Map<string, ShotThing[]>();
   const objects = (shot: ResolvedShot) => {
     let list = things.get(shot.id);
@@ -237,7 +255,7 @@ const buildStage = (ep: ResolvedEpisode, assets: V3Assets, atlas: CrowdAtlasData
     return list;
   };
 
-  return { world, light, lantern, vfx, current, sets, location, rig, rigs, crowd, crowds, objects, things };
+  return { world, light, lantern, vfx, current, sets, location, rig, rigs, crowd, crowds, army, armies, objects, things };
 };
 
 export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: CrowdAtlasData | null; frame: number; tier: Tier }> = ({ ep, assets, atlas, frame, tier }) => {
@@ -365,6 +383,13 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
     field.mesh.visible = true;
     const c = preset.char;
     field.update(frame, cam, c.tint.map((k) => 1 + (k - 1) * c.tintK) as [number, number, number]);
+  }
+  for (const a of stage.armies.values()) a.root.visible = false;
+  const host = stage.army(shot);
+  if (host) {
+    host.root.visible = true;
+    const c = preset.char;
+    host.update(frame, cam, c.tint.map((k) => 1 + (k - 1) * c.tintK) as [number, number, number], gust);
   }
   for (const m of PROP_BLOBS) m.opacity = preset.blob;
   for (const list of stage.things.values()) for (const t of list) t.piece.root.visible = false;

@@ -10,6 +10,7 @@ import type { Hole } from "../world/holes";
 import { ANCHORS } from "../world/anchors";
 import type { VfxEvent } from "../world/Vfx";
 import type { CrowdMember, CrowdActionName } from "../cutout/CrowdAtlas";
+import type { ArmyLayout } from "../cutout/Army";
 import { DEFAULT_DUR, ResolvedMove, V3 } from "../camera/moves";
 import type { ActorDef, Anchor, CameraMove, EpisodeV3Def, ObjectDef, Place, ShotDef, TimelineShot } from "./types";
 
@@ -80,6 +81,7 @@ export type ResolvedShot = {
   /** frames on which a hammer hits near the sign */
   signHits: number[];
   crowd: CrowdMember[];
+  army?: ArmyLayout & { card: string };
   callouts: { text: string; from: number; to: number }[];
   /** frame of the `then` switch */
   thenAt?: number;
@@ -366,7 +368,12 @@ export const resolveEpisode = (def: EpisodeV3Def): ResolvedEpisode => {
     const thenAt = shot.then ? at(shot.then.at, span, where) : undefined;
     const gusts = (shot.gusts ?? []).map((g) => at(g, span, where));
     const shakes = (shot.shake ?? []).map((k) => ({ frame: at(k.at, span, where), amp: k.amp ?? 0.04, frames: Math.min(8, k.frames ?? 8) }));
-    return { def: shot, id: span.id, start: span.start, end: span.end, moves, actors, objects, vfx, signHits, crowd: buildCrowd(shot, holes, span, at, where), callouts, thenAt, gusts, shakes };
+    const A = shot.army;
+    const army = A && {
+      area: A.area, spacing: A.spacing ?? [0.85, 1.2], from: span.start, march: A.march ?? 0,
+      turnAt: A.turnAt ? at(A.turnAt, span, where) : undefined, flee: A.flee ?? 0, card: A.card ?? "soldier", banners: A.banners ?? 0,
+    };
+    return { def: shot, id: span.id, start: span.start, end: span.end, moves, actors, objects, vfx, signHits, crowd: buildCrowd(shot, holes, span, at, where), army, callouts, thenAt, gusts, shakes };
   });
   return { def, total: def.timeline.total_frames, shots, holes };
 };

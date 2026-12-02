@@ -17,6 +17,8 @@ const K: Record<string, number> = { eyes: 0.24, brows: 0.36, mouths: 0.5, emotes
 // short chibi legs: the head is about a third of the standing height, so faces read on a phone
 const LEG_HD: Record<Build, number> = { adult: 1.05, stout: 0.95, kid: 0.75 };
 /** expressions that start with a jolt (a stretch that rings out over 12 frames) */
+/** metres a seated rig is drawn toward the lens (more than a seat is deep at a 45 degree view) */
+const SEAT_BIAS = 0.45;
 const JOLT = new Set(["shock", "scared", "small_surprise", "angry_yell", "yell_happy"]);
 const BUILD_SCALE: Record<Build, number> = { adult: 1, stout: 1, kid: 0.8 };
 const PLANE = new THREE.PlaneGeometry(1, 1);
@@ -180,7 +182,9 @@ export class CutoutRig {
   /** feature sprite on the head, offsets in head radii (+y up) */
   private feature(slot: string, id: string, x: number, y: number, mirror: boolean, size = 1, z = Z.face, sx = 1) {
     const a = this.set.assets[id];
-    if (!a || id === "brow_none") return;
+    // an unknown id (a typo like "eye_left") would silently draw no eyes at all
+    if (!a) throw new Error(`face feature "${id}" is not in any manifest`);
+    if (id === "brow_none") return;
     const r = HD / 2;
     const per = (r * K[a.sheet!] * (size || 0)) / this.set.refSize[a.sheet!];
     const s = this.sprite(slot + ":" + id, id, this.head, z === Z.emote ? 14 : 6);
@@ -230,9 +234,15 @@ export class CutoutRig {
     const { pose } = f;
     const geom = this.geom;
     const mirrored = f.facing === -1;
-    this.root.position.copy(f.position);
     // cylindrical billboard: turn about world Y towards the camera
     const cam = f.camera.position;
+    this.root.position.copy(f.position);
+    // a seated or mounted rig is drawn SEAT_BIAS nearer the lens and scaled about the lens by the same ratio: the
+    // picture is unchanged, but the flat card no longer cuts into its own seat or mount, so its legs never vanish
+    const d = f.position.distanceTo(cam);
+    const k = pose.seatHip !== null && d > 2 * SEAT_BIAS ? (d - SEAT_BIAS) / d : 1;
+    this.root.position.lerpVectors(cam, f.position, k);
+    this.root.scale.setScalar(k);
     this.turn.rotation.y = Math.atan2(cam.x - f.position.x, cam.z - f.position.z);
     this.mirror.scale.x = mirrored ? -1 : 1;
 
@@ -266,6 +276,7 @@ export class CutoutRig {
     };
     leg(this.limbs.backLeg, -hipX, pose.leg.back, Z.backLimb);
     leg(this.limbs.frontLeg, hipX, pose.leg.front, Z.frontLeg);
+    this.limbs.backLeg.mesh.visible = !pose.noBackLeg;
 
     const A = geom.armSeg;
     const arm = (limb: Limb, x: number, a: [number, number], z: number): [number, number] => {
@@ -275,7 +286,8 @@ export class CutoutRig {
       limb.set(x * HD, sy * HD, ex * HD, ey * HD, hx * HD, hy * HD, 0.047 * HD, 0.064 * HD, z);
       return [hx * HD, hy * HD];
     };
-    const handBack = arm(this.limbs.backArm, -geom.shoulderX, pose.arm.back, Z.backLimb);
+    const handBack = arm(this.limbs.backArm, -geom.shoulderX, pose.arm.back, pose.backArmFront ? Z.frontArm - 0.001 : Z.backLimb);
+    this.limbs.backArm.mesh.renderOrder = pose.backArmFront ? 11 : 0;
     const handFront = arm(this.limbs.frontArm, geom.shoulderX, pose.arm.front, Z.frontArm);
     this.limbs.backArm.mesh.visible = this.limbs.frontArm.mesh.visible = !pose.noArms;
     this.hand = handFront;
@@ -338,9 +350,10 @@ export class CutoutRig {
     if (f.prop && !pose.noArms) {
       const a = asset(this.set, f.prop);
       const hold = pose.prop ?? { hand: "front" as const, angle: a.axis === "upright_top" ? -Math.PI / 2 : a.axis === "center" ? 0 : -1.05 };
-      const [hx, hy] = hold.hand === "front" ? handFront : handBack;
+      const [hx, hy] = hold.at ? [hold.at[0] * HD, hold.at[1] * HD] : hold.hand === "front" ? handFront : handBack;
       this.propSprite(f.prop, hx, hy, hold.angle, !!hold.behind, mirrored);
     }
+    if (pose.lap && !pose.noArms) this.propSprite(pose.lap.id, pose.lap.at[0] * HD, pose.lap.at[1] * HD, pose.lap.angle, false, mirrored);
 
     const boost = f.boost ?? [1, 1, 1];
     this.card.mat.color.setRGB(boost[0], boost[1], boost[2]);

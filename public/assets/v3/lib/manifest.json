@@ -1590,22 +1590,22 @@
   },
   "soldier": {
    "file": "soldier.png",
-   "w": 585,
+   "w": 507,
    "h": 1024,
    "kind": "bust",
    "build": "adult",
    "headwear": "low_hat",
    "head": {
-    "cx": 270.0,
-    "cy": 277.9,
-    "r": 177.7
+    "cx": 231.2,
+    "cy": 285.4,
+    "r": 180.6
    },
    "shoulders": {
-    "y": 648.5,
-    "left": 71.8,
-    "right": 513.2
+    "y": 655.3,
+    "left": 72.1,
+    "right": 433.8
    },
-   "hipY": 977.7,
+   "hipY": 977.8,
    "face": {
     "eyesY": 0.0,
     "browsY": -0.28,
@@ -1613,7 +1613,7 @@
     "featureScale": 1.0
    },
    "extras": [],
-   "outlineRatio": 0.0159
+   "outlineRatio": 0.0297
   },
   "beard_black": {
    "file": "beard_black.png",
@@ -1626,6 +1626,15 @@
     "x": 240.5,
     "y": 256.0
    }
+  },
+  "mouth_sip": {
+   "file": "features/mouth_sip.png",
+   "w": 70,
+   "h": 80,
+   "cx": 35.0,
+   "cy": 40.0,
+   "kind": "feature",
+   "sheet": "mouths"
   }
  },
  "refSize": {
