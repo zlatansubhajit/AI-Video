@@ -10,6 +10,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { openBrowser, renderStill, selectComposition } from "@remotion/renderer";
 
+// speaking actors must keep their head below the top 4 %, inside x +-0.85, and clear of the caption band (NDC)
+const QA_LIMITS = { top: 0.92, x: 0.85, band: [-0.58, -0.26] };
+
 const [id, outDir, list] = process.argv.slice(2);
 if (!id || !outDir || !list) {
   console.error("usage: node scripts/v3/qa_stills.mjs <compositionId> <outDir> <frame,frame,...>");
@@ -25,11 +28,12 @@ const browserExecutable = process.env.BROWSER || process.env.REMOTION_BROWSER ||
 const chromiumOptions = { gl: process.env.REMOTION_GL || "angle-egl" };
 const chromeMode = process.env.CHROME_MODE || undefined;
 const options = { browserExecutable, chromiumOptions, logLevel: "error", ...(chromeMode ? { chromeMode } : {}) };
+const inputProps = { qa: true };
 
 const browser = await openBrowser("chrome", options);
 let failed = 0;
 try {
-  const composition = await selectComposition({ serveUrl, id, puppeteerInstance: browser, ...options });
+  const composition = await selectComposition({ serveUrl, id, inputProps, puppeteerInstance: browser, ...options });
   fs.mkdirSync(outDir, { recursive: true });
   const frames = [...new Set(list.split(",").map(Number))]
     .filter((f) => Number.isFinite(f))
@@ -40,8 +44,14 @@ try {
     const output = path.join(outDir, `f${String(frame).padStart(5, "0")}.png`);
     try {
       await renderStill({
-        composition, serveUrl, frame, output, puppeteerInstance: browser, timeoutInMilliseconds: 240000, ...options,
+        composition, serveUrl, frame, output, inputProps, puppeteerInstance: browser, timeoutInMilliseconds: 240000, ...options,
         onBrowserLog: (l) => {
+          if (l.text.startsWith("QA ")) {
+            const q = JSON.parse(l.text.slice(3));
+            const why = q.top > QA_LIMITS.top ? `head top ${q.top} is above ${QA_LIMITS.top}` : Math.abs(q.x) > QA_LIMITS.x ? `x ${q.x} is outside +-${QA_LIMITS.x}` : q.y > QA_LIMITS.band[0] && q.y < QA_LIMITS.band[1] ? `head y ${q.y} sits in the caption band` : "";
+            if (why) { failed++; console.error(`frame ${frame} QA FAIL: ${q.id} ${why}`); }
+            return;
+          }
           if (l.type === "error" && !/404|Failed to load resource/.test(l.text)) console.log(`  [browser] ${l.text.slice(0, 240)}`);
         },
       });

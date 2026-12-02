@@ -65,6 +65,8 @@ export type WorldCtx = {
   night: boolean;
   glow: number;
   cloud: string;
+  /** the preset's fog colour (the backdrop fades into it) */
+  fog: string;
   state: WorldState;
 };
 

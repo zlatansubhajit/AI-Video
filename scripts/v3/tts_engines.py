@@ -35,6 +35,10 @@ def _repo_path(p):
     return p if os.path.isabs(p) else os.path.join(ROOT, p)
 
 
+def is_quote(text):
+    return text.strip()[:1] in ('"', "“")
+
+
 class ElevenLabs:
     def __init__(self, cfg, speed):
         import requests
@@ -51,10 +55,11 @@ class ElevenLabs:
 
     def say(self, text):
         url = f"https://api.elevenlabs.io/v1/text-to-speech/{self.voice}/with-timestamps"
+        stability, style = (0.30, 0.55) if is_quote(text) else (0.40, 0.30)  # quotes are acted, narration is steady
         body = {
             "text": text,
             "model_id": self.model,
-            "voice_settings": {"stability": 0.40, "similarity_boost": 0.75, "style": 0.30, "use_speaker_boost": True, "speed": round(self.speed, 3)},
+            "voice_settings": {"stability": stability, "similarity_boost": 0.75, "style": style, "use_speaker_boost": True, "speed": round(self.speed, 3)},
         }
         r = self.requests.post(url, params={"output_format": "mp3_44100_128"}, json=body, headers={"xi-api-key": self.key}, timeout=300)
         if r.status_code != 200:

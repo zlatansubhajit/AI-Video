@@ -31,6 +31,9 @@ z -2..25.
 **FBI office:** desk top 0.78 at z=-0.6, cork board back-left, blinds back-right. **Mailroom:** pigeonhole wall
 at z=-3 with city labels (`MAIL.cities`), sorting table at z=-0.9. **Plane cabin:** aisle along z, seat pairs at
 x=+-1.05, rows `CABIN.rows`. Seated actors: `count_coins` (seated by default) at floor level.
+A world prop that moves must be held, thrown or falling: no vial floating up, no goblets sliding on a table.
+A `mark` with `?`, `X` or `!` is banned (the build warns); paint a world sign or let the set react.
+
 Moving props: `{ type: "prop", ..., to, via?, from, until, trail? }` slides the card from `at` through `via` to
 `to` (eased); `trail: true` leaves red dashes. `{ type: "mark", text, size, from }` pops painted text in ("?" over
 something); with `bg` and `flat` it patches flat art (new digits on a check); with `wipe` and `until` a blank

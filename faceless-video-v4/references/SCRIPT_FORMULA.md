@@ -25,6 +25,15 @@ every 1.75 s. The video ends on the last word.
 | 7. Pivot | "You see," or a direct question, then the mechanism | "And the voice that yelled 'Gold!'? That was the farmer. His earth was baked hard as stone." |
 | 8. Ironic last line | lands the twist and calls back to the hook | "And the best part? The sign never lied." |
 
+## Hook and story selection
+
+- **Spoiler-free hook.** Sentence one shows the absurd act and holds back the mechanism and the twist. If the
+  last line reuses the hook's content words, the hook gave the twist away (`story_lint.py` warns).
+- Prefer stories with physical cause and effect that the camera can show; keep quotes under 8 words.
+- No "he sneers / he sighs" narration (the face shows it), and no real-world date stamps that break the period.
+- Three spaces where the story allows (approach / duel / cutaway); every new place needs its own world kit, so
+  pick stories that fit the existing kits plus at most one new one.
+
 ## Writing for the voice and the camera
 
 - Spoken English with contractions. Read it aloud once; cut anything you stumble on.

@@ -22,8 +22,11 @@ export type ResolvedMove = Timing &
     | { type: "QUICK_TILT"; toTarget: V3 }
     | { type: "TRACK_SLIDE"; offset: V3 }
     | { type: "CRANE_DOWN"; to: Pose }
+    /** close-up to vista: the camera lifts straight up and back to `to` */
+    | { type: "CRANE_UP"; to: Pose }
     | { type: "FLY_THROUGH"; path: V3[]; targets: V3[]; fov?: number }
     | { type: "HANDHELD_SWAY"; amp?: number; roll?: number }
+    /** `actor` is a cast id or the id of a moving world prop */
     | { type: "FOLLOW"; actor: string; lag?: number }
     | { type: "DRIFT"; offset: V3 }
     /** reframe inside a setup (MOTION.md): position, target and lens travel together; `arc` bows the path
@@ -36,7 +39,7 @@ export type ResolvedMove = Timing &
 export type MoveType = ResolvedMove["type"];
 
 export const DEFAULT_DUR: Partial<Record<MoveType, number>> = {
-  SNAP_IN: 6, PUNCH_IN_SMALL: 4, REVEAL_OUT: 40, QUICK_PAN: 5, QUICK_TILT: 4, TRACK_SLIDE: 25, CRANE_DOWN: 45, FLY_THROUGH: 38,
+  SNAP_IN: 6, PUNCH_IN_SMALL: 4, REVEAL_OUT: 40, QUICK_PAN: 5, QUICK_TILT: 4, TRACK_SLIDE: 25, CRANE_DOWN: 45, CRANE_UP: 45, FLY_THROUGH: 38,
   GLIDE: 24,
 };
 
@@ -135,11 +138,12 @@ const apply = (s: CameraState, m: ResolvedMove, env: Env) => {
       s.target.add(o);
       break;
     }
-    case "CRANE_DOWN": {
+    case "CRANE_DOWN":
+    case "CRANE_UP": {
       if (t <= 0) break;
       const k = easeInOutSine(u);
       const end = m.to.pos ? v(m.to.pos) : s.pos.clone();
-      const mid = s.pos.clone().lerp(end, 0.5).add(new THREE.Vector3(0, 1.5, 0));
+      const mid = s.pos.clone().lerp(end, 0.5).add(new THREE.Vector3(0, m.type === "CRANE_UP" ? 0.4 : 1.5, 0));
       const p = new THREE.CatmullRomCurve3([s.pos.clone(), mid, end]).getPoint(k);
       lerpPose({ target: m.to.target, fov: m.to.fov }, k);
       s.pos.copy(p);

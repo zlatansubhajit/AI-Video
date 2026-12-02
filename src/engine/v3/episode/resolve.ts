@@ -85,6 +85,7 @@ export type ResolvedShot = {
   thenAt?: number;
   /** frames of the wind gust peaks */
   gusts: number[];
+  shakes: { frame: number; amp: number; frames: number }[];
 };
 
 export type ResolvedEpisode = { def: EpisodeV3Def; total: number; shots: ResolvedShot[]; holes: Hole[] };
@@ -339,6 +340,7 @@ export const resolveEpisode = (def: EpisodeV3Def): ResolvedEpisode => {
       }
       if (o.type === "prop" && o.gone) r.gone = at(o.gone, span, where);
       if (o.type === "mark") {
+        if (/^[?X!]$/i.test(o.text.trim())) console.warn(`shot ${span.id}: mark "${o.text}" is a banned callout glyph (WORLD.md): paint a world sign or drop it`);
         r.frame = at(o.from ?? "+0", span, where);
         if (o.until) r.out = at(o.until, span, where);
       }
@@ -351,7 +353,8 @@ export const resolveEpisode = (def: EpisodeV3Def): ResolvedEpisode => {
     const callouts = (shot.callouts ?? []).map((c) => ({ text: c.text, from: Math.max(span.start, at(c.at, span, where) - 2), to: span.end }));
     const thenAt = shot.then ? at(shot.then.at, span, where) : undefined;
     const gusts = (shot.gusts ?? []).map((g) => at(g, span, where));
-    return { def: shot, id: span.id, start: span.start, end: span.end, moves, actors, objects, vfx, signHits, crowd: buildCrowd(shot, holes), callouts, thenAt, gusts };
+    const shakes = (shot.shake ?? []).map((k) => ({ frame: at(k.at, span, where), amp: k.amp ?? 0.04, frames: Math.min(8, k.frames ?? 8) }));
+    return { def: shot, id: span.id, start: span.start, end: span.end, moves, actors, objects, vfx, signHits, crowd: buildCrowd(shot, holes), callouts, thenAt, gusts, shakes };
   });
   return { def, total: def.timeline.total_frames, shots, holes };
 };

@@ -6,7 +6,7 @@
 |---|---|
 | Frame | 1080x1920, 30 fps; draft 540x960 |
 | Cuts | hard cuts only, mean 1.5-2.2 s, shortest about 0.45 s on a single punch word |
-| Camera | holds with a slow push, punctuated by snap-ins, quick pans and tilts, a reveal, a fly-through, a crane; no shake |
+| Camera | holds with a slow push, punctuated by snap-ins, quick pans and tilts, a reveal, a fly-through, a crane; impact shake only on heavy hits, never handheld |
 | Captions | one word at a time, hard swap, white rounded bold sans, black outline, centred at about 71 % height, punctuation kept |
 | Callouts | big white text with a black outline in the upper third ("$1", "7 DAYS"); no badge, no tilt |
 | Audio | energetic narrator over a light continuous music bed, SFX on actions |
@@ -51,6 +51,6 @@ Flat 2D stick figures standing in the 3D world, facing the camera, lit by the sc
 | rotate a model about the wrong origin | rotate a group placed at the hub or joint |
 | restart background motion at each cut | drive it from the global frame |
 | hold a shot for 4 s with nothing new | cut every 1.75 s or so |
-| shake or kick the camera | snap-ins, quick pans, smooth handheld sway for fear |
+| handheld shake, or a kick on light moments | snap-ins, quick pans, smooth handheld sway for fear |
 | use two-word coloured uppercase captions or badge callouts | one white word; plain big callouts |
-| use a flat robotic voice or noise beds | a lively natural voice; pluck-and-bass music, sparse ambience |
+| use a flat robotic voice or noise beds | a lively natural voice; pluck-and-bass music, sparse ambience (supplied ambience files are fine; no synthetic hiss beds) |

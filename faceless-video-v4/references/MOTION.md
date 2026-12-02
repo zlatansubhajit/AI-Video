@@ -27,7 +27,8 @@ they act, and every action lands on a word.
 | crane / fly-over link between places | 30-45 | 5-20 m | front-loaded |
 
 - Parallax sells depth: put something in the foreground (rock, goblet, grass) and arc or slide past it.
-- Never a shake. Never a dead lock-off. Never a zoom-only move (fov change without travel) longer than 10 frames.
+- Shake only as `shake: [{ at, amp?, frames? }]` on a heavy hit (fall, slam, explosion): damped, at most 8 frames,
+  never handheld. Never a dead lock-off. Never a zoom-only move (fov change without travel) longer than 10 frames.
 - Fast moves (more than about 4 % of the frame width per frame) get motion blur.
 
 ## Transitions between setups

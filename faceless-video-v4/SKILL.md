@@ -91,7 +91,7 @@ Read the reference file for a topic before you do that part of the work (in `fac
 2. Narration: 130-190 words (40-60 s at 3.3 words/s), plain spoken English, contractions, sentences of about
    8-16 words, numbers that can become callouts.
 3. `docker compose run --rm remotion python3 scripts/v3/story_lint.py src/episodes/<slug>/STORY.md`. Fix every
-   FAIL; judge each WARN.
+   FAIL; judge each WARN (a hook that shares words with the last line is giving the twist away).
 4. Show the narration, the duration estimate, the characters and the locations. If `engine` in `config.json` is
    empty, also ask which voice engine to use (table in `references/AUDIO_VOICE.md`).
    **STOP.** Iterate until approved. Store the engine choice in `config.json`. Commit `story: <slug> approved`.
@@ -116,6 +116,10 @@ Read the reference file for a topic before you do that part of the work (in `fac
      character height in frame (35-50 % in medium beats, tighter only for a punch-in; CAMERA.md); how the world
      reacts (gust, dust, flash light, light fade) instead of a floating icon; explanation cutaways staged on a
      surface of the same set (WORLD.md). A missing set piece goes on the asset list now, not at build time.
+   - Places: 3 spaces where the story allows (approach / duel / cutaway); `script_build.py` warns when one
+     location takes over 70 % of the setups. A world prop that moves must be held, thrown or falling.
+   - One `## Music arc` section: `mood@wN` lines (intrigue / tension / drama / comedy / triumph) and one
+     `cut@wN 0.5` silence drop before the payoff (AUDIO_VOICE.md).
    - One `## Light arc` section for the whole script: which light each act uses and where it fades
      (`then: { light, fade }`), sinking as the stakes rise.
 2. `docker compose run --rm remotion python3 scripts/v3/script_build.py --slug <slug>` writes `script.json` and
@@ -223,7 +227,8 @@ Never ship it, and say so when you use it.
    - hats and hair sit low on the heads (no plates floating on top);
    - characters and key props are inside the frame; the subject of the line is what you see first;
    - holes grow and stay; the windmill hub does not move; no ink lines on the world;
-   - captions are one word; callouts are plain white text; no camera shake;
+   - captions are one word; callouts are plain white text (no `?`, `X` or `!` marks); camera shake only as a
+     `shake` on a heavy hit (fall, slam, explosion), at most 8 frames; props move only when held, thrown or falling;
    - crowd shots show at least 10 different outfits;
    - shot lengths are within the rules (12 frames minimum);
    - acting: every action verb shows a hand on its prop (no prop moving by itself while its owner is in the
@@ -241,6 +246,7 @@ Never ship it, and say so when you use it.
    docker compose run --rm remotion ffmpeg -v error -y -ss <start s> -t <len s> -i out/<slug>_draft.mp4 -vf "fps=8,scale=200:-1,tile=10x3" -frames:v 1 scratch/strip.jpg
    ```
 
+   `qa_stills.mjs` now fails when a speaking head is above NDC 0.92, outside x +-0.85 or in the caption band.
    Also check: close-ups keep the whole head in frame (a standing head centre is about y 1.4-1.5 m); eyes sit in
    a mask's holes; effects are big enough to read on a phone; the main line has the most dramatic light.
    Then the camera check on the whole draft:

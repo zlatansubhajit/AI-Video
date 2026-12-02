@@ -19,7 +19,7 @@ export type LightPreset3 = {
   /** share of that grade */
   gradeAmount: number;
   /** card shading: tint (linear), tint share, brightness normalisation, shadow floor */
-  char: { tint: RGB; tintK: number; norm: number; shade: number; grad: number; bodyGrad: number; side: RGB; gain: number };
+  char: { tint: RGB; tintK: number; norm: number; shade: number; grad: number; bodyGrad: number; side: RGB; gain: number; /** cool rim on the far-side edge */ rimFar?: RGB };
   cloud: string;
   night: boolean;
   /** emissive strength of windows and lamps */
@@ -40,13 +40,13 @@ export const LIGHTS3: Record<LightName3, LightPreset3> = {
     sun: { color: "#ffcf9a", intensity: 2.8, elev: 18, az: -62 },
     hemi: { sky: "#c3c8ff", ground: "#8e7058", intensity: 1.2 },
     skyTop: "#7fb6ea", skyHor: "#ffd9a8", fog: { color: "#f3d3b4", near: 40, far: 240 }, grade: "golden", gradeAmount: 0.45,
-    char: { ...dayChar, tint: [1.0, 0.86, 0.72], grad: 0.1, bodyGrad: 0.25, shade: 0.88 }, cloud: "#fff0e0", night: false, glow: 0, blob: 0.28,
+    char: { ...dayChar, tint: [1.0, 0.86, 0.72], tintK: 0.75, grad: 0.1, bodyGrad: 0.25, shade: 0.88 }, cloud: "#fff0e0", night: false, glow: 0, blob: 0.28,
   },
   golden: {
     sun: { color: "#ffd29c", intensity: 3.0, elev: 25, az: -52 },
     hemi: { sky: "#c4c6f0", ground: "#a08670", intensity: 1.7 },
     skyTop: "#5aa0e6", skyHor: "#ffe0b0", fog: { color: "#f0d6b8", near: 45, far: 260 }, grade: "golden", gradeAmount: 0.45,
-    char: { ...dayChar, tint: [1.0, 0.87, 0.72], grad: 0.1, bodyGrad: 0.25, shade: 0.88 }, cloud: "#fff2e2", night: false, glow: 0, blob: 0.3,
+    char: { ...dayChar, tint: [1.0, 0.87, 0.72], tintK: 0.75, grad: 0.1, bodyGrad: 0.25, shade: 0.88 }, cloud: "#fff2e2", night: false, glow: 0, blob: 0.3,
   },
   overcast_bright: {
     sun: { color: "#f3f6ff", intensity: 1.8, elev: 55, az: -30 },
@@ -58,7 +58,7 @@ export const LIGHTS3: Record<LightName3, LightPreset3> = {
     sun: { color: "#9fbaff", intensity: 1.6, elev: 40, az: -45 },
     hemi: { sky: "#3d5cb8", ground: "#1f2547", intensity: 1.35 },
     skyTop: "#0b1640", skyHor: "#24407a", fog: { color: "#1b2f60", near: 30, far: 200 }, grade: "night", gradeAmount: 0.6,
-    char: { ...dayChar, tint: [0.24, 0.3, 0.5], tintK: 1, norm: 0, shade: 0.9, grad: 0.06, bodyGrad: 0.18, side: [0.85, 0.88, 1.0] }, cloud: "#3a4f86", night: true, glow: 2.4, blob: 0.2,
+    char: { ...dayChar, tint: [0.24, 0.3, 0.5], tintK: 1, norm: 0, shade: 0.9, grad: 0.06, bodyGrad: 0.18, side: [0.85, 0.88, 1.0], rimFar: [0.2, 0.34, 0.7] }, cloud: "#3a4f86", night: true, glow: 2.4, blob: 0.2,
   },
   interior_warm: {
     sun: { color: "#ffe2b8", intensity: 2.6, elev: 55, az: -25 },
@@ -72,7 +72,7 @@ export const LIGHTS3: Record<LightName3, LightPreset3> = {
     sun: { color: "#ffb064", intensity: 3.6, elev: 8, az: -72 },
     hemi: { sky: "#8a84c8", ground: "#4e3a30", intensity: 0.85 },
     skyTop: "#3f6cc0", skyHor: "#ffb070", fog: { color: "#e4ab80", near: 35, far: 210 }, grade: "golden", gradeAmount: 0.65,
-    char: { ...dayChar, tint: [1.0, 0.78, 0.58], tintK: 0.75, shade: 0.6, grad: 0.2, bodyGrad: 0.42, side: [0.72, 0.68, 0.95] }, cloud: "#ffd2a8", night: false, glow: 0, blob: 0.5,
+    char: { ...dayChar, tint: [1.0, 0.78, 0.58], tintK: 0.9, shade: 0.6, grad: 0.2, bodyGrad: 0.42, side: [0.72, 0.68, 0.95], rimFar: [0.18, 0.3, 0.6] }, cloud: "#ffd2a8", night: false, glow: 0, blob: 0.5,
   },
   /** Mars afternoon: butterscotch sky, warm low sun, rusty bounce */
   mars: {
@@ -208,6 +208,7 @@ export const applyCardLight = (p: LightPreset3) => {
   CHAR.uGrad.value = p.char.grad;
   CHAR.uBodyGrad.value = p.char.bodyGrad;
   CHAR.uSideTint.value.set(...p.char.side);
+  CHAR.uRimFar.value.set(...(p.char.rimFar ?? [0, 0, 0]));
   V3K.uTintK.value = p.char.tintK;
   V3K.uNorm.value = p.char.norm;
   V3K.uGain.value = p.char.gain;

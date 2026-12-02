@@ -28,12 +28,22 @@ def chunks_of(narration):
     out = []
     for para in re.split(r"\n\s*\n", narration.strip()):
         cur = ""
-        for s in sentences(" ".join(para.split())):
-            if cur and len(cur) + len(s) + 1 > CHUNK:
-                out.append(cur)
-                cur = s
-            else:
-                cur = f"{cur} {s}".strip()
+        # a quoted line is its own chunk so the engine can act it (tts_engines.is_quote)
+        for part in re.split(r'("[^"]+"[.,!?]?|“[^”]+”[.,!?]?)', " ".join(para.split())):
+            if not part.strip():
+                continue
+            if tts_engines.is_quote(part):
+                if cur:
+                    out.append(cur)
+                    cur = ""
+                out.append(part.strip())
+                continue
+            for s in sentences(part.strip()):
+                if cur and len(cur) + len(s) + 1 > CHUNK:
+                    out.append(cur)
+                    cur = s
+                else:
+                    cur = f"{cur} {s}".strip()
         if cur:
             out.append(cur)
     return out

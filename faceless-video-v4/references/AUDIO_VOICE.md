@@ -47,11 +47,27 @@ narration. A shot starts 2 frames before its first word; a shot under 12 frames 
 Music bed ducked 6 dB under speech (about 13 dB speech-to-music), SFX, sparse ambience (birds by day, crickets
 at night, nothing on the tabletop), gentle 2:1 compression, master -14 LUFS, true peak at most -1 dBTP.
 
+**Music arc.** In SCRIPT.md add `## Music arc` with one line per cue: `intrigue@w0`, `tension@w60`,
+`cut@w150 0.5` (silence drop, 0.3-0.8 s), `drama@w152`. Each mood plays the first file in
+`public/audio/music/<mood>/` (moods: intrigue, tension, drama, comedy, triumph), joined by 0.4 s crossfades; a
+missing folder falls back to the synthesised loop with a warning. Use tracks with clear Shorts / Content ID terms
+(YouTube Audio Library). The timeline ends 0.6 s after the last word and the music fades over 0.5 s, so never end
+the arc on a `cut`: the outro is added later.
+
+**Ambience.** A file `public/audio/sfx/amb_<location>_<day|night>.wav` loops about 26 dB under the voice for
+that location; without one the sparse birds / crickets events stay.
+
+**Acted quotes.** Quoted lines are their own TTS chunk (ElevenLabs stability 0.30, style 0.55; narration 0.40 /
+0.30). `[whispers]`-style v3 audio tags would act better but change the model and timbre: try on one episode first.
+
 Music: put licensed loops in `public/audio/music/` and name one in SCRIPT.md (`Music: file.mp3`). With
 `Music: auto` the first file there is used, or a synthesised pluck-and-bass loop if the folder is empty.
 `--no-music` leaves it out.
 
 ## SFX
+
+Name concrete foley (pour, gulp, clink, thud, cloth), not just pop / ding / whoosh (`script_build.py` warns above
+40 %); a `public/audio/sfx/<name>.wav` replaces the synthesised sound.
 
 In SCRIPT.md: `SFX: name@anchor [xN/period] [gain +-N]`, comma separated. Example:
 `SFX: hammer@+10 x3/14, pop@w13-2, owl@+0 gain -4`.

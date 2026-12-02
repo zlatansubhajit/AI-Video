@@ -35,7 +35,8 @@ with `GLIDE` instead of cutting. The SNAP_IN / QUICK_PAN grammar below still wor
 | CRANE_DOWN | `to {pos,target,fov}` (45) | smooth arced descent | "by sunrise..." |
 | FLY_THROUGH | `path` 4-5 points, `targets`, `fov` (38) | travels through the set | field to porch |
 | HANDHELD_SWAY | `amp` 0.02, `roll` 0.5 | smooth float, never a shake | fear |
-| FOLLOW | `actor` id, `lag` 0.7 | camera x follows a character | walking |
+| CRANE_UP | `to {pos,target,fov}` (45) | lift from close-up to vista | reveal of the place |
+| FOLLOW | `actor` id or a moving prop id, `lag` 0.7 | camera x follows a character or prop | walking, a thrown cup |
 | DRIFT | `offset` | linear slide over the move's duration or the shot | gentle lateral motion |
 | GLIDE | `to {pos,target,fov}`, `ease` inout/out/in, `arc` m (24) | eased reframe: position, aim and lens travel together; `arc` bows the path sideways for parallax | every reframe inside a setup (18-30 f in-out; 6-10 f `ease: "out"` ending 1 f before a stressed word) |
 | ARC | `deg` (rest of the shot) | orbit about the current target, soft start then constant; layered on top | the base drift of every setup (6-10 degrees, sign alternating between setups) |
@@ -105,7 +106,8 @@ to cut off hats.
 | crane down | about 45 frames | down 6-8 m, tilt up 20-30 degrees | 20.55 |
 | fly-through | about 38 frames | 8-12 m, passing within 1 m of fences and plants | 24.62 |
 | handheld sway | whole shot | 2 % of frame width, 0.5 degrees roll | 15.5 |
-| shake or kick | never | | |
+| impact shake (`shake` on the shot) | at most 8 frames, damped | amp 0.04 m | heavy hits only |
+| crane up | about 45 frames | lift and pull back, close-up to vista | |
 
 ## Shot log of the reference (use as a menu; write `Imitates: R<n>`)
 

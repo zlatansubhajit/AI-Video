@@ -2,7 +2,7 @@
 // All scene objects are cached and re-posed during render; nothing accumulates between frames.
 import React, { useMemo } from "react";
 import * as THREE from "three";
-import { useVideoConfig } from "remotion";
+import { getInputProps, useVideoConfig } from "remotion";
 import { useThree } from "@react-three/fiber";
 import { PostChain } from "../../composition/PostChain";
 import type { Tier } from "../../shot/types";
@@ -13,6 +13,7 @@ import { BLINK, faceAt } from "../cutout/face";
 import { applyFaceParts, applyParts } from "../cutout/parts";
 import { HD, AssetSet, Pose } from "../cutout/types";
 import { cardDepthMaterial } from "../cutout/materials";
+import { blobTexture } from "../cutout/textures";
 import { createMaterials, Mats, Piece, WIND, WorldCtx, WorldState, WORLD_TEXTURES } from "../world/materials";
 import { buildLocation, setOf } from "../world/WorldKit";
 import { applyLight3, createRig3, LIGHTS3, mixLight3 } from "../world/lights";
@@ -25,6 +26,8 @@ import { evalCamera, placeCamera } from "../camera/moves";
 import { ACTION_PROPS, AUTO_PROP, motionAt, ResolvedActor, ResolvedEpisode, ResolvedShot, shotAtFrame, trackAt, whipYawAt } from "./resolve";
 
 const UP = new THREE.Vector3(0, 1, 0);
+/** `--props='{"qa":true}'` (qa_stills.mjs) logs each speaking actor's head position per frame */
+const QA = !!(getInputProps() as { qa?: boolean }).qa;
 /** scratch camera for motion-blur probes */
 const probe = new THREE.PerspectiveCamera();
 import type { V3Assets } from "./useAssets";
@@ -86,7 +89,10 @@ const actorState = (a: ResolvedActor, frame: number, rig: CutoutRig): ActorState
 };
 
 /** a library prop as a free card in the world (lies flat or faces the camera) */
-const propCard = (mats: Mats, id: string, length: number | undefined, turn: number, flat: boolean) => {
+/** contact-blob materials of grounded props: Stage sets their opacity from the light preset each frame */
+const PROP_BLOBS: THREE.MeshBasicMaterial[] = [];
+
+const propCard = (mats: Mats, id: string, length: number | undefined, turn: number, flat: boolean, grounded = false) => {
   const rec = mats.set.assets[id];
   const tex = mats.bank.get(id);
   const root = new THREE.Group();
@@ -101,6 +107,15 @@ const propCard = (mats: Mats, id: string, length: number | undefined, turn: numb
     mesh.position.y = 0.012;
   } else mesh.position.y = (rec.h * mpp) / 2;
   root.add(mesh);
+  if (grounded && !flat) {
+    const mat = new THREE.MeshBasicMaterial({ map: blobTexture(), color: "#000000", transparent: true, depthWrite: false, opacity: 0.3 });
+    PROP_BLOBS.push(mat);
+    const blob = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
+    blob.rotation.x = -Math.PI / 2;
+    blob.position.y = 0.006;
+    blob.scale.set(rec.w * mpp * 0.8, rec.w * mpp * 0.3, 1);
+    root.add(blob);
+  }
   return root;
 };
 
@@ -192,7 +207,7 @@ const buildStage = (ep: ResolvedEpisode, assets: V3Assets, atlas: CrowdAtlasData
           },
         };
       } else if (def.type === "prop") {
-        inner = { root: propCard(mats, def.id, def.length, def.turn ?? 0, !!def.flat) };
+        inner = { root: propCard(mats, def.id, def.length, def.turn ?? 0, !!def.flat, o.at[1] < 0.05) };
         thing = { billboard: !def.flat };
       } else if (def.type === "mark") {
         inner = buildMark(def, o.frame ?? shot.start, o.out);
@@ -247,9 +262,24 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
       aspect: width / height,
       actorX: (id, f) => {
         const a = shot.actors.find((x) => x.id === id);
-        return a ? motionAt(a.start, a.motions, shot.start + f).pos[0] : 0;
+        if (a) return motionAt(a.start, a.motions, shot.start + f).pos[0];
+        const o = shot.objects.find((x) => x.def.type === "prop" && x.def.id === id);
+        if (!o) return 0;
+        if (!o.path) return o.at[0];
+        const u = Math.min(1, Math.max(0, (shot.start + f - o.frame!) / Math.max(1, o.out! - o.frame!)));
+        return new PathAt(o.path).at(u * u * (3 - 2 * u)).x;
       },
     });
+    // impact shake: damped, deterministic, and part of camAt so the motion blur sees it
+    for (const k of shot.shakes) {
+      const d = (shot.start + lf - k.frame) / fps;
+      if (d < 0 || d * fps >= k.frames) continue;
+      const m = k.amp * Math.exp(-5 * d) * (1 - (d * fps) / k.frames);
+      const right = s.target.clone().sub(s.pos).cross(UP).normalize();
+      const off = right.multiplyScalar(m * Math.sin(40 * d)).add(new THREE.Vector3(0, m * 0.7 * Math.cos(37 * d), 0));
+      s.pos.add(off);
+      s.target.add(off);
+    }
     const yaw = whipYawAt(ep, shot.start + lf);
     if (yaw) s.target.sub(s.pos).applyAxisAngle(UP, (-yaw * Math.PI) / 180).add(s.pos);
     return s;
@@ -282,6 +312,11 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
     const lit = !!(a.def.lantern || a.def.lit);
     const warm = lit && preset.night;
     rig.update({ ...s.rig, camera: cam, blob: preset.blob, renderHeight: height, boost: warm ? [3.0, 2.2, 1.2] : null });
+    if (QA && (a.flap?.[frame] ?? 0) > 0) {
+      // headroom / safe-zone probe for scripts/v3/qa_stills.mjs: head top and centre of a speaking actor in NDC
+      const h = rig.headWorld(), c = h.clone().project(cam), top = h.clone().add(new THREE.Vector3(0, 0.25, 0)).project(cam);
+      console.log("QA " + JSON.stringify({ frame, id: a.id, x: +c.x.toFixed(3), y: +c.y.toFixed(3), top: +top.y.toFixed(3) }));
+    }
     if (a.def.lantern) lanternAt = rig.handWorld().add(new THREE.Vector3(0, -0.16, 0.12));
     const chair = ANCHORS.porch_chair;
     if (s.pose.seatHip !== null && Math.hypot(s.pos.x - chair[0], s.pos.z - chair[2]) < 0.6) chairRock = s.pose.rock * (s.rig.facing || 1);
@@ -302,7 +337,7 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
   }
   WIND.value.set(frame / fps, gust);
   const state: WorldState = { ...def.state, ...switched?.state, signShake, chairRock, gust };
-  const ctx: WorldCtx = { frame, camera: cam, night: preset.night, glow: preset.glow, cloud: preset.cloud, state };
+  const ctx: WorldCtx = { frame, camera: cam, night: preset.night, glow: preset.glow, cloud: preset.cloud, fog: preset.fog.color, state };
 
   for (const p of stage.sets.values()) p.root.visible = false;
   const loc = stage.location(def.location);
@@ -317,6 +352,7 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
     const c = preset.char;
     field.update(frame, cam, c.tint.map((k) => 1 + (k - 1) * c.tintK) as [number, number, number]);
   }
+  for (const m of PROP_BLOBS) m.opacity = preset.blob;
   for (const list of stage.things.values()) for (const t of list) t.piece.root.visible = false;
   stage.objects(shot).forEach((t, i) => {
     const o = shot.objects[i];

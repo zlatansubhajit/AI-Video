@@ -244,6 +244,32 @@ def estimate(tokens):
     return [total * w / sum(weights) for w in weights]
 
 
+def parse_music_arc(secs, n_words):
+    """'## Music arc' lines 'mood@wN' or 'cut@wN [secs]' -> [{at, mood | cut, dur}] in order; None when absent"""
+    body = next((b for lv, t, b in secs if lv == 2 and t.strip().lower() == "music arc"), None)
+    if body is None:
+        return None
+    out = []
+    for line in re.sub(r"<!--.*?-->", "", body, flags=re.S).split("\n"):
+        line = line.strip().lstrip("-* ").strip()
+        if not line:
+            continue
+        m = re.match(r"^([a-z_]+)@(\S+?)(?:\s+([\d.]+)\s*s?)?$", line)
+        if not m:
+            err("Music arc", f"{line!r} is not 'mood@wN' or 'cut@wN [seconds]'")
+            continue
+        name, at, dur = m.groups()
+        good_anchor("Music arc", at, n_words)
+        if name == "cut":
+            cue = {"at": at, "cut": True, "dur": float(dur or 0.5)}
+            if not 0.3 <= cue["dur"] <= 0.8:
+                warn("Music arc", f"{line!r}: keep silence drops 0.3-0.8 s")
+        else:
+            cue = {"at": at, "mood": name}
+        out.append(cue)
+    return out
+
+
 def story_narration(path):
     if not os.path.exists(path):
         return None
@@ -413,6 +439,20 @@ def build(slug):
     else:
         warn("Narration", "no STORY.md with a '## Narration' section to check against")
 
+    # place variety and SFX vocabulary (warnings only)
+    counts = {}
+    for s in shots:
+        counts[s["location"]] = counts.get(s["location"], 0) + 1
+    top, top_n = max(counts.items(), key=lambda kv: kv[1])
+    if len(counts) < 2:
+        warn("Locations", f"only {top} is used: aim for 2-3 places (approach / duel / cutaway)")
+    elif top_n / len(shots) > 0.7:
+        warn("Locations", f"{top} takes {top_n} of {len(shots)} setups ({top_n * 100 // len(shots)}%): keep it under 70%")
+    cues = [c["name"] for s in shots for c in s["sfx"]]
+    ui = sum(c in ("pop", "ding", "whoosh") for c in cues)
+    if cues and ui / len(cues) > 0.4:
+        warn("SFX", f"pop/ding/whoosh are {ui} of {len(cues)} cues: name concrete foley (pour, gulp, clink, thud, cloth)")
+
     # estimated cut rhythm
     secs_per_word = estimate(tokens)
     lengths = []
@@ -436,10 +476,15 @@ def build(slug):
         if entry.get("mask"):
             used_extras.add(entry["mask"])
     music = header("music")
+    arc = parse_music_arc(secs, n)
+    if arc is None:
+        warn("Music arc", "no '## Music arc' section: plan moods and one silence drop (AUDIO_VOICE.md)")
+    elif not any("cut" in c for c in arc):
+        warn("Music arc", "no 'cut@wN' silence drop before the payoff")
     sign = header("sign")
     data = {
         "slug": slug, "title": header("title", slug), "voice": header("voice"), "pace": float(header("pace", str(PACE_WPS))),
-        "captions": header("captions", "single_word"), "music": None if empty(music) or music.strip().lower() == "auto" else music,
+        "captions": header("captions", "single_word"), "music": arc or (None if empty(music) or music.strip().lower() == "auto" else music),
         "sign": None if empty(sign) else sign.replace("|", "\n").strip('"'),
         "narration": narration, "word_count": n, "shots": shots, "cast": cast, "assets": assets,
         "cards": sorted({e["card"] for e in cast.values()} | used_extras), "propsUsed": sorted(props_used),

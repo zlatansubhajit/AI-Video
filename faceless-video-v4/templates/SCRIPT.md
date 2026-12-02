@@ -12,6 +12,7 @@ FORMAT (scripts/v3/script_build.py reads this file; comments are ignored)
 
 Header   Sign: text of the story sign, | = new line (delete if there is no sign)
          Music: a file name in public/audio/music/, or auto
+         ## Music arc (optional section): lines "intrigue@w0", "tension@w60", "cut@w150 0.5", "drama@w152"
 Cast     one line per rig id:  <id>: <card>[, mask <extra>][, build adult|stout|kid][, extras a+b][, scale 1.1]
 Assets   only NEW assets, each as a "### <type> <id>" block (examples below)
 Shot     "## Shot <id>", in order. Every line below Words is required ("none" if empty), except Speaks.

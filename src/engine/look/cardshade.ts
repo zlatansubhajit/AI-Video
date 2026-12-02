@@ -52,13 +52,20 @@ vec3 outgoingLight = diffuseColor.rgb * tintK;
     float torso = step( 0.27, vMapUv.y ) * step( vMapUv.y, 0.57 ) * step( 0.5, c1.a ) * step( 0.5, c2.a ) * step( 0.04, max( c1.r, max( c1.g, c1.b ) ) );
     float rim = warm * smoothstep( 0.1, 0.4, sl ) * edge * max( skin * head, torso ) * mix( 0.6, 1.0, sunVis );
     outgoingLight += vec3( 0.95, 0.52, 0.16 ) * rim;
+    if ( uRimFar.x + uRimFar.y + uRimFar.z > 0.0 ) {
+      // the same test on the far side: the edge away from the sun gets a cool kicker
+      float farEdge = step( texture2D( map, vMapUv - duv ).a, 0.5 );
+      vec4 f1 = texture2D( map, vMapUv + dirU * vec2( 0.027, 0.016 ) );
+      float fskin = step( 0.5, f1.a ) * step( 0.3, f1.r ) * step( f1.b + 0.12, f1.r ) * step( f1.g, f1.r + 0.02 );
+      outgoingLight += uRimFar * farEdge * fskin * head * 0.6;
+    }
   }
   #endif
 }
 #endif
 `;
 
-const DECL = "#include <common>\nuniform vec3 uCharTint; uniform float uCharShade; uniform float uGrad; uniform float uBodyGrad; uniform vec3 uSideTint;"
+const DECL = "#include <common>\nuniform vec3 uCharTint; uniform float uCharShade; uniform float uGrad; uniform float uBodyGrad; uniform vec3 uSideTint; uniform vec3 uRimFar;"
   + " uniform float uGradK; uniform float uGradKB; uniform float uTintK; uniform float uNorm; uniform float uGain; uniform float uPx;";
 /** card-only constants (not per light): gradient share, tint share, overall gain (calibrated: faces ~.93 V) */
 export const CARD_K = { uGradK: { value: GRAD_K }, uGradKB: { value: GRAD_KB }, uTintK: { value: TINT_K }, uNorm: { value: 0.7 }, uGain: { value: 1.03 }, uPx: { value: 0.5 } }; // uPx = render height / 1920 (set per draw in cast.ts)

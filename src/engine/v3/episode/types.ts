@@ -164,6 +164,8 @@ export type ShotDef = {
   vignette?: number;
   /** wind gusts peaking at these anchors (MOTION.md: keyed to beats, never random) */
   gusts?: Anchor[];
+  /** impact shake on heavy hits only (fall, slam, explosion): damped, at most 8 frames, never handheld (CAMERA.md) */
+  shake?: { at: Anchor; amp?: number; frames?: number }[];
 };
 
 export type Transition = { type: "dip_black" | "dip_white" | "flash" | "whip"; /** frames each side (flash: after the cut) */ frames?: number; dir?: 1 | -1 };

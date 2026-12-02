@@ -252,6 +252,9 @@ export class CutoutRig {
     if (f.face && JOLT.has(f.face.expr) && f.face.emoteT < 12) {
       const k = f.face.emoteT / 12;
       sq += 0.1 * Math.exp(-4 * k) * Math.cos(10 * k);
+    } else if (f.face && f.face.emoteT < 12) {
+      const k = f.face.emoteT / 12;
+      sq += 0.04 * Math.exp(-4 * k) * Math.cos(10 * k); // smaller pop on every other face swap
     }
     const sy = Math.min(1.25, Math.max(0.8, 1 + sq));
     this.upper.scale.set(1 / sy, sy, 1);

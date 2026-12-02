@@ -20,10 +20,19 @@ const checker = () =>
     }
   });
 
+/** rocks read their per-vertex shade, so each shared stone material gets one vertex-coloured twin */
+const jittered = new Map<THREE.Material, THREE.Material>();
+const withVertexColors = (mat: THREE.Material) => {
+  let m = jittered.get(mat);
+  if (!m) { m = mat.clone(); (m as THREE.MeshStandardMaterial).vertexColors = true; jittered.set(mat, m); }
+  return m;
+};
+
 /** lumpy rock: a squashed icosahedron with seeded bumps, sitting on the ground (top at y = h) */
 const rock = (mat: THREE.Material, seed: number, w: number, h: number, d: number) => {
-  const g = new THREE.IcosahedronGeometry(1, 1);
+  const g = new THREE.IcosahedronGeometry(1, 2);
   const p = g.attributes.position as THREE.BufferAttribute;
+  const shade = new Float32Array(p.count * 3);
   // the geometry is not indexed: derive the bump from the vertex position so shared corners stay together
   const bump = (x: number, y: number, z: number) => {
     const s = Math.sin(x * 12.9898 + y * 78.233 + z * 37.719 + seed * 4.13) * 43758.5453;
@@ -33,9 +42,11 @@ const rock = (mat: THREE.Material, seed: number, w: number, h: number, d: number
     const k = 0.85 + bump(Math.round(p.getX(i) * 1e3), Math.round(p.getY(i) * 1e3), Math.round(p.getZ(i) * 1e3)) * 0.3;
     const y = p.getY(i);
     p.setXYZ(i, p.getX(i) * w * k, (y < -0.2 ? -0.2 : y) * h * k, p.getZ(i) * d * k);
+    shade.fill(0.88 + 0.24 * bump(Math.round(p.getX(i) * 1e3) + 7, Math.round(p.getY(i) * 1e3), Math.round(p.getZ(i) * 1e3)), i * 3, i * 3 + 3);
   }
+  g.setAttribute("color", new THREE.BufferAttribute(shade, 3));
   g.computeVertexNormals();
-  const m = shadowed(new THREE.Mesh(g, mat));
+  const m = shadowed(new THREE.Mesh(g, withVertexColors(mat)));
   m.position.y = h * 0.2;
   const o = new THREE.Group();
   o.add(m);
@@ -64,7 +75,24 @@ export const buildCliffTop = (mats: Mats): Piece => {
 
   // plateau: rock block with a grass top; the front face is the cliff
   box(root, cliffFace, 90, 140, 40, 0, -70, E + 20, 3);
-  const top = new THREE.Mesh(new THREE.PlaneGeometry(90, 40), grass);
+  // relief: flat inside the play radius (feet stay planted), rolling toward the far edges, with worn patches
+  const topGeo = new THREE.PlaneGeometry(90, 40, 90, 40);
+  const tp = topGeo.attributes.position as THREE.BufferAttribute;
+  const tint = new Float32Array(tp.count * 3);
+  const smooth = (a: number, b: number, v: number) => { const k = Math.min(1, Math.max(0, (v - a) / (b - a))); return k * k * (3 - 2 * k); };
+  for (let i = 0; i < tp.count; i++) {
+    const x = tp.getX(i), z = E + 20 - tp.getY(i);
+    const ramp = smooth(14, 30, Math.hypot(x - CLIFF.cloth[0], z - CLIFF.cloth[2])) * smooth(E, E + 8, z);
+    tp.setZ(i, ramp * 0.35 * (Math.sin(x * 0.21 + 1.3) * Math.cos(z * 0.17) + 0.5 * Math.sin(x * 0.47 + z * 0.31)));
+    const worn = 0.5 + 0.5 * Math.sin(x * 0.9 + 2.1) * Math.sin(z * 0.8 - 0.7);
+    const k = 0.94 + 0.1 * Math.sin(x * 0.33 + z * 0.41) - 0.12 * worn * worn * (0.4 + ramp);
+    tint.set([k * 1.02, k, k * 0.92], i * 3);
+  }
+  topGeo.setAttribute("color", new THREE.BufferAttribute(tint, 3));
+  topGeo.computeVertexNormals();
+  const grassVC = (grass as THREE.MeshStandardMaterial).clone();
+  grassVC.vertexColors = true;
+  const top = new THREE.Mesh(topGeo, grassVC);
   top.rotation.x = -Math.PI / 2;
   top.position.set(0, 0.002, E + 20);
   const uv = top.geometry.attributes.uv as THREE.BufferAttribute;

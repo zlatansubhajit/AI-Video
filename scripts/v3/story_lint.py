@@ -14,6 +14,7 @@ from common import PACE_WPS, die, norm_word, read_text, sentences, tokenize
 from script_build import story_narration
 
 WORDS = (130, 190)
+STOP = set("""that this with from have they them then than were been will would could should there their what when where which while about into over after before again just only also very more most some such like back down even much many each both other your you and the for but not are was had has his her him she its our out too one two all any can did does how why who now off""".split())
 
 
 def main():
@@ -48,6 +49,12 @@ def main():
         warns.append('no "You see," pivot (add it, or write "Pivot: omitted" with a reason in STORY.md)')
     if lengths and lengths[-1] > 10:
         warns.append(f"the last sentence has {lengths[-1]} words: end on a short ironic line")
+
+    if sents:  # the hook must not give away the twist the last line pays off
+        content = lambda t: {norm_word(w) for w in tokenize(t) if len(norm_word(w)) >= 4} - STOP  # noqa: E731
+        shared = sorted(content(sents[0]) & content(sents[-1]))
+        if shared:
+            warns.append(f"the hook and the last line share {', '.join(shared)}: the hook may spoil the twist (show the act, hold back the mechanism)")
 
     keys = [norm_word(w) for w in words]
     tags = collections.Counter(tuple(keys[i:i + 3]) for i in range(len(keys) - 2))

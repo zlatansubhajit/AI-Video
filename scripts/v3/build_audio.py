@@ -27,6 +27,7 @@ TARGET = -14.0
 CEIL = -1.3
 MUSIC_BELOW_VOICE = 7.0   # unducked; ducking adds 6 dB under speech -> about 13 dB speech-to-music
 DUCK_DB = 6.0
+AMBIENCE_BELOW_VOICE = 26.0  # supplied ambience beds sit this far under the voice
 
 
 def lufs(x):
@@ -38,21 +39,74 @@ def fit(x, n):
     return x[..., :n] if x.shape[-1] >= n else np.pad(x, [(0, 0)] * (x.ndim - 1) + [(0, n - x.shape[-1])])
 
 
-def music_bed(script, n):
-    folder = os.path.join(ROOT, "public", "audio", "music")
-    name = script.get("music")
-    files = [os.path.join(folder, name)] if name else sorted(glob.glob(os.path.join(folder, "*.wav")) + glob.glob(os.path.join(folder, "*.mp3")))
+MUSIC = os.path.join(ROOT, "public", "audio", "music")
+CROSSFADE = 0.4  # seconds between mood segments
+
+
+def looped(x, n):
+    """x repeated with 1 s crossfades until it is n samples long"""
+    xf = SR
+    while x.shape[1] < n and x.shape[1] > 2 * xf:
+        ramp = np.linspace(0, 1, xf)
+        tail = x[:, -xf:] * (1 - ramp) + x[:, :xf] * ramp
+        x = np.concatenate([x[:, :-xf], tail, x[:, xf:]], axis=1)
+    return fit(x, n)
+
+
+def mood_track(mood):
+    files = sorted(glob.glob(os.path.join(MUSIC, mood, "*.wav")) + glob.glob(os.path.join(MUSIC, mood, "*.mp3")))
+    if files:
+        print(f"music {mood}: {rel(files[0])}")
+        return decode(files[0], 2)
+    print(f"WARNING: no tracks in {rel(os.path.join(MUSIC, mood))}; using the synthesised loop for {mood}")
+    return None
+
+
+def arc_bed(arc, n, onsets):
+    """one segment per mood cue, joined by short crossfades; a 'cut' cue mutes the bed for its length"""
+    frames = sorted((resolve_anchor(c["at"], onsets), c) for c in arc)
+    moods = [(f, c["mood"]) for f, c in frames if "mood" in c]
+    if not moods:
+        die("the music arc has no mood cue")
+    bed, xf = np.zeros((2, n)), int(CROSSFADE * SR)
+    synth = fit(sfx_lib.music(n / SR), n)
+    tracks = {}
+    for i, (f, mood) in enumerate(moods):
+        a = 0 if i == 0 else min(n, int(f / FPS * SR))
+        b = n if i + 1 == len(moods) else min(n, int(moods[i + 1][0] / FPS * SR))
+        if mood not in tracks:
+            tracks[mood] = mood_track(mood)
+        src = looped(tracks[mood], n) if tracks[mood] is not None else synth
+        end = min(n, b + xf)  # the tail overlaps the next segment's fade-in
+        seg = src[:, : end - a].copy()
+        if i:
+            seg[:, :xf] *= np.linspace(0, 1, min(xf, seg.shape[1]))
+        if i + 1 < len(moods):
+            seg[:, -min(xf, seg.shape[1]):] *= np.linspace(1, 0, min(xf, seg.shape[1]))
+        bed[:, a:end] += seg
+    gain = np.ones(n)
+    ramp = int(0.01 * SR)
+    for f, c in frames:
+        if "cut" in c:
+            a = min(n, int(f / FPS * SR))
+            b = min(n, a + int(c["dur"] * SR))
+            gain[a:b] = 0
+            gain[max(0, a - ramp):a] = np.minimum(gain[max(0, a - ramp):a], np.linspace(1, 0, a - max(0, a - ramp)))
+            gain[b:b + ramp] = np.minimum(gain[b:b + ramp], np.linspace(0, 1, len(gain[b:b + ramp])))
+    return bed * gain
+
+
+def music_bed(script, n, onsets):
+    music = script.get("music")
+    if isinstance(music, list):
+        return arc_bed(music, n, onsets)
+    name = music
+    files = [os.path.join(MUSIC, name)] if name else sorted(glob.glob(os.path.join(MUSIC, "*.wav")) + glob.glob(os.path.join(MUSIC, "*.mp3")))
     if files:
         if not os.path.exists(files[0]):
             die(f"music file {rel(files[0])} does not exist")
-        x = decode(files[0], 2)
-        xf = SR
-        while x.shape[1] < n:  # crossfaded repeats
-            ramp = np.linspace(0, 1, xf)
-            tail = x[:, -xf:] * (1 - ramp) + x[:, :xf] * ramp
-            x = np.concatenate([x[:, :-xf], tail, x[:, xf:]], axis=1)
         print(f"music: {rel(files[0])}")
-        return fit(x, n)
+        return looped(decode(files[0], 2), n)
     print("music: synthesised loop")
     return sfx_lib.music(n / SR)
 
@@ -116,8 +170,14 @@ def ambience(script, timeline, n, voice_lufs):
     cache = {}
     by_id = {s["id"]: s for s in script["shots"]}
     next_t = {"birds": 0.4, "crickets": 0.0}
+    beds = {}  # supplied amb_<location>_<day|night>.wav loops replace the sparse events for their shots
     for t in timeline["shots"]:
         shot = by_id.get(t["id"], {})
+        name = f"amb_{shot.get('location')}_{'night' if shot.get('light') == 'night' else 'day'}"
+        if os.path.exists(os.path.join(ROOT, "public", "audio", "sfx", f"{name}.wav")):
+            env = beds.setdefault(name, np.zeros(n))
+            env[int(t["start"] / FPS * SR): int(t["end"] / FPS * SR)] = 1.0
+            continue
         if shot.get("location") == "macro_tabletop":
             continue
         name = "crickets" if shot.get("light") == "night" else "birds"
@@ -130,6 +190,11 @@ def ambience(script, timeline, n, voice_lufs):
                 dsp.place(out, dsp.pan(x, r.uniform(-0.6, 0.6)), at, 10 ** ((voice_lufs + level - peak) / 20))
             at += r.uniform(1.1, 1.8) if name == "crickets" else r.uniform(3.5, 7.0)
         next_t[name] = at
+    for name, env in beds.items():
+        loop = looped(decode(os.path.join(ROOT, "public", "audio", "sfx", f"{name}.wav"), 2), n)
+        loop = loop * 10 ** ((voice_lufs - AMBIENCE_BELOW_VOICE - lufs(loop)) / 20)
+        out += loop * ndimage.uniform_filter1d(env, int(0.25 * SR))[None, :]
+        print(f"ambience bed: {name}")
     return out
 
 
@@ -196,7 +261,7 @@ def main():
 
     parts = {"voice": voice}
     if not args.no_music:
-        bed = music_bed(script, n)
+        bed = music_bed(script, n, word_frames(words))
         bed = bed * 10 ** ((v - MUSIC_BELOW_VOICE - lufs(bed)) / 20)
         bed = bed * duck(words, n)[None, :]
         fade = int(0.5 * SR)
