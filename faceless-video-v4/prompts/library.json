@@ -237,6 +237,13 @@
    "text": "white fluffy chin beard shaped to hang below a circle"
   },
   {
+   "id": "beard_black",
+   "slot": "beard",
+   "widthFrac": 1.2,
+   "bg": "magenta",
+   "text": "black fluffy chin beard shaped to hang below a circle (beard_white recoloured in code)"
+  },
+  {
    "id": "sack_mask_head",
    "slot": "mask",
    "widthFrac": 2.3,

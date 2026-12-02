@@ -184,6 +184,9 @@ def texture(name, entry, rgba, out_path, raw_path):
         if entry.get("type") != "backdrop":
             keyed, *_ = im.trim_resize(im.drop_specks(keyed), 512)
         else:
+            # a backdrop's corners are half sky, half ground, so the corner key can miss the magenta sky: drop it by chroma
+            mag = np.minimum(keyed[..., 0], keyed[..., 2]).astype(float) - keyed[..., 1]
+            keyed[..., 3] = keyed[..., 3] * np.clip((150.0 - mag) / 60.0, 0.0, 1.0)
             keyed = im.resize_rgba(keyed, (4096, 1024))
         im.save_rgba(keyed, out_path)
         return {"file": os.path.basename(out_path), "w": keyed.shape[1], "h": keyed.shape[0], "kind": "texture", "tile": False}, None

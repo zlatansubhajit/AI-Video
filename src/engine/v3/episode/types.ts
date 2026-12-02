@@ -162,7 +162,7 @@ export type ShotDef = {
   state?: Pick<WorldState, "fieldTilled" | "harvest" | "holesHidden" | "alarm" | "screens" | "steam" | "rain" | "soil" | "neighbor" | "gateOpen">;
   /** switch the light and/or world state part-way through the shot (alarm goes off, rain starts) */
   then?: { at: Anchor; light?: LightName3; state?: ShotDef["state"];
-    /** frames the light takes to change, starting at `at` (default 0 = a cut in the light: alarm, lamp) */
+    /** frames the light and numeric state (gateOpen) take to change, starting at `at` (default 0 = a cut: alarm, lamp) */
     fade?: number };
   cast?: ActorDef[];
   crowd?: CrowdDef[];

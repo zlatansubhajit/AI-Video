@@ -1614,6 +1614,18 @@
    },
    "extras": [],
    "outlineRatio": 0.0159
+  },
+  "beard_black": {
+   "file": "beard_black.png",
+   "w": 481,
+   "h": 512,
+   "kind": "extra",
+   "slot": "beard",
+   "widthFrac": 1.2,
+   "anchor": {
+    "x": 240.5,
+    "y": 256.0
+   }
   }
  },
  "refSize": {

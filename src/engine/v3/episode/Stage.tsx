@@ -343,7 +343,14 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
     gust = Math.max(gust, e);
   }
   WIND.value.set(frame / fps, gust);
-  const state: WorldState = { ...def.state, ...switched?.state, signShake, chairRock, gust };
+  // numeric world state (gateOpen) eases over then.fade like the light, so a gate swings instead of cutting
+  const kState = switched?.fade ? Math.min(1, (frame - shot.thenAt!) / switched.fade) : 1;
+  const thenState: Record<string, unknown> = { ...switched?.state };
+  for (const [n, v] of Object.entries(thenState)) {
+    const from = (def.state as Record<string, unknown> | undefined)?.[n];
+    if (typeof v === "number" && typeof from === "number") thenState[n] = from + (v - from) * kState * kState * (3 - 2 * kState);
+  }
+  const state: WorldState = { ...def.state, ...thenState, signShake, chairRock, gust };
   const ctx: WorldCtx = { frame, camera: cam, night: preset.night, glow: preset.glow, cloud: preset.cloud, fog: preset.fog.color, state };
 
   for (const p of stage.sets.values()) p.root.visible = false;
