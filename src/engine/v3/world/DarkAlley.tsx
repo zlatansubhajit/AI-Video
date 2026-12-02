@@ -55,7 +55,7 @@ export const buildDarkAlley = (mats: Mats): Piece => {
   root.add(bulb);
 
   // hard spotlight: a real SpotLight (lights the walls and cobbles) + a faint cone and ground pool
-  const spot = new THREE.SpotLight("#ffe9b8", 220, 0, 0.34, 0.22, 1.6);
+  const spot = new THREE.SpotLight("#ffe9b8", 110, 0, 0.34, 0.22, 1.6);
   spot.position.set(lx - 0.3, ly + 0.3, lz);
   spot.target.position.set(...ALLEY.bill);
   spot.castShadow = true;
@@ -80,8 +80,8 @@ export const buildDarkAlley = (mats: Mats): Piece => {
   root.add(cone);
   const poolTex = canvasTexture(128, 128, (g) => {
     const gr = g.createRadialGradient(64, 64, 4, 64, 64, 64);
-    gr.addColorStop(0, "rgba(255,238,190,0.8)");
-    gr.addColorStop(0.6, "rgba(255,225,160,0.35)");
+    gr.addColorStop(0, "rgba(255,238,190,0.45)");
+    gr.addColorStop(0.6, "rgba(255,225,160,0.2)");
     gr.addColorStop(1, "rgba(255,225,160,0)");
     g.fillStyle = gr;
     g.fillRect(0, 0, 128, 128);
@@ -98,8 +98,8 @@ export const buildDarkAlley = (mats: Mats): Piece => {
 
   const update = (ctx: WorldCtx) => {
     const k = 1 + 0.03 * Math.sin(ctx.frame / 3.3) * Math.sin(ctx.frame / 11);
-    spot.intensity = 220 * k;
-    (pool.material as THREE.MeshBasicMaterial).opacity = 0.9 * k;
+    spot.intensity = 110 * k;
+    (pool.material as THREE.MeshBasicMaterial).opacity = 0.8 * k;
   };
   return { root, update };
 };

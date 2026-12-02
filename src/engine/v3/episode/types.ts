@@ -94,6 +94,12 @@ export type ObjectDef =
   /** a library prop standing or lying in the world; `length` in metres; `turn` degrees */
   | {
       type: "prop"; id: string; at: Place; length?: number; turn?: number; flat?: boolean;
+      /** mirror the card (a horse facing left) */
+      flip?: boolean;
+      /** sway on the global frame and lean with each gust (banner poles) */
+      sway?: boolean;
+      /** constant speed along the path (a mount carrying a walking rider), not eased */
+      linear?: boolean;
       /** slide from `at` through `via` to `to` between `from` (default "+0") and `until` (default "end"), eased */
       to?: Place; via?: Place[]; from?: Anchor; until?: Anchor;
       /** red dashes left along the travelled path */

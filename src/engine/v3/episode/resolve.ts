@@ -282,7 +282,7 @@ const buildCrowd = (shot: ShotDef, holes: Hole[], span: { start: number; end: nu
       x, z, outfit: Math.floor(rnd(i, 1) * 1000), action: actions[Math.floor(rnd(i, 2) * actions.length)],
       phase: Math.floor(rnd(i, 3) * 97), facing: rnd(i, 4) < 0.5 ? 1 : -1, from,
       ...(c.outfits ? { outfitName: c.outfits[Math.floor(rnd(i, 7) * c.outfits.length)] } : {}),
-      ...(c.march ? { vel: [c.march.vel[0] / FPS, c.march.vel[1] / FPS] as [number, number], from: span.start, action: "march" as const } : {}),
+      ...(c.march ? { vel: [c.march.vel[0] / FPS, c.march.vel[1] / FPS] as [number, number], from: span.start, action: (c.march.vel[0] || c.march.vel[1] ? "march" : "stand") as CrowdActionName } : {}),
       ...(c.march?.turnAt ? { turn: { at: at(c.march.turnAt, span, where), vel: (c.march.fleeVel ?? [0, 0]).map((q) => q / FPS) as [number, number] } } : {}),
     });
     if (c.holes) {

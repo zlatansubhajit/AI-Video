@@ -35,13 +35,15 @@ const slab = (parent: THREE.Object3D, mat: THREE.Material, w: number, d: number,
 export const buildCityWall = (mats: Mats): Piece => {
   const root = new THREE.Group();
   const Z = CITY.wallZ;
-  const stone = mats.textured("tex_city_wall_stone", "#e6dccd");
+  // the wall also glows a little by itself, so its shadow side never goes navy under the dramatic presets
+  const glow = (m: THREE.MeshStandardMaterial, c: string, k: number) => { const g = m.clone(); g.emissive = new THREE.Color(c); g.emissiveMap = m.map; g.emissiveIntensity = k; return g; };
+  const stone = glow(mats.textured("tex_city_wall_stone", "#e6dccd"), "#9a7456", 0.55);
   const stoneDark = mats.flat("#8d8478", { roughness: 0.95 });
-  const lacquer = mats.textured("tex_red_lacquer", "#ffffff");
-  const wood = mats.textured("tex_wood_planks", "#9a7048");
-  const plaster = mats.textured("tex_plaster_white", "#f0e6d2");
+  const lacquer = glow(mats.textured("tex_red_lacquer", "#ffffff"), "#8a2a1c", 0.5);
+  const wood = glow(mats.textured("tex_wood_planks", "#9a7048"), "#6a4228", 0.4);
+  const plaster = glow(mats.textured("tex_plaster_white", "#f0e6d2"), "#8a6a50", 0.45);
   const roofTiles = mats.textured("tex_roof_tiles_grey", "#8d93a3");
-  const roofFlat = mats.flat("#6b7282", { roughness: 0.9 });
+  const roofFlat = mats.flat("#6b7282", { roughness: 0.9, emissive: new THREE.Color("#4a3a46"), emissiveIntensity: 0.6 });
   const iron = mats.flat("#2a2826", { roughness: 0.6 });
 
   // ---- wall, lintel over the gate, parapet and inner rail
@@ -94,6 +96,12 @@ export const buildCityWall = (mats: Mats): Piece => {
   box(tower, lacquer, 4.2, 0.26, 3.1, 0, 5.55, 0, 1);
   roof(3.7, 1.1, 6.2, 0.78);
   root.add(tower);
+
+  // ---- the general's seat on the walkway: a low bench behind him (hip height), a red mat, a tiny tea table
+  const [sx0, sy0, sz0] = CITY.wallSeat;
+  box(root, wood, 0.9, 0.46, 0.34, sx0, sy0 + 0.23, sz0 - 0.2, 1);
+  box(root, mats.flat("#a8322c"), 1.7, 0.03, 1.3, sx0 + 0.3, sy0 + 0.015, sz0 + 0.1);
+  box(root, wood, 0.55, 0.36, 0.42, sx0 + 1.1, sy0 + 0.18, sz0 + 0.1, 1);
 
   // ---- street, inner ground, plain, road
   const cobble = mats.textured("tex_cobblestone", "#ffffff");

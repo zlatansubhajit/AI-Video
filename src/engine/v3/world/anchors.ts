@@ -73,7 +73,7 @@ export const CLIFF = {
 export const CITY = {
   wallZ: -6,
   well: [-3, 0, 4] as [number, number, number],
-  wallSeat: [2.6, 6, -5.6] as [number, number, number],
+  wallSeat: [4.4, 6, -5.6] as [number, number, number],
   kneel: [-1.2, 0, 1.5] as [number, number, number],
   sweep: [0, 0, -3.2] as [number, number, number],
   commander: [3.5, 0, -42] as [number, number, number],
@@ -122,4 +122,10 @@ export const ANCHORS: Record<string, [number, number, number]> = {
   seat_right: CLIFF.seatRight,
   princess_rock: CLIFF.princessRock,
   outcrop: CLIFF.outcrop,
+  /** city wall and plain; dark alley */
+  wall_seat: CITY.wallSeat,
+  kneel_spot: CITY.kneel,
+  sweep_spot: CITY.sweep,
+  commander_spot: CITY.commander,
+  bill_spot: ALLEY.bill,
 };

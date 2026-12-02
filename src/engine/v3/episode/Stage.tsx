@@ -191,6 +191,7 @@ const buildStage = (ep: ResolvedEpisode, assets: V3Assets, atlas: CrowdAtlasData
         root.position.set(0, 0, 0);
         const card = new THREE.Group();
         card.add(propCard(mats, def.id, def.length, def.turn ?? 0, !!def.flat));
+        if (def.flip) card.scale.x = -1;
         root.add(card);
         const path = new PathAt(o.path);
         const dashes = def.trail ? trailDashes(path) : null;
@@ -200,14 +201,20 @@ const buildStage = (ep: ResolvedEpisode, assets: V3Assets, atlas: CrowdAtlasData
           root: new THREE.Group(),
           update: (ctx) => {
             const u = Math.min(1, Math.max(0, (ctx.frame - from) / Math.max(1, to - from)));
-            const e = u * u * (3 - 2 * u);
+            const e = def.linear ? u : u * u * (3 - 2 * u);
             card.position.copy(path.at(e));
             if (!def.flat) card.rotation.y = Math.atan2(ctx.camera.position.x - card.position.x, ctx.camera.position.z - card.position.z);
             dashes?.show(e);
           },
         };
       } else if (def.type === "prop") {
-        inner = { root: propCard(mats, def.id, def.length, def.turn ?? 0, !!def.flat, o.at[1] < 0.05) };
+        const card = propCard(mats, def.id, def.length, def.turn ?? 0, !!def.flat, o.at[1] < 0.05);
+        if (def.flip) card.scale.x = -1;
+        inner = { root: card };
+        if (def.sway) {
+          const ph = o.at[0] * 0.7 + o.at[2] * 0.4;
+          inner.update = (ctx) => { card.rotation.z = 0.05 * Math.sin(ctx.frame / 22 + ph) + 0.02 * Math.sin(ctx.frame / 9 + ph * 2) - 0.12 * (ctx.state.gust ?? 0); };
+        }
         thing = { billboard: !def.flat };
       } else if (def.type === "mark") {
         inner = buildMark(def, o.frame ?? shot.start, o.out);
@@ -267,7 +274,7 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
         if (!o) return 0;
         if (!o.path) return o.at[0];
         const u = Math.min(1, Math.max(0, (shot.start + f - o.frame!) / Math.max(1, o.out! - o.frame!)));
-        return new PathAt(o.path).at(u * u * (3 - 2 * u)).x;
+        return new PathAt(o.path).at(o.def.type === "prop" && o.def.linear ? u : u * u * (3 - 2 * u)).x;
       },
     });
     // impact shake: damped, deterministic, and part of camAt so the motion blur sees it
