@@ -56,3 +56,6 @@ public/assets/v3/*/
 !public/assets/v3/lib/
 public/audio/*.wav
 public/audio/*.mp3
+# the audio library (the user's music and SFX, catalogued in faceless-video-v4/references/AUDIO_LIBRARY.md)
+public/audio/music/
+public/audio/sfx/

@@ -49,7 +49,8 @@ at night, nothing on the tabletop), gentle 2:1 compression, master -14 LUFS, tru
 
 **Music arc.** In SCRIPT.md add `## Music arc` with one line per cue: `intrigue@w0`, `tension@w60`,
 `cut@w150 0.5` (silence drop, 0.3-0.8 s), `drama@w152`. Each mood plays the first file in
-`public/audio/music/<mood>/` (moods: intrigue, tension, drama, comedy, triumph), joined by 0.4 s crossfades; a
+`public/audio/music/<mood>/` (moods: intrigue, tension, drama, comedy, triumph, plus calm and battle; see
+`AUDIO_LIBRARY.md` for what each folder holds; reuse it before asking the user for new music), joined by 0.4 s crossfades; a
 missing folder falls back to the synthesised loop with a warning. Use tracks with clear Shorts / Content ID terms
 (YouTube Audio Library). The timeline ends 0.6 s after the last word and the music fades over 0.5 s, so never end
 the arc on a `cut`: the outro is added later.

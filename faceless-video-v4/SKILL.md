@@ -29,6 +29,7 @@ Read the reference file for a topic before you do that part of the work (in `fac
 | `references/CHARACTERS.md` | casting, acting (part keys, gestures, props, masks), crowds |
 | `references/WORLD.md` | picking locations, lighting, effects, adding set pieces |
 | `references/AUDIO_VOICE.md` | voice, timing, music, SFX (phases 5-6) |
+| `references/AUDIO_LIBRARY.md` | writing a cue sheet: the user's reusable music and SFX (reuse first, ask only for what is missing) |
 | `src/episodes/two_cups_both_poisoned/` | the v4 worked example: SCRIPT.md with Beats tables, shots.ts with part keys, glides, transitions, golden_drama |
 | `examples/no_treasure_sign/` | the older (v3, fast-cut) example: STORY.md, SCRIPT.md, ASSETS_REQUEST.md, shots.ts |
 
@@ -288,6 +289,10 @@ Never ship it, and say so when you use it.
      `cast.ts` at the new ids, and empty the video's `recipes.json` / `parts.json`.
    - Then `compose_card.py make --lib`, `bake_crowd.py` and `assets_request.py --lib`. Commit with the `v4-engine:` work
      so it reaches `<BASE_BRANCH>`.
+   - Audio: copy every new music and SFX file the user made for this video into the audio library (music to
+     `public/audio/music/<mood>/<descriptive_name>.wav`, SFX to `public/audio/sfx/<name>.wav`; give a sound the name
+     of the built-in synth sound it replaces where one matches) and add a row per file to
+     `references/AUDIO_LIBRARY.md` (the files stay git-ignored; the catalog is committed).
 3. Tell the user: the branch name, the commands, expected render time (measure a few frames first and multiply),
    and the SHAs of any `v4-engine:` commits to cherry-pick onto `<BASE_BRANCH>`
    (`git switch <BASE_BRANCH>; git cherry-pick <sha>`).
