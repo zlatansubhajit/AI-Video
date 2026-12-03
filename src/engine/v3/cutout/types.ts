@@ -91,6 +91,8 @@ export type Pose = {
   noArms?: boolean;
   /** the far leg is hidden (it hangs down the far side of a mount) */
   noBackLeg?: boolean;
+  /** seated on a chair: thighs level out of the front of the body, shins down to the floor (pose.leg is ignored) */
+  seatLegs?: boolean;
   /** the far arm crosses in front of the body and the held prop (plucking a lute) */
   backArmFront?: boolean;
   /** a second prop resting on the body, not in a hand: id, grip point (HD from the hip), axis angle */

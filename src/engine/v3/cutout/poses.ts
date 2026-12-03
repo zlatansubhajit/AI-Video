@@ -214,6 +214,7 @@ const ACTIONS: Record<ActionName, (c: Ctx) => Pose> = {
   sit_rock: (c) => {
     const p = rest();
     p.seatHip = 0.95;
+    p.seatLegs = true;
     p.leg.front = deg(88, 86);
     p.leg.back = deg(70, 72);
     p.rock = 0; // no idle rocking (MOTION.md)
@@ -227,6 +228,7 @@ const ACTIONS: Record<ActionName, (c: Ctx) => Pose> = {
   ride: (c) => {
     const p = ACTIONS.sit_rock(c);
     p.lean = 0;
+    p.seatLegs = false;
     p.leg.front = deg(14, 22);
     p.leg.back = deg(14, 22);
     p.noBackLeg = true;
@@ -259,15 +261,16 @@ const ACTIONS: Record<ActionName, (c: Ctx) => Pose> = {
     backTo(p, c, lerp(0.6, 0.9, Math.max(0, u)), y - 0.06);
     return p;
   },
-  /** a real kneel: a small rise (2f), the hips drop over 6f until the knees hit the ground, shins flat behind,
+  /** a real kneel: a small rise (2f), the hips drop over 6f until the knees hit the ground in front of the body,
+   *  thighs sloping forward, shins flat on the ground behind (a crisp knee corner, the far knee a little behind),
    *  a squash on landing; hands come to the thighs (params.plead: clasped up in front of the chest) */
   kneel: (c) => {
     const p = rest();
     const t = c.params.down ? 99 : c.t;
     const up = t < 2 ? Math.sin((t / 2) * Math.PI) : 0;
     const u = smooth((t - 2) / 6);
-    p.leg.front = deg(lerp(5, 4, u), lerp(0, 96, u));
-    p.leg.back = deg(lerp(-5, -6, u), lerp(0, 100, u));
+    p.leg.front = deg(lerp(5, 24, u), lerp(0, 114, u));
+    p.leg.back = deg(lerp(-5, 12, u), lerp(0, 102, u));
     p.rootDy = 0.06 * up;
     p.squash = t >= 8 ? -0.12 * Math.exp(-0.5 * (t - 8)) * Math.cos(1.2 * (t - 8)) : 0;
     p.lean = 10 * D * u;
@@ -315,6 +318,7 @@ const ACTIONS: Record<ActionName, (c: Ctx) => Pose> = {
     const t = c.params.down ? 99 : c.t;
     const u = smooth(t / 9);
     p.rock = 92 * D * u;
+    p.seatLegs = u < 0.05;
     p.lean = lerp(p.lean, -4 * D, u);
     p.arm.front = deg(lerp(30, 150, u), 25 * u);
     p.arm.back = deg(lerp(-20, 120, u), 15 * u);

@@ -76,6 +76,11 @@ they act, and every action lands on a word.
   character's body without a hand gripping it. Lock held props to wrist/grip sockets (single- or two-hand)
   with natural outward elbow bend; never leave idle arms curled into pretzel loops across the torso. A prop
   moving alone is only for a hand-less macro insert, and it needs a wider follow-up shot of who did it.
+- **Show the before, then the change.** A setup opens in the state the line starts from and the change happens
+  on the words, by a hand: he holds the sword, sets it down on "without drawing", picks up the lute; he stands,
+  then sits on "sat down"; he is upright, then drops to his knees on "begged". Starting a setup already in the
+  end state (playing the lute while the line is still about the sword) skips the beat the viewer needs. Every
+  object a line names is on screen, even when the line says it is not used.
 - **Full-body physical comedy.** Big verbs (dropping to knees, diving for cover, flopping asleep, staggering
   back) must drive vertical height, legs and torso rotation — never a tiny upright tilt.
 - **Sightlines.** Characters look at what they talk to or about (`facing` toward the other character or the

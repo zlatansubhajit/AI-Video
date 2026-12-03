@@ -8,10 +8,14 @@ Proportions in head diameters (HD; 1 HD = 0.493 m for an adult, so an adult is a
 - Head: a circle, off-white, a very soft shade on the side away from the light; no nose, ears or cheeks; black
   outline about 0.045 HD.
 - Torso: rounded bean with a drawn outfit, about 1.25 HD tall, 0.85-0.95 wide (stout 1.05); no neck.
-- Limbs: thin black "noodle" lines that bend in a smooth arc at elbows and knees; short chibi legs about 1.05 HD
+- Limbs: thin black "noodle" lines that bend in a smooth arc at elbows and light knee bends, with a small
+  rounded corner at a deep knee bend (seated, kneeling, crouching); short chibi legs about 1.05 HD
   (stout 0.95, kids 0.75); arms about 1.1 HD ending in black dot hands.
 - About 3.3 HD plus hat (the head is about a third of the height, so faces read on a phone); kids about 2.5 HD.
-  Seats stay at hip height 0.95 HD, so a seated adult's feet hang a little above the ground.
+  Seats stay at hip height 0.95 HD (about 0.47 m). Seated (`sit_rock` and every action built on it: sip,
+  sip_tea, count_coins, play_lute, hold with `seated: true`), the thighs come level out of the front of the body,
+  a corner at the knee, the shins straight down to the feet flat on the floor, as in the reference. `kneel`:
+  thighs slope forward to the knees on the ground, shins flat behind.
 - Hats sit LOW, covering the top 25-40 % of the head. Many characters have hair instead.
 - Outline near-black `#121212`, saturated flat colours with one soft shade; patches, stripes, dots and buttons.
 

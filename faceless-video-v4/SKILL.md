@@ -112,6 +112,18 @@ Read the reference file for a topic before you do that part of the work (in `fac
      -> recoil, a 30-45 degree lean into work; MOTION.md "Act the verb"), never a prop moving by itself while
      its owner is in the story; plus the 2-3 faces the setup chains through. Each becomes `.hand_f`/`.body`/
      `.prop` and face rows in the Beats.
+   - `Continuity:` each character's state at the start and at the end of the setup: standing, seated or
+     kneeling; what each hand holds; where its props are. The start picks up from the previous setup's end.
+     **Open in the "before" state and act the change on camera.** When a line contrasts what a character does
+     with what he does not do, or turns from one thing to another, the viewer sees both: "He beat an invasion
+     without drawing a single sword" opens on him holding the sheathed sword, he sets it down beside him on
+     "without drawing", then takes up the lute. Never open on the end state with the change only implied. Every
+     object the line names is on screen in that setup, even a negated one (`script_build.py` warns when a
+     library prop's noun is said but never staged).
+   - **Every beat must be buildable.** Next to each Acting / Continuity change, name the action or part keys
+     that do it (`action sit_rock`, `handB` to the scabbard, `prop` swap at w6). A change no action or key can
+     show yet (setting a sword down, picking up a lute, standing up from a seat) goes under `## Engine needs`
+     and is built in phase 6 step 3; it is never dropped silently at build time.
    - `Sightlines:` who looks at whom or what; `facing: 0` (the lens) only for a deliberate wink.
    - `Depth:` foreground detail, the characters with human-scale props, a tall element in the top third;
      character height in frame (35-50 % in medium beats, tighter only for a punch-in; CAMERA.md); how the world
@@ -200,14 +212,14 @@ Never ship it, and say so when you use it.
 2. Write `shots.ts` for real, row by row from the Beats tables: positions, actions, expressions, **part keys**
    (`handF`/`handB`, `head`, `lean`, `eyes`/`brows`/`mouth`, `blink`, `prop` + `propHand`/`propTilt`), camera
    (`GLIDE`, `ARC`, `HOLD_PUSH`, ...), `out` transitions, `gusts`, `light` and `vignette`, VFX with `color`, objects,
-   callouts. Every `Acting`, `Sightlines` and `Depth` line and the `## Light arc` become real keys here: the hand
+   callouts. Every `Acting`, `Continuity`, `Sightlines` and `Depth` line and the `## Light arc` become real keys here: the hand
    reaches the prop (hand targets are in the leaning body's frame; render a still to check contact), `facing`/
    `look` point at the subject, `then.fade` carries the light arc, world reactions are `gusts` and VFX. Expressions
    already add their own lean, jolt, tint and shake (CHARACTERS.md); key `lean` only for the action itself, and
    leave room in a close-up for a forward lean. Use word anchors, never raw frame numbers, so a new voice take does not break the timing (anchors
    cannot chain; compute offsets in code). Compare with `src/episodes/two_cups_both_poisoned/shots.ts`.
 3. New locations: build set pieces in `src/engine/v3/world/` with the set-builder recipe in
-   `references/WORLD.md`. New actions or props likewise. Commit engine files on their own as
+   `references/WORLD.md`. New actions or props likewise, and every item of the script's `## Engine needs`. Commit engine files on their own as
    `v4-engine: <piece>`.
 4. ```powershell
    docker compose run --rm remotion python3 scripts/v3/build_audio.py --slug <slug>
@@ -235,6 +247,11 @@ Never ship it, and say so when you use it.
      `shake` on a heavy hit (fall, slam, explosion), at most 8 frames; props move only when held, thrown or falling;
    - crowd shots show at least 10 different variants (`qa_stills.mjs` reads them from the `crowd` event);
    - shot lengths are within the rules (12 frames minimum);
+   - continuity: each setup's first frame matches its `Continuity:` start state (pose, what is held, where
+     props lie) and every state change shows on screen at its anchor (render a still there); nothing named
+     in the line is missing;
+   - seated and kneeling legs: thighs level out of the front of the body with a knee corner and feet on the
+     floor (seated); knees on the ground, shins flat behind (kneel); no legs hanging in the air;
    - acting: every action verb shows a hand on its prop (no prop moving by itself while its owner is in the
      story); spines bend into work and recoil on surprise; a shot over 2 s shows 2-3 different faces;
    - sightlines: characters look at each other or the prop, not the lens (except a deliberate wink);

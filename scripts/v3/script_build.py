@@ -20,6 +20,9 @@ DIRECTION_FIELDS = {
     "acting": "each action verb -> whose hand does it on which prop, with wind-up and recoil; the face chain",
     "sightlines": "who looks at whom or what (facing, look, head.turn); 'lens' only for a deliberate wink",
     "depth": "foreground / characters with props / tall element in the top third; how the world reacts",
+    "continuity": "each character's start -> end state (standing / seated / kneeling, what each hand holds, where "
+                  "its props are), picking up from the previous setup's end; every object the line names is on "
+                  "screen, even a negated one ('without drawing a sword' shows the sword, sheathed, set aside)",
 }
 SHOT_FIELDS = ["words", "narration", "look", "location", "imitates", "camera", "cast", "world", "motion", "vfx", "sfx", "callouts"]
 MIN_FRAMES = 12
@@ -332,6 +335,9 @@ def build(slug):
 
     # narration first: anchors need the word count
     shots_raw = [(sid, fields(body), body) for sid, body in shot_secs]
+    # library props by their first noun (prop_sword_sheathed -> sword), for the "named but not staged" check
+    prop_nouns = {p["id"]: p["id"].split("_")[1] for p in library().get("props", [])
+                  if len(p["id"].split("_")) > 1 and len(p["id"].split("_")[1]) > 2}
     tokens, ranges = [], []
     for sid, f, _ in shots_raw:
         part = tokenize(one(f, "narration"))
@@ -352,6 +358,12 @@ def build(slug):
         for key, rule in DIRECTION_FIELDS.items():
             if key not in f:
                 warn(where, f"missing '{key.capitalize()}:' line: {rule}")
+        # an object the narration names must be staged in the setup (Cast / Continuity / Beats), even when negated
+        said = {norm_word(w) for w in tokenize(one(f, "narration"))}
+        staging = re.sub(r"(?im)^narration:.*$", "", raw).lower()
+        for pid, noun in prop_nouns.items():
+            if (noun in said or noun + "s" in said) and noun not in staging and pid not in staging:
+                warn(where, f"the line names '{noun}' but the setup never stages it ({pid}): show it (Continuity, Beats)")
         if b < a:
             err(where, "the shot has no narration words")
         m = re.match(r"^w(\d+)(?:\s*-\s*w(\d+))?", one(f, "words"))

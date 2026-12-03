@@ -27,6 +27,12 @@ Shot     "## Shot <id>", in order. Every line below Words is required ("none" if
          Speaks     <id> wA-wB  (a character saying those words aloud)
          Acting     every action verb in the narration -> whose hand does it on which prop (wind-up -> action
                     -> recoil, a lean of 30-45 degrees into work); the 2-3 faces this setup chains through
+         Continuity each character's start -> end state: standing / seated / kneeling, what each hand holds,
+                    where its props lie; picks up from the previous setup's end. Open in the "before" state and
+                    act the change on camera; every object the line names is on screen, even a negated one
+                    ("without drawing a sword" -> he holds the sheathed sword, sets it down, then takes the lute).
+                    Name the action or keys for each change; anything the engine cannot do yet goes under
+                    "## Engine needs"
          Sightlines who looks at whom or what (facing, look, head.turn); "lens" only for a deliberate wink
          Depth      foreground detail / characters with props / tall element in the top third; character
                     height in frame (35-50 % in medium beats); how the world reacts (gust, dust, light fade)

@@ -338,13 +338,25 @@ export class CutoutRig {
     const sy = Math.min(1.25, Math.max(0.8, 1 + sq));
     this.upper.scale.set(1 / sy, sy, 1);
 
+    // a deep bend (over 50 degrees: seated, kneeling, crouching) gets a real knee; a walk stays a rubber-hose arc
+    const kneeRound = (bend: number) => 1 - 0.8 * Math.min(1, Math.max(0, (Math.abs(bend) - 0.87) / 0.7));
     const leg = (limb: Limb, x: number, a: [number, number], z: number) => {
       const kx = x + L * Math.sin(a[0]), ky = -L * Math.cos(a[0]);
       const ex = kx + L * Math.sin(a[0] - a[1]), ey = ky - L * Math.cos(a[0] - a[1]);
-      limb.set(x * HD, pose.bob * HD * 0.3, kx * HD, ky * HD, ex * HD, ey * HD, 0.052 * HD, 0.042 * HD, z);
+      limb.set(x * HD, pose.bob * HD * 0.3, kx * HD, ky * HD, ex * HD, ey * HD, 0.052 * HD, 0.042 * HD, z, kneeRound(a[1]));
     };
-    leg(this.limbs.backLeg, -hipX, pose.leg.back, Z.backLimb);
-    leg(this.limbs.frontLeg, hipX, pose.leg.front, Z.frontLeg);
+    if (pose.seatLegs && pose.seatHip !== null) {
+      // seated like the reference: the thighs come out level from the front of the body, a corner at the knee, the
+      // shins straight down to small feet flat on the floor (the shin reaches the floor whatever the leg length)
+      const fx = geom.shoulderX * 0.85, floor = -(hipH + pose.rootDy) + 0.04;
+      const seat = (limb: Limb, x: number, y: number, out: number, z: number) =>
+        limb.set(x * HD, y * HD, (x + out) * HD, (y - 0.02) * HD, (x + out + 0.04) * HD, floor * HD, 0.052 * HD, 0.048 * HD, z, 0.18);
+      seat(this.limbs.backLeg, fx - 0.16, 0.07, 0.38, Z.backLimb);
+      seat(this.limbs.frontLeg, fx, 0.04, 0.5, Z.frontLeg);
+    } else {
+      leg(this.limbs.backLeg, -hipX, pose.leg.back, Z.backLimb);
+      leg(this.limbs.frontLeg, hipX, pose.leg.front, Z.frontLeg);
+    }
     this.limbs.backLeg.mesh.visible = !pose.noBackLeg;
 
     const A = geom.armSeg;
