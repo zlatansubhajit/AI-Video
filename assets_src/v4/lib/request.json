@@ -432,6 +432,120 @@
    "path": "assets_src/v4/lib/raw/parts_hair_1.png"
   },
   {
+   "id": "parts_torsos_2",
+   "type": "parts",
+   "kind": "torso",
+   "items": [
+    {
+     "id": "coat_modern_grey",
+     "text": "a modern man: a plain mid-grey buttoned overcoat, a narrow lapel V at the top with a white shirt collar showing, a single row of three dark buttons, two flap pockets low down"
+    }
+   ],
+   "size": [
+    1536,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "2D flat cartoon costume pieces, FRONT VIEW, landscape canvas 1536x1024. One separate TORSOS in a row, evenly spaced, empty background around each, bottoms on one baseline. Keep the bottom-right corner of the canvas empty. Draw ONLY the torso: NO head, NO neck, NO arms, NO legs, NO hands.\nEACH TORSO is one plain straight-sided can, all the same size and shape, about 1.5 times as tall as it is wide, symmetrical: straight vertical sides, rounded shoulders, a rounded bottom, a shallow dip at the top centre where a head will sit. Keep the silhouette plain and straight: the code bends it into a tapered box, a pear, a flared cup or a barrel and makes the two sides uneven, so all the character is in the paint. SLEEVELESS: nothing sticks out past the outline: no sleeves, no cape, no loose cloth, no shoulder pads past the sides.\nCLOTHES ARE PAINT: the costume is painted onto the can as flat colour areas and bold simple patterns; no fabric folds, no wrinkles, no 3D armour plates.\nLINES AND COLOUR: bold black outline, the same weight on all of them (about 1.2 % of the canvas width); thinner lines for pattern edges; completely flat saturated colours: NO shading, NO shine, NO gloss, NO highlight streak, NO shadow underneath (light and gloss are added later by the renderer).\n1 a modern man: a plain mid-grey buttoned overcoat, a narrow lapel V at the top with a white shirt collar showing, a single row of three dark buttons, two flap pockets low down.\nBACKGROUND: perfectly flat solid magenta #FF00FF, nothing else; no shadow, no ground, no text, no watermark.",
+   "path": "assets_src/v4/lib/raw/parts_torsos_2.png"
+  },
+  {
+   "id": "parts_torsos_3",
+   "type": "parts",
+   "kind": "torso",
+   "items": [
+    {
+     "id": "robe_strategist",
+     "text": "a calm strategist: a white scholar's robe with a grey-blue crossed collar painted as a V at the top, a wide dark grey sash across the waist"
+    },
+    {
+     "id": "robe_official_blue",
+     "text": "an older court official: a dark blue robe with a gold crossed collar, a square gold badge with a painted crane on the chest, a red sash at the waist"
+    },
+    {
+     "id": "robe_clerk_green",
+     "text": "a young clerk: a green robe with a darker green crossed collar, a brown sash with a small ink brush tucked in it"
+    },
+    {
+     "id": "armour_commander",
+     "text": "a fierce enemy general: red-and-bronze armour painted as rows of small overlapping plates, a red cloth collar, a small round bronze disc painted at each top corner, a bronze belt plate"
+    }
+   ],
+   "size": [
+    1536,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "2D flat cartoon costume pieces, FRONT VIEW, landscape canvas 1536x1024. Four separate TORSOS in a row, evenly spaced, empty background around each, bottoms on one baseline. Keep the bottom-right corner of the canvas empty. Draw ONLY the torso: NO head, NO neck, NO arms, NO legs, NO hands.\nEACH TORSO is one plain straight-sided can, all the same size and shape, about 1.5 times as tall as it is wide, symmetrical: straight vertical sides, rounded shoulders, a rounded bottom, a shallow dip at the top centre where a head will sit. Keep the silhouette plain and straight: the code bends it into a tapered box, a pear, a flared cup or a barrel and makes the two sides uneven, so all the character is in the paint. SLEEVELESS: nothing sticks out past the outline: no sleeves, no cape, no loose cloth, no shoulder pads past the sides.\nCLOTHES ARE PAINT: the costume is painted onto the can as flat colour areas and bold simple patterns; no fabric folds, no wrinkles, no 3D armour plates.\nLINES AND COLOUR: bold black outline, the same weight on all of them (about 1.2 % of the canvas width); thinner lines for pattern edges; completely flat saturated colours: NO shading, NO shine, NO gloss, NO highlight streak, NO shadow underneath (light and gloss are added later by the renderer).\n1 a calm strategist: a white scholar's robe with a grey-blue crossed collar painted as a V at the top, a wide dark grey sash across the waist.\n2 an older court official: a dark blue robe with a gold crossed collar, a square gold badge with a painted crane on the chest, a red sash at the waist.\n3 a young clerk: a green robe with a darker green crossed collar, a brown sash with a small ink brush tucked in it.\n4 a fierce enemy general: red-and-bronze armour painted as rows of small overlapping plates, a red cloth collar, a small round bronze disc painted at each top corner, a bronze belt plate.\nBACKGROUND: perfectly flat solid magenta #FF00FF, nothing else; no shadow, no ground, no text, no watermark.",
+   "path": "assets_src/v4/lib/raw/parts_torsos_3.png"
+  },
+  {
+   "id": "parts_hats_2",
+   "type": "parts",
+   "kind": "hat",
+   "items": [
+    {
+     "id": "hat_scholar_low",
+     "text": "a low black silk scholar's cap with a flat top, sitting snug on the head, two short stiff black tails sticking out at the back on both sides"
+    },
+    {
+     "id": "hat_straw_cone",
+     "text": "a wide conical woven straw hat, much wider than the head, straw weave lines, a thin brown band"
+    },
+    {
+     "id": "hat_commander",
+     "text": "a bronze general's helmet with a tall red plume on top and two cheek guards hanging down beside the head"
+    }
+   ],
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "2D flat cartoon hats, FRONT VIEW, square canvas 1024x1024, a 2x2 grid, one hat centred in each used quarter with empty background around it. Keep the bottom-right corner of the canvas empty.\nIn every used quarter there is a STAND-IN HEAD: a flat solid cyan #00FFFF circle with NO outline, no face, no shading, exactly the same size in all of them (about 40 % of a quarter's width).\nEACH HAT IS AN OBJECT SITTING ON TOP OF THE HEAD: it rests on the top of the circle and covers only its top quarter to third; the hat is solid (no cyan shows through it), wider than or as wide as the head, and drawn straight (not tilted). No hair, no face, nothing else on the head.\n1 top left: a low black silk scholar's cap with a flat top, sitting snug on the head, two short stiff black tails sticking out at the back on both sides.\n2 top right: a wide conical woven straw hat, much wider than the head, straw weave lines, a thin brown band.\n3 bottom left: a bronze general's helmet with a tall red plume on top and two cheek guards hanging down beside the head.\nLeave the bottom right quarter completely empty (background only).\nLINES AND COLOUR: bold black outline (about 4 % of the circle's width); thinner lines for details; completely flat saturated colours: NO shading, NO shine, NO highlight (added later by the renderer).\nBACKGROUND: perfectly flat solid magenta #FF00FF, nothing else; no shadow, no text, no watermark.",
+   "path": "assets_src/v4/lib/raw/parts_hats_2.png"
+  },
+  {
+   "id": "parts_hats_3",
+   "type": "parts",
+   "kind": "hat",
+   "items": [
+    {
+     "id": "hat_official_tall",
+     "text": "a tall black lacquered official's hat, a rounded front panel taller than it is wide, a thin gold edge"
+    }
+   ],
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "2D flat cartoon hats, FRONT VIEW, square canvas 1024x1024, a 2x2 grid, one hat centred in each used quarter with empty background around it. Keep the bottom-right corner of the canvas empty.\nIn every used quarter there is a STAND-IN HEAD: a flat solid cyan #00FFFF circle with NO outline, no face, no shading, exactly the same size in all of them (about 40 % of a quarter's width).\nEACH HAT IS AN OBJECT SITTING ON TOP OF THE HEAD: it rests on the top of the circle and covers only its top quarter to third; the hat is solid (no cyan shows through it), wider than or as wide as the head, and drawn straight (not tilted). No hair, no face, nothing else on the head.\n1 top left: a tall black lacquered official's hat, a rounded front panel taller than it is wide, a thin gold edge.\nLeave the top right, bottom left, bottom right quarters completely empty (background only).\nLINES AND COLOUR: bold black outline (about 4 % of the circle's width); thinner lines for details; completely flat saturated colours: NO shading, NO shine, NO highlight (added later by the renderer).\nBACKGROUND: perfectly flat solid magenta #FF00FF, nothing else; no shadow, no text, no watermark.",
+   "path": "assets_src/v4/lib/raw/parts_hats_3.png"
+  },
+  {
+   "id": "parts_hair_2",
+   "type": "parts",
+   "kind": "hair",
+   "items": [
+    {
+     "id": "hair_topknot_pin",
+     "text": "black hair covering the top third, a small tight topknot on top held by a plain wooden pin"
+    },
+    {
+     "id": "hair_wrap_blue",
+     "text": "a dark blue cloth head wrap painted over the top half of the head instead of hair, tied in a small knot on the right side, a little black hair showing at the temples"
+    }
+   ],
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "2D flat cartoon hair, FRONT VIEW, square canvas 1024x1024, a 2x2 grid, one hairstyle centred in each used quarter with empty background around it. Keep the bottom-right corner of the canvas empty.\nIn every used quarter there is a STAND-IN HEAD: a flat solid cyan #00FFFF circle with NO outline, no face, no shading, exactly the same size in all of them (about 45 % of a quarter's width).\nTHE HAIR IS PAINT ON THE HEAD, like paint on a wooden doll: a flat colour area lying ON the cyan circle and never outside it. Where the hair reaches the circle's edge it stops exactly on the edge and follows its curve. Nothing hangs outside the circle at the sides; only a bun, a topknot or two or three small tufts on top may stick out. The hairline (where hair meets the face) is one clean bold shape; the lower half of the circle stays bare cyan for the face. Do NOT outline the circle itself.\nDraw ONLY hair (and any band or wrap named below): no hat, no face, no ears, no neck, no body.\n1 top left: black hair covering the top third, a small tight topknot on top held by a plain wooden pin.\n2 top right: a dark blue cloth head wrap painted over the top half of the head instead of hair, tied in a small knot on the right side, a little black hair showing at the temples.\nLeave the bottom left, bottom right quarters completely empty (background only).\nLINES AND COLOUR: bold black outline (about 4 % of the circle's width) along the hairline and around anything that sticks out; thinner lines for strands; completely flat colours: NO shading, NO shine, NO highlight (added later by the renderer).\nBACKGROUND: perfectly flat solid magenta #FF00FF, nothing else; no shadow, no text, no watermark.",
+   "path": "assets_src/v4/lib/raw/parts_hair_2.png"
+  },
+  {
    "id": "mst_farmer_red",
    "type": "extra",
    "size": [
@@ -812,6 +926,104 @@
    "path": "assets_src/v4/lib/raw/prop_bucket.png"
   },
   {
+   "id": "prop_lute",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a Chinese pipa lute: a pear-shaped polished red-brown wooden body, a short neck bending back at the head with four tuning pegs, four thin strings, a few raised frets, a small carved bat motif near the bridge",
+   "lengthHD": 2,
+   "axis": "diagonal",
+   "noMirror": false,
+   "path": "assets_src/v4/lib/raw/prop_lute.png"
+  },
+  {
+   "id": "prop_broom",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. an old bamboo street broom: a long thin bamboo pole and a wide fan of tied dry bamboo twigs at the end",
+   "lengthHD": 2.6,
+   "axis": "diagonal",
+   "noMirror": false,
+   "path": "assets_src/v4/lib/raw/prop_broom.png"
+  },
+  {
+   "id": "prop_teacup",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a small round white porcelain teacup with no handle and a thin blue painted band, steaming green tea inside",
+   "lengthHD": 0.25,
+   "axis": "upright_top",
+   "noMirror": false,
+   "path": "assets_src/v4/lib/raw/prop_teacup.png"
+  },
+  {
+   "id": "prop_sword_sheathed",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. an ancient Chinese straight sword in a black lacquered scabbard with bronze fittings and a red silk tassel on the hilt, fully sheathed",
+   "lengthHD": 1.9,
+   "axis": "diagonal",
+   "noMirror": false,
+   "path": "assets_src/v4/lib/raw/prop_sword_sheathed.png"
+  },
+  {
+   "id": "prop_horse",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a stocky dark brown war horse seen from the side, facing right, standing, black mane and tail, a red saddle blanket and a bronze-studded leather saddle and bridle, no rider; the same flat cartoon style and thick dark outline",
+   "lengthHD": 5,
+   "axis": "center",
+   "noMirror": false,
+   "path": "assets_src/v4/lib/raw/prop_horse.png"
+  },
+  {
+   "id": "prop_banner",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a tall red war banner: a long rectangular red silk flag with a black border and a large plain black circle in the middle (no writing), hanging from a crossbar on a tall wooden pole",
+   "lengthHD": 3,
+   "axis": "upright_top",
+   "noMirror": false,
+   "path": "assets_src/v4/lib/raw/prop_banner.png"
+  },
+  {
+   "id": "prop_hundred_bill",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. one crisp green hundred-dollar banknote seen from above, lying flat, slightly bent at one corner, simplified cartoon design with a big 100 in each corner and an oval portrait frame left blank",
+   "lengthHD": 0.6,
+   "axis": "center",
+   "noMirror": false,
+   "path": "assets_src/v4/lib/raw/prop_hundred_bill.png"
+  },
+  {
    "id": "tex_cracked_earth",
    "type": "texture",
    "size": [
@@ -990,6 +1202,30 @@
    "tile": false,
    "prompt": "Stylised hand-painted look for a bright cartoon 3D animation, evenly lit, front view, no perspective, no text, 1024x1024. a single tuft of white-ish dry grass, side view, sprite Flat solid magenta #FF00FF background.",
    "path": "assets_src/v4/lib/raw/tex_dead_grass_tuft.png"
+  },
+  {
+   "id": "tex_city_wall_stone",
+   "type": "texture",
+   "size": [
+    2048,
+    2048
+   ],
+   "bg": null,
+   "tile": true,
+   "prompt": "Seamless tileable texture, top-down orthographic, evenly lit, no object shadows, no perspective, stylised hand-painted look for a bright cartoon 3D animation, saturated but natural colours, crisp, 2048x2048. Seamless tileable texture, top-down orthographic, evenly lit, no object shadows, no perspective, stylised hand-painted look for a bright cartoon 3D animation, saturated but natural colours, crisp, 2048x2048. an ancient city wall of large grey-brown rectangular stone blocks in uneven courses, weathered edges, a little moss in the joints, seen straight on",
+   "path": "assets_src/v4/lib/raw/tex_city_wall_stone.png"
+  },
+  {
+   "id": "tex_red_lacquer",
+   "type": "texture",
+   "size": [
+    2048,
+    2048
+   ],
+   "bg": null,
+   "tile": true,
+   "prompt": "Seamless tileable texture, top-down orthographic, evenly lit, no object shadows, no perspective, stylised hand-painted look for a bright cartoon 3D animation, saturated but natural colours, crisp, 2048x2048. Seamless tileable texture, top-down orthographic, evenly lit, no object shadows, no perspective, stylised hand-painted look for a bright cartoon 3D animation, saturated but natural colours, crisp, 2048x2048. old red lacquered wood with faint vertical grain and small worn patches, for pillars and gate trim",
+   "path": "assets_src/v4/lib/raw/tex_red_lacquer.png"
   }
  ],
  "reuse": []

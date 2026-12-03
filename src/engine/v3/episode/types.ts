@@ -73,6 +73,9 @@ export type ActorDef = ActorChange & {
   lantern?: boolean;
   /** brightened by lantern light without carrying it */
   lit?: boolean;
+  /** a deliberate foreground edge (an over-the-shoulder shoulder, a passing plume): QA skips its framing checks
+   *  (edge, crop, chest); head-hidden and the camera checks still apply */
+  fg?: boolean;
   /** false: no particles from this actor's actions */
   fx?: boolean;
   /** seed offset for idle motion and blinks */

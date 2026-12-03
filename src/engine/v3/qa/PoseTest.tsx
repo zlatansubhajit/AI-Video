@@ -9,7 +9,7 @@ import { useV3Assets, V3Assets } from "../episode/useAssets";
 import { CutoutRig, characterTextures, featureTextures } from "../cutout/Cutout2D";
 import { poseFor } from "../cutout/poses";
 import { faceAt, ExprName } from "../cutout/face";
-import { applyCardLight, LIGHTS3 } from "../world/lights";
+import { applyCardLight, LIGHTS3, type LightName3 } from "../world/lights";
 import type { ActionName, CharacterDef } from "../cutout/types";
 
 /** tilt: extra head tilt in degrees; hat: swap the hat of a composed card (null = bare head) */
@@ -50,7 +50,7 @@ const CELLS: Cell[] = [
 const COLS = 4;
 const CW = 2.5, CH = 2.6;
 
-const Scene: React.FC<{ assets: V3Assets; cells: Cell[]; cols: number }> = ({ assets, cells, cols }) => {
+const Scene: React.FC<{ assets: V3Assets; cells: Cell[]; cols: number; light: LightName3 }> = ({ assets, cells, cols, light }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const { camera, scene } = useThree();
@@ -70,7 +70,7 @@ const Scene: React.FC<{ assets: V3Assets; cells: Cell[]; cols: number }> = ({ as
   cam.layers.enable(3);
   cam.updateProjectionMatrix();
   scene.background = new THREE.Color("#9fb6c8");
-  applyCardLight(LIGHTS3.day);
+  applyCardLight(LIGHTS3[light]);
 
   cells.forEach((c, i) => {
     const x = ((i % cols) - (cols - 1) / 2) * CW;
@@ -104,8 +104,8 @@ const Scene: React.FC<{ assets: V3Assets; cells: Cell[]; cols: number }> = ({ as
   );
 };
 
-/** inputProps `cells` / `cols` replace the default grid, e.g. a line-up of new cards; `slug` adds that asset folder */
-export const V3PoseTest: React.FC<{ cells?: Cell[]; cols?: number; slug?: string }> = ({ cells = CELLS, cols = COLS, slug }) => {
+/** inputProps `cells` / `cols` replace the default grid, e.g. a line-up of new cards; `slug` adds that asset folder; `light` picks the card light preset */
+export const V3PoseTest: React.FC<{ cells?: Cell[]; cols?: number; slug?: string; light?: LightName3 }> = ({ cells = CELLS, cols = COLS, slug, light = "day" }) => {
   const { width, height } = useVideoConfig();
   const assets = useV3Assets(slug, (set) => [
     ...cells.flatMap((c) => characterTextures({ card: c.card, mask: c.mask, hat: c.hat }, set)),
@@ -116,7 +116,7 @@ export const V3PoseTest: React.FC<{ cells?: Cell[]; cols?: number; slug?: string
   return (
     <AbsoluteFill style={{ background: "#9fb6c8" }}>
       <ThreeCanvas width={width} height={height} flat gl={{ antialias: true }} camera={{ fov: 20 }}>
-        <Scene assets={assets} cells={cells} cols={cols} />
+        <Scene assets={assets} cells={cells} cols={cols} light={light} />
       </ThreeCanvas>
     </AbsoluteFill>
   );

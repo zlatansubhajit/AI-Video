@@ -84,6 +84,8 @@ export const cameraInside = (camera: THREE.Camera, set: THREE.Object3D): { insid
       ray.near = 0;
       ray.far = NEAR_VIEW;
       const hit = ray.intersectObjects(list, false)[0];
+      // a macro looking down at the ground (a bill on the cobbles) is not a clip
+      if (hit?.face && n.copy(hit.face.normal).transformDirection(hit.object.matrixWorld).y > 0.9 && hit.point.y < 0.1) continue;
       if (hit) return { inside: true, mesh: label(hit.object), dist: +hit.distance.toFixed(2) };
     }
   } finally {

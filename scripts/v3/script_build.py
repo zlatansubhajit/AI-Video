@@ -314,8 +314,8 @@ def build(slug):
 
     cards = {c["id"] for c in lib["characters"]} | {c["id"] for c in assets["characters"]}
     # v4.2 characters composed from parts (scripts/v4/compose_card.py): the library's and this video's recipes
-    for folder in ("lib", slug):
-        path = os.path.join(ROOT, "assets_src", "v4", folder, "recipes.json")
+    for src_dir in ("lib", slug):
+        path = os.path.join(ROOT, "assets_src", "v4", src_dir, "recipes.json")
         if os.path.exists(path):
             cards |= {r["id"] for r in json.load(open(path))}
     extras = {c["id"] for c in lib["extras"]} | {c["id"] for c in assets["extras"]}

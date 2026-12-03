@@ -24,7 +24,7 @@ PROPORTIONS = {
 }
 
 
-# v4.2 part sheets (prompts/parts.md): kind -> (template block, canvas, file word); four items per sheet
+# v4.2 part sheets (prompts/parts.md): kind -> (template block, canvas, file word); four torsos or three hair / hats per sheet
 PART_SHEET = {"torso": (0, [1536, 1024], "torsos"), "hair": (1, [1024, 1024], "hair"), "hat": (2, [1024, 1024], "hats")}
 GRID = ["top left", "top right", "bottom left", "bottom right"]
 COUNT = {1: "One", 2: "Two", 3: "Three", 4: "Four"}
@@ -61,11 +61,13 @@ def parts_entry(sheet_id, kind, items, folder):
 
 
 def part_sheets(parts, folder):
-    """parts.json ({"torso": [{id, text}], "hair": [...], "hat": [...]}) -> sheets of four"""
+    """parts.json ({"torso": [{id, text}], "hair": [...], "hat": [...]}) -> sheets of four torsos in a row, or three
+    hair / hats on a 2x2 grid (its bottom-right quarter stays empty for the generator's watermark)"""
     out = []
     for kind, (_, _, word) in PART_SHEET.items():
         items = parts.get(kind, [])
-        out += [parts_entry(f"parts_{word}_{k // 4 + 1}", kind, items[k:k + 4], folder) for k in range(0, len(items), 4)]
+        n = 4 if kind == "torso" else 3
+        out += [parts_entry(f"parts_{word}_{k // n + 1}", kind, items[k:k + n], folder) for k in range(0, len(items), n)]
     return out
 
 

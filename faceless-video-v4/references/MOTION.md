@@ -82,6 +82,18 @@ they act, and every action lands on a word.
   prop, `look`, `head.turn`). `facing: 0` (into the lens) is only for a deliberate wink or smirk at the viewer.
 - **Bend the spine.** Lean 30-45 degrees into work or inspection (`lean`), back on surprise. Expressions add
   their own lean automatically (CHARACTERS.md), so key `lean` only for the action itself.
+- **Beat reactions (heads and hats, measured on the reference Short at 7-15 s, 26-28 s, 40-42 s).** The head
+  and its hat or hair move as one rigid piece: no hat lag, bounce, lift or squash anywhere. What moves:
+  - *Talking:* one head tilt per phrase (about every 1-1.5 s), not per word, alternating sides, 5-10 degrees,
+    eased in 4-6 frames and held; the mouth carries the syllables. Narrated (non-speaking) characters stay still
+    except one 10-15 degree tilt on their key phrase, back to upright in about 8 frames.
+  - *Curiosity or doubt:* a slow 10-15 degree tilt (6-8 frames), held for the phrase.
+  - *Surprise:* the face snaps first (eyes wide on the cut or the word), then a double-take wobble: 8 degrees one
+    way, 8 the other, over about 10 frames, settling upright.
+  - *Big beats (swing, shout, impact):* the whole upper body and head tilt 30-40 degrees in 2 frames (`lean` plus
+    `head.tilt`, `style: "snap"`), hold with a slow 3-5 degree drift for the phrase, recover in 3-4 frames with a
+    small overshoot. Anger leans the head forward and down.
+  - Bending (picking up, kneeling) carries the head along; the tilt rides on top of the bend.
 - **Crowds have variety and life.** Follow WORLD.md "Crowds and armies" (at least 10 variants, stagger,
   jitter, phase-offset motion, dust plumes on moving crowds).
 

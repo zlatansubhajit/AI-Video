@@ -5,7 +5,7 @@ import { CHAR, untone } from "../../look/shade";
 import { V3K } from "../cutout/materials";
 import type { LightName } from "../../shot/types";
 
-export type LightName3 = "day" | "sunrise" | "golden" | "golden_drama" | "overcast_bright" | "night" | "interior_warm" | "mars" | "alarm" | "control_room";
+export type LightName3 = "day" | "sunrise" | "golden" | "golden_drama" | "dusk" | "overcast_bright" | "night" | "interior_warm" | "mars" | "alarm" | "control_room";
 
 type RGB = [number, number, number];
 
@@ -74,6 +74,14 @@ export const LIGHTS3: Record<LightName3, LightPreset3> = {
     hemi: { sky: "#7a86d0", ground: "#46362e", intensity: 0.85 },
     skyTop: "#3f6cc0", skyHor: "#ffb070", fog: { color: "#e4ab80", near: 35, far: 210 }, grade: "golden", gradeAmount: 0.65,
     char: { ...dayChar, tint: [1.0, 0.78, 0.58], tintK: 0.9, shade: 0.6, grad: 0.2, bodyGrad: 0.42, side: [0.72, 0.68, 0.95], rimFar: [0.18, 0.3, 0.6] }, cloud: "#ffd2a8", night: false, glow: 0, blob: 0.5,
+  },
+  /** after sunset: the sun on the horizon, a violet sky over an orange band, lamps and lanterns lit (glow), a cool
+   *  dim fill; between golden_drama and night */
+  dusk: {
+    sun: { color: "#ff8a4c", intensity: 2.2, elev: 4, az: -75 },
+    hemi: { sky: "#6a6cc0", ground: "#3a2c30", intensity: 1.0 },
+    skyTop: "#2c3478", skyHor: "#ff9a5c", fog: { color: "#b07a78", near: 35, far: 200 }, grade: "golden", gradeAmount: 0.55,
+    char: { ...dayChar, tint: [0.9, 0.7, 0.62], tintK: 0.9, shade: 0.66, grad: 0.18, bodyGrad: 0.38, side: [0.66, 0.66, 0.98], rimFar: [0.22, 0.3, 0.7] }, cloud: "#e8a890", night: false, glow: 1.4, blob: 0.4,
   },
   /** Mars afternoon: butterscotch sky, warm low sun, rusty bounce */
   mars: {

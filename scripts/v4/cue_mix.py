@@ -29,20 +29,20 @@ MUSIC = [
     ("m3_pipa_curious", 24.8, 37.7, 0, {}),
     ("m3_pipa_curious", 37.7, 45.0, -5, {"off": 2.9, "lp": 1100, "fin": 0.6}),  # night alley version
     ("m4_pipa_dread", 45.0, 47.8, 0, {"lp": 3000, "fout": 0.05}),  # then dead silence to 48.3
-    ("m4b_retreat_drums_horn", 48.4, 50.7, 2, {"fin": 0.02, "fout": 0.03}),  # hard stop on "stops"
+    ("m4b_retreat_drums_horn", 48.4, 49.8, 2, {"fin": 0.02, "fout": 0.05}),  # silence 0.4 s before "The music stops"
     ("m5_button", 53.0, None, 0, {"fin": 0.02, "fout": 0.5}),
 ]
 
 # sfx: (file, start s, end s or None, dB vs voice, options). count/period repeat, pan -1..1
 SFX = [
-    ("sfx01_sword_clink", 1.7, None, -10, {}),
+    ("sfx08_whoosh", 0.1, None, -14, {}),                      # S01 fly-in over the wall
+    ("sfx01_sword_clink", 1.6, None, -10, {}),
     ("sfx02_wind_dust", 4.8, None, -14, {}),
     ("sfx03_army_march", 5.3, 8.1, -12, {}),
     ("sfx04_commander_shout", 7.1, None, -8, {}),
-    ("sfx05_gate_creak", 8.5, 9.3, -9, {}),
+    ("sfx05_gate_creak", 8.65, 9.45, -9, {}),
     ("sfx06_wind_whoosh_dust", 8.8, None, -13, {}),
-    ("sfx07_gate_thud", 9.2, None, -7, {}),
-    ("sfx08_whoosh", 9.4, None, -13, {}),
+    ("sfx07_gate_thud", 9.45, None, -7, {}),                   # leaves slam into their stops; hard cut
     ("sfx09_knee_thud", 11.8, None, -11, {"pan": -0.3}),
     ("sfx09_knee_thud", 12.1, None, -11, {"pan": 0.3}),
     ("sfx10_gasp", 12.9, None, -10, {}),
@@ -50,12 +50,14 @@ SFX = [
     ("sfx12_rock_rattle", 19.1, None, -12, {}),
     ("sfx13_broom_sweep", 21.1, None, -15, {"count": 5, "period": 0.47, "pan": -0.5}),
     ("sfx13_broom_sweep", 21.26, None, -16, {"count": 5, "period": 0.47, "pan": 0.0}),
-    ("sfx13_broom_sweep", 21.41, None, -15, {"count": 5, "period": 0.47, "pan": 0.5}),
+    ("sfx13_broom_sweep", 21.41, None, -15, {"count": 4, "period": 0.47, "pan": 0.5}),  # stops on "the street"
+    ("sfx11_rumble_hooves", 23.1, 23.7, -16, {"fin": 0.1, "fout": 0.3}),  # the far noise he looks up at
     ("sfx14_airy_whoosh", 24.8, 28.2, -12, {}),
     ("sfx15_idea_ding", 30.0, None, -11, {}),
     ("sfx16_commander_hmm", 32.8, None, -10, {}),
     ("sfx17_crickets", 34.6, 36.0, -14, {}),
     ("sfx18_orchestral_sting", 36.7, None, -7, {}),
+    ("sfx21_small_gasp", 36.8, None, -12, {}),
     ("sfx19_alley_ambience", 37.7, 45.0, -20, {"fin": 0.5, "fout": 0.6}),
     ("sfx20_shimmer", 39.1, None, -13, {}),
     ("sfx21_small_gasp", 41.6, None, -11, {}),
@@ -64,7 +66,7 @@ SFX = [
     ("sfx25_heartbeat_drip", 46.9, None, -9, {}),
     ("sfx26_horse_whinny", 48.4, None, -9, {}),
     ("sfx27_stampede", 49.2, 50.4, -9, {"fout": 0.3}),
-    ("sfx28_lute_pluck_mute", 50.6, None, -10, {}),
+    ("sfx28_lute_pluck_mute", 50.35, None, -10, {}),
     ("sfx29_wind_room_tone", 50.7, 53.0, -18, {"fin": 0.2}),
     ("sfx30_porcelain_clink", 51.3, None, -12, {}),
     ("sfx31_tea_sip", 52.2, None, -11, {}),

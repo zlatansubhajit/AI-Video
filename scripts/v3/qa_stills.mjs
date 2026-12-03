@@ -49,6 +49,8 @@ export const validate = (q, state) => {
   } else if (q.type === "actor") {
     const who = q.id + (q.speaking ? " (speaking)" : "");
     if (q.occluded === "head") fail.push(`${who} head hidden behind "${q.occluder}"`);
+    // a deliberate foreground edge (ActorDef.fg) is only checked for a hidden head
+    else if (q.fg) return state.dip ? { fail: [], warn: [] } : { fail, warn };
     else if (q.occluded === "chest") warn.push(`${who} chest hidden behind "${q.occluder}"`);
     if (q.boundsTop > QA_LIMITS.boundsTop) fail.push(`${who} hat/plume top ${q.boundsTop} is above ${QA_LIMITS.boundsTop} (cropped)`);
     else if (q.top > QA_LIMITS.headTop) fail.push(`${who} head top ${q.top} is above ${QA_LIMITS.headTop}`);

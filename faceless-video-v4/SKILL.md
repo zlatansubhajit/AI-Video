@@ -162,9 +162,8 @@ Read the reference file for a topic before you do that part of the work (in `fac
    replaced. Small measurement errors can be fixed in `assets_src/v4/<slug>/overrides.json` instead
    (see `references/CHARACTERS.md`).
 3. Show the QA sheet. **STOP** for approval. Commit `assets: <slug> ingested`.
-4. If a new asset will be used again, ask whether to promote it to the library:
-   `docker compose run --rm remotion python3 scripts/v3/prepare_cutouts.py --slug <slug> --promote <id>`,
-   then, for a character, `docker compose run --rm remotion python3 scripts/v3/bake_crowd.py`.
+4. Before requesting anything new, check the library (`prompts/library.json`, `assets_src/v4/lib/recipes.json`):
+   reuse its props, textures, part sheets and recipes. New assets are promoted at the end (phase 8 step 2).
 
 ## Phase 5: voice and timeline (STOP for a listen)
 
@@ -279,7 +278,17 @@ Never ship it, and say so when you use it.
 
 1. Write `src/episodes/<slug>/RENDER.md` from `templates/RENDER.md` with the real slug, id and frame count
    (`total_frames` in `public/audio/<slug>_timeline.json`). Commit `render: <slug> ready`.
-2. Tell the user: the branch name, the commands, expected render time (measure a few frames first and multiply),
+2. **Promote this video's reusable assets to the library** (always, so the library keeps growing and later videos
+   generate less): every prop and texture that is not strictly one-off, every part sheet and every character recipe.
+   - Props, textures, extras: `docker compose run --rm remotion python3 scripts/v3/prepare_cutouts.py --slug <slug> --promote <id>`
+     (moves the cut-out, the raw art and the definition).
+   - Part sheets: copy `assets_src/v4/<slug>/raw/parts_<kind>_N.png` to `assets_src/v4/lib/raw/` under the next free
+     library sheet id and add the sheet (same item order) to `prompts/library.json` `partSheets`.
+   - Recipes: move them to `assets_src/v4/lib/recipes.json` under generic ids (`strategist`, not `general`), point
+     `cast.ts` at the new ids, and empty the video's `recipes.json` / `parts.json`.
+   - Then `compose_card.py make --lib`, `bake_crowd.py` and `assets_request.py --lib`. Commit with the `v4-engine:` work
+     so it reaches `<BASE_BRANCH>`.
+3. Tell the user: the branch name, the commands, expected render time (measure a few frames first and multiply),
    and the SHAs of any `v4-engine:` commits to cherry-pick onto `<BASE_BRANCH>`
    (`git switch <BASE_BRANCH>; git cherry-pick <sha>`).
 

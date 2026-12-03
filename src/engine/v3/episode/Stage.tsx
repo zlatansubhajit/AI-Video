@@ -333,7 +333,7 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
   for (const r of stage.rigs.values()) r.root.visible = false;
   let lanternAt: THREE.Vector3 | null = null;
   let chairRock: number | undefined;
-  const qaActors: { id: string; speaking: boolean; pts: ReturnType<CutoutRig["qaPoints"]>; gap: number | null }[] = [];
+  const qaActors: { id: string; speaking: boolean; fg: boolean; pts: ReturnType<CutoutRig["qaPoints"]>; gap: number | null }[] = [];
   for (const a of shot.actors) {
     const rig = stage.rig(a);
     rig.root.visible = trackAt(a.visible, frame);
@@ -342,7 +342,7 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
     const lit = !!(a.def.lantern || a.def.lit);
     const warm = lit && preset.night;
     rig.update({ ...s.rig, camera: cam, blob: preset.blob, renderHeight: height, boost: warm ? [3.0, 2.2, 1.2] : null });
-    if (QA) qaActors.push({ id: a.id, speaking: (a.flap?.[frame] ?? 0) > 0, pts: rig.qaPoints(), gap: rig.propGap });
+    if (QA) qaActors.push({ id: a.id, speaking: (a.flap?.[frame] ?? 0) > 0, fg: !!a.def.fg, pts: rig.qaPoints(), gap: rig.propGap });
     if (a.def.lantern) lanternAt = rig.handWorld().add(new THREE.Vector3(0, -0.16, 0.12));
     const chair = ANCHORS.porch_chair;
     if (s.pose.seatHip !== null && Math.hypot(s.pos.x - chair[0], s.pos.z - chair[2]) < 0.6) chairRock = s.pose.rock * (s.rig.facing || 1);
@@ -390,7 +390,7 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
       const head = occluderOf(cam.position, q.pts.head, loc.root);
       const chest = head ? null : occluderOf(cam.position, q.pts.chest, loc.root);
       qaLog({
-        type: "actor", frame, id: q.id, speaking: q.speaking, x: r3(c.x), y: r3(c.y),
+        type: "actor", frame, id: q.id, speaking: q.speaking, fg: q.fg, x: r3(c.x), y: r3(c.y),
         top: r3(q.pts.top.clone().project(cam).y), boundsTop: r3(q.pts.bounds.clone().project(cam).y),
         occluded: head ? "head" : chest ? "chest" : null, occluder: head ?? chest,
       });
