@@ -1,0 +1,8 @@
+[
+ {"id": "v42_soldier", "torso": "soldier4", "torsoShape": "taper", "torsoSeed": 2, "hair": "hair_short", "hat": "hat_tassel", "head": {"h": 0.96, "seed": 3}, "torsoW": 0.75, "torsoH": 1.0, "legs": 0.36},
+ {"id": "v42_general", "torso": "general4", "torsoShape": "pear", "torsoSeed": 5, "hair": "hair_short", "hat": "hat_official", "hatTilt": -6, "head": {"h": 0.94, "seed": 11}, "torsoW": 1.05, "torsoH": 0.85, "legs": 0.3, "build": "stout"},
+ {"id": "v42_servant", "torso": "servant4", "torsoShape": "cup", "torsoSeed": 7, "hair": "hair_band_bun", "head": {"h": 0.97, "seed": 7}, "torsoW": 0.78, "torsoH": 0.75, "legs": 0.33},
+ {"id": "v42_villager", "torso": "villager4", "torsoShape": "barrel", "torsoSeed": 4, "hair": "hair_bun_lock", "head": {"h": 0.95, "seed": 21}, "torsoW": 0.9, "torsoH": 0.8, "legs": 0.34},
+ {"id": "v42_scholar", "torso": "servant4", "torsoShape": "taper", "torsoSeed": 9, "hair": "hair_old_grey", "hat": "hat_scholar", "head": {"h": 0.95, "seed": 5}, "torsoW": 0.8, "torsoH": 0.95, "legs": 0.35},
+ {"id": "v42_oldman", "torso": "villager4", "torsoShape": "pear", "torsoSeed": 3, "hair": "hair_old_grey", "head": {"h": 0.93, "seed": 9}, "torsoW": 0.95, "torsoH": 0.8, "legs": 0.3}
+]
