@@ -313,6 +313,11 @@ def build(slug):
             assets[kind + "s"].append(parse_asset(kind, aid, body))
 
     cards = {c["id"] for c in lib["characters"]} | {c["id"] for c in assets["characters"]}
+    # v4.2 characters composed from parts (scripts/v4/compose_card.py): the library's and this video's recipes
+    for folder in ("lib", slug):
+        path = os.path.join(ROOT, "assets_src", "v4", folder, "recipes.json")
+        if os.path.exists(path):
+            cards |= {r["id"] for r in json.load(open(path))}
     extras = {c["id"] for c in lib["extras"]} | {c["id"] for c in assets["extras"]}
     props = {c["id"] for c in lib["props"]} | {c["id"] for c in assets["props"]}
     locations = LOCATIONS + [x["id"] for x in assets["locations"]]
@@ -452,6 +457,31 @@ def build(slug):
     ui = sum(c in ("pop", "ding", "whoosh") for c in cues)
     if cues and ui / len(cues) > 0.4:
         warn("SFX", f"pop/ding/whoosh are {ui} of {len(cues)} cues: name concrete foley (pour, gulp, clink, thud, cloth)")
+
+    by_id = {sid: f for sid, f, _ in shots_raw}
+    # one actor at the same scale and angle three setups running (MOTION.md anti-repetition)
+    def framing(s):
+        cam = one(by_id[s["id"]], "camera").split("|")[0].lower()
+        size = re.search(r"\b(ecu|mcu|cu|ms|medium|mls|wide|macro)\b", cam)
+        who = next((c for c in re.findall(r"[a-z_]+", cam) if c in cast), None)
+        angle = re.findall(r"\b(low|high|ots|over the shoulder|profile|behind)\b", cam)
+        return (who, size.group(1) if size else None, " ".join(sorted(set(angle))) or "front") if who and size else None
+    keys = [framing(s) for s in shots]
+    for i in range(2, len(keys)):
+        if keys[i] and keys[i] == keys[i - 1] == keys[i - 2]:
+            warn(f"Shot {shots[i]['id']}", f"{keys[i][0]} at {keys[i][1]} {keys[i][2]} three setups running: vary the angle (OTS, low hero, profile, high)")
+
+    # every Acting verb gets a foley cue in AUDIO_CUES.md (MOTION.md; the user places the audio)
+    cues_path = os.path.join(folder, "AUDIO_CUES.md")
+    if os.path.exists(cues_path):
+        rows = [r for r in read_text(cues_path).split("\n") if r.startswith("|")]
+        for s in shots:
+            verbs = re.findall(r'"([^"]+)"\s*(?:\([^)]*\)\s*)?->', one(by_id[s["id"]], "acting"))
+            have = sum(bool(re.search(rf"\b{re.escape(s['id'])}\b", r)) for r in rows)
+            if len(verbs) > have:
+                warn(f"Shot {s['id']}", f"{len(verbs)} Acting verb(s) ({', '.join(verbs)}) but {have} cue row(s) in AUDIO_CUES.md")
+    else:
+        warn("Audio", "no AUDIO_CUES.md yet: every Acting verb needs a foley cue (MOTION.md)")
 
     # estimated cut rhythm
     secs_per_word = estimate(tokens)

@@ -30,6 +30,15 @@
 Flat 2D stick figures standing in the 3D world, facing the camera, lit by the scene, casting shadows. Details in
 `CHARACTERS.md`.
 
+v4.2 characters are modular (CHARACTERS.md "Modular characters", the user's reference Short): a white head drawn in
+code (close to a circle, one short almost-straight stretch whose ends curve a little tighter, a brush outline),
+pressed onto a simple painted torso (no neck, no gap) that the code bends into a tapered box, pear, flared cup or
+barrel with uneven sides; hair painted on the head like the costume on the torso; hats as objects sitting on top.
+The costume is flat colours and bold patterns (bands, rivets, chains, painted collar and belt). The art is
+completely flat: no drawn shade, shine or highlight. The engine lights it: the side gradient, a vertical sheen on the
+torso and a light streak on hair and hats (`cutout/materials.ts`, strength per light preset `char.sheen`, default
+0.3, night 0.12). Head-to-torso ratios and torso shapes differ in every cast. Still sleeveless, no capes.
+
 ## Framing
 
 - Character shots: camera height 1.1-1.6 m, long lens; wides 3-6 m high; aerials 14-25 m.

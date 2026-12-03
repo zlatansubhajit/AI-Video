@@ -58,7 +58,19 @@ the arc on a `cut`: the outro is added later.
 that location; without one the sparse birds / crickets events stay.
 
 **Acted quotes.** Quoted lines are their own TTS chunk (ElevenLabs stability 0.30, style 0.55; narration 0.40 /
-0.30). `[whispers]`-style v3 audio tags would act better but change the model and timbre: try on one episode first.
+0.30), with a 120 ms gap on each side (narration chunks: 167 ms). A shout, a panic or a whisper must not sound like
+the narrator (MOTION.md), so tag it in the narration, right before the quote:
+
+    His advisors drop to their knees. [voice:advisor style:shouting] "Are you insane?"
+
+- `voice:<name>` reads the quote with `voice.elevenlabs.voices.<name>` from `config.json` (a voice id the user
+  picks; an unknown name falls back to the narrator with a warning). `style:` is `shouting`, `panicked`,
+  `whispers` or `sarcastic`.
+- On `eleven_multilingual_v2` a style sets livelier or calmer voice settings. With `voice.elevenlabs.quote_model:
+  "eleven_v3"` quotes go to v3, which acts the style as an inline audio tag (`[shouting]`); narration stays on the
+  main model. v3 changes the timbre: compare a take before switching a whole episode.
+- Tags are never spoken and never counted as words (`common.VOICE_TAG`). Self-check: `scripts/v3/test_voice_tags.py`.
+- Phase 5 deadpan check: listen to each quote on its own before `voice: approved`.
 
 Music: put licensed loops in `public/audio/music/` and name one in SCRIPT.md (`Music: file.mp3`). With
 `Music: auto` the first file there is used, or a synthesised pluck-and-bass loop if the folder is empty.

@@ -1,0 +1,17 @@
+[
+ {"id":"soldier","torso":"armour_rivets","hair":"hair_short","hat":"hat_tassel_helmet","torsoShape":"taper","torsoSeed":2,"head":{"h":0.96,"seed":3},"torsoW":0.75,"legs":0.36},
+ {"id":"soldier_b","torso":"armour_rivets","hair":"hair_short","hat":"hat_tassel_helmet","torsoShape":"barrel","torsoSeed":4,"head":{"h":0.94,"seed":12},"torsoW":0.82,"torsoH":0.9,"torsoHue":12,"legs":0.34},
+ {"id":"soldier_c","torso":"armour_rivets","hair":"hair_short","hat":"hat_tassel_helmet","torsoShape":"can","torsoSeed":6,"head":{"h":0.97,"seed":15},"torsoW":0.72,"torsoH":1.05,"torsoHue":-10,"legs":0.37},
+ {"id":"soldier_d","torso":"armour_rivets","hair":"hair_short","hat":"hat_tassel_helmet","torsoShape":"pear","torsoSeed":8,"head":{"h":0.93,"seed":18},"torsoW":0.85,"torsoH":0.88,"legs":0.33,"hatTilt":5},
+ {"id":"soldier_e","torso":"armour_rivets","hair":"hair_short","hat":"hat_tassel_helmet","torsoShape":"taper","torsoSeed":10,"head":{"h":0.98,"seed":23},"torsoW":0.7,"torsoHue":20,"legs":0.38,"hatTilt":-4},
+ {"id":"soldier_f","torso":"armour_rivets","hair":"hair_short","hat":"hat_tassel_helmet","torsoShape":"cup","torsoSeed":12,"head":{"h":0.95,"seed":27},"torsoW":0.78,"torsoH":0.85,"torsoHue":-18,"legs":0.35},
+ {"id":"soldier_g","torso":"armour_rivets","hair":"hair_short","hat":"hat_tassel_helmet","torsoShape":"barrel","torsoSeed":14,"head":{"h":0.96,"seed":31},"torsoW":0.8,"torsoHue":6,"legs":0.36,"hatTilt":3},
+ {"id":"soldier_h","torso":"armour_rivets","hair":"hair_short","hat":"hat_tassel_helmet","torsoShape":"can","torsoSeed":16,"head":{"h":0.92,"seed":35},"torsoW":0.76,"torsoH":0.95,"torsoHue":-5,"legs":0.34},
+ {"id":"soldier_i","torso":"armour_rivets","hair":"hair_short","hat":"hat_tassel_helmet","torsoShape":"pear","torsoSeed":18,"head":{"h":0.97,"seed":38},"torsoW":0.84,"torsoH":0.9,"torsoHue":15,"legs":0.35,"hatTilt":-6},
+ {"id":"soldier_j","torso":"armour_rivets","hair":"hair_short","hat":"hat_tassel_helmet","torsoShape":"taper","torsoSeed":20,"head":{"h":0.94,"seed":41},"torsoW":0.74,"torsoH":1,"torsoHue":-14,"legs":0.37},
+ {"id":"mandarin","torso":"robe_teal_gold","torsoShape":"pear","torsoSeed":5,"hair":"hair_short","hat":"hat_official","hatTilt":-6,"head":{"h":0.94,"seed":11},"torsoW":1.05,"torsoH":0.85,"legs":0.3,"build":"stout"},
+ {"id":"servant_boy","torso":"vest_white","torsoShape":"cup","torsoSeed":7,"hair":"hair_band_bun","head":{"h":0.97,"seed":7},"torsoW":0.78,"torsoH":0.75,"legs":0.33},
+ {"id":"villager","torso":"tunic_mustard","torsoShape":"barrel","torsoSeed":4,"hair":"hair_bun_lock","head":{"h":0.95,"seed":21},"torsoW":0.9,"torsoH":0.8,"legs":0.34},
+ {"id":"scholar","torso":"vest_white","torsoShape":"taper","torsoSeed":9,"hair":"hair_old_grey","hat":"hat_scholar","head":{"h":0.95,"seed":5},"torsoW":0.8,"torsoH":0.95,"legs":0.35},
+ {"id":"old_villager","torso":"tunic_mustard","torsoShape":"pear","torsoSeed":3,"hair":"hair_old_grey","head":{"h":0.93,"seed":9},"torsoW":0.95,"torsoH":0.8,"legs":0.3}
+]

@@ -1,6 +1,6 @@
 # Asset request: shared v3 library
 
-65 required images. Reply **"assets placed"** when they are saved.
+69 required images. Reply **"assets placed"** when they are saved.
 
 ## Rules (read first)
 1. Generate the style master first, approve it, and attach `assets_src/v4/lib/raw/style_master.png` as the style/character reference to every other generation. Keep the same model, aspect ratio and seed if the tool has one.
@@ -44,6 +44,9 @@ docker compose run --rm remotion python3 scripts/v3/assets_request.py --check as
 - [ ] `assets_src/v4/lib/raw/flatcap_man.png`
 - [ ] `assets_src/v4/lib/raw/blacksmith.png`
 - [ ] `assets_src/v4/lib/raw/girl_pigtails.png`
+- [ ] `assets_src/v4/lib/raw/parts_torsos_1.png`
+- [ ] `assets_src/v4/lib/raw/parts_hats_1.png`
+- [ ] `assets_src/v4/lib/raw/parts_hair_1.png`
 - [ ] `assets_src/v4/lib/raw/mst_farmer_red.png`
 - [ ] `assets_src/v4/lib/raw/mst_banker_grey.png`
 - [ ] `assets_src/v4/lib/raw/mst_baker_brown.png`
@@ -53,6 +56,7 @@ docker compose run --rm remotion python3 scripts/v3/assets_request.py --check as
 - [ ] `assets_src/v4/lib/raw/mst_black_handlebar.png`
 - [ ] `assets_src/v4/lib/raw/glasses_round.png`
 - [ ] `assets_src/v4/lib/raw/beard_white.png`
+- [ ] `assets_src/v4/lib/raw/beard_black.png`
 - [ ] `assets_src/v4/lib/raw/sack_mask_head.png`
 - [ ] `assets_src/v4/lib/raw/sack_mask_hand.png`
 - [ ] `assets_src/v4/lib/raw/prop_shovel.png`
@@ -169,11 +173,14 @@ Items, left to right and top to bottom: 1) sweat drop (light blue, outlined, whi
 - Save as: `assets_src/v4/lib/raw/farmer.png`
 
 ```
-Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
-Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
-HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
-Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
-Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+2D flat cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536. Draw ONLY the head and the torso: NO arms, NO legs, NO hands, NO feet (they are added later as thin separate lines).
+HEAD: a round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later). A hat, helmet or hair sits snugly on the head.
+TORSO: ONE simple rounded can shape, like a small painted tin can: straight or slightly bulging sides, rounded shoulders and a rounded bottom at the hips. SLEEVELESS: nothing sticks out at the sides, no sleeves, no cape, no loose cloth, no layered garments hanging past the can's outline.
+HEAD ON TORSO: the head sits DIRECTLY ON TOP of the can and overlaps its top edge, pressed onto it like a snowman's head: NO neck, NO gap, no background visible anywhere between the head and the torso.
+PROPORTIONS: the head is about as wide as the torso, and the torso is about 1.2 times as tall as the head.
+CLOTHES ARE PAINT: the costume is painted onto the can as flat colour areas and simple bold patterns (bands, stripes, zigzags, dots, a painted collar, a painted belt, buttons, a crest), all following the can's surface. No fabric folds, no wrinkles, no 3D armour plates.
+LINES AND COLOUR: bold clean black outline about 4 % of the head width; thinner lines for pattern edges; flat saturated colours with one soft shade down the right side of the can. Do NOT draw any shine, gloss or white highlight (it is added later).
+Top of the head (or hat) about 8 % from the top of the canvas, the figure centred.
 CHARACTER: middle-aged farmer. HAT: straw hat with a red band and a dented crown, sitting low, covering the top third of the head, wide brim, straw weave lines. TORSO: blue denim overalls with a bib pocket, two yellow buttons, an orange square patch with dashed white stitching on the lower left and a small red patch on the right, blue-and-white vertical striped shirt visible at the shoulders, red bandana with white polka dots knotted at the neck.
 BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
 ```
@@ -186,11 +193,14 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Save as: `assets_src/v4/lib/raw/baker.png`
 
 ```
-Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
-Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
-HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
-Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
-Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+2D flat cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536. Draw ONLY the head and the torso: NO arms, NO legs, NO hands, NO feet (they are added later as thin separate lines).
+HEAD: a round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later). A hat, helmet or hair sits snugly on the head.
+TORSO: ONE simple rounded can shape, like a small painted tin can: straight or slightly bulging sides, rounded shoulders and a rounded bottom at the hips. SLEEVELESS: nothing sticks out at the sides, no sleeves, no cape, no loose cloth, no layered garments hanging past the can's outline.
+HEAD ON TORSO: the head sits DIRECTLY ON TOP of the can and overlaps its top edge, pressed onto it like a snowman's head: NO neck, NO gap, no background visible anywhere between the head and the torso.
+PROPORTIONS: the head is about as wide as the torso, and the torso is about 1.2 times as tall as the head.
+CLOTHES ARE PAINT: the costume is painted onto the can as flat colour areas and simple bold patterns (bands, stripes, zigzags, dots, a painted collar, a painted belt, buttons, a crest), all following the can's surface. No fabric folds, no wrinkles, no 3D armour plates.
+LINES AND COLOUR: bold clean black outline about 4 % of the head width; thinner lines for pattern edges; flat saturated colours with one soft shade down the right side of the can. Do NOT draw any shine, gloss or white highlight (it is added later).
+Top of the head (or hat) about 8 % from the top of the canvas, the figure centred.
 CHARACTER: village baker. HAT: tall puffy white chef's toque with a pleated band, sitting low and snug on the head (covers the top third), the puff leaning slightly to one side, dashed seam line on the band. TORSO: light blue shirt with a rolled collar, short white bib apron with a front pocket and a few flour smudges, apron strings tied at the waist. SHAPE: the whole torso is one short rounded bean about as tall as the head is wide, the same height as the other bust cards in the reference; the hem stops at the hips, NO skirt or apron reaching down, NO sleeves hanging past the hem.
 BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
 ```
@@ -203,11 +213,14 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Save as: `assets_src/v4/lib/raw/banker.png`
 
 ```
-Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
-Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
-HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
-Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
-Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+2D flat cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536. Draw ONLY the head and the torso: NO arms, NO legs, NO hands, NO feet (they are added later as thin separate lines).
+HEAD: a round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later). A hat, helmet or hair sits snugly on the head.
+TORSO: ONE simple rounded can shape, like a small painted tin can: straight or slightly bulging sides, rounded shoulders and a rounded bottom at the hips. SLEEVELESS: nothing sticks out at the sides, no sleeves, no cape, no loose cloth, no layered garments hanging past the can's outline.
+HEAD ON TORSO: the head sits DIRECTLY ON TOP of the can and overlaps its top edge, pressed onto it like a snowman's head: NO neck, NO gap, no background visible anywhere between the head and the torso.
+PROPORTIONS: the head is about as wide as the torso, and the torso is about 1.2 times as tall as the head.
+CLOTHES ARE PAINT: the costume is painted onto the can as flat colour areas and simple bold patterns (bands, stripes, zigzags, dots, a painted collar, a painted belt, buttons, a crest), all following the can's surface. No fabric folds, no wrinkles, no 3D armour plates.
+LINES AND COLOUR: bold clean black outline about 4 % of the head width; thinner lines for pattern edges; flat saturated colours with one soft shade down the right side of the can. Do NOT draw any shine, gloss or white highlight (it is added later).
+Top of the head (or hat) about 8 % from the top of the canvas, the figure centred.
 CHARACTER: rich town banker. HAT: tall black silk top hat with a red band and a subtle highlight stripe, sitting low on the head (covers the top quarter), brim slightly curved. TORSO: black pinstripe three-piece suit with lapels, white shirt collar, red tie, white folded pocket square, a gold pocket-watch chain across a dark waistcoat, slightly round belly.
 BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
 ```
@@ -220,11 +233,14 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Save as: `assets_src/v4/lib/raw/hooded.png`
 
 ```
-Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
-Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
-HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
-Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
-Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+2D flat cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536. Draw ONLY the head and the torso: NO arms, NO legs, NO hands, NO feet (they are added later as thin separate lines).
+HEAD: a round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later). A hat, helmet or hair sits snugly on the head.
+TORSO: ONE simple rounded can shape, like a small painted tin can: straight or slightly bulging sides, rounded shoulders and a rounded bottom at the hips. SLEEVELESS: nothing sticks out at the sides, no sleeves, no cape, no loose cloth, no layered garments hanging past the can's outline.
+HEAD ON TORSO: the head sits DIRECTLY ON TOP of the can and overlaps its top edge, pressed onto it like a snowman's head: NO neck, NO gap, no background visible anywhere between the head and the torso.
+PROPORTIONS: the head is about as wide as the torso, and the torso is about 1.2 times as tall as the head.
+CLOTHES ARE PAINT: the costume is painted onto the can as flat colour areas and simple bold patterns (bands, stripes, zigzags, dots, a painted collar, a painted belt, buttons, a crest), all following the can's surface. No fabric folds, no wrinkles, no 3D armour plates.
+LINES AND COLOUR: bold clean black outline about 4 % of the head width; thinner lines for pattern edges; flat saturated colours with one soft shade down the right side of the can. Do NOT draw any shine, gloss or white highlight (it is added later).
+Top of the head (or hat) about 8 % from the top of the canvas, the figure centred.
 CHARACTER: mysterious hooded figure at night. HEAD: covered by a brown burlap sack tied at the neck with rope, coarse weave lines, two stitched dark eye holes and a stitched crooked mouth line, the sack top folded and floppy. TORSO: long black hooded cloak falling straight to the bottom of the torso, deep folds drawn with thin lines. (For this asset ignore the blank-white-head rule: the whole head is the sack.)
 BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
 (For this asset ignore the blank-white-head rule: the whole head is the sack.)
@@ -238,11 +254,14 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Save as: `assets_src/v4/lib/raw/neighbor_redcap.png`
 
 ```
-Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
-Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
-HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
-Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
-Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+2D flat cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536. Draw ONLY the head and the torso: NO arms, NO legs, NO hands, NO feet (they are added later as thin separate lines).
+HEAD: a round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later). A hat, helmet or hair sits snugly on the head.
+TORSO: ONE simple rounded can shape, like a small painted tin can: straight or slightly bulging sides, rounded shoulders and a rounded bottom at the hips. SLEEVELESS: nothing sticks out at the sides, no sleeves, no cape, no loose cloth, no layered garments hanging past the can's outline.
+HEAD ON TORSO: the head sits DIRECTLY ON TOP of the can and overlaps its top edge, pressed onto it like a snowman's head: NO neck, NO gap, no background visible anywhere between the head and the torso.
+PROPORTIONS: the head is about as wide as the torso, and the torso is about 1.2 times as tall as the head.
+CLOTHES ARE PAINT: the costume is painted onto the can as flat colour areas and simple bold patterns (bands, stripes, zigzags, dots, a painted collar, a painted belt, buttons, a crest), all following the can's surface. No fabric folds, no wrinkles, no 3D armour plates.
+LINES AND COLOUR: bold clean black outline about 4 % of the head width; thinner lines for pattern edges; flat saturated colours with one soft shade down the right side of the can. Do NOT draw any shine, gloss or white highlight (it is added later).
+Top of the head (or hat) about 8 % from the top of the canvas, the figure centred.
 CHARACTER: young farmhand. HAT: red baseball-style cap with a short brim, sitting low, curly ginger hair sticking out at both sides. TORSO: yellow shirt under blue denim overalls with one white button on each strap and a bib pocket.
 BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
 ```
@@ -255,11 +274,14 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Save as: `assets_src/v4/lib/raw/neighbor_greencap.png`
 
 ```
-Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
-Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
-HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
-Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
-Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+2D flat cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536. Draw ONLY the head and the torso: NO arms, NO legs, NO hands, NO feet (they are added later as thin separate lines).
+HEAD: a round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later). A hat, helmet or hair sits snugly on the head.
+TORSO: ONE simple rounded can shape, like a small painted tin can: straight or slightly bulging sides, rounded shoulders and a rounded bottom at the hips. SLEEVELESS: nothing sticks out at the sides, no sleeves, no cape, no loose cloth, no layered garments hanging past the can's outline.
+HEAD ON TORSO: the head sits DIRECTLY ON TOP of the can and overlaps its top edge, pressed onto it like a snowman's head: NO neck, NO gap, no background visible anywhere between the head and the torso.
+PROPORTIONS: the head is about as wide as the torso, and the torso is about 1.2 times as tall as the head.
+CLOTHES ARE PAINT: the costume is painted onto the can as flat colour areas and simple bold patterns (bands, stripes, zigzags, dots, a painted collar, a painted belt, buttons, a crest), all following the can's surface. No fabric folds, no wrinkles, no 3D armour plates.
+LINES AND COLOUR: bold clean black outline about 4 % of the head width; thinner lines for pattern edges; flat saturated colours with one soft shade down the right side of the can. Do NOT draw any shine, gloss or white highlight (it is added later).
+Top of the head (or hat) about 8 % from the top of the canvas, the figure centred.
 CHARACTER: neighbour farmer. HAT: dark green flat-brim cap sitting low with a button on top. TORSO: mustard-yellow shirt, dark green overalls with a large square bib pocket outlined with stitching.
 BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
 ```
@@ -272,11 +294,14 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Save as: `assets_src/v4/lib/raw/bowler_man.png`
 
 ```
-Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
-Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
-HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
-Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
-Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+2D flat cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536. Draw ONLY the head and the torso: NO arms, NO legs, NO hands, NO feet (they are added later as thin separate lines).
+HEAD: a round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later). A hat, helmet or hair sits snugly on the head.
+TORSO: ONE simple rounded can shape, like a small painted tin can: straight or slightly bulging sides, rounded shoulders and a rounded bottom at the hips. SLEEVELESS: nothing sticks out at the sides, no sleeves, no cape, no loose cloth, no layered garments hanging past the can's outline.
+HEAD ON TORSO: the head sits DIRECTLY ON TOP of the can and overlaps its top edge, pressed onto it like a snowman's head: NO neck, NO gap, no background visible anywhere between the head and the torso.
+PROPORTIONS: the head is about as wide as the torso, and the torso is about 1.2 times as tall as the head.
+CLOTHES ARE PAINT: the costume is painted onto the can as flat colour areas and simple bold patterns (bands, stripes, zigzags, dots, a painted collar, a painted belt, buttons, a crest), all following the can's surface. No fabric folds, no wrinkles, no 3D armour plates.
+LINES AND COLOUR: bold clean black outline about 4 % of the head width; thinner lines for pattern edges; flat saturated colours with one soft shade down the right side of the can. Do NOT draw any shine, gloss or white highlight (it is added later).
+Top of the head (or hat) about 8 % from the top of the canvas, the figure centred.
 CHARACTER: town handyman. HAT: brown bowler hat with a red band and a small grey feather tucked in the band, sitting low. TORSO: cream shirt, bright green vest with four small buttons and two little pockets.
 BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
 ```
@@ -289,11 +314,14 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Save as: `assets_src/v4/lib/raw/grandma.png`
 
 ```
-Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
-Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
-HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
-Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
-Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+2D flat cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536. Draw ONLY the head and the torso: NO arms, NO legs, NO hands, NO feet (they are added later as thin separate lines).
+HEAD: a round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later). A hat, helmet or hair sits snugly on the head.
+TORSO: ONE simple rounded can shape, like a small painted tin can: straight or slightly bulging sides, rounded shoulders and a rounded bottom at the hips. SLEEVELESS: nothing sticks out at the sides, no sleeves, no cape, no loose cloth, no layered garments hanging past the can's outline.
+HEAD ON TORSO: the head sits DIRECTLY ON TOP of the can and overlaps its top edge, pressed onto it like a snowman's head: NO neck, NO gap, no background visible anywhere between the head and the torso.
+PROPORTIONS: the head is about as wide as the torso, and the torso is about 1.2 times as tall as the head.
+CLOTHES ARE PAINT: the costume is painted onto the can as flat colour areas and simple bold patterns (bands, stripes, zigzags, dots, a painted collar, a painted belt, buttons, a crest), all following the can's surface. No fabric folds, no wrinkles, no 3D armour plates.
+LINES AND COLOUR: bold clean black outline about 4 % of the head width; thinner lines for pattern edges; flat saturated colours with one soft shade down the right side of the can. Do NOT draw any shine, gloss or white highlight (it is added later).
+Top of the head (or hat) about 8 % from the top of the canvas, the figure centred.
 CHARACTER: feisty grandmother. HAIR: grey hair pulled up into a round bun on top, an orange headband across the hair. TORSO: purple dress with puffed shoulders, a pearl necklace at the neckline, a pink belt at the waist, darker purple skirt folds. SHAPE: the whole torso is one short rounded bean about as tall as the head is wide, the same height as the other bust cards in the reference; the hem stops at the hips, NO skirt or apron reaching down, NO sleeves hanging past the hem.
 BACKGROUND: perfectly flat solid green #00FF00 with nothing else; no shadow, no ground, no text, no watermark.
 ```
@@ -306,11 +334,14 @@ BACKGROUND: perfectly flat solid green #00FF00 with nothing else; no shadow, no 
 - Save as: `assets_src/v4/lib/raw/lady_red.png`
 
 ```
-Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
-Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
-HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
-Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
-Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+2D flat cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536. Draw ONLY the head and the torso: NO arms, NO legs, NO hands, NO feet (they are added later as thin separate lines).
+HEAD: a round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later). A hat, helmet or hair sits snugly on the head.
+TORSO: ONE simple rounded can shape, like a small painted tin can: straight or slightly bulging sides, rounded shoulders and a rounded bottom at the hips. SLEEVELESS: nothing sticks out at the sides, no sleeves, no cape, no loose cloth, no layered garments hanging past the can's outline.
+HEAD ON TORSO: the head sits DIRECTLY ON TOP of the can and overlaps its top edge, pressed onto it like a snowman's head: NO neck, NO gap, no background visible anywhere between the head and the torso.
+PROPORTIONS: the head is about as wide as the torso, and the torso is about 1.2 times as tall as the head.
+CLOTHES ARE PAINT: the costume is painted onto the can as flat colour areas and simple bold patterns (bands, stripes, zigzags, dots, a painted collar, a painted belt, buttons, a crest), all following the can's surface. No fabric folds, no wrinkles, no 3D armour plates.
+LINES AND COLOUR: bold clean black outline about 4 % of the head width; thinner lines for pattern edges; flat saturated colours with one soft shade down the right side of the can. Do NOT draw any shine, gloss or white highlight (it is added later).
+Top of the head (or hat) about 8 % from the top of the canvas, the figure centred.
 CHARACTER: elegant town lady. HAIR: dark red hair in a neat bun on top, smooth fringe. TORSO: red dress with a white trim band at the waist and white cuffs at the shoulders. SHAPE: the whole torso is one short rounded bean about as tall as the head is wide, the same height as the other bust cards in the reference; the hem stops at the hips, NO skirt or apron reaching down, NO sleeves hanging past the hem.
 BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
 ```
@@ -323,11 +354,14 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Save as: `assets_src/v4/lib/raw/boater_gent.png`
 
 ```
-Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
-Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
-HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
-Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
-Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+2D flat cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536. Draw ONLY the head and the torso: NO arms, NO legs, NO hands, NO feet (they are added later as thin separate lines).
+HEAD: a round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later). A hat, helmet or hair sits snugly on the head.
+TORSO: ONE simple rounded can shape, like a small painted tin can: straight or slightly bulging sides, rounded shoulders and a rounded bottom at the hips. SLEEVELESS: nothing sticks out at the sides, no sleeves, no cape, no loose cloth, no layered garments hanging past the can's outline.
+HEAD ON TORSO: the head sits DIRECTLY ON TOP of the can and overlaps its top edge, pressed onto it like a snowman's head: NO neck, NO gap, no background visible anywhere between the head and the torso.
+PROPORTIONS: the head is about as wide as the torso, and the torso is about 1.2 times as tall as the head.
+CLOTHES ARE PAINT: the costume is painted onto the can as flat colour areas and simple bold patterns (bands, stripes, zigzags, dots, a painted collar, a painted belt, buttons, a crest), all following the can's surface. No fabric folds, no wrinkles, no 3D armour plates.
+LINES AND COLOUR: bold clean black outline about 4 % of the head width; thinner lines for pattern edges; flat saturated colours with one soft shade down the right side of the can. Do NOT draw any shine, gloss or white highlight (it is added later).
+Top of the head (or hat) about 8 % from the top of the canvas, the figure centred.
 CHARACTER: town gentleman. HAT: flat straw boater hat with a blue band, sitting low. TORSO: teal jacket with lapels, white shirt, red tie.
 BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
 ```
@@ -340,11 +374,14 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Save as: `assets_src/v4/lib/raw/redcoat_townsman.png`
 
 ```
-Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
-Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
-HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
-Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
-Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+2D flat cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536. Draw ONLY the head and the torso: NO arms, NO legs, NO hands, NO feet (they are added later as thin separate lines).
+HEAD: a round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later). A hat, helmet or hair sits snugly on the head.
+TORSO: ONE simple rounded can shape, like a small painted tin can: straight or slightly bulging sides, rounded shoulders and a rounded bottom at the hips. SLEEVELESS: nothing sticks out at the sides, no sleeves, no cape, no loose cloth, no layered garments hanging past the can's outline.
+HEAD ON TORSO: the head sits DIRECTLY ON TOP of the can and overlaps its top edge, pressed onto it like a snowman's head: NO neck, NO gap, no background visible anywhere between the head and the torso.
+PROPORTIONS: the head is about as wide as the torso, and the torso is about 1.2 times as tall as the head.
+CLOTHES ARE PAINT: the costume is painted onto the can as flat colour areas and simple bold patterns (bands, stripes, zigzags, dots, a painted collar, a painted belt, buttons, a crest), all following the can's surface. No fabric folds, no wrinkles, no 3D armour plates.
+LINES AND COLOUR: bold clean black outline about 4 % of the head width; thinner lines for pattern edges; flat saturated colours with one soft shade down the right side of the can. Do NOT draw any shine, gloss or white highlight (it is added later).
+Top of the head (or hat) about 8 % from the top of the canvas, the figure centred.
 CHARACTER: townsman in a red coat. HAT: red flat cap with a short brim. TORSO: red coat with white trim along the front edge, a row of white buttons, white cuffs.
 BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
 ```
@@ -357,11 +394,14 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Save as: `assets_src/v4/lib/raw/bonnet_woman.png`
 
 ```
-Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
-Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
-HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
-Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
-Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+2D flat cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536. Draw ONLY the head and the torso: NO arms, NO legs, NO hands, NO feet (they are added later as thin separate lines).
+HEAD: a round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later). A hat, helmet or hair sits snugly on the head.
+TORSO: ONE simple rounded can shape, like a small painted tin can: straight or slightly bulging sides, rounded shoulders and a rounded bottom at the hips. SLEEVELESS: nothing sticks out at the sides, no sleeves, no cape, no loose cloth, no layered garments hanging past the can's outline.
+HEAD ON TORSO: the head sits DIRECTLY ON TOP of the can and overlaps its top edge, pressed onto it like a snowman's head: NO neck, NO gap, no background visible anywhere between the head and the torso.
+PROPORTIONS: the head is about as wide as the torso, and the torso is about 1.2 times as tall as the head.
+CLOTHES ARE PAINT: the costume is painted onto the can as flat colour areas and simple bold patterns (bands, stripes, zigzags, dots, a painted collar, a painted belt, buttons, a crest), all following the can's surface. No fabric folds, no wrinkles, no 3D armour plates.
+LINES AND COLOUR: bold clean black outline about 4 % of the head width; thinner lines for pattern edges; flat saturated colours with one soft shade down the right side of the can. Do NOT draw any shine, gloss or white highlight (it is added later).
+Top of the head (or hat) about 8 % from the top of the canvas, the figure centred.
 CHARACTER: farm woman. HEADWEAR: teal bonnet framing the head, tied with a ribbon under the chin, sitting low. TORSO: blue dress with a white apron and a small collar. SHAPE: the whole torso is one short rounded bean about as tall as the head is wide, the same height as the other bust cards in the reference; the hem stops at the hips, NO skirt or apron reaching down, NO sleeves hanging past the hem.
 BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
 ```
@@ -374,11 +414,14 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Save as: `assets_src/v4/lib/raw/kid_ginger.png`
 
 ```
-Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
-Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
-HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
-Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
-Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+2D flat cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536. Draw ONLY the head and the torso: NO arms, NO legs, NO hands, NO feet (they are added later as thin separate lines).
+HEAD: a round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later). A hat, helmet or hair sits snugly on the head.
+TORSO: ONE simple rounded can shape, like a small painted tin can: straight or slightly bulging sides, rounded shoulders and a rounded bottom at the hips. SLEEVELESS: nothing sticks out at the sides, no sleeves, no cape, no loose cloth, no layered garments hanging past the can's outline.
+HEAD ON TORSO: the head sits DIRECTLY ON TOP of the can and overlaps its top edge, pressed onto it like a snowman's head: NO neck, NO gap, no background visible anywhere between the head and the torso.
+PROPORTIONS: the head is about as wide as the torso, and the torso is about 1.2 times as tall as the head.
+CLOTHES ARE PAINT: the costume is painted onto the can as flat colour areas and simple bold patterns (bands, stripes, zigzags, dots, a painted collar, a painted belt, buttons, a crest), all following the can's surface. No fabric folds, no wrinkles, no 3D armour plates.
+LINES AND COLOUR: bold clean black outline about 4 % of the head width; thinner lines for pattern edges; flat saturated colours with one soft shade down the right side of the can. Do NOT draw any shine, gloss or white highlight (it is added later).
+Top of the head (or hat) about 8 % from the top of the canvas, the figure centred.
 CHARACTER: small kid (child proportions: torso 0.9 units tall). HAIR: messy curly orange hair. TORSO: red t-shirt with a white star, blue shorts visible at the bottom.
 BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
 ```
@@ -391,11 +434,14 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Save as: `assets_src/v4/lib/raw/oldman_bald.png`
 
 ```
-Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
-Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
-HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
-Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
-Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+2D flat cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536. Draw ONLY the head and the torso: NO arms, NO legs, NO hands, NO feet (they are added later as thin separate lines).
+HEAD: a round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later). A hat, helmet or hair sits snugly on the head.
+TORSO: ONE simple rounded can shape, like a small painted tin can: straight or slightly bulging sides, rounded shoulders and a rounded bottom at the hips. SLEEVELESS: nothing sticks out at the sides, no sleeves, no cape, no loose cloth, no layered garments hanging past the can's outline.
+HEAD ON TORSO: the head sits DIRECTLY ON TOP of the can and overlaps its top edge, pressed onto it like a snowman's head: NO neck, NO gap, no background visible anywhere between the head and the torso.
+PROPORTIONS: the head is about as wide as the torso, and the torso is about 1.2 times as tall as the head.
+CLOTHES ARE PAINT: the costume is painted onto the can as flat colour areas and simple bold patterns (bands, stripes, zigzags, dots, a painted collar, a painted belt, buttons, a crest), all following the can's surface. No fabric folds, no wrinkles, no 3D armour plates.
+LINES AND COLOUR: bold clean black outline about 4 % of the head width; thinner lines for pattern edges; flat saturated colours with one soft shade down the right side of the can. Do NOT draw any shine, gloss or white highlight (it is added later).
+Top of the head (or hat) about 8 % from the top of the canvas, the figure centred.
 CHARACTER: old farmer. HAIR: bald top with white side tufts at both sides of the circle. TORSO: brown waistcoat over a white shirt with rolled sleeves, a red neckerchief.
 BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
 ```
@@ -408,11 +454,14 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Save as: `assets_src/v4/lib/raw/kerchief_woman.png`
 
 ```
-Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
-Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
-HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
-Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
-Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+2D flat cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536. Draw ONLY the head and the torso: NO arms, NO legs, NO hands, NO feet (they are added later as thin separate lines).
+HEAD: a round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later). A hat, helmet or hair sits snugly on the head.
+TORSO: ONE simple rounded can shape, like a small painted tin can: straight or slightly bulging sides, rounded shoulders and a rounded bottom at the hips. SLEEVELESS: nothing sticks out at the sides, no sleeves, no cape, no loose cloth, no layered garments hanging past the can's outline.
+HEAD ON TORSO: the head sits DIRECTLY ON TOP of the can and overlaps its top edge, pressed onto it like a snowman's head: NO neck, NO gap, no background visible anywhere between the head and the torso.
+PROPORTIONS: the head is about as wide as the torso, and the torso is about 1.2 times as tall as the head.
+CLOTHES ARE PAINT: the costume is painted onto the can as flat colour areas and simple bold patterns (bands, stripes, zigzags, dots, a painted collar, a painted belt, buttons, a crest), all following the can's surface. No fabric folds, no wrinkles, no 3D armour plates.
+LINES AND COLOUR: bold clean black outline about 4 % of the head width; thinner lines for pattern edges; flat saturated colours with one soft shade down the right side of the can. Do NOT draw any shine, gloss or white highlight (it is added later).
+Top of the head (or hat) about 8 % from the top of the canvas, the figure centred.
 CHARACTER: market woman. HEADWEAR: yellow headscarf tied at the back with a knot, covering the top third of the head. TORSO: orange dress with a brown laced bodice, a white blouse collar. SHAPE: the whole torso is one short rounded bean about as tall as the head is wide, the same height as the other bust cards in the reference; the hem stops at the hips, NO skirt or apron reaching down, NO sleeves hanging past the hem.
 BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
 ```
@@ -425,11 +474,14 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Save as: `assets_src/v4/lib/raw/flatcap_man.png`
 
 ```
-Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
-Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
-HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
-Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
-Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+2D flat cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536. Draw ONLY the head and the torso: NO arms, NO legs, NO hands, NO feet (they are added later as thin separate lines).
+HEAD: a round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later). A hat, helmet or hair sits snugly on the head.
+TORSO: ONE simple rounded can shape, like a small painted tin can: straight or slightly bulging sides, rounded shoulders and a rounded bottom at the hips. SLEEVELESS: nothing sticks out at the sides, no sleeves, no cape, no loose cloth, no layered garments hanging past the can's outline.
+HEAD ON TORSO: the head sits DIRECTLY ON TOP of the can and overlaps its top edge, pressed onto it like a snowman's head: NO neck, NO gap, no background visible anywhere between the head and the torso.
+PROPORTIONS: the head is about as wide as the torso, and the torso is about 1.2 times as tall as the head.
+CLOTHES ARE PAINT: the costume is painted onto the can as flat colour areas and simple bold patterns (bands, stripes, zigzags, dots, a painted collar, a painted belt, buttons, a crest), all following the can's surface. No fabric folds, no wrinkles, no 3D armour plates.
+LINES AND COLOUR: bold clean black outline about 4 % of the head width; thinner lines for pattern edges; flat saturated colours with one soft shade down the right side of the can. Do NOT draw any shine, gloss or white highlight (it is added later).
+Top of the head (or hat) about 8 % from the top of the canvas, the figure centred.
 CHARACTER: labourer. HAT: grey tweed flat cap, sitting low. TORSO: white shirt with rolled sleeves, brown trousers top visible, dark brown suspenders.
 BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
 ```
@@ -442,11 +494,14 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Save as: `assets_src/v4/lib/raw/blacksmith.png`
 
 ```
-Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
-Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
-HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
-Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
-Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+2D flat cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536. Draw ONLY the head and the torso: NO arms, NO legs, NO hands, NO feet (they are added later as thin separate lines).
+HEAD: a round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later). A hat, helmet or hair sits snugly on the head.
+TORSO: ONE simple rounded can shape, like a small painted tin can: straight or slightly bulging sides, rounded shoulders and a rounded bottom at the hips. SLEEVELESS: nothing sticks out at the sides, no sleeves, no cape, no loose cloth, no layered garments hanging past the can's outline.
+HEAD ON TORSO: the head sits DIRECTLY ON TOP of the can and overlaps its top edge, pressed onto it like a snowman's head: NO neck, NO gap, no background visible anywhere between the head and the torso.
+PROPORTIONS: the head is about as wide as the torso, and the torso is about 1.2 times as tall as the head.
+CLOTHES ARE PAINT: the costume is painted onto the can as flat colour areas and simple bold patterns (bands, stripes, zigzags, dots, a painted collar, a painted belt, buttons, a crest), all following the can's surface. No fabric folds, no wrinkles, no 3D armour plates.
+LINES AND COLOUR: bold clean black outline about 4 % of the head width; thinner lines for pattern edges; flat saturated colours with one soft shade down the right side of the can. Do NOT draw any shine, gloss or white highlight (it is added later).
+Top of the head (or hat) about 8 % from the top of the canvas, the figure centred.
 CHARACTER: blacksmith. HAIR: short spiky black hair. TORSO: grey shirt, thick brown leather apron with rivets and a hammer loop.
 BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
 ```
@@ -459,13 +514,74 @@ BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, n
 - Save as: `assets_src/v4/lib/raw/girl_pigtails.png`
 
 ```
-Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.
-Draw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).
-HEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).
-Head about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.
-Bold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.
+2D flat cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536. Draw ONLY the head and the torso: NO arms, NO legs, NO hands, NO feet (they are added later as thin separate lines).
+HEAD: a round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later). A hat, helmet or hair sits snugly on the head.
+TORSO: ONE simple rounded can shape, like a small painted tin can: straight or slightly bulging sides, rounded shoulders and a rounded bottom at the hips. SLEEVELESS: nothing sticks out at the sides, no sleeves, no cape, no loose cloth, no layered garments hanging past the can's outline.
+HEAD ON TORSO: the head sits DIRECTLY ON TOP of the can and overlaps its top edge, pressed onto it like a snowman's head: NO neck, NO gap, no background visible anywhere between the head and the torso.
+PROPORTIONS: the head is about as wide as the torso, and the torso is about 1.2 times as tall as the head.
+CLOTHES ARE PAINT: the costume is painted onto the can as flat colour areas and simple bold patterns (bands, stripes, zigzags, dots, a painted collar, a painted belt, buttons, a crest), all following the can's surface. No fabric folds, no wrinkles, no 3D armour plates.
+LINES AND COLOUR: bold clean black outline about 4 % of the head width; thinner lines for pattern edges; flat saturated colours with one soft shade down the right side of the can. Do NOT draw any shine, gloss or white highlight (it is added later).
+Top of the head (or hat) about 8 % from the top of the canvas, the figure centred.
 CHARACTER: small girl (child proportions). HAIR: two brown pigtails with green ribbons. TORSO: green dress with a white collar and three white buttons.
 BACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.
+```
+
+### parts_torsos_1
+- Type: parts
+- Size: 1536x1024
+- Background: magenta #FF00FF
+- torso parts, in this order: armour_rivets, robe_teal_gold, vest_white, tunic_mustard
+- Save as: `assets_src/v4/lib/raw/parts_torsos_1.png`
+
+```
+2D flat cartoon costume pieces, FRONT VIEW, landscape canvas 1536x1024. Four separate TORSOS in a row, evenly spaced, empty background around each, bottoms on one baseline. Keep the bottom-right corner of the canvas empty. Draw ONLY the torso: NO head, NO neck, NO arms, NO legs, NO hands.
+EACH TORSO is one plain straight-sided can, all the same size and shape, about 1.5 times as tall as it is wide, symmetrical: straight vertical sides, rounded shoulders, a rounded bottom, a shallow dip at the top centre where a head will sit. Keep the silhouette plain and straight: the code bends it into a tapered box, a pear, a flared cup or a barrel and makes the two sides uneven, so all the character is in the paint. SLEEVELESS: nothing sticks out past the outline: no sleeves, no cape, no loose cloth, no shoulder pads past the sides.
+CLOTHES ARE PAINT: the costume is painted onto the can as flat colour areas and bold simple patterns; no fabric folds, no wrinkles, no 3D armour plates.
+LINES AND COLOUR: bold black outline, the same weight on all of them (about 1.2 % of the canvas width); thinner lines for pattern edges; completely flat saturated colours: NO shading, NO shine, NO gloss, NO highlight streak, NO shadow underneath (light and gloss are added later by the renderer).
+1 an enemy infantryman: orange-red, four horizontal bands of round dark rivets across the chest and belly, a thin black collar band, a dark belt band.
+2 an old general: an open teal robe painted down both sides, a wide red-and-orange inner garment showing down the middle, two thick gold chains hanging across the chest, a small round gold buckle at the belly.
+3 a young servant: a plain off-white sleeveless vest, a grey band across the middle, thin orange trim down both outer edges.
+4 a villager: a mustard-yellow tunic, a brown rope belt with a knot, a square tan patch with stitch marks on the lower left.
+BACKGROUND: perfectly flat solid magenta #FF00FF, nothing else; no shadow, no ground, no text, no watermark.
+```
+
+### parts_hats_1
+- Type: parts
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- hat parts, in this order: hat_official, hat_tassel_helmet, hat_scholar
+- Save as: `assets_src/v4/lib/raw/parts_hats_1.png`
+
+```
+2D flat cartoon hats, FRONT VIEW, square canvas 1024x1024, a 2x2 grid, one hat centred in each used quarter with empty background around it. Keep the bottom-right corner of the canvas empty.
+In every used quarter there is a STAND-IN HEAD: a flat solid cyan #00FFFF circle with NO outline, no face, no shading, exactly the same size in all of them (about 40 % of a quarter's width).
+EACH HAT IS AN OBJECT SITTING ON TOP OF THE HEAD: it rests on the top of the circle and covers only its top quarter to third; the hat is solid (no cyan shows through it), wider than or as wide as the head, and drawn straight (not tilted). No hair, no face, nothing else on the head.
+1 top left: a black official's hat with a wide flat brim much wider than the head, a low round crown, a gold knob on top, a thin red band.
+2 top right: a round iron soldier's helmet with a short spike and a red tassel on top, a narrow rim.
+3 bottom left: a tall black scholar's cap, flat-topped and slightly wider at the top, with two short flat black wings sticking out at the back on both sides.
+Leave the bottom right quarter completely empty (background only).
+LINES AND COLOUR: bold black outline (about 4 % of the circle's width); thinner lines for details; completely flat saturated colours: NO shading, NO shine, NO highlight (added later by the renderer).
+BACKGROUND: perfectly flat solid magenta #FF00FF, nothing else; no shadow, no text, no watermark.
+```
+
+### parts_hair_1
+- Type: parts
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- hair parts, in this order: hair_bun_lock, hair_short, hair_band_bun, hair_old_grey
+- Save as: `assets_src/v4/lib/raw/parts_hair_1.png`
+
+```
+2D flat cartoon hair, FRONT VIEW, square canvas 1024x1024, a 2x2 grid, one hairstyle centred in each used quarter with empty background around it. Keep the bottom-right corner of the canvas empty.
+In every used quarter there is a STAND-IN HEAD: a flat solid cyan #00FFFF circle with NO outline, no face, no shading, exactly the same size in all of them (about 45 % of a quarter's width).
+THE HAIR IS PAINT ON THE HEAD, like paint on a wooden doll: a flat colour area lying ON the cyan circle and never outside it. Where the hair reaches the circle's edge it stops exactly on the edge and follows its curve. Nothing hangs outside the circle at the sides; only a bun, a topknot or two or three small tufts on top may stick out. The hairline (where hair meets the face) is one clean bold shape; the lower half of the circle stays bare cyan for the face. Do NOT outline the circle itself.
+Draw ONLY hair (and any band or wrap named below): no hat, no face, no ears, no neck, no body.
+1 top left: black hair covering the top third, a round bun on top that sticks out with a black tie, one thick lock painted down the left side of the circle to ear height.
+2 top right: short neat black hair, a side parting, the fringe sweeping to the right, covering the top quarter.
+3 bottom left: black hair covering the top third with a small bun on top, a painted white headband with a blue zigzag pattern across the hair, a tiny knot on the right side.
+4 bottom right: an old man's grey hair: bare crown, a painted grey patch on each side of the head at ear height, a thin grey topknot sticking up.
+LINES AND COLOUR: bold black outline (about 4 % of the circle's width) along the hairline and around anything that sticks out; thinner lines for strands; completely flat colours: NO shading, NO shine, NO highlight (added later by the renderer).
+BACKGROUND: perfectly flat solid magenta #FF00FF, nothing else; no shadow, no text, no watermark.
 ```
 
 ### mst_farmer_red
@@ -565,6 +681,17 @@ round wire glasses, two black circles with a bridge, lenses left as background c
 ```
 Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
 white fluffy chin beard shaped to hang below a circle
+```
+
+### beard_black
+- Type: extra
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/lib/raw/beard_black.png`
+
+```
+Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
+black fluffy chin beard shaped to hang below a circle (beard_white recoloured in code)
 ```
 
 ### sack_mask_head

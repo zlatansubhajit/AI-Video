@@ -18,6 +18,8 @@ from voice_lib import SR, atempo, mono_lufs, silences, speech_bounds, write_wav1
 
 CHUNK = 600
 GAP = 5 / 30
+# a tight comic beat around a quoted line (MOTION.md: 80-150 ms), so a shout lands right after its set-up
+QUOTE_GAP = 0.12
 PAUSE_MAX, PAUSE_TO = 0.30, 0.20
 PACE_MIN, PACE_MAX, PACE_TARGET = 3.15, 3.6, 3.3
 TARGET_LUFS = -16.0
@@ -29,7 +31,7 @@ def chunks_of(narration):
     for para in re.split(r"\n\s*\n", narration.strip()):
         cur = ""
         # a quoted line is its own chunk so the engine can act it (tts_engines.is_quote)
-        for part in re.split(r'("[^"]+"[.,!?]?|“[^”]+”[.,!?]?)', " ".join(para.split())):
+        for part in re.split(r'((?:\[[^\]]*\]\s*)?(?:"[^"]+"[.,!?]?|“[^”]+”[.,!?]?))', " ".join(para.split())):
             if not part.strip():
                 continue
             if tts_engines.is_quote(part):
@@ -64,8 +66,9 @@ def render(engine, chunks):
         piece[:fade] *= np.linspace(0, 1, fade)
         piece[-fade:] *= np.linspace(1, 0, fade)
         if i:
-            audio.append(np.zeros(int(GAP * SR)))
-            t += int(GAP * SR) / SR
+            gap = QUOTE_GAP if tts_engines.is_quote(text) or tts_engines.is_quote(chunks[i - 1]) else GAP
+            audio.append(np.zeros(int(gap * SR)))
+            t += int(gap * SR) / SR
         if c is None:
             have_chars = False
         else:

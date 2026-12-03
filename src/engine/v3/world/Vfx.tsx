@@ -4,7 +4,9 @@ import * as THREE from "three";
 import { Piece, WorldCtx, canvasTexture, rng } from "./materials";
 import { starTexture } from "./inserts";
 
-export type VfxKind = "nails" | "clods" | "rocks" | "splinters" | "dust" | "sparkle" | "steam" | "spark" | "flash" | "notes";
+export type VfxKind = "nails" | "clods" | "rocks" | "splinters" | "dust" | "sparkle" | "steam" | "spark" | "flash" | "notes"
+  /** world scale (MOTION.md): a billowing dust wall along a moving crowd's front line, embers rising, a ground crack */
+  | "dust_plume" | "embers" | "cracks";
 export type VfxEvent = {
   kind: VfxKind;
   /** tint of dust, steam, sparkle and spark */
@@ -15,7 +17,28 @@ export type VfxEvent = {
   /** horizontal push, metres per second */
   dir?: [number, number];
   scale?: number;
+  /** dust_plume: front-line width, metres */
+  span?: number;
+  /** dust_plume, embers: frames of emission */
+  until?: number;
 };
+
+/** a soft light shaft for an open cone or cylinder (WORLD.md: no hard cones): additive, bright where the surface
+ *  faces the lens and fading to nothing at the silhouette (Fresnel), fading along its length from the source
+ *  (uv.y = 1 at the top of a CylinderGeometry) */
+export const beamMaterial = (color: string, strength = 0.35) =>
+  new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    side: THREE.DoubleSide,
+    uniforms: { uColor: { value: new THREE.Color(color) }, uK: { value: strength } },
+    vertexShader: `varying vec3 vN; varying vec3 vV; varying float vY;
+      void main() { vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); vY = uv.y; gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform vec3 uColor; uniform float uK; varying vec3 vN; varying vec3 vV; varying float vY;
+      void main() { float face = pow(abs(dot(normalize(vN), normalize(vV))), 2.5); float along = mix(0.25, 1.0, smoothstep(0.0, 1.0, vY));
+        gl_FragColor = vec4(uColor * uK * face * along, 1.0); }`,
+  });
 
 type Solid = { geo: THREE.BufferGeometry; color: string; metal: number; count: number; life: number; speed: number; up: number; size: [number, number] };
 
@@ -117,18 +140,95 @@ export const buildVfx = (events: () => VfxEvent[]): Piece => {
     return sprites[i];
   };
 
+  // ground cracks: one flat decal per event, drawn once (seeded), growing out from the centre
+  const crackTex = canvasTexture(256, 256, (g) => {
+    const r = rng(77);
+    g.strokeStyle = "rgba(20,12,8,0.9)";
+    g.lineCap = "round";
+    for (let b = 0; b < 7; b++) {
+      let x = 128, y = 128, a = (b / 7) * 6.28 + r() * 0.5;
+      g.lineWidth = 5;
+      g.beginPath();
+      g.moveTo(x, y);
+      for (let s = 0; s < 9; s++) {
+        a += (r() - 0.5) * 0.9;
+        x += Math.cos(a) * 13;
+        y += Math.sin(a) * 13;
+        g.lineWidth = Math.max(1, 5 - s * 0.5);
+        g.lineTo(x, y);
+      }
+      g.stroke();
+    }
+  });
+  const cracks: THREE.Mesh[] = [];
+  const crack = (i: number) => {
+    while (cracks.length <= i) {
+      const c = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: crackTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
+      c.rotation.x = -Math.PI / 2;
+      root.add(c);
+      cracks.push(c);
+    }
+    return cracks[i];
+  };
+
   const tint = new THREE.Color();
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), s = new THREE.Vector3();
   const update = (ctx: WorldCtx) => {
     for (const mesh of Object.values(meshes)) mesh.count = 0;
     for (const l of glows) l.intensity = 0;
-    let used = 0, lit = 0;
+    let used = 0, lit = 0, cracked = 0;
     events().forEach((ev, n) => {
       const t = ctx.frame - ev.frame;
       if (t < 0) return;
       const r = rng(500 + n * 31 + ev.frame);
       const scale = ev.scale ?? 1;
       const [x0, y0, z0] = ev.at;
+      if (ev.kind === "cracks") {
+        const c = crack(cracked++);
+        c.visible = true;
+        c.position.set(x0, y0 + 0.02, z0);
+        c.scale.setScalar(2.4 * scale * (0.25 + 0.75 * Math.min(1, t / 8)));
+        return;
+      }
+      if (ev.kind === "dust_plume" || ev.kind === "embers") {
+        // continuous emission every 3 frames until `until`; each puff lives `life` frames. Deterministic: a puff
+        // is a function of its emission index only
+        const plume = ev.kind === "dust_plume";
+        const life = plume ? 54 : 40, until = ev.until ?? 90, span = ev.span ?? 10;
+        const [vx, vz] = ev.dir ?? [0, 0];
+        const per = plume ? Math.max(3, Math.min(14, Math.round(span / 3))) : 4;
+        for (let e = Math.max(0, Math.floor((t - life) / 3)); e * 3 <= Math.min(t, until); e++) {
+          const er = rng(900 + n * 17 + e * 7);
+          for (let i = 0; i < per && used < 900; i++) {
+            const u = (t - e * 3) / life;
+            if (u < 0 || u >= 1) continue;
+            const sp = sprite(used++);
+            const mat = sp.material;
+            sp.visible = true;
+            const sec = (e * 3) / 30, off = (er() - 0.5) * span, d = er();
+            if (plume) {
+              // born on the moving front line, billowing up and back, growing to several metres
+              sp.position.set(x0 + vx * sec + off + 0.6 * scale * u * (d - 0.5), y0 + (0.3 + 2.6 * u * (0.5 + d)) * scale, z0 + vz * sec - 1.5 * scale * u * Math.sign(vz || 1));
+              sp.scale.setScalar((0.9 + 3.2 * Math.sqrt(u)) * scale * (0.7 + 0.6 * d));
+              mat.map = puff;
+              mat.blending = THREE.NormalBlending;
+              mat.color.set(ev.color ?? "#d9bd8e");
+              mat.opacity = 0.7 * Math.min(1, u * 6) * (1 - u);
+            } else {
+              const a = er() * 6.28;
+              sp.position.set(x0 + off * 0.2 + 0.3 * scale * Math.sin(u * 9 + a), y0 + 2.2 * scale * u * (0.6 + d), z0 + 0.3 * scale * Math.cos(u * 7 + a));
+              sp.scale.setScalar(0.07 * scale * (1 - u) + 0.005);
+              mat.map = star;
+              mat.blending = THREE.AdditiveBlending;
+              mat.color.set(ev.color ?? "#ff8a2a").multiplyScalar(2.4);
+              mat.opacity = Math.min(1, (1 - u) * 3);
+            }
+            mat.rotation = 0;
+            mat.needsUpdate = true;
+          }
+        }
+        return;
+      }
       if (ev.kind === "flash") {
         const u = t / 10;
         if (u >= 1) return;
@@ -255,6 +355,7 @@ export const buildVfx = (events: () => VfxEvent[]): Piece => {
       if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
     }
     for (let i = used; i < sprites.length; i++) sprites[i].visible = false;
+    for (let i = cracked; i < cracks.length; i++) cracks[i].visible = false;
   };
   return { root, update };
 };

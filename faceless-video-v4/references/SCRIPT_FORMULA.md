@@ -16,7 +16,7 @@ every 1.75 s. The video ends on the last word.
 
 | Part | Job | Example (pilot) |
 |---|---|---|
-| 1. Paradox hook | sentence one states something that cannot both be true | "One farmer posted a sign: 'No treasure buried here.' It made him the richest man around." |
+| 1. Paradox hook | sentence one is a concrete physical action plus a contradiction ("He threw open his gates for 150,000 invaders, then sat on the wall and played music") | "One farmer posted a sign: 'No treasure buried here.' It made him the richest man around." |
 | 2. Setting | 1-2 lines: the normal world | "At first, nobody cared." |
 | 3. Escalation, 3-6 beats | each beat bigger than the last; repeat one short tag line | "Then a baker dug one small hole, just to check. Next day, three neighbors dug too, just to check." |
 | 4. Mystery beat | something happens that is not explained yet | "Then someone yelled in the dark: 'Gold!'" |
@@ -30,6 +30,8 @@ every 1.75 s. The video ends on the last word.
 - **Spoiler-free hook.** Sentence one shows the absurd act and holds back the mechanism and the twist. If the
   last line reuses the hook's content words, the hook gave the twist away (`story_lint.py` warns).
 - Prefer stories with physical cause and effect that the camera can show; keep quotes under 8 words.
+- **No long abstract runs.** At most about 20 words of invisible psychology (fear, suspicion, thinking) in a row
+  before a gag or something the set can show (`story_lint.py` warns).
 - No "he sneers / he sighs" narration (the face shows it), and no real-world date stamps that break the period.
 - Three spaces where the story allows (approach / duel / cutaway); every new place needs its own world kit, so
   pick stories that fit the existing kits plus at most one new one.

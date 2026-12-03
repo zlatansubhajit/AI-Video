@@ -9,7 +9,7 @@ import tempfile
 
 import numpy as np
 
-from common import ROOT, die, norm_word, tokenize
+from common import ROOT, VOICE_TAG, die, norm_word, tokenize
 from voice_lib import SR, decode, resample
 
 ENGINES = ("elevenlabs", "chatterbox", "qwen", "kokoro", "placeholder")
@@ -36,7 +36,20 @@ def _repo_path(p):
 
 
 def is_quote(text):
-    return text.strip()[:1] in ('"', "“")
+    return VOICE_TAG.sub("", text).strip()[:1] in ('"', "“")
+
+
+def delivery(text):
+    """'[voice:advisor style:shouting] "..."' -> ('"..."', 'advisor', 'shouting'); untagged -> (text, None, None)"""
+    m = VOICE_TAG.match(text.strip())
+    if not m:
+        return text, None, None
+    kv = dict(p.split(":", 1) for p in m.group(0).strip()[1:-1].split() if ":" in p)
+    return text.strip()[m.end():], kv.get("voice"), kv.get("style")
+
+
+# eleven_multilingual_v2 has no audio tags: a style becomes livelier or calmer voice settings (stability, style)
+STYLE_SETTINGS = {"shouting": (0.2, 0.85), "panicked": (0.22, 0.8), "whispers": (0.55, 0.15), "sarcastic": (0.35, 0.65)}
 
 
 class ElevenLabs:
@@ -50,15 +63,29 @@ class ElevenLabs:
         if not self.voice:
             die('set voice.elevenlabs.voice_id in faceless-video-v4/config.json (or pass --voice); list voices with --list-voices')
         self.model = cfg.get("model_id") or "eleven_multilingual_v2"
+        # optional: quoted lines on eleven_v3, which acts inline audio tags ([shouting], [whispers])
+        self.quote_model = cfg.get("quote_model")
+        # character voices for tagged quotes: {"advisor": "<voice id>"}; an unknown name falls back to the narrator
+        self.voices = cfg.get("voices") or {}
         self.speed = speed or cfg.get("speed") or 1.08
         self.name = self.voice
 
     def say(self, text):
-        url = f"https://api.elevenlabs.io/v1/text-to-speech/{self.voice}/with-timestamps"
-        stability, style = (0.30, 0.55) if is_quote(text) else (0.40, 0.30)  # quotes are acted, narration is steady
+        quote = is_quote(text)
+        text, who, how = delivery(text)
+        if who and who not in self.voices:
+            print(f"  WARNING: no voice id for '{who}' in voice.elevenlabs.voices; the narrator reads it")
+        voice = self.voices.get(who, self.voice)
+        model = self.quote_model if quote and self.quote_model else self.model
+        stability, style = (0.30, 0.55) if quote else (0.40, 0.30)  # quotes are acted, narration is steady
+        if how and model != "eleven_v3":
+            stability, style = STYLE_SETTINGS.get(how, (stability, style))
+        # v3 acts the tag; it is not spoken, and its characters are dropped from the timings below
+        prefix = f"[{how}] " if how and model == "eleven_v3" else ""
+        url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps"
         body = {
-            "text": text,
-            "model_id": self.model,
+            "text": prefix + text,
+            "model_id": model,
             "voice_settings": {"stability": stability, "similarity_boost": 0.75, "style": style, "use_speaker_boost": True, "speed": round(self.speed, 3)},
         }
         r = self.requests.post(url, params={"output_format": "mp3_44100_128"}, json=body, headers={"xi-api-key": self.key}, timeout=300)
@@ -72,6 +99,8 @@ class ElevenLabs:
         os.unlink(tmp)
         a = data.get("alignment") or {}
         chars = list(zip(a.get("characters", []), a.get("character_start_times_seconds", []), a.get("character_end_times_seconds", [])))
+        if prefix and "".join(c[0] for c in chars[:len(prefix)]) == prefix:
+            chars = chars[len(prefix):]
         return x, [list(c) for c in chars] or None
 
 

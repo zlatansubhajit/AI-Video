@@ -78,29 +78,41 @@ const mesh = (tex: THREE.Texture, count: number) => {
 
 export class ArmyField {
   readonly root = new THREE.Group();
-  private front: THREE.InstancedMesh;
-  private back: THREE.InstancedMesh;
-  /** x, z, row, size per soldier; front row first */
-  private men: [number, number, number, number][] = [];
-  private nFront = 0;
+  /** per soldier: x, z, row, size, the mesh it is drawn in (variant x front/back) and its index there */
+  private men: { x: number; z: number; row: number; size: number; mesh: THREE.InstancedMesh; i: number }[] = [];
+  private meshes: THREE.InstancedMesh[] = [];
   /** banner pivots: x, z, row, phase */
   private flags: { g: THREE.Group; pole: THREE.Mesh; x: number; z: number; row: number; ph: number }[] = [];
   private flagMat: THREE.MeshBasicMaterial | null = null;
+  /** QA: distinct soldier sprites in the block (the crowd rule wants at least 10) */
+  readonly variants: number;
+  get count() { return this.men.length; }
 
-  constructor(private layout: ArmyLayout, card: AssetRec, image: CanvasImageSource, banner?: ArmyBanner) {
+  /** cards: one or more soldier cards (v4.2 recipes give many from a few parts); each man keeps one by a hash */
+  constructor(private layout: ArmyLayout, cards: { rec: AssetRec; image: CanvasImageSource }[], banner?: ArmyBanner) {
+    this.variants = cards.length;
+    const spots: [number, number, number, number, number][] = [];
     const { area, spacing: [dx, dz] } = layout;
     const rows = Math.max(1, Math.floor((area.z[1] - area.z[0]) / dz) + 1);
     for (let r = 0; r < rows; r++) {
       const z = area.z[1] - r * dz;
       for (let x = area.x[0] + (r % 2 ? dx / 2 : 0); x <= area.x[1]; x += dx) {
         // a little jitter breaks the moire a perfect lattice makes far away
-        this.men.push([x + (hash(x, z) - 0.5) * 0.3 * dx, z + (hash(z, x) - 0.5) * 0.3 * dz, r, 0.97 + 0.06 * hash(x * 3.1, z * 1.7)]);
-        if (r === 0) this.nFront++;
+        const v = Math.min(cards.length - 1, Math.floor(hash(x * 1.31 + 7, z * 2.17) * cards.length));
+        spots.push([x + (hash(x, z) - 0.5) * 0.3 * dx, z + (hash(z, x) - 0.5) * 0.3 * dz, r, 0.97 + 0.06 * hash(x * 3.1, z * 1.7), v]);
       }
     }
-    this.front = mesh(sprite(card, image, true), this.nFront);
-    this.back = mesh(sprite(card, image, false), this.men.length - this.nFront);
-    this.root.add(this.front, this.back);
+    // one instanced mesh per variant and leg state (only the front row shows legs)
+    cards.forEach(({ rec, image }, v) => {
+      for (const front of [true, false]) {
+        const mine = spots.filter(([, , r, , sv]) => sv === v && (r === 0) === front);
+        if (!mine.length) continue;
+        const m = mesh(sprite(rec, image, front), mine.length);
+        this.meshes.push(m);
+        this.root.add(m);
+        mine.forEach(([x, z, row, size], i) => this.men.push({ x, z, row, size, mesh: m, i }));
+      }
+    });
     if (banner && layout.banners > 0) {
       const tex = new THREE.Texture(banner.image as HTMLImageElement);
       tex.colorSpace = THREE.SRGBColorSpace;
@@ -142,13 +154,12 @@ export class ArmyField {
     const dz = this.travel(frame);
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), p = new THREE.Vector3(), s = new THREE.Vector3();
     const cam = camera.position;
-    this.men.forEach(([x, z, row, size], i) => {
+    this.men.forEach(({ x, z, row, size, mesh: k, i }) => {
       const bob = moving ? amp * Math.abs(Math.sin((Math.PI * frame) / period - row * 0.55)) : 0;
       p.set(x, bob, z + dz);
       q.setFromAxisAngle(up, Math.atan2(cam.x - p.x, cam.z - p.z));
       m.compose(p, q, s.setScalar(size));
-      if (i < this.nFront) this.front.setMatrixAt(i, m);
-      else this.back.setMatrixAt(i - this.nFront, m);
+      k.setMatrixAt(i, m);
     });
     for (const f of this.flags) {
       const bob = moving ? amp * Math.abs(Math.sin((Math.PI * frame) / period - f.row * 0.55)) : 0;
@@ -157,7 +168,7 @@ export class ArmyField {
       f.pole.rotation.z = 0.05 * Math.sin(frame / 22 + f.ph) + 0.02 * Math.sin(frame / 9 + f.ph * 2) - 0.12 * gust;
     }
     this.flagMat?.color.setRGB(tint[0], tint[1], tint[2]);
-    for (const k of [this.front, this.back]) {
+    for (const k of this.meshes) {
       k.instanceMatrix.needsUpdate = true;
       (k.material as THREE.MeshBasicMaterial).color.setRGB(tint[0], tint[1], tint[2]);
     }

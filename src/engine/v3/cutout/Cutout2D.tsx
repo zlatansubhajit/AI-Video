@@ -5,7 +5,7 @@ import React, { useMemo } from "react";
 import * as THREE from "three";
 import { asset } from "./manifest";
 import { white, blobTexture, TextureBank } from "./textures";
-import { cardMaterial, cardDepthMaterial, CardMaterial } from "./materials";
+import { cardMaterial, cardDepthMaterial, CardMaterial, CardZones } from "./materials";
 import { Limb } from "./limbs";
 import { handPos, poseFor } from "./poses";
 import type { FaceState } from "./face";
@@ -47,15 +47,26 @@ export const characterTextures = (def: CharacterDef, set: AssetSet): string[] =>
   const card = asset(set, def.card);
   const ids = [def.card, ...(def.extras ?? card.extras ?? [])];
   if (def.mask) ids.push(def.mask, "sack_mask_hand");
+  if (card.parts) {
+    const hat = def.hat === undefined ? card.parts.hat : def.hat;
+    ids.push(card.parts.torso, hat && card.parts.headc ? card.parts.headc : card.parts.head, ...(hat ? [hat] : []));
+  }
   return ids;
 };
 export const featureTextures = (set: AssetSet): string[] =>
   Object.entries(set.assets).filter(([, a]) => a.kind === "feature").map(([id]) => id);
 
-export const geomOf = (card: AssetRec, build: Build): RigGeom => {
+/** leg length in head diameters: the cast's `legs` share of the standing height, else the card's, else the build's */
+export const legsOf = (card: AssetRec, build: Build, legs?: number) => {
+  if (legs === undefined) return card.legHD ?? LEG_HD[build];
+  const upper = (card.hipY! - card.head!.cy) / (2 * card.head!.r) + 0.5; // hip to head top, HD
+  return (legs / (1 - legs)) * upper;
+};
+
+export const geomOf = (card: AssetRec, build: Build, legs?: number): RigGeom => {
   const h = card.head!, s = card.shoulders!, hip = card.hipY!;
   const d = 2 * h.r;
-  const legHD = LEG_HD[build];
+  const legHD = legsOf(card, build, legs);
   return {
     shoulderX: Math.max(0.2, Math.min(h.cx - s.left, s.right - h.cx) / d - 0.06),
     shoulderY: (hip - s.y) / d,
@@ -82,6 +93,9 @@ export class CutoutRig {
   private upper = new THREE.Group();
   private head = new THREE.Group();
   private card: Sprite;
+  /** composed cards only: the head (face + painted hair) and the hat, children of the head group */
+  private headPart: Sprite | null = null;
+  private hatPart: Sprite | null = null;
   private ink: CardMaterial;
   private limbs: Record<"backArm" | "frontArm" | "backLeg" | "frontLeg", Limb>;
   private blob: THREE.Mesh;
@@ -90,34 +104,19 @@ export class CutoutRig {
   private used = new Set<Sprite>();
   private extras: string[];
   private hand: [number, number] = [0, 0];
+  /** QA: metres between the drawn prop's grip and the nearest hand (null: no prop this frame) */
+  propGap: number | null = null;
 
   constructor(private def: CharacterDef, private set: AssetSet, private bank: TextureBank) {
     const card = asset(set, def.card);
     if (card.kind !== "bust") throw new Error(`"${def.card}" is not a bust card`);
     this.build = def.build ?? card.build ?? "adult";
-    this.geom = geomOf(card, this.build);
+    this.geom = geomOf(card, this.build, def.legs);
     this.scale = BUILD_SCALE[this.build] * (def.scale ?? 1);
     this.extras = def.extras ?? card.extras ?? [];
-    this.height = (LEG_HD[this.build] + this.geom.headY + 0.5) * HD * this.scale;
+    this.height = (legsOf(card, this.build, def.legs) + this.geom.headY + 0.5) * HD * this.scale;
 
-    const tex = this.texture(def.card);
-    const hd = card.head!;
-    const mat = cardMaterial(tex, {
-      headU: hd.cx / card.w, headV: 1 - hd.cy / card.h, headHW: hd.r / card.w, headHH: hd.r / card.h,
-      bodyHW: (card.shoulders!.right - card.shoulders!.left) / 2 / card.w,
-    });
-    const mpp = HD / (2 * card.head!.r);
-    const mesh = new THREE.Mesh(PLANE, mat);
-    mesh.scale.set(card.w * mpp, card.h * mpp, 1);
-    mesh.position.set((card.w / 2 - card.head!.cx) * mpp, (card.hipY! - card.h / 2) * mpp, Z.card);
-    mesh.customDepthMaterial = cardDepthMaterial(tex);
-    mesh.castShadow = true;
-    mesh.renderOrder = 4;
-    mesh.onBeforeRender = (r) => {
-      const rt = r.getRenderTarget();
-      mat.userData.uPx.value = (rt ? rt.height : r.domElement.height) / 1920;
-    };
-    this.card = { mesh, mat };
+    this.card = card.parts ? this.composedParts(card, card.parts, def) : this.wholeCard(card, def);
 
     this.ink = cardMaterial(white());
     this.ink.color.set("#121212");
@@ -148,6 +147,76 @@ export class CutoutRig {
     this.turn.add(this.mirror, this.blob);
     this.turn.scale.setScalar(this.scale);
     this.root.add(this.turn);
+  }
+
+  /** a v3/v4.1 card: head, hat and torso in one image; the head never turns, only the face sprites on it */
+  private wholeCard(card: AssetRec, def: CharacterDef): Sprite {
+    const tex = this.texture(def.card);
+    const hd = card.head!;
+    const mat = cardMaterial(tex, {
+      headU: hd.cx / card.w, headV: 1 - hd.cy / card.h, headHW: hd.r / card.w, headHH: hd.r / card.h,
+      bodyHW: (card.shoulders!.right - card.shoulders!.left) / 2 / card.w,
+    });
+    const mpp = HD / (2 * card.head!.r);
+    const mesh = new THREE.Mesh(PLANE, mat);
+    mesh.scale.set(card.w * mpp, card.h * mpp, 1);
+    mesh.position.set((card.w / 2 - card.head!.cx) * mpp, (card.hipY! - card.h / 2) * mpp, Z.card);
+    mesh.customDepthMaterial = cardDepthMaterial(tex);
+    mesh.castShadow = true;
+    mesh.renderOrder = 4;
+    mesh.onBeforeRender = (r) => {
+      const rt = r.getRenderTarget();
+      mat.userData.uPx.value = (rt ? rt.height : r.domElement.height) / 1920;
+    };
+    return { mesh, mat };
+  }
+
+  /** a v4.2 composed card: the torso on the body; the head (face + painted hair) and the hat in the head group, so
+   *  head tilts and nods turn them with the face. Returns the torso. */
+  private composedParts(card: AssetRec, parts: NonNullable<AssetRec["parts"]>, def: CharacterDef): Sprite {
+    const R = HD / 2;
+    // where the head centre falls in a part image's UV space, for the side shading and the skin tint
+    const zonesOf = (a: AssetRec, bodyHW: number, sheen: number): CardZones => ({
+      headU: (a.w / 2 - a.x! * a.r!) / a.w, headV: 1 - (a.h / 2 - a.y! * a.r!) / a.h,
+      headHW: a.r! / a.w, headHH: a.r! / a.h, bodyHW, sheen,
+    });
+    const t = asset(this.set, parts.torso);
+    const sh = card.shoulders!;
+    // the art is flat (no drawn shine): the torso gets the engine's light sheen, strength per light preset
+    const torso = this.partMesh(parts.torso, zonesOf(t, (sh.right - sh.left) / 2 / t.w, 1), 4);
+    torso.mesh.position.set(t.x! * R, this.geom.headY * HD - t.y! * R, Z.card);
+    const hatId = def.hat === undefined ? parts.hat : def.hat;
+    const headId = hatId && parts.headc ? parts.headc : parts.head;
+    const h = asset(this.set, headId);
+    this.headPart = this.partMesh(headId, { ...zonesOf(h, 100, 0), hairSheen: 1 }, 5);
+    this.headPart.mesh.position.set(h.x! * R, -h.y! * R, Z.card + 0.001);
+    this.head.add(this.headPart.mesh);
+    if (hatId) {
+      const a = asset(this.set, hatId);
+      // a hat's y is from the head top: re-anchor it on the head centre so its light matches the head's
+      this.hatPart = this.partMesh(hatId, { ...zonesOf({ ...a, y: a.y! + h.top! }, 100, 0), hairSheen: 1 }, 9);
+      this.hatPart.mesh.position.set(a.x! * R, -(h.top! + a.y!) * R, Z.extra + 0.0015);
+      this.head.add(this.hatPart.mesh);
+    }
+    return torso;
+  }
+
+  private partMesh(id: string, zones: CardZones | undefined, order: number): Sprite {
+    const a = asset(this.set, id);
+    const tex = this.texture(id);
+    const mat = cardMaterial(tex, zones);
+    const mesh = new THREE.Mesh(PLANE, mat);
+    mesh.scale.set((a.w / a.r!) * (HD / 2), (a.h / a.r!) * (HD / 2), 1);
+    mesh.customDepthMaterial = cardDepthMaterial(tex);
+    mesh.castShadow = true;
+    mesh.renderOrder = order;
+    if (zones) {
+      mesh.onBeforeRender = (r) => {
+        const rt = r.getRenderTarget();
+        mat.userData.uPx.value = (rt ? rt.height : r.domElement.height) / 1920;
+      };
+    }
+    return { mesh, mat };
   }
 
   private texture(id: string): THREE.Texture {
@@ -291,6 +360,7 @@ export class CutoutRig {
     const handFront = arm(this.limbs.frontArm, geom.shoulderX, pose.arm.front, Z.frontArm);
     this.limbs.backArm.mesh.visible = this.limbs.frontArm.mesh.visible = !pose.noArms;
     this.hand = handFront;
+    this.propGap = null;
 
     for (const s of this.sprites.values()) s.mesh.visible = false;
     this.used.clear();
@@ -352,13 +422,20 @@ export class CutoutRig {
       const hold = pose.prop ?? { hand: "front" as const, angle: a.axis === "upright_top" ? -Math.PI / 2 : a.axis === "center" ? 0 : -1.05 };
       const [hx, hy] = hold.at ? [hold.at[0] * HD, hold.at[1] * HD] : hold.hand === "front" ? handFront : handBack;
       this.propSprite(f.prop, hx, hy, hold.angle, !!hold.behind, mirrored);
+      // contact = a hand anywhere on the prop's shaft (a lute neck, a broom handle), not only at the grip point
+      const len = (a.lengthHD ?? 1) * HD, ux = Math.cos(hold.angle), uy = Math.sin(hold.angle);
+      const gap = ([x, y]: [number, number]) => {
+        const s = Math.min(len, Math.max(-0.2 * len, (x - hx) * ux + (y - hy) * uy));
+        return Math.hypot(x - hx - s * ux, y - hy - s * uy);
+      };
+      this.propGap = Math.min(gap(handFront), gap(handBack)) * this.scale;
     }
     if (pose.lap && !pose.noArms) this.propSprite(pose.lap.id, pose.lap.at[0] * HD, pose.lap.at[1] * HD, pose.lap.angle, false, mirrored);
 
     const boost = f.boost ?? [1, 1, 1];
-    this.card.mat.color.setRGB(boost[0], boost[1], boost[2]);
+    for (const p of [this.card, this.headPart, this.hatPart]) p?.mat.color.setRGB(boost[0], boost[1], boost[2]);
     const tint = f.face?.tint;
-    const ut = this.card.mat.userData.uTint.value;
+    const ut = (this.headPart ?? this.card).mat.userData.uTint.value;
     if (tint && !maskOn) {
       const c = new THREE.Color(tint[0]);
       ut.set(c.r, c.g, c.b, tint[1]);
@@ -398,6 +475,20 @@ export class CutoutRig {
     return this.upper.localToWorld(out.set(this.hand[0], this.hand[1], 0.05));
   }
 
+  /** QA probe points (after update): head centre, bare head top, card top (hat, plume) and chest, world space */
+  qaPoints() {
+    this.root.updateMatrixWorld(true);
+    const card = asset(this.set, this.def.card);
+    const mpp = HD / (2 * card.head!.r);
+    return {
+      head: this.head.localToWorld(new THREE.Vector3()),
+      top: this.head.localToWorld(new THREE.Vector3(0, HD / 2, 0)),
+      // the ingest trims the card to its alpha box, so the card's top edge is the hat or plume tip
+      bounds: this.upper.localToWorld(new THREE.Vector3((card.w / 2 - card.head!.cx) * mpp, card.hipY! * mpp, Z.card)),
+      chest: this.upper.localToWorld(new THREE.Vector3(0, 0.6 * this.geom.shoulderY * HD, 0)),
+    };
+  }
+
   /** world position of the head centre (after update) */
   headWorld(out = new THREE.Vector3()) {
     this.root.updateMatrixWorld(true);
@@ -409,7 +500,7 @@ export class CutoutRig {
 export const heightOf = (def: CharacterDef, set: AssetSet) => {
   const card = asset(set, def.card);
   const build = def.build ?? card.build ?? "adult";
-  return (LEG_HD[build] + geomOf(card, build).headY + 0.5) * HD * BUILD_SCALE[build] * (def.scale ?? 1);
+  return (legsOf(card, build, def.legs) + geomOf(card, build).headY + 0.5) * HD * BUILD_SCALE[build] * (def.scale ?? 1);
 };
 
 export const allExpressionNames = Object.keys(expressions.expressions);

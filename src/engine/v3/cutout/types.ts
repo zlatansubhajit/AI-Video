@@ -9,6 +9,8 @@ export type Build = "adult" | "stout" | "kid";
 export type CharacterDef = {
   /** asset id of the bust card, e.g. "farmer" */
   card: string;
+  /** legs as a share of the standing height (0.3-0.45): a lanky or a stubby character from the same card style */
+  legs?: number;
   /** overrides the build recorded on the card */
   build?: Build;
   /** extras drawn on top (defaults to the card's own list), e.g. ["mst_farmer_red"] */
@@ -21,12 +23,15 @@ export type CharacterDef = {
   scale?: number;
   /** eye (and brow) spacing multiplier, e.g. to keep the eyes in the holes of a wide mask */
   eyeSpread?: number;
+  /** composed cards: swap the hat for another hat part (e.g. "v42_soldier__hat"), or null for bare-headed */
+  hat?: string | null;
 };
 
 export type ActionName =
   | "idle" | "walk" | "sneak" | "dig" | "swing_pick" | "spoon_dig" | "hammer" | "shrug" | "megaphone_yell"
   | "lantern_hold" | "tremble" | "sit_rock" | "ride" | "count_coins" | "plow_push" | "unmask" | "point" | "wave"
-  | "cheer" | "peek" | "crouch" | "hands_back" | "carry" | "sip" | "hold" | "topple" | "play_lute" | "sip_tea";
+  | "cheer" | "peek" | "crouch" | "hands_back" | "carry" | "sip" | "hold" | "topple" | "play_lute" | "sip_tea"
+  | "sweep" | "push_gate" | "kneel" | "flop" | "cower";
 
 export type PoseParams = {
   /** point: arm angle in degrees (90 = level) */
@@ -43,8 +48,10 @@ export type PoseParams = {
   lean?: number;
   /** tremble on top of any action */
   tremble?: boolean;
-  /** topple: already lying down (for shots after the fall) */
+  /** topple, kneel, flop: already down (for shots after the fall) */
   down?: boolean;
+  /** kneel: hands clasped up in front of the chest (begging) instead of on the thighs */
+  plead?: boolean;
   /** upward hop in HD for 4 frames starting at this local frame */
   hopAt?: number;
   /** play_lute: the strumming hand rests on the strings and the lute sinks across the lap (the music stops) */
@@ -111,7 +118,7 @@ export type AssetRec = {
   file: string;
   w: number;
   h: number;
-  kind: "bust" | "extra" | "prop" | "feature" | "texture";
+  kind: "bust" | "extra" | "prop" | "feature" | "texture" | "part";
   url: string;
   // bust
   build?: Build;
@@ -119,8 +126,18 @@ export type AssetRec = {
   head?: { cx: number; cy: number; r: number };
   shoulders?: { y: number; left: number; right: number };
   hipY?: number;
+  /** bust: leg length in head diameters (default per build); v4.1 slim cards get about 40 % of the standing height */
+  legHD?: number;
   face?: { eyesY: number; browsY: number; mouthY: number; featureScale: number } | null;
   extras?: string[];
+  /** v4.2 composed cards (scripts/v4/compose_card.py): part asset ids drawn separately, so the head and hat move */
+  parts?: { torso: string; head: string; hat?: string; /** the head with hair tufts trimmed, used under a swapped-in hat */ headc?: string };
+  // part: image px per head radius; image centre in head radii from the head centre (+y down; a hat's y is from the
+  // head's top, so any hat fits any head); a head part also records its top
+  r?: number;
+  x?: number;
+  y?: number;
+  top?: number;
   // extra
   slot?: "moustache" | "glasses" | "beard" | "mask" | "hand";
   widthFrac?: number;

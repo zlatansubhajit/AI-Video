@@ -19,7 +19,7 @@ export type LightPreset3 = {
   /** share of that grade */
   gradeAmount: number;
   /** card shading: tint (linear), tint share, brightness normalisation, shadow floor */
-  char: { tint: RGB; tintK: number; norm: number; shade: number; grad: number; bodyGrad: number; side: RGB; gain: number; /** cool rim on the far-side edge */ rimFar?: RGB };
+  char: { tint: RGB; tintK: number; norm: number; shade: number; grad: number; bodyGrad: number; side: RGB; gain: number; /** cool rim on the far-side edge */ rimFar?: RGB; /** painted-can torso highlight, 0..1 */ sheen?: number };
   cloud: string;
   night: boolean;
   /** emissive strength of windows and lamps */
@@ -44,7 +44,8 @@ export const LIGHTS3: Record<LightName3, LightPreset3> = {
   },
   golden: {
     sun: { color: "#ffd29c", intensity: 3.0, elev: 25, az: -52 },
-    hemi: { sky: "#c4c6f0", ground: "#a08670", intensity: 1.7 },
+    // cool slate fill against the warm low sun (WORLD.md warm-vs-cool), so walls and armour do not merge into beige
+    hemi: { sky: "#a9b8ec", ground: "#8f7a68", intensity: 1.7 },
     skyTop: "#5aa0e6", skyHor: "#ffe0b0", fog: { color: "#f0d6b8", near: 45, far: 260 }, grade: "golden", gradeAmount: 0.45,
     char: { ...dayChar, tint: [1.0, 0.87, 0.72], tintK: 0.75, grad: 0.1, bodyGrad: 0.25, shade: 0.88 }, cloud: "#fff2e2", night: false, glow: 0, blob: 0.3,
   },
@@ -56,7 +57,7 @@ export const LIGHTS3: Record<LightName3, LightPreset3> = {
   },
   night: {
     sun: { color: "#9fbaff", intensity: 1.6, elev: 40, az: -45 },
-    hemi: { sky: "#3d5cb8", ground: "#1f2547", intensity: 1.35 },
+    hemi: { sky: "#3558c0", ground: "#1a2246", intensity: 1.35 },
     skyTop: "#0b1640", skyHor: "#24407a", fog: { color: "#1b2f60", near: 30, far: 200 }, grade: "night", gradeAmount: 0.6,
     char: { ...dayChar, tint: [0.24, 0.3, 0.5], tintK: 1, norm: 0, shade: 0.9, grad: 0.06, bodyGrad: 0.18, side: [0.85, 0.88, 1.0], rimFar: [0.2, 0.34, 0.7] }, cloud: "#3a4f86", night: true, glow: 2.4, blob: 0.2,
   },
@@ -70,7 +71,7 @@ export const LIGHTS3: Record<LightName3, LightPreset3> = {
    *  side of a face goes deep (MOTION.md: one light mood per setup) */
   golden_drama: {
     sun: { color: "#ffb064", intensity: 3.6, elev: 8, az: -72 },
-    hemi: { sky: "#8a84c8", ground: "#4e3a30", intensity: 0.85 },
+    hemi: { sky: "#7a86d0", ground: "#46362e", intensity: 0.85 },
     skyTop: "#3f6cc0", skyHor: "#ffb070", fog: { color: "#e4ab80", near: 35, far: 210 }, grade: "golden", gradeAmount: 0.65,
     char: { ...dayChar, tint: [1.0, 0.78, 0.58], tintK: 0.9, shade: 0.6, grad: 0.2, bodyGrad: 0.42, side: [0.72, 0.68, 0.95], rimFar: [0.18, 0.3, 0.6] }, cloud: "#ffd2a8", night: false, glow: 0, blob: 0.5,
   },
@@ -212,4 +213,6 @@ export const applyCardLight = (p: LightPreset3) => {
   V3K.uTintK.value = p.char.tintK;
   V3K.uNorm.value = p.char.norm;
   V3K.uGain.value = p.char.gain;
+  // glossy torso: full in sun, softer at night and indoors
+  V3K.uSheen.value = p.char.sheen ?? (p.night ? 0.12 : 0.3);
 };

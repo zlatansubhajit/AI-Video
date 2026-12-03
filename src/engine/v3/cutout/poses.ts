@@ -33,12 +33,20 @@ const keys = <T extends number[]>(t: number, period: number, k: [number, T][]): 
 const dirAngle = (x: number, y: number) => Math.atan2(x, -y);
 const wrap = (a: number) => mod(a + Math.PI, TAU) - Math.PI;
 
-/** two-bone IK: shoulder + elbow angles that put the hand on the target (clamped to reach) */
-export const reach = (sx: number, sy: number, tx: number, ty: number, seg: number, bend = -1): [number, number] => {
+/** two-bone IK: shoulder + elbow angles that put the hand on the target (clamped to reach). Without `bend`, the
+ *  elbow takes the side nearer a pole out and down from the shoulder (away from the body centre), so it never
+ *  crosses the torso */
+export const reach = (sx: number, sy: number, tx: number, ty: number, seg: number, bend?: number): [number, number] => {
   const dx = tx - sx, dy = ty - sy;
   const d = clamp(Math.hypot(dx, dy), 0.08, seg * 2 - 0.002);
   const base = dirAngle(dx, dy);
   const alpha = Math.acos(clamp((seg * seg + d * d - seg * seg) / (2 * seg * d), -1, 1));
+  if (bend === undefined) {
+    const out = sx >= 0 ? 1 : -1, px = sx + out * seg, py = sy - seg;
+    const elbow = (b: number) => [sx + seg * Math.sin(base + b * alpha), sy - seg * Math.cos(base + b * alpha)];
+    const far = (b: number) => { const [ex, ey] = elbow(b); return Math.hypot(ex - px, ey - py); };
+    bend = far(-1) <= far(1) ? -1 : 1;
+  }
   const s = base + bend * alpha;
   const ex = sx + seg * Math.sin(s), ey = sy - seg * Math.cos(s);
   const hx = sx + d * Math.sin(base), hy = sy - d * Math.cos(base);
@@ -76,8 +84,8 @@ const twoHanded = (p: Pose, c: Ctx, gx: number, gy: number, angle: number, sprea
 const LUTE_GRIP: V = [-0.25, 0.25];
 const LUTE_REST = 18;
 
-const frontTo = (p: Pose, c: Ctx, x: number, y: number, bend = -1) => { p.arm.front = reach(c.geom.shoulderX, c.geom.shoulderY, x, y, c.geom.armSeg, bend); };
-const backTo = (p: Pose, c: Ctx, x: number, y: number, bend = -1) => { p.arm.back = reach(-c.geom.shoulderX, c.geom.shoulderY, x, y, c.geom.armSeg, bend); };
+const frontTo = (p: Pose, c: Ctx, x: number, y: number, bend?: number) => { p.arm.front = reach(c.geom.shoulderX, c.geom.shoulderY, x, y, c.geom.armSeg, bend); };
+const backTo = (p: Pose, c: Ctx, x: number, y: number, bend?: number) => { p.arm.back = reach(-c.geom.shoulderX, c.geom.shoulderY, x, y, c.geom.armSeg, bend); };
 
 const stride = (action: "walk" | "sneak") => (action === "walk" ? 2.6 : 1.1);
 /** natural ground speed in HD per frame (stride length / stride time: feet do not skate) */
@@ -222,6 +230,83 @@ const ACTIONS: Record<ActionName, (c: Ctx) => Pose> = {
     p.leg.front = deg(14, 22);
     p.leg.back = deg(14, 22);
     p.noBackLeg = true;
+    // both hands forward together on the reins, a small bob with the gait
+    const b = 0.02 * Math.sin((c.t / 10) * TAU);
+    frontTo(p, c, 0.88, 0.36 + b);
+    backTo(p, c, 0.72, 0.34 + b);
+    return p;
+  },
+  /** a broom in both hands, bristles on the ground ahead: draw back, sweep forward (period 14 = one swish) */
+  sweep: (c) => {
+    const p = rest();
+    const u = mod(c.t + 14 * hash(c.seed), 14) / 14;
+    const k = u < 0.4 ? smooth(u / 0.4) : 1 - smooth((u - 0.4) / 0.6);
+    p.lean = (16 + 6 * k) * D;
+    p.leg.front = deg(14, 12);
+    p.leg.back = deg(-12, 8);
+    twoHanded(p, c, lerp(0.0, 0.4, k), lerp(0.62, 0.5, k), lerp(-62, -76, k) * D, 0.42);
+    return p;
+  },
+  /** shoulder into a heavy gate leaf: wind-up back 3f, shove 6f with a 35 degree lean, then hold the push */
+  push_gate: (c) => {
+    const p = rest();
+    const u = c.t < 3 ? -smooth(c.t / 3) * 0.3 : smooth((c.t - 3) / 6);
+    p.lean = lerp(-6, 35, Math.max(0, u)) * D + (u < 0 ? -8 * D * -u : 0);
+    p.leg.front = deg(lerp(5, 24, Math.max(0, u)), 18);
+    p.leg.back = deg(lerp(-5, -30, Math.max(0, u)), 6);
+    const y = c.geom.shoulderY - 0.05;
+    frontTo(p, c, lerp(0.75, 1.02, Math.max(0, u)), y);
+    backTo(p, c, lerp(0.6, 0.9, Math.max(0, u)), y - 0.06);
+    return p;
+  },
+  /** a real kneel: a small rise (2f), the hips drop over 6f until the knees hit the ground, shins flat behind,
+   *  a squash on landing; hands come to the thighs (params.plead: clasped up in front of the chest) */
+  kneel: (c) => {
+    const p = rest();
+    const t = c.params.down ? 99 : c.t;
+    const up = t < 2 ? Math.sin((t / 2) * Math.PI) : 0;
+    const u = smooth((t - 2) / 6);
+    p.leg.front = deg(lerp(5, 4, u), lerp(0, 96, u));
+    p.leg.back = deg(lerp(-5, -6, u), lerp(0, 100, u));
+    p.rootDy = 0.06 * up;
+    p.squash = t >= 8 ? -0.12 * Math.exp(-0.5 * (t - 8)) * Math.cos(1.2 * (t - 8)) : 0;
+    p.lean = 10 * D * u;
+    if (c.params.plead) {
+      frontTo(p, c, 0.5, c.geom.shoulderY - 0.15);
+      backTo(p, c, 0.38, c.geom.shoulderY - 0.12);
+    } else {
+      frontTo(p, c, 0.5, lerp(0.1, 0.02, u));
+      backTo(p, c, 0.3, lerp(0.1, 0.02, u));
+    }
+    return p;
+  },
+  /** the knees buckle (5f) and the whole body flops over sideways onto the ground (7f), a bounce and a squash */
+  flop: (c) => {
+    const p = rest();
+    const t = c.params.down ? 99 : c.t;
+    const b = smooth(t / 5), u = smooth((t - 5) / 7);
+    p.leg.front = deg(lerp(5, 30, b), lerp(0, 60, b) * (1 - u));
+    p.leg.back = deg(lerp(-5, 10, b), lerp(0, 50, b) * (1 - u));
+    p.rock = -86 * D * u;
+    p.arm.front = deg(lerp(11, 160, u), 30 * u);
+    p.arm.back = deg(lerp(-11, 130, u), 20 * u);
+    p.rootDy = t > 12 && t < 17 ? 0.05 * Math.sin(((t - 12) / 5) * Math.PI) : 0;
+    p.squash = t >= 12 ? -0.14 * Math.exp(-0.5 * (t - 12)) * Math.cos(1.2 * (t - 12)) : 0;
+    return p;
+  },
+  /** cowering: crouched low, both arms up over the head, trembling */
+  cower: (c) => {
+    const p = rest();
+    const u = smooth(c.t / 6);
+    // the crouch outweighs a shocked face's recoil: the body still folds forward
+    p.lean = 40 * D * u;
+    p.leg.front = deg(lerp(5, 62, u), 124 * u);
+    p.leg.back = deg(lerp(-5, 22, u), 112 * u);
+    const hy = c.geom.headY;
+    // forearms up over the head, elbows out in front of the face
+    frontTo(p, c, lerp(0.4, 0.62, u), lerp(0.2, hy + 0.25, u));
+    backTo(p, c, lerp(0.2, 0.4, u), lerp(0.2, hy + 0.42, u));
+    c.params.tremble = true;
     return p;
   },
   /** seated, then tips over backward off the seat in 9 frames and stays down, feet in the air (seated false: from standing) */

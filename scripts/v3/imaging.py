@@ -160,7 +160,7 @@ def find_head(rgba, seed=7):
     if not comps:
         return None
     rng = np.random.default_rng(seed)
-    rmin, rmax = 0.11 * w, 0.36 * w
+    rmin, rmax = 0.07 * w, 0.36 * w  # v4.1 heads are smaller
     best = None
     for area, i in sorted(comps, reverse=True)[:4]:
         m = lab == i

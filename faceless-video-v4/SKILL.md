@@ -126,7 +126,8 @@ Read the reference file for a topic before you do that part of the work (in `fac
    checks narration coverage, word indices, ids, move names and estimated shot lengths. Fix errors; judge
    warnings.
 3. Decide the assets: reuse a library character, prop or location wherever one fits the role; list only what is
-   new under `## Assets`.
+   new under `## Assets`. Characters are v4.2 recipes (`references/CHARACTERS.md` "Modular characters"): write
+   `assets_src/v4/<slug>/recipes.json` for the cast and `parts.json` for the torsos, hair and hats the library lacks.
 4. Show the setup table (setup, words, camera, cast, location, light, transition) and the asset list marked reuse
    or new. Include props a beat needs in a second state (a bitten pepper, an empty cup).
    **STOP.** Iterate. Commit `script: <slug> approved`.
@@ -153,6 +154,7 @@ Read the reference file for a topic before you do that part of the work (in `fac
 
 1. ```powershell
    docker compose run --rm remotion python3 scripts/v3/prepare_cutouts.py --in assets_src/v4/<slug>/raw --out public/assets/v3/<slug>
+   docker compose run --rm remotion python3 scripts/v4/compose_card.py make --slug <slug>
    docker compose run --rm remotion python3 scripts/v3/qa_sheet.py --manifest public/assets/v3/lib/manifest.json --manifest public/assets/v3/<slug>/manifest.json --out scratch/qa_<slug>.png
    ```
 
@@ -184,7 +186,9 @@ Read the reference file for a topic before you do that part of the work (in `fac
    `beat_times.py` fills the seconds column of every Beats table from the voice timing.
 
 3. Report duration, words per second, shot count, mean shot length and any merged shots. Ask the user to listen
-   to `public/audio/<slug>_voice.wav`. **STOP.** On approval, commit `voice: <slug> approved`.
+   to `public/audio/<slug>_voice.wav`. **Deadpan check:** play every quoted line on its own (`[voice:... style:...]`
+   tags in the script, AUDIO_VOICE.md). A shout, panic or whisper that sounds like the narrator is a re-take, not
+   a pass. **STOP.** On approval, commit `voice: <slug> approved`.
 
 `--engine placeholder` makes a beep-like stand-in with realistic timing, for testing the build without a voice.
 Never ship it, and say so when you use it.
@@ -223,13 +227,13 @@ Never ship it, and say so when you use it.
    ```
 
 2. Look at the sheet, then at any suspicious still at full size. Check each:
-   - faces readable, not hidden by hats, props or each other, and above the caption band;
+   - faces readable, not hidden by hats, props, set pieces or each other;
    - hats and hair sit low on the heads (no plates floating on top);
    - characters and key props are inside the frame; the subject of the line is what you see first;
    - holes grow and stay; the windmill hub does not move; no ink lines on the world;
-   - captions are one word; callouts are plain white text (no `?`, `X` or `!` marks); camera shake only as a
+   - no captions or callouts (every number is spoken); camera shake only as a
      `shake` on a heavy hit (fall, slam, explosion), at most 8 frames; props move only when held, thrown or falling;
-   - crowd shots show at least 10 different outfits;
+   - crowd shots show at least 10 different variants (`qa_stills.mjs` reads them from the `crowd` event);
    - shot lengths are within the rules (12 frames minimum);
    - acting: every action verb shows a hand on its prop (no prop moving by itself while its owner is in the
      story); spines bend into work and recoil on surprise; a shot over 2 s shows 2-3 different faces;
@@ -246,7 +250,18 @@ Never ship it, and say so when you use it.
    docker compose run --rm remotion ffmpeg -v error -y -ss <start s> -t <len s> -i out/<slug>_draft.mp4 -vf "fps=8,scale=200:-1,tile=10x3" -frames:v 1 scratch/strip.jpg
    ```
 
-   `qa_stills.mjs` now fails when a speaking head is above NDC 0.92, outside x +-0.85 or in the caption band.
+   `qa_stills.mjs` reads engine telemetry (`window.__qa`) and fails on: a visible actor's full top (hat, plume)
+   above NDC 0.94 or bare head above 0.90, a head outside x +-0.85, an actor's head or chest hidden behind the set
+   (`occluded`), the camera inside a mesh (`cameraInside`), a held prop more than 4 cm from its hand
+   (`detached`), and a crowd with fewer than 10 variants. A camera can clip between sampled frames, so sweep:
+
+   ```powershell
+   docker compose --profile gpu run --rm remotion-gpu node scripts/v3/qa_stills.mjs <id>Draft out/qa/<slug>_sweep --every 5 --scale 0.25 --strict
+   ```
+
+   It writes `qa_report.json` (PASS/WARN/FAIL per frame). `script_build.py` also warns when an `Acting:` verb has no
+   cue in `AUDIO_CUES.md` and when one actor repeats the same scale and angle more than twice in a row.
+   Also check the light arc: the light changes across acts as the `## Light arc` says.
    Also check: close-ups keep the whole head in frame (a standing head centre is about y 1.4-1.5 m); eyes sit in
    a mask's holes; effects are big enough to read on a phone; the main line has the most dramatic light.
    Then the camera check on the whole draft:

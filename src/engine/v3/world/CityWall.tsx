@@ -6,8 +6,9 @@
 //   Inside (z > -4.5): 6 m cobbled street, timber houses at x +-5.5, lanterns, a well, two empty stalls.
 //   Outside (z < -7.5): dusty plain, dirt road, dry tufts, open to the gradient sky and clouds (the army is ShotDef.army).
 import * as THREE from "three";
-import { Mats, Piece, WorldCtx, box, instances, rng, shadowed } from "./materials";
+import { Mats, Piece, WorldCtx, box, canvasTexture, instances, rng, shadowed } from "./materials";
 import { buildClouds } from "./Clouds";
+import { buildHills } from "./Hills";
 import { CITY } from "./anchors";
 
 /** horizontal plane with UVs in repeats of `rep` metres */
@@ -42,7 +43,8 @@ export const buildCityWall = (mats: Mats): Piece => {
   const wood = glow(mats.textured("tex_wood_planks", "#9a7048"), "#6a4228", 0.4);
   const plaster = glow(mats.textured("tex_plaster_white", "#f0e6d2"), "#8a6a50", 0.45);
   const roofTiles = mats.textured("tex_roof_tiles_grey", "#8d93a3");
-  const roofFlat = mats.flat("#6b7282", { roughness: 0.9, emissive: new THREE.Color("#4a3a46"), emissiveIntensity: 0.6 });
+  // tower roofs: the grey tile texture, no coloured emissive (the old violet glow read as magenta trim)
+  const roofFlat = mats.textured("tex_roof_tiles_grey", "#7c8290");
   const iron = mats.flat("#2a2826", { roughness: 0.6 });
 
   // ---- wall, lintel over the gate, parapet and inner rail
@@ -54,6 +56,12 @@ export const buildCityWall = (mats: Mats): Piece => {
   const merlons: Parameters<typeof instances>[2] = [];
   for (let x = -29.4; x <= 29.4; x += 1.4) if (Math.abs(x) > 3.3) merlons.push({ p: [x, 6.4, Z - 1.3], s: [0.85, 0.8, 0.42] });
   root.add(instances(new THREE.BoxGeometry(1, 1, 1), stone, merlons));
+  // caps on the merlons, a cornice under the walkway and a plinth at the foot: the wall is never a bare box
+  root.add(instances(new THREE.BoxGeometry(1, 1, 1), stoneDark, merlons.map((m) => ({ p: [m.p[0], 6.84, m.p[2]], s: [0.98, 0.1, 0.54] }))));
+  for (const s of [-1, 1]) {
+    box(root, stoneDark, 28, 0.22, 3.36, s * 16, 5.86, Z);
+    box(root, stoneDark, 28, 0.55, 3.5, s * 16, 0.27, Z, 2);
+  }
   // gate frame
   for (const s of [-1, 1]) box(root, lacquer, 0.34, 4.6, 0.5, s * 2.17, 2.3, Z, 1);
   box(root, lacquer, 4.7, 0.34, 0.5, 0, 4.57, Z, 1);
@@ -107,7 +115,25 @@ export const buildCityWall = (mats: Mats): Piece => {
   root.add(ground(cobble, 6, 36, 0, Z + 1.5 + 18, 2.5, 0.006));
   root.add(ground(mats.textured("tex_dirt_path", "#c9a876"), 70, 40, 0, Z + 1.5 + 18, 4, 0));
   root.add(ground(mats.textured("tex_cracked_earth", "#f0e6c4"), 500, 420, 0, Z - 1.5 - 210, 4, 0));
-  root.add(ground(mats.textured("tex_dirt_path", "#d2a86a"), 4.6, 130, 0, Z - 1.5 - 65, 3, 0.008));
+  // the road: a soft-edged strip (alpha falls off over its outer quarter) with two darker wheel ruts, never a
+  // hard rectangle on the plain (WORLD.md)
+  const feather = (tint: string, w: number, x: number, y: number, a: number) => {
+    const alpha = canvasTexture(64, 4, (g) => {
+      const gr = g.createLinearGradient(0, 0, 64, 0);
+      for (const [s, v] of [[0, 0], [0.25, a], [0.75, a], [1, 0]] as const) gr.addColorStop(s, `rgb(${v * 255},${v * 255},${v * 255})`);
+      g.fillStyle = gr;
+      g.fillRect(0, 0, 64, 4);
+    });
+    alpha.repeat.set(3 / w, 1);
+    const m = mats.textured("tex_dirt_path", tint).clone();
+    Object.assign(m, { alphaMap: alpha, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 });
+    root.add(ground(m, w, 130, x, Z - 1.5 - 65, 3, y));
+  };
+  feather("#d2a86a", 6.4, 0, 0.008, 1);
+  for (const s of [-1, 1]) feather("#8e6a42", 0.55, s * 0.8, 0.01, 0.6);
+  // a distant ring of dry hills, hazed into the horizon (the plain never ends in a hard line)
+  const hills = buildHills(mats, { tones: ["#c9a874", "#b8986a", "#a89a86"], far: 3.2, haze: 0.55 });
+  root.add(hills.root);
 
   // ---- houses: plaster ground floor, timber upper floor, gabled tile roof, red lanterns under the eaves
   const lanterns: THREE.Mesh[] = [];
@@ -132,9 +158,27 @@ export const buildCityWall = (mats: Mats): Piece => {
       l.position.set(-side * (w / 2 + 0.35), 3.0, dz);
       g.add(l);
       lanterns.push(l);
+      const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+      glow.position.copy(l.position);
+      glow.scale.setScalar(1.3);
+      g.add(glow);
+      glows.push(glow);
     }
+    // one warm pool per house front (between its two lanterns): six lights, not twelve
+    const pool = new THREE.PointLight("#ffa060", 6, 7, 2);
+    pool.position.set(-side * (w / 2 + 0.6), 2.8, 0);
+    g.add(pool);
+    pools.push(pool);
     root.add(g);
   };
+  const glowTex = canvasTexture(64, 64, (g) => {
+    const gr = g.createRadialGradient(32, 32, 2, 32, 32, 32);
+    gr.addColorStop(0, "rgba(255,190,120,1)");
+    gr.addColorStop(1, "rgba(255,120,40,0)");
+    g.fillStyle = gr;
+    g.fillRect(0, 0, 64, 64);
+  });
+  const pools: THREE.PointLight[] = [], glows: THREE.Sprite[] = [];
   for (const z of [0.5, 6.5, 12.5]) {
     house(5.6, z, 4.4, 5.2, 1);
     house(-5.6, z, 4.4, 5.2, -1);
@@ -170,6 +214,12 @@ export const buildCityWall = (mats: Mats): Piece => {
     const a = r() * Math.PI, s = 0.8 + r() * 0.8;
     for (const d of [0, Math.PI / 2]) tufts.push({ p: [x, 0, z], r: [0, a + d, 0], s: [s, s, s] });
   }
+  // denser tufts along both road shoulders
+  for (let i = 0; i < 90; i++) {
+    const x = (r() < 0.5 ? -1 : 1) * (2.2 + r() * 1.4), z = Z - 2.5 - r() * 70;
+    const a = r() * Math.PI, s = 0.7 + r() * 0.7;
+    for (const d of [0, Math.PI / 2]) tufts.push({ p: [x, 0, z], r: [0, a + d, 0], s: [s, s, s] });
+  }
   root.add(instances(tuft, mats.cutout("tex_dead_grass_tuft", "#b09a52"), tufts, false));
   const pebbles: Parameters<typeof instances>[2] = [];
   for (let i = 0; i < 160; i++) {
@@ -187,6 +237,10 @@ export const buildCityWall = (mats: Mats): Piece => {
     leaves[1].rotation.y = open;
     lanterns.forEach((l, i) => { l.rotation.z = 0.05 * Math.sin(ctx.frame / 30 + i * 1.7); });
     clouds.update?.(ctx);
+    hills.update?.(ctx);
+    // lanterns are real lights: a warm pool on the walls and street, stronger as the light fades
+    for (const p of pools) p.intensity = 6 + 10 * ctx.glow;
+    for (const g of glows) (g.material as THREE.SpriteMaterial).opacity = 0.25 + 0.2 * Math.min(1, ctx.glow);
   };
   return { root, update };
 };

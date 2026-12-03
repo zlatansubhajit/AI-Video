@@ -76,11 +76,16 @@ def audio_path(slug, suffix):
 _SPLIT = re.compile(r"(?<=[—–])|\s+")
 
 
+# a delivery tag before a quote: [voice:advisor style:shouting] "Are you insane?" (AUDIO_VOICE.md). It is never
+# spoken and never counts as a word
+VOICE_TAG = re.compile(r"\[(?:voice|style):[^\]]*\]\s*")
+
+
 def tokenize(text):
     """Narration -> display tokens. Punctuation stays attached to its word; a
     token with no letter or digit (a lone dash) is glued to the previous one."""
     out = []
-    for raw in _SPLIT.split(text.strip()):
+    for raw in _SPLIT.split(VOICE_TAG.sub("", text).strip()):
         if not raw:
             continue
         if re.search(r"[A-Za-z0-9À-ɏ]", raw):

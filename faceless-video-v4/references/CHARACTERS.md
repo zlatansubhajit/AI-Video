@@ -18,6 +18,48 @@ Proportions in head diameters (HD; 1 HD = 0.493 m for an adult, so an adult is a
 The generated image is only the **bust card**: head with a blank face, hat or hair, clothed torso. The engine
 draws faces, arms, legs, hands and props.
 
+### Modular characters (v4.2, the default for new videos)
+
+A character is a recipe, composed by `scripts/v4/compose_card.py` from parts:
+
+| part | made by | in the recipe |
+|---|---|---|
+| head | code: close to a circle, one short almost-straight stretch (its ends curve a little tighter), brush outline | `head: { h, seed, lump }` (height / width, which shape, how strong the flats are) |
+| torso | generated plain and straight, costume painted flat; the code bends it | `torso`, `torsoShape` (`can`, `taper`, `pear`, `cup`, `barrel`), `torsoSeed` (which side is straighter, where it bulges), `torsoW` (width in head widths, usually 0.7-1.1), `torsoH`, `torsoHue` (degrees: one torso, several outfits) |
+| hair | generated on a cyan stand-in head; painted onto the code head by a polar warp, so its edge lands on the outline | `hair` |
+| hat | generated on a cyan stand-in head; an object on the head's top, not warped | `hat`, `hatTilt` |
+
+Plus `legs`, `build`, `extras` (beards, moustaches, glasses as before). Ingest writes a whole card `<id>.png`
+(crowd atlas, army) and the parts `<id>__torso`, `__head`, `__headc` (hair trimmed, worn under a hat) and
+`__hat`. The rig draws the parts separately: head tilts and nods turn the head, its painted hair and the hat
+together. `hat` in `cast.ts` swaps the hat (`"soldier__hat"`) or removes it (`null`). Torso and head are fixed
+per recipe (make another recipe to change them).
+
+- Library: `assets_src/v4/lib/recipes.json`, parts in `assets_src/v4/lib/parts/` cut from the sheets in
+  `library.json` `partSheets` (`soldier` and `soldier_b`-`soldier_j` for armies, `mandarin`, `servant_boy`,
+  `villager`, `scholar`, `old_villager`).
+- A video: `assets_src/v4/<slug>/parts.json` lists only the NEW parts (`{ "torso": [{ id, text }], "hair": [...],
+  "hat": [...] }`; `assets_request.py` turns them into sheets of four, prompts from `prompts/parts.md`), and
+  `assets_src/v4/<slug>/recipes.json` the cast (library parts are found too). Reuse library parts and recolour with
+  `torsoHue` before asking for new ones.
+- Build: `docker compose run --rm remotion python3 scripts/v4/compose_card.py make --slug <slug>` (`--lib` for the
+  library) cuts the sheets that exist and composes every recipe into `public/assets/v3/<folder>/`.
+- Mix in every cast: torso shapes, `torsoW` (big heads on small torsos read best), head seeds, hats and bare hair.
+
+### Proportions (v4.1 painted-can cards, older videos)
+
+Characters do not share one body. Each card entry in a request picks `proportions`:
+
+| `proportions` | head vs torso | reads as |
+|---|---|---|
+| `big_head` | head about 1.3x the torso's width, torso about 0.9x the head's height | kids, nervous advisors, comic sidekicks |
+| `balanced` (default) | head as wide as the torso, torso about 1.2x the head's height | most people |
+| `tall_body` | head about 0.8x the torso's width, torso about 1.6x the head's height | soldiers, generals, bullies |
+
+Mix at least two in every cast so a line-up never looks cloned. Legs vary too: the request's `legs` (share of the
+standing height, 0.3-0.45, stored as the card's `legHD`), or per cast entry `legs` in `cast.ts`, which wins.
+The head always sits directly on the torso: a card with a neck or a gap is regenerated.
+
 ## Library outfits
 
 | card | look |
@@ -41,6 +83,7 @@ export const CAST: Record<string, CharacterDef> = {
   farmer_masked: { card: "farmer", mask: "sack_mask_head" },   // unmask later with mask: false or action "unmask"
   banker: { card: "banker", build: "stout" },                 // build: adult | stout | kid
   small: { card: "flatcap_man", scale: 0.9, extras: ["glasses_round"] },
+  lanky: { card: "soldier", legs: 0.42 },                     // legs as a share of the standing height
   stranger: { card: "stranger", extras: ["eye_mask_black"] },   // a mask with eye holes: see "Masks" below
 };
 ```

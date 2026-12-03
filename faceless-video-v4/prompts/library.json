@@ -162,14 +162,6 @@
    "bg": "magenta",
    "extras": [],
    "text": "CHARACTER: small girl (child proportions). HAIR: two brown pigtails with green ribbons. TORSO: green dress with a white collar and three white buttons."
-  },
-  {
-   "id": "soldier",
-   "bg": "magenta",
-   "headwear": "low_hat",
-   "build": "adult",
-   "extras": [],
-   "text": "Same art style, line weight and colours as the attached reference image. 2D flat vector cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536.\nDraw ONLY the head and the clothed torso: NO arms, NO legs, NO hands, NO feet (they are added later as separate lines).\nSLEEVELESS: the clothing stops at the shoulders. NO sleeves of any kind (no wide robe sleeves, no cuffs, no rolled sleeves), NO cape, cloak or cloth hanging beside the torso, nothing sticking out at the sides: the torso is one smooth rounded shape and its side outline is a clean curve (thin stick arms come out of the shoulders later; drawn sleeves make them look fake).\nHEAD: perfectly round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later).\nHead about 30 % of the canvas width, top of the head (or hat) about 8 % from the top of the canvas, torso directly below, the head overlapping the top of the torso slightly, no neck.\nBold uniform black outline about 4 % of the head width; thinner inner lines for seams, pockets and patches; flat saturated colours with one soft shade on the right side; no texture noise.\nan ancient Chinese enemy infantryman: a simple rounded bronze helmet, a SLEEVELESS red tunic under a brown leather lamellar vest, a black belt; plain and repeatable (used for the far army crowd)\nBACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark."
   }
  ],
  "extras": [
@@ -587,7 +579,7 @@
   },
   {
    "id": "prop_pickaxe",
-   "lengthHD": 2.0,
+   "lengthHD": 2,
    "axis": "diagonal",
    "noMirror": false,
    "bg": "magenta",
@@ -619,7 +611,7 @@
   },
   {
    "id": "prop_megaphone",
-   "lengthHD": 1.0,
+   "lengthHD": 1,
    "axis": "diagonal",
    "noMirror": false,
    "bg": "magenta",
@@ -856,6 +848,70 @@
     1024
    ],
    "bg": "magenta"
+  }
+ ],
+ "partSheets": [
+  {
+   "id": "parts_torsos_1",
+   "kind": "torso",
+   "items": [
+    {
+     "id": "armour_rivets",
+     "text": "an enemy infantryman: orange-red, four horizontal bands of round dark rivets across the chest and belly, a thin black collar band, a dark belt band"
+    },
+    {
+     "id": "robe_teal_gold",
+     "text": "an old general: an open teal robe painted down both sides, a wide red-and-orange inner garment showing down the middle, two thick gold chains hanging across the chest, a small round gold buckle at the belly"
+    },
+    {
+     "id": "vest_white",
+     "text": "a young servant: a plain off-white sleeveless vest, a grey band across the middle, thin orange trim down both outer edges"
+    },
+    {
+     "id": "tunic_mustard",
+     "text": "a villager: a mustard-yellow tunic, a brown rope belt with a knot, a square tan patch with stitch marks on the lower left"
+    }
+   ]
+  },
+  {
+   "id": "parts_hats_1",
+   "kind": "hat",
+   "items": [
+    {
+     "id": "hat_official",
+     "text": "a black official's hat with a wide flat brim much wider than the head, a low round crown, a gold knob on top, a thin red band"
+    },
+    {
+     "id": "hat_tassel_helmet",
+     "text": "a round iron soldier's helmet with a short spike and a red tassel on top, a narrow rim"
+    },
+    {
+     "id": "hat_scholar",
+     "text": "a tall black scholar's cap, flat-topped and slightly wider at the top, with two short flat black wings sticking out at the back on both sides"
+    }
+   ]
+  },
+  {
+   "id": "parts_hair_1",
+   "kind": "hair",
+   "items": [
+    {
+     "id": "hair_bun_lock",
+     "text": "black hair covering the top third, a round bun on top that sticks out with a black tie, one thick lock painted down the left side of the circle to ear height"
+    },
+    {
+     "id": "hair_short",
+     "text": "short neat black hair, a side parting, the fringe sweeping to the right, covering the top quarter"
+    },
+    {
+     "id": "hair_band_bun",
+     "text": "black hair covering the top third with a small bun on top, a painted white headband with a blue zigzag pattern across the hair, a tiny knot on the right side"
+    },
+    {
+     "id": "hair_old_grey",
+     "text": "an old man's grey hair: bare crown, a painted grey patch on each side of the head at ear height, a thin grey topknot sticking up"
+    }
+   ]
   }
  ]
 }

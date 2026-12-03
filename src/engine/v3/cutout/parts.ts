@@ -133,8 +133,8 @@ export const applyParts = (p: Pose, t: PartTracks, frame: number, geom: RigGeom)
     const h = handAt(keys, frame, geom);
     if (h.w <= 0) return;
     const sx = (side === "front" ? 1 : -1) * geom.shoulderX;
-    // elbows hang down: flip the bend when the hand reaches behind the shoulder
-    const ik = reach(sx, geom.shoulderY, h.x, h.y, geom.armSeg, h.x >= sx ? -1 : 1);
+    // the elbow takes the outward-and-down side (pole IK): it never crosses the torso
+    const ik = reach(sx, geom.shoulderY, h.x, h.y, geom.armSeg);
     p.arm[side] = mixAngles(p.arm[side], ik, h.w);
   };
   arm(t.handF, "front");

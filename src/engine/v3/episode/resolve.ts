@@ -81,7 +81,7 @@ export type ResolvedShot = {
   /** frames on which a hammer hits near the sign */
   signHits: number[];
   crowd: CrowdMember[];
-  army?: ArmyLayout & { card: string };
+  army?: ArmyLayout & { cards: string[] };
   callouts: { text: string; from: number; to: number }[];
   /** frame of the `then` switch */
   thenAt?: number;
@@ -142,7 +142,7 @@ export const AUTO_PROP = "auto";
 export const ACTION_PROPS: Partial<Record<ActionName, string>> = {
   dig: "prop_shovel", swing_pick: "prop_pickaxe", spoon_dig: "prop_spoon", hammer: "prop_hammer",
   megaphone_yell: "prop_megaphone", lantern_hold: "prop_lantern", sneak: "prop_lantern", count_coins: "prop_coin",
-  unmask: "prop_paintbrush_yellow",
+  unmask: "prop_paintbrush_yellow", sweep: "prop_broom",
 };
 const isStride = (a: ActionName): a is "walk" | "sneak" => a === "walk" || a === "sneak";
 
@@ -340,7 +340,7 @@ export const resolveEpisode = (def: EpisodeV3Def): ResolvedEpisode => {
       const first = at(v.at, span, where);
       const pos = placeOf(v.pos, holes, 0, where);
       const n = v.every ? v.count ?? Math.ceil((span.end - first) / v.every) : 1;
-      for (let k = 0; k < n; k++) vfx.push({ kind: v.kind, frame: first + k * (v.every ?? 0), at: pos, scale: v.scale, dir: v.dir, color: v.color });
+      for (let k = 0; k < n; k++) vfx.push({ kind: v.kind, frame: first + k * (v.every ?? 0), at: pos, scale: v.scale, dir: v.dir, color: v.color, span: v.span, until: v.until });
     }
     const objects = (shot.objects ?? []).map((o): ResolvedObject => {
       const anchor =
@@ -371,7 +371,7 @@ export const resolveEpisode = (def: EpisodeV3Def): ResolvedEpisode => {
     const A = shot.army;
     const army = A && {
       area: A.area, spacing: A.spacing ?? [0.85, 1.2], from: span.start, march: A.march ?? 0,
-      turnAt: A.turnAt ? at(A.turnAt, span, where) : undefined, flee: A.flee ?? 0, card: A.card ?? "soldier", banners: A.banners ?? 0,
+      turnAt: A.turnAt ? at(A.turnAt, span, where) : undefined, flee: A.flee ?? 0, cards: [A.card ?? "soldier"].flat(), banners: A.banners ?? 0,
     };
     return { def: shot, id: span.id, start: span.start, end: span.end, moves, actors, objects, vfx, signHits, crowd: buildCrowd(shot, holes, span, at, where), army, callouts, thenAt, gusts, shakes };
   });

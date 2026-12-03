@@ -14,6 +14,10 @@ from common import PACE_WPS, die, norm_word, read_text, sentences, tokenize
 from script_build import story_narration
 
 WORDS = (130, 190)
+# the hook's contradiction ("..., then ...", "... but ...")
+PIVOT_IN_HOOK = r"\b(then|but|yet|instead|while|and still)\b"
+# a sentence about what someone thinks or fears: a run of these is the abstract middle the camera cannot show
+ABSTRACT = r"\b(think|thinks|thought|fear|fears|afraid|believe|believes|suspect|suspects|suspicion|wonder|wonders|mind|brain|imagine|imagines|knows|knew|assume|assumes|doubt|guess|psycholog\w*|must be|real|ambush|trap|gambles?|reputation|logic|reason)\b"
 STOP = set("""that this with from have they them then than were been will would could should there their what when where which while about into over after before again just only also very more most some such like back down even much many each both other your you and the for but not are was had has his her him she its our out too one two all any can did does how why who now off""".split())
 
 
@@ -38,6 +42,17 @@ def main():
         fails.append(f"{n} words: keep it between {WORDS[0]} and {WORDS[1]} (40-60 s)")
     if lengths and lengths[0] > 14:
         warns.append(f"the hook sentence has {lengths[0]} words: aim for 12 or fewer")
+    if sents and not re.search(PIVOT_IN_HOOK, sents[0], re.I):
+        warns.append("the hook has no contradiction: a concrete physical act plus its opposite (\"He threw open his gates for 150,000 invaders, then sat on the wall and played music\")")
+    run, run_words = [], 0
+    for s, k in list(zip(sents, lengths)) + [("", 0)]:
+        if s and re.search(ABSTRACT, s, re.I):
+            run.append(s)
+            run_words += k
+            continue
+        if run_words > 20:
+            warns.append(f"{run_words} words of invisible psychology in a row (keep under about 20, then a gag or a picture): {run[0][:60]}...")
+        run, run_words = [], 0
     long = [s for s, k in zip(sents, lengths) if k > 18]
     for s in long:
         warns.append(f"long sentence ({len(tokenize(s))} words): {s[:70]}...")

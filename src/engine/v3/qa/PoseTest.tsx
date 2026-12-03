@@ -12,7 +12,8 @@ import { faceAt, ExprName } from "../cutout/face";
 import { applyCardLight, LIGHTS3 } from "../world/lights";
 import type { ActionName, CharacterDef } from "../cutout/types";
 
-type Cell = { action: ActionName; card: string; prop?: string; expr: ExprName; mask?: string; facing?: -1 | 0 | 1 };
+/** tilt: extra head tilt in degrees; hat: swap the hat of a composed card (null = bare head) */
+type Cell = { action: ActionName; card: string; prop?: string; expr: ExprName; mask?: string; facing?: -1 | 0 | 1; tilt?: number; hat?: string | null };
 
 const CELLS: Cell[] = [
   { action: "idle", card: "farmer", expr: "smug", facing: 0 },
@@ -37,24 +38,31 @@ const CELLS: Cell[] = [
   { action: "crouch", card: "banker", expr: "sad_cry" },
   { action: "hands_back", card: "girl_pigtails", expr: "dizzy", facing: -1 },
   { action: "carry", card: "blacksmith", expr: "grin_teeth", prop: "prop_rake", facing: -1 },
-  { action: "idle", card: "bonnet_woman", expr: "neutral" },
+  { action: "sweep", card: "soldier", expr: "tired", prop: "prop_rake" },
+  { action: "push_gate", card: "farmer", expr: "effort" },
+  { action: "ride", card: "boater_gent", expr: "determined" },
+  { action: "kneel", card: "oldman_bald", expr: "scared" },
+  { action: "flop", card: "kid_ginger", expr: "dizzy" },
+  { action: "cower", card: "banker", expr: "shock" },
+  { action: "carry", card: "bonnet_woman", expr: "neutral", prop: "prop_shovel" },
   { action: "idle", card: "flatcap_man", expr: "smug", facing: -1 },
 ];
 const COLS = 4;
 const CW = 2.5, CH = 2.6;
 
-const Scene: React.FC<{ assets: V3Assets }> = ({ assets }) => {
+const Scene: React.FC<{ assets: V3Assets; cells: Cell[]; cols: number }> = ({ assets, cells, cols }) => {
   const frame = useCurrentFrame();
-  const { height } = useVideoConfig();
+  const { width, height } = useVideoConfig();
   const { camera, scene } = useThree();
-  const defs = useMemo<CharacterDef[]>(() => CELLS.map((c) => ({ card: c.card, mask: c.mask })), []);
+  const defs = useMemo<CharacterDef[]>(() => cells.map((c) => ({ card: c.card, mask: c.mask, hat: c.hat })), [cells]);
   const rigs = useMemo(() => defs.map((d) => new CutoutRig(d, assets.set, assets.bank)), [defs, assets]);
-  const rows = Math.ceil(CELLS.length / COLS);
+  const rows = Math.ceil(cells.length / cols);
 
   const cam = camera as THREE.PerspectiveCamera;
   cam.fov = 20;
   const worldH = rows * CH + 0.3;
-  const dist = worldH / 2 / Math.tan((cam.fov * Math.PI) / 360);
+  // fit the grid in both directions (a one-row line-up is wider than tall)
+  const dist = Math.max(worldH, ((cols * CW) * height) / width) / 2 / Math.tan((cam.fov * Math.PI) / 360);
   cam.position.set(0, worldH / 2 - 0.1, dist);
   cam.lookAt(0, worldH / 2 - 0.1, 0);
   cam.near = 1;
@@ -64,12 +72,13 @@ const Scene: React.FC<{ assets: V3Assets }> = ({ assets }) => {
   scene.background = new THREE.Color("#9fb6c8");
   applyCardLight(LIGHTS3.day);
 
-  CELLS.forEach((c, i) => {
-    const x = ((i % COLS) - (COLS - 1) / 2) * CW;
-    const y = (rows - 1 - Math.floor(i / COLS)) * CH + 0.12;
+  cells.forEach((c, i) => {
+    const x = ((i % cols) - (cols - 1) / 2) * CW;
+    const y = (rows - 1 - Math.floor(i / cols)) * CH + 0.12;
     const rig = rigs[i];
     const seed = i + 1;
     const pose = poseFor(c.action, frame, seed, rig.geom, c.action === "megaphone_yell" ? { pumps: [4] } : {}, frame * 0.06);
+    if (c.tilt) pose.headTilt += (c.tilt * Math.PI) / 180;
     rig.update({
       position: new THREE.Vector3(x - 0.15, y, 0),
       facing: c.facing ?? 1,
@@ -95,18 +104,19 @@ const Scene: React.FC<{ assets: V3Assets }> = ({ assets }) => {
   );
 };
 
-export const V3PoseTest: React.FC = () => {
+/** inputProps `cells` / `cols` replace the default grid, e.g. a line-up of new cards; `slug` adds that asset folder */
+export const V3PoseTest: React.FC<{ cells?: Cell[]; cols?: number; slug?: string }> = ({ cells = CELLS, cols = COLS, slug }) => {
   const { width, height } = useVideoConfig();
-  const assets = useV3Assets(undefined, (set) => [
-    ...CELLS.flatMap((c) => characterTextures({ card: c.card, mask: c.mask }, set)),
-    ...CELLS.flatMap((c) => (c.prop ? [c.prop] : [])),
+  const assets = useV3Assets(slug, (set) => [
+    ...cells.flatMap((c) => characterTextures({ card: c.card, mask: c.mask, hat: c.hat }, set)),
+    ...cells.flatMap((c) => (c.prop ? [c.prop] : [])),
     ...featureTextures(set),
   ]);
   if (!assets) return null;
   return (
     <AbsoluteFill style={{ background: "#9fb6c8" }}>
       <ThreeCanvas width={width} height={height} flat gl={{ antialias: true }} camera={{ fov: 20 }}>
-        <Scene assets={assets} />
+        <Scene assets={assets} cells={cells} cols={cols} />
       </ThreeCanvas>
     </AbsoluteFill>
   );

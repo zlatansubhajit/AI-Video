@@ -130,6 +130,9 @@ export type VfxDef = {
   dir?: [number, number];
   /** tint of dust, steam, sparkle and spark */
   color?: string;
+  /** dust_plume: width of the front line in metres (default 10); dust_plume, embers: frames it keeps going (default 90) */
+  span?: number;
+  until?: number;
 };
 
 export type CrowdDef = {
@@ -158,8 +161,8 @@ export type ArmyDef = {
   march?: number;
   turnAt?: Anchor;
   flee?: number;
-  /** bust card (default "soldier") */
-  card?: string;
+  /** bust card, or several for a mixed army (default "soldier") */
+  card?: string | string[];
   /** banner poles (prop_banner) carried in the block */
   banners?: number;
 };

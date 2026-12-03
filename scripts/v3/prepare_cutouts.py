@@ -49,23 +49,26 @@ def merge(dst, src):
             dst[k] = v
 
 
-def bust(name, entry, rgba, out_path):
+def bust(name, entry, rgba, out_path, head=None):
+    """head: (cx, cy, r) when it is already known (cards composed by scripts/v4/compose_card.py)"""
     canvas_w = rgba.shape[1]
     headwear = entry.get("headwear", "none")
-    head = im.sack_head(rgba) if headwear == "sack" else im.find_head(rgba)
+    head = head or (im.sack_head(rgba) if headwear == "sack" else im.find_head(rgba))
     if head is None:
         raise ValueError("no white head circle found (is the face area white and the outline closed?)")
     cx, cy, r = head
     x0, y0, x1, y1 = im.bbox(rgba[..., 3], 128)
     bottom = y1
     if headwear != "sack":
-        if not 0.14 * canvas_w <= r <= 0.32 * canvas_w:
-            raise ValueError(f"head radius is {r / canvas_w:.0%} of the canvas width (allowed 14-32 %)")
+        # v4.1 cards have a smaller head (about 11 % radius) than the first library (15 %)
+        if not 0.08 * canvas_w <= r <= 0.32 * canvas_w:
+            raise ValueError(f"head radius is {r / canvas_w:.0%} of the canvas width (allowed 8-32 %)")
         if abs(cx - canvas_w / 2) > 0.15 * canvas_w:
             raise ValueError(f"head is {abs(cx - canvas_w / 2) / canvas_w:.0%} off-centre (allowed 15 %)")
         torso = bottom - (cy + r)
-        if not 0.9 * r <= torso <= 3.2 * r:
-            raise ValueError(f"torso height is {torso / r:.1f} head radii (allowed 0.9-3.2); arms/legs drawn, or cropped?")
+        # the slim v4.1 torso is about 2 head widths (4 radii) tall
+        if not 0.9 * r <= torso <= 5.2 * r:
+            raise ValueError(f"torso height is {torso / r:.1f} head radii (allowed 0.9-5.2); arms/legs drawn, or cropped?")
     ratio = None if headwear == "sack" else im.outline_ratio(rgba, head)
 
     sh_y = cy + r + 0.35 * (bottom - (cy + r))
@@ -90,6 +93,9 @@ def bust(name, entry, rgba, out_path):
            "head": {"cx": tx(cx), "cy": ty(cy), "r": round(float(r * scale), 1)},
            "shoulders": {"y": ty(sh_y), "left": tx(left), "right": tx(right)},
            "hipY": ty(hip_y), "face": face, "extras": extras}
+    if entry.get("legs"):  # legs as a share of the standing height (request.json), stored as head diameters
+        upper = (hip_y - cy) / (2 * r) + 0.5
+        rec["legHD"] = round(entry["legs"] / (1 - entry["legs"]) * upper, 3)
     warn = None
     if ratio is not None:
         rec["outlineRatio"] = round(ratio, 4)

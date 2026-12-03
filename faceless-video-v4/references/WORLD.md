@@ -1,7 +1,9 @@
 # World
 
-Code: `src/engine/v3/world/`. Soft-shaded `MeshStandardMaterial` (roughness 0.9, no metalness), textures from the
-asset library at real-world scale, one shadow-casting sun plus hemisphere fill, **no ink outlines**.
+Code: `src/engine/v3/world/`. Soft-shaded `MeshStandardMaterial` (roughness 0.85-0.95 for architecture/terrain;
+0.35-0.65 allowed for metallic/tactile hero 3D props like swords, bombs, teacups and instruments, once 3D hero props exist), real-world
+scale textures from the asset library, one shadow-casting sun plus cool hemisphere fill and practical point
+lights, **no ink outlines**.
 
 ## Locations and anchor cameras
 
@@ -35,15 +37,19 @@ A world prop that moves must be held, thrown or falling: no vial floating up, no
 A `mark` with `?`, `X` or `!` is banned (the build warns); paint a world sign or let the set react.
 
 Moving props: `{ type: "prop", ..., to, via?, from, until, trail? }` slides the card from `at` through `via` to
-`to` (eased); `trail: true` leaves red dashes. `{ type: "mark", text, size, from }` pops painted text in ("?" over
-something); with `bg` and `flat` it patches flat art (new digits on a check); with `wipe` and `until` a blank
-cover wipes off left to right (a word writing on). `{ type: "globe", at, radius }` is a spinning 3D desk globe.
+`to` (eased); `trail: true` leaves red dashes. `{ type: "mark", text, size, from }` pops painted text in; with
+`bg` and `flat` it patches flat art (new digits on a check); with `wipe` and `until` a blank cover wipes off
+left to right (a word writing on). `{ type: "globe", at, radius }` is a spinning 3D desk globe.
 **Variants:** `bank_lobby_b` is a second bank (green walls, revolving door at `BANK.door`). `macro_tabletop` at
 night is a motel room (wallpaper, blinking VACANCY neon). Farm `state: { neighbor: true }` adds the next-door
 cottage and porch (`neighbor_deck`, `neighbor_mat`, `neighbor_steps`) and a red mailbox by our porch steps.
-**Cliff top:** plateau ending in a rock cliff at z = -6 over a valley (backdrop `cliff_top_backdrop`); checked picnic cloth at `cloth` (0,0,0.3); seat boulders behind `seat_left` (-0.55,0,0.3) and `seat_right` (0.6,0,0.3) (hip height for `sit_rock`); `princess_rock` (-1.5,0,-1.3); plinths `CLIFF.plinths` (top y 0.96); bare `outcrop` (-2.6,0,-4.5); a crooked tree sways. A backdrop named `<location>_backdrop` in the episode assets now loads for any location.
+**Cliff top:** plateau ending in a rock cliff at z = -6 over a valley (backdrop `cliff_top_backdrop`); checked
+picnic cloth at `cloth` (0,0,0.3); seat boulders behind `seat_left` (-0.55,0,0.3) and `seat_right` (0.6,0,0.3)
+(hip height for `sit_rock`); `princess_rock` (-1.5,0,-1.3); plinths `CLIFF.plinths` (top y 0.96); bare `outcrop`
+(-2.6,0,-4.5); a crooked tree sways. A backdrop named `<location>_backdrop` in the episode assets loads for any
+location.
 **Cockpit:** `cockpit` location; captain's seat at `COCKPIT.seat` (seated actor facing 1), instrument panel and a
-wraparound windscreen over the moving ocean; hero [-1.5,1.4,2.9] → [0.15,1.05,-0.45], 36.
+wraparound windscreen over the moving ocean; hero [-1.5,1.4,2.9] -> [0.15,1.05,-0.45], 36.
 
 **Named places** for actors and objects: `sign`, `porch_chair`, `porch_deck`, `porch_steps`, `windmill`,
 `gazebo`, `table`, `hole:<id>`.
@@ -56,25 +62,43 @@ wraparound windscreen over the moving ocean; hero [-1.5,1.4,2.9] → [0.15,1.05,
 | `light` | sun | sky (top → horizon) | use |
 |---|---|---|---|
 | day | warm white, high | `#3d8fe0` → `#a9d6f5` | default |
-| sunrise | orange, low, long shadows | `#7fb6ea` → `#ffd9a8` | dawn |
-| golden | warm, low | `#5aa0e6` → `#ffe0b0` | afternoon |
+| sunrise | orange, low, long shadows | `#7fb6ea` → `#ffd9a8` | dawn / payoff progression |
+| golden | warm, low | `#5aa0e6` → `#ffe0b0` | afternoon / standard exterior |
 | overcast_bright | cool, soft | `#9fbfe0` → `#e6eef7` | flat, tired scenes |
-| night | blue moon, stars, glowing windows | `#0b1640` → `#24407a` | night; give actors `lantern: true` |
-| interior_warm | warm key and fill | n/a | indoor locations |
-| golden_drama | very low orange sun (8 degrees), dark violet fill, deep shadow side on the cards | `#3f6cc0` → `#ffb070` | the punchline close-up; pair with `vignette: 0.7` |
+| night | blue moon, stars, glowing windows | `#0b1640` → `#24407a` | night; pair with practical `PointLight` lanterns/fires |
+| interior_warm | warm key and cool fill | n/a | indoor locations |
+| golden_drama | very low orange sun (8 degrees), dark violet/indigo fill, deep shadow side on the cards | `#3f6cc0` → `#ffb070` | the punchline close-up; pair with `vignette: 0.7` |
 
-### Lighting rules (v4, MOTION.md)
+### Lighting rules (v4.1, MOTION.md)
 
+- **Warm-vs-cool separation:** Never bathe an entire exterior in flat, uniform orange-beige haze where sky,
+  ground, walls and armor merge together. Always pair a warm directional key/rim (sun, lantern, campfire) with
+  a cool hemisphere/ambient shadow fill (slate blue, indigo or violet) so silhouettes pop cleanly.
+- **Practical light pools:** Every lantern, torch, brazier or campfire must emit a real local `PointLight` plus
+  a soft additive glow sprite that illuminates nearby walls, ground and character rims — never an unlit flat
+  orange sphere.
+- **Grounded character shadows:** Every grounded character and crowd cutout must sit over a soft dark radial
+  contact-shadow decal (`y = 0.01`) and receive scene lighting tint/rim so characters never look pasted onto
+  cobblestone or dirt floors.
 - One light mood per setup; characters always take the scene tint. Exteriors default to `golden`, not `day`:
   the warm low sun reads as "film", flat noon reads as "default".
 - Save the most dramatic light for the main line: `light: "golden_drama"` plus `vignette: 0.7` (0..1, darkened
   frame edges) on that one setup, with the camera gliding to head and shoulders.
-- Time passing is shown by the light, not a caption: `night` for "years of practice", flashbacks entered and
-  left through `out: { type: "dip_black" }`. A mid-shot switch: `then: { at, light }` (a cut in the light:
-  alarm, lamp); a change of time or mood inside a setup: `then: { at, light, fade: 30-60 }` blends the two
-  presets. Let the light follow the story arc: sink `golden` -> `golden_drama` as the stakes rise (the drink,
-  the fall) and fade back when the tension releases.
+- **Follow the light arc:** Time passing and rising stakes are shown by the light evolving across acts, not a
+  caption: `night` -> `sunrise` for overnight waits, or `golden` -> `golden_drama` as tension peaks. Use
+  `then: { at, light }` for hard switches (lamp/alarm) and `then: { at, light, fade: 30-60 }` for smooth
+  in-setup shifts. Flashbacks enter and leave through `out: { type: "dip_black" }`.
 - Lantern-lit actors at night: `lit: true` / `lantern: true`.
+
+### Mandatory exterior horizon & atmosphere rig
+
+Every exterior location MUST include all three layers so the ground never terminates in a hard straight line
+against an empty void:
+1. **3D skydome gradient** with drifting soft cloud layers and a sun or moon disc (subtle bloom).
+2. **Distant silhouette terrain ring** (layered low-poly mountains, rolling hills, ridges or treelines around
+   the full visible perimeter, 80-220 m out).
+3. **Distance fog** (the scene fog in `lights.ts`, a linear `THREE.Fog`: tune its colour and near/far) colour-matched to the lower horizon band so terrain, distant
+   structures and clouds blend seamlessly.
 
 ## Holes
 
@@ -107,31 +131,48 @@ callouts: [ { text: "$2", at: "w95" } ],
 v4 additions: every `vfx` kind takes `color` (chunks too: red pepper flecks, green poison fumes); `drip` objects take
 `color` (glowing drops) and `count`; world props take `gone` (hidden from an anchor: picked up, eaten).
 
-**Effects that read (MOTION.md):** every plot action gets an effect at least 10 % of the frame, coloured by meaning.
-Poison = three glowing green drips into the cup, a small green `flash` 6 f later, green `steam` 3 f after that.
-Scale effects to the shot: a macro wants `scale` 0.05-0.2, a medium shot 0.15-0.5. A single small white dust
-puff is never enough for a plot point. A `flash` also lights the ground, cloth and rocks around it in its colour
-(not the cards).
+**Effects that read (MOTION.md):** every plot action gets a 3D world-scale effect at least 10 % of the frame,
+coloured by meaning. Poison = three glowing green drips into the cup, a small green `flash` 6 f later, green
+`steam` 3 f after that. Scale effects to the shot: a macro wants `scale` 0.05-0.2, a medium shot 0.15-0.5, a
+wide army/crowd beat 0.8-2.0 (rising dust plumes, fluttering banners, volumetric smoke/embers, ground cracks).
+A single small white puff or 2D comic sticker is never enough for a plot point. A `flash` also lights the
+ground, cloth and rocks around it in its colour (not the cards).
 
-**The world reacts, not icons.** Before reaching for a floating mark (`?`, `X`, sparkle), make the set answer the
-line: a gust and dust off the rocks when the camera whips to an empty spot, dust shaking off the busts on an
-insult, a light fade as tension builds. Keep marks for what the world cannot show (a logic step being crossed off).
+**Soft volumetric beams (no hard cones):** Spotlights, god-rays and dramatic shafts MUST use an additive
+Fresnel-faded cone shader with soft edge falloff — never a solid or flat-alpha geometric triangle slicing
+across a character's face.
 
-**Cutaways stay in the world.** An explanation insert (props, a demonstration, an analogy) is staged on a
-surface of the same set (the picnic cloth, a crate, a bench) with the set behind it, not on a separate blank
-location. Use a separate macro location only when the story leaves the place.
+**The world reacts, not icons.** Before reaching for a floating mark (`?`, `X`, sparkle) or 2D clipart sticker,
+make the set answer the line: a gust and dust off the rocks when the camera whips to an empty spot, dust clouds
+under marching or fleeing troops, dust shaking off busts on an insult, a light fade as tension builds. Keep
+marks for what the world cannot show (a logic step being crossed off).
+
+**Cutaways stay in the world.** An explanation insert, analogy or internal-thought visualization (e.g., an
+exploded mechanism, ghosted ambush silhouettes, or props demonstrating a trap) is staged on a surface or
+vantage point of the **same set** with the active world behind it — never by jumping to an unrelated blank
+location or anachronistic alley. Use a separate macro location only when the story genuinely leaves the place.
 
 **Fill the frame in depth.** A vertical frame has three zones: foreground ground with detail (rocks, flowers,
-tufts, a path leading in) in the bottom 15-25 %, the characters with human-scale props in the middle, and
-something tall (trees, a column, a cliff, banners) rising into the top third. A wide shot with half the frame
-bare lawn needs set dressing, not a different angle.
+tufts, wheel-rutted path edges) in the bottom 15-25 %, the characters with human-scale props in the middle, and
+something tall (trees, gates, columns, banners, cliffs) rising into the top third. A wide shot with half the
+frame bare ground needs set dressing, not a different angle.
+
+## Crowds and armies
+
+- Every crowd or instanced army must render from a baked atlas of **at least 10-16 distinct character
+  variants** (mixing 4+ hats/helmets, 3+ armor/outfit palettes and 4+ simple readable faces). Blank-head
+  1-clone grids are banned and fail QA.
+- Break rigid rows with deterministic seeded X/Z stagger, +/- 8 % height/scale jitter, and phase-offset
+  marching or swaying motion.
+- Moving or retreating crowds must emit scale-matched `dust` plumes behind them so mass motion reads as
+  physical weight rather than a sliding flat sheet.
 
 ## Background motion
 
 Only these move on their own, all on the global frame: windmill wheel, clouds, chimney smoke, plant sway,
-grass tufts (every `*grass_tuft` card sways, and leans with each gust), bunting, lantern flicker, crowd actions,
-hole growth, the cliff tree. Adding anything else that wiggles reads as a
-bug. Wind is keyed, never random: `gusts` at plot turns (a reveal, a yell, the poisoning).
+grass tufts (every `*grass_tuft` card sways, and leans with each gust), bunting, banners, lantern flicker,
+crowd actions, hole growth, the cliff tree. Adding anything else that wiggles reads as a bug. Wind is keyed,
+never random: `gusts` at plot turns (a reveal, a yell, the poisoning).
 
 ## Set pieces
 
@@ -142,16 +183,24 @@ TownSquare, Tabletop, Plow, Barn, Ground, DigHoles. `WorldKit.tsx` assembles the
 
 1. Read its concept sheet (`assets_src/v4/<slug>/raw/<location>_concept.png`): layout, palette, key shapes.
 2. Block it out with primitives in metres (a character is 1.8 m tall). Helpers in `materials.ts`: `box`, `rod`,
-   `shadowed`, seeded `rng`; `Piece = { root, update?(ctx) }`.
-3. Texture every surface with library or new textures at real-world scale (`mats.textured(id, tint)`; UVs in
-   metres per repeat). Flat colours (`mats.flat`) only for trim and small parts.
-4. Soft shading only: `MeshStandardMaterial`, no outlines, cast and receive shadows.
-5. Add 2-3 slow background motions driven by `ctx.frame` (the global frame).
-6. Add the location to `WorldKit.tsx` (`LocationId`, `setOf`, `buildLocation`), its named places to
+   `shadowed`, seeded `rng`; `Piece = { root, update?(ctx) }`. Add bevels, eaves, buttresses, timber framing
+   or trim ledges so buildings never read as bare 90-degree boxes.
+3. **Texture every major surface** with library or new textures at real-world scale (`mats.textured(id, tint)`;
+   UVs in metres per repeat) plus roughness/bump maps. Ban raw flat untextured colours on walls, roofs and
+   roads, and ban jarring off-palette neon/magenta trims. Flat colours (`mats.flat`) are strictly for tiny
+   hardware accents. Feather road/path edges with decals, wheel ruts, pebbles and grass tufts instead of sharp
+   rectangles over repeating ground tiles.
+4. Soft shading only: `MeshStandardMaterial`, no outlines, cast and receive shadows. Add local `PointLight` +
+   glow sprites to any visible lanterns, torches or fires.
+5. **Wire the exterior horizon rig** (skydome + distant silhouette hills/mountains/treeline ring + horizon-
+   matched scene fog in `lights.ts`) so the ground plane never ends in a hard line.
+6. Add 2-3 slow background motions driven by `ctx.frame` (the global frame).
+7. Add the location to `WorldKit.tsx` (`LocationId`, `setOf`, `buildLocation`), its named places to
    `anchors.ts`, its id to `LOCATIONS` in `scripts/v3/script_build.py`, and a row to the table above with hero,
    wide and aerial cameras. A backdrop is picked up by `buildBackdrop(mats, "<location>_backdrop")`.
-7. Render a test still (copy the pattern in `src/engine/v3/qa/WorldTests.tsx`) and compare it with the concept
-   sheet before writing shots. Commit as `v3-engine: <location>`.
+8. Render a test still (copy the pattern in `src/engine/v3/qa/WorldTests.tsx`) and compare it with the concept
+   sheet — checking horizon blend, warm-vs-cool contrast, texture scale and grounded shadows — before writing
+   shots. Commit as `v4-engine: <location>`.
 
 QA compositions: `V3StyleTest` (one frame: sign scene), `V3WorldTest` (frames 0-4: farm, porch, town square,
 night farm, dug-field aerial), `V3PoseTest` (actions and expressions).

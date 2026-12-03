@@ -24,7 +24,8 @@ import { buildPlow } from "../world/Plow";
 import { buildDrip, buildFlame } from "../world/Flame";
 import { ANCHORS } from "../world/anchors";
 import { evalCamera, placeCamera } from "../camera/moves";
-import { ACTION_PROPS, AUTO_PROP, motionAt, ResolvedActor, ResolvedEpisode, ResolvedShot, shotAtFrame, trackAt, whipYawAt } from "./resolve";
+import { ACTION_PROPS, AUTO_PROP, motionAt, overlayAt, ResolvedActor, ResolvedEpisode, ResolvedShot, shotAtFrame, trackAt, whipYawAt } from "./resolve";
+import { cameraInside, occluderOf, qaLog } from "../qa/telemetry";
 
 const UP = new THREE.Vector3(0, 1, 0);
 /** `--props='{"qa":true}'` (qa_stills.mjs) logs each speaking actor's head position per frame */
@@ -41,7 +42,7 @@ export const episodeTextures = (ep: ResolvedEpisode, set: AssetSet): string[] =>
     ids.push(`${s.def.location}_backdrop`); // a new location's painted panorama (kept only if the asset exists)
     for (const a of s.actors) for (const [, p] of a.prop) if (p && p !== AUTO_PROP) ids.push(p);
     for (const o of s.objects) if (o.def.type === "prop") ids.push(o.def.id);
-    if (s.army) ids.push(s.army.card, ...(s.army.banners ? ["prop_banner"] : []));
+    if (s.army) ids.push(...s.army.cards, ...(s.army.banners ? ["prop_banner"] : []));
     if (s.objects.some((o) => o.def.type === "lantern")) ids.push("prop_lantern");
   }
   return ids.filter((id) => set.assets[id]);
@@ -175,11 +176,14 @@ const buildStage = (ep: ResolvedEpisode, assets: V3Assets, atlas: CrowdAtlasData
     if (!shot.army) return null;
     let a = armies.get(shot.id);
     if (!a) {
-      const tex = assets.bank.get(shot.army.card);
-      if (!tex) throw new Error(`shot ${shot.id}: army card "${shot.army.card}" was not preloaded`);
+      const cards = shot.army.cards.map((id) => {
+        const tex = assets.bank.get(id);
+        if (!tex) throw new Error(`shot ${shot.id}: army card "${id}" was not preloaded`);
+        return { rec: assets.set.assets[id], image: tex.image as CanvasImageSource };
+      });
       const flag = assets.bank.get("prop_banner");
       const banner = flag && assets.set.assets.prop_banner ? { rec: assets.set.assets.prop_banner, image: flag.image as CanvasImageSource } : undefined;
-      a = new ArmyField(shot.army, assets.set.assets[shot.army.card], tex.image as CanvasImageSource, banner);
+      a = new ArmyField(shot.army, cards, banner);
       armies.set(shot.id, a);
       world.add(a.root);
     }
@@ -329,6 +333,7 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
   for (const r of stage.rigs.values()) r.root.visible = false;
   let lanternAt: THREE.Vector3 | null = null;
   let chairRock: number | undefined;
+  const qaActors: { id: string; speaking: boolean; pts: ReturnType<CutoutRig["qaPoints"]>; gap: number | null }[] = [];
   for (const a of shot.actors) {
     const rig = stage.rig(a);
     rig.root.visible = trackAt(a.visible, frame);
@@ -337,11 +342,7 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
     const lit = !!(a.def.lantern || a.def.lit);
     const warm = lit && preset.night;
     rig.update({ ...s.rig, camera: cam, blob: preset.blob, renderHeight: height, boost: warm ? [3.0, 2.2, 1.2] : null });
-    if (QA && (a.flap?.[frame] ?? 0) > 0) {
-      // headroom / safe-zone probe for scripts/v3/qa_stills.mjs: head top and centre of a speaking actor in NDC
-      const h = rig.headWorld(), c = h.clone().project(cam), top = h.clone().add(new THREE.Vector3(0, 0.25, 0)).project(cam);
-      console.log("QA " + JSON.stringify({ frame, id: a.id, x: +c.x.toFixed(3), y: +c.y.toFixed(3), top: +top.y.toFixed(3) }));
-    }
+    if (QA) qaActors.push({ id: a.id, speaking: (a.flap?.[frame] ?? 0) > 0, pts: rig.qaPoints(), gap: rig.propGap });
     if (a.def.lantern) lanternAt = rig.handWorld().add(new THREE.Vector3(0, -0.16, 0.12));
     const chair = ANCHORS.porch_chair;
     if (s.pose.seatHip !== null && Math.hypot(s.pos.x - chair[0], s.pos.z - chair[2]) < 0.6) chairRock = s.pose.rock * (s.rig.facing || 1);
@@ -375,6 +376,27 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
   const loc = stage.location(def.location);
   loc.root.visible = true;
   loc.update?.(ctx);
+  if (QA) {
+    // telemetry for scripts/v3/qa_stills.mjs: every visible actor's framing and line of sight, a camera inside
+    // the set, held-prop contact; raycasts only against the set, never against the cutouts
+    loc.root.updateMatrixWorld(true);
+    const veil = overlayAt(ep, frame);
+    const inside = cameraInside(cam, loc.root);
+    qaLog({ type: "frame", frame, shot: shot.id, cameraInside: inside.inside, insideMesh: inside.mesh, insideDist: inside.dist, isDipBlack: veil.alpha > 0.85 && veil.color !== "#ffffff" });
+    const r3 = (v: number) => +v.toFixed(3);
+    for (const q of qaActors) {
+      const c = q.pts.head.clone().project(cam);
+      if (c.z > 1 || Math.abs(c.x) > 1.4 || Math.abs(c.y) > 1.4) continue; // off screen: not in this picture
+      const head = occluderOf(cam.position, q.pts.head, loc.root);
+      const chest = head ? null : occluderOf(cam.position, q.pts.chest, loc.root);
+      qaLog({
+        type: "actor", frame, id: q.id, speaking: q.speaking, x: r3(c.x), y: r3(c.y),
+        top: r3(q.pts.top.clone().project(cam).y), boundsTop: r3(q.pts.bounds.clone().project(cam).y),
+        occluded: head ? "head" : chest ? "chest" : null, occluder: head ?? chest,
+      });
+      if (q.gap !== null) qaLog({ type: "prop", frame, id: q.id, owner: q.id, gap: r3(q.gap), detached: q.gap > 0.04 });
+    }
+  }
 
   // far crowd, objects, particles
   for (const c of stage.crowds.values()) c.mesh.visible = false;
@@ -390,6 +412,7 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
     host.root.visible = true;
     const c = preset.char;
     host.update(frame, cam, c.tint.map((k) => 1 + (k - 1) * c.tintK) as [number, number, number], gust);
+    if (QA) qaLog({ type: "crowd", frame, id: shot.id + ":army", variants: host.variants, count: host.count });
   }
   for (const m of PROP_BLOBS) m.opacity = preset.blob;
   for (const list of stage.things.values()) for (const t of list) t.piece.root.visible = false;

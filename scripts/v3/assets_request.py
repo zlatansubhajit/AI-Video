@@ -16,6 +16,18 @@ import sys
 from common import ROOT, PROMPTS, SKILL_DIR, check_slug, die, episode_dir, library, read_json, read_text, rel, write_json, write_text
 
 BG = {"magenta": "magenta #FF00FF", "green": "green #00FF00"}
+# head-to-torso ratio per character (CHARACTERS.md "Proportions"); every cast mixes at least two
+PROPORTIONS = {
+    "big_head": "a BIG head: the head is about 1.3 times as wide as the torso, and the torso is a short can only about 0.9 times as tall as the head",
+    "balanced": "the head is about as wide as the torso, and the torso is about 1.2 times as tall as the head",
+    "tall_body": "a SMALL head: the head is about 0.8 times as wide as the torso, and the torso is a tall can about 1.6 times as tall as the head",
+}
+
+
+# v4.2 part sheets (prompts/parts.md): kind -> (template block, canvas, file word); four items per sheet
+PART_SHEET = {"torso": (0, [1536, 1024], "torsos"), "hair": (1, [1024, 1024], "hair"), "hat": (2, [1024, 1024], "hats")}
+GRID = ["top left", "top right", "bottom left", "bottom right"]
+COUNT = {1: "One", 2: "Two", 3: "Three", 4: "Four"}
 
 
 def block(name, n=0):
@@ -24,12 +36,37 @@ def block(name, n=0):
 
 
 def character_entry(c, folder):
-    prompt = block("bust_card.md").replace("<CHARACTER>", c["text"]).replace("<BG>", BG[c.get("bg", "magenta")])
+    prompt = (block("bust_card.md").replace("<CHARACTER>", c["text"]).replace("<BG>", BG[c.get("bg", "magenta")])
+              .replace("<PROPORTIONS>", PROPORTIONS[c.get("proportions", "balanced")]))
     extras = c.get("extras", [])
     if c.get("headwear") == "sack":
         prompt += "\n(For this asset ignore the blank-white-head rule: the whole head is the sack.)"
     return dict(id=c["id"], type="character", size=[1024, 1536], bg=c.get("bg", "magenta"), prompt=prompt,
-                headwear=c.get("headwear", "none"), build=c.get("build", "adult"), extras=extras, path=f"{folder}/raw/{c['id']}.png")
+                headwear=c.get("headwear", "none"), build=c.get("build", "adult"), extras=extras, path=f"{folder}/raw/{c['id']}.png",
+                **({"legs": c["legs"]} if c.get("legs") else {}))
+
+
+def parts_entry(sheet_id, kind, items, folder):
+    """one sheet of up to four torsos, hairstyles or hats (cut in this order by scripts/v4/compose_card.py make)"""
+    n, size, _ = PART_SHEET[kind]
+    if kind == "torso":
+        lines = [f"{i + 1} {it['text']}." for i, it in enumerate(items)]
+    else:
+        lines = [f"{i + 1} {GRID[i]}: {it['text']}." for i, it in enumerate(items)]
+        if len(items) < 4:
+            lines.append(f"Leave the {', '.join(GRID[len(items):])} quarter{'s' if len(items) < 3 else ''} completely empty (background only).")
+    prompt = block("parts.md", n).replace("<N>", COUNT[len(items)]).replace("<ITEMS>", "\n".join(lines))
+    return dict(id=sheet_id, type="parts", kind=kind, items=items, size=size, bg="magenta", prompt=prompt,
+                path=f"{folder}/raw/{sheet_id}.png")
+
+
+def part_sheets(parts, folder):
+    """parts.json ({"torso": [{id, text}], "hair": [...], "hat": [...]}) -> sheets of four"""
+    out = []
+    for kind, (_, _, word) in PART_SHEET.items():
+        items = parts.get(kind, [])
+        out += [parts_entry(f"parts_{word}_{k // 4 + 1}", kind, items[k:k + 4], folder) for k in range(0, len(items), 4)]
+    return out
 
 
 def extra_entry(e, folder):
@@ -77,6 +114,7 @@ def lib_entries():
            dict(id="ref_expressions", type="reference", optional=True, size=[2048, 1024], bg="magenta", prompt=block("face_features.md", 1), path=f"{folder}/raw/ref_expressions.png")]
     out += [sheet_entry(s, folder) for s in lib["sheets"]]
     out += [character_entry(c, folder) for c in lib["characters"]]
+    out += [parts_entry(s["id"], s["kind"], s["items"], folder) for s in lib.get("partSheets", [])]
     out += [extra_entry(e, folder) for e in lib["extras"]]
     out += [prop_entry(p, folder) for p in lib["props"]]
     out += [texture_entry(t, folder) for t in lib["textures"]]
@@ -88,9 +126,13 @@ def slug_entries(slug):
     assets = script.get("assets", {})
     lib, folder = library(), f"assets_src/v4/{slug}"
     have = {x["id"] for key in ("characters", "extras", "props", "textures") for x in lib[key]}
-    out = []
+    src = os.path.join(ROOT, "assets_src", "v4", slug)
+    # v4.2: characters composed from parts (recipes.json) need no bust card; new parts come from parts.json
+    composed = {r["id"] for f in (src, os.path.join(ROOT, "assets_src", "v4", "lib"))
+                for r in read_json(os.path.join(f, "recipes.json"), default=[])}
+    out = part_sheets(read_json(os.path.join(src, "parts.json"), default={}), folder)
     for c in assets.get("characters", []):
-        if c["id"] not in have:
+        if c["id"] not in have and c["id"] not in composed:
             out.append(character_entry(dict(c, extras=[c["moustache"]] if c.get("moustache") not in (None, "none") else c.get("extras", [])), folder))
     for e in assets.get("extras", []):
         if e["id"] not in have:
@@ -121,6 +163,8 @@ def render_md(title, entries, reuse, check_cmd):
         meta = [f"- Type: {e['type']}" + (" (optional)" if e.get("optional") else "")]
         meta.append(f"- Size: {e['size'][0]}x{e['size'][1]}")
         meta.append(f"- Background: {BG[e['bg']] if e.get('bg') else 'none (full image)'}")
+        if e["type"] == "parts":
+            meta.append(f"- {e['kind']} parts, in this order: {', '.join(i['id'] for i in e['items'])}")
         if e["type"] == "character":
             meta.append(f"- headwear: {e['headwear']} | build: {e['build']} | extras: {', '.join(e['extras']) or 'none'}")
         meta.append(f"- Save as: `{e['path']}`")
