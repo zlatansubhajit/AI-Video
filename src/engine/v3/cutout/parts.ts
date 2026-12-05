@@ -23,7 +23,7 @@ export const partEase = (u: number, style: PartStyle): number => {
 };
 
 /** named hand targets, HD from the hip point (x = forward, y = up) */
-export const HAND_GESTURES = ["hip", "chest", "chin", "mouth", "temple", "raise", "point", "point_up", "offer", "forward", "behind", "low"] as const;
+export const HAND_GESTURES = ["hip", "chest", "chin", "mouth", "temple", "raise", "point", "point_up", "offer", "forward", "behind", "low", "ear"] as const;
 export type HandGesture = (typeof HAND_GESTURES)[number];
 /** a named gesture, a point [x, y] in HD from the hip, or a gesture shifted by [dx, dy] HD */
 export type HandTarget = HandGesture | [number, number] | [HandGesture, number, number];
@@ -43,6 +43,7 @@ const gesturePoint = (g: HandGesture, geom: RigGeom): [number, number] => {
     case "forward": return [0.95, sy - 0.1];
     case "behind": return [-0.42, 0.28];
     case "low": return [0.55, -0.15];
+    case "ear": return [0.3, hy - 0.06]; // a phone at the ear
   }
 };
 

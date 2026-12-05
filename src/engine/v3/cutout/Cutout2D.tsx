@@ -35,6 +35,8 @@ export type RigFrame = {
   face: FaceState | null;
   /** mask is on the head (or being lifted, see pose.maskLift) */
   masked: boolean;
+  /** 0..1 how far the hat has travelled from the head (via the front hand) to the lap; 0 = on the head */
+  hatOff?: number;
   prop?: string | null;
   /** brightness multiplier, e.g. warm lantern light at night */
   boost?: [number, number, number] | null;
@@ -101,6 +103,7 @@ export class CutoutRig {
   /** composed cards only: the head (face + painted hair) and the hat, children of the head group */
   private headPart: Sprite | null = null;
   private hatPart: Sprite | null = null;
+  private hatHome = new THREE.Vector3();
   private ink: CardMaterial;
   private limbs: Record<"backArm" | "frontArm" | "backLeg" | "frontLeg", Limb>;
   private blob: THREE.Mesh;
@@ -201,6 +204,7 @@ export class CutoutRig {
       // a hat's y is from the head top: re-anchor it on the head centre so its light matches the head's
       this.hatPart = this.partMesh(hatId, { ...zonesOf({ ...a, y: a.y! + h.top! }, 100, 0), hairSheen: 1 }, 9);
       this.hatPart.mesh.position.set(a.x! * R, -(h.top! + a.y!) * R, Z.extra + 0.0015);
+      this.hatHome.copy(this.hatPart.mesh.position);
       this.head.add(this.hatPart.mesh);
     }
     return torso;
@@ -436,6 +440,25 @@ export class CutoutRig {
       }
     }
 
+    // hat off: the hat leaves the head for the front hand, then comes down to the lap
+    if (this.hatPart) {
+      const m = this.hatPart.mesh, k = f.hatOff ?? 0;
+      if (k <= 0) {
+        if (m.parent !== this.head) {
+          this.head.add(m);
+          m.position.copy(this.hatHome);
+          m.rotation.z = 0;
+        }
+      } else {
+        if (m.parent !== this.upper) this.upper.add(m);
+        const sx = this.head.position.x + this.hatHome.x, sy = this.head.position.y + this.hatHome.y;
+        const mx = handFront[0], my = handFront[1] + 0.25 * HD, lx = 0.55 * HD, ly = 0.05 * HD;
+        const u = k < 0.5 ? k * 2 : (k - 0.5) * 2, e = u * u * (3 - 2 * u);
+        const [ax, ay, bx, by] = k < 0.5 ? [sx, sy, mx, my] : [mx, my, lx, ly];
+        m.position.set(ax + (bx - ax) * e, ay + (by - ay) * e, Z.extra + 0.002);
+        m.rotation.z = -0.6 * k;
+      }
+    }
     // held prop
     if (f.prop && !pose.noArms) {
       const a = asset(this.set, f.prop);
