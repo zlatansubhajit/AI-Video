@@ -50,7 +50,7 @@ export const EpisodeV3: React.FC<{ def: EpisodeV3Def }> = ({ def }) => {
         <ThreeCanvas
           width={width}
           height={height}
-          shadows
+          shadows="percentage"
           gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
           camera={{ fov: 40, near: 0.1, far: 900 }}
         >

@@ -20,7 +20,8 @@ const swap = (src: string, from: string, to: string) => {
 /** Without zones the material is shaded flat (limbs, face sprites, props). With zones (bust cards) the shared
  *  side gradient follows this card's head and torso, and uPx > 0 enables the 2 px warm rim on golden light. */
 export const cardMaterial = (map: THREE.Texture, zones: CardZones = FLAT): CardMaterial => {
-  const m = cardShade(new THREE.MeshLambertMaterial({ map, alphaTest: 0.5, side: THREE.DoubleSide })) as CardMaterial;
+  // alphaToCoverage: smooth cut edges under the composer's MSAA instead of stair steps
+  const m = cardShade(new THREE.MeshLambertMaterial({ map, alphaTest: 0.5, alphaToCoverage: true, side: THREE.DoubleSide })) as CardMaterial;
   const uPx = { value: 0 };
   m.userData.uPx = uPx;
   // head skin tint (emotion colour): rgb multiplies the light skin inside the head circle, a = strength
@@ -49,23 +50,38 @@ export const cardMaterial = (map: THREE.Texture, zones: CardZones = FLAT): CardM
       diffuseColor.rgb = mix( diffuseColor.rgb, diffuseColor.rgb * uTint.rgb, uTint.a * inHead * skinW );
     }
     vec3 outgoingLight = diffuseColor.rgb * tintK;
-    // painted-can sheen (STYLE.md): the torso is read as a glossy cylinder, a soft vertical highlight a third of the
-    // way in from the lit (left) edge plus a faint rim on the far edge; never on the head (bust cards only)
-    if ( uBodyHW < 50.0 ) {
-      float nx = ( vMapUv.x - uHead.x ) / uBodyHW;
-      float body = 1.0 - smoothstep( uHead.y - uHead.w * 1.1, uHead.y - uHead.w * 0.85, vMapUv.y );
-      float sheen = exp( -pow( ( nx + 0.48 ) / 0.13, 2.0 ) ) + 0.35 * exp( -pow( ( nx - 0.86 ) / 0.07, 2.0 ) );
-      outgoingLight += tintK * uSheen * uSheenK * sheen * body;
-    }
-    if ( uHairSheen > 0.0 ) {
+    // painted-can sheen (STYLE.md): a reflection that bends around the form. Step from the pixel toward the light
+    // (up and to the sun side) through the card's own alpha; the highlight sits where the silhouette is a fixed
+    // inset away, so it follows the shoulder and the side of the torso, the hair and the cheek, as a crescent
+    float sunSide = -1.0;                                                   // -1 = sun on screen left (no sun: left)
+    #if NUM_DIR_LIGHTS > 0
+    sunSide = directionalLights[ 0 ].direction.x > 0.0 ? 1.0 : -1.0;
+    #endif
+    sunSide *= sign( dFdx( vMapUv.x ) + 1e-7 );                             // into this card's UV (mirrored cards)
+    #ifdef USE_MAP
+    float sheenW = uBodyHW < 50.0 ? uSheenK : uHairSheen;                   // torso, or head / hat part
+    if ( sheenW > 0.0 ) {
+      float hw = uBodyHW < 50.0 ? uBodyHW : uHead.z;
+      vec2 st = normalize( vec2( sunSide * 0.8, 0.6 ) ) * vec2( 1.0, uHead.w / uHead.z ) * hw * 0.022;  // equal steps on screen
+      float d = 99.0, aPrev = 1.0;
+      for ( int k = 1; k <= 12; k ++ ) {
+        float a = texture2D( map, vMapUv + st * float( k ) ).a;
+        if ( a < 0.5 ) { d = float( k ) - 1.0 + ( aPrev - 0.5 ) / max( aPrev - a, 1e-3 ); break; }
+        aPrev = a;
+      }
+      // ~11 % of the half width in from the edge, never on the outline (the first ~2 steps); dark paint and black
+      // cloth take it too, so the mask is by distance, not by colour
+      float band = exp( -pow( ( d - 5.0 ) / 1.8, 2.0 ) ) * smoothstep( 1.8, 2.8, d );
       float luma = dot( diffuseColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) );
-      float paint = smoothstep( 0.08, 0.16, luma ) * ( 1.0 - smoothstep( 0.45, 0.7, luma ) );
-      float nx = ( vMapUv.x - uHead.x ) / uHead.z;
-      outgoingLight += tintK * uSheen * uHairSheen * 0.8 * exp( -pow( ( nx + 0.42 ) / 0.2, 2.0 ) ) * paint;
-    }`);
+      float skin = smoothstep( 0.45, 0.7, luma );
+      // torso: below the head; head part: paint at 0.8, the white face only a faint 0.35 (it is near white already)
+      float zone = uBodyHW < 50.0 ? 1.0 - smoothstep( uHead.y - uHead.w * 1.1, uHead.y - uHead.w * 0.85, vMapUv.y ) : mix( 0.8, 0.35, skin );
+      outgoingLight += tintK * uSheen * sheenW * 0.7 * band * zone;
+    }
+    #endif`);
     shader.fragmentShader = f;
   };
-  m.customProgramCacheKey = () => "card11v3";
+  m.customProgramCacheKey = () => "card14v3";
   return m;
 };
 

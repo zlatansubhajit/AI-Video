@@ -15,7 +15,7 @@ import sys
 from common import (ENGINE, PACE_WPS, ROOT, die, episode_dir, library, norm_word, parse_anchor, read_text, rel,
                     tokenize, write_json)
 
-LOCATIONS = ["farm", "porch", "macro_ground", "town_square", "macro_tabletop", "mars_surface", "hab_interior", "mission_control", "bank_lobby", "fbi_office", "mailroom", "plane_cabin", "cockpit", "bank_lobby_b", "cliff_top", "city_wall", "city_plain", "dark_alley"]
+LOCATIONS = ["farm", "porch", "macro_ground", "town_square", "macro_tabletop", "mars_surface", "hab_interior", "mission_control", "bank_lobby", "fbi_office", "mailroom", "plane_cabin", "cockpit", "bank_lobby_b", "cliff_top", "city_wall", "city_plain", "dark_alley", "village_street"]
 DIRECTION_FIELDS = {
     "acting": "each action verb -> whose hand does it on which prop, with wind-up and recoil; the face chain",
     "sightlines": "who looks at whom or what (facing, look, head.turn); 'lens' only for a deliberate wink",
@@ -504,11 +504,16 @@ def build(slug):
         lengths.append(d)
         if d * 30 < MIN_FRAMES:
             warn(f"Shot {s['id']}", f"about {d * 30:.0f} frames: under {MIN_FRAMES}, build_timeline would merge it")
-        elif d > 6.0:
-            warn(f"Shot {s['id']}", f"about {d:.1f} s: long setup: glide to a new framing inside it (MOTION.md)")
-    mean = sum(lengths) / len(lengths)
-    if not 2.2 <= mean <= 4.5:
-        warn("Rhythm", f"mean shot {mean:.2f} s (aim for 2.5-4 s setups, MOTION.md)")
+        else:
+            # reference: 1.8-3.7 eased moves per 10 s (LOOK_TARGETS "Camera")
+            n = len(re.findall(r"\b(GLIDE|FLY_THROUGH|CRANE_UP|CRANE_DOWN|REVEAL_OUT|SNAP_IN|TRAVEL)\b", one(by_id[s["id"]], "camera")))
+            if d > 5.0 and n < d / 5:
+                warn(f"Shot {s['id']}", f"about {d:.1f} s with {n} eased moves: aim for about 3 per 10 s (MOTION.md)")
+            elif n > max(1, d / 2):
+                warn(f"Shot {s['id']}", f"about {d:.1f} s with {n} eased moves: busier than the reference (about 3 per 10 s)")
+    # every setup after the first is a hard cut: one camera travels between beats instead (CAMERA.md, LOOK_TARGETS.md)
+    if len(shots) - 1 > 6:
+        warn("Rhythm", f"{len(shots) - 1} hard cuts (max 6): join places with a FLY_THROUGH travel and reframe with GLIDEs inside a setup")
 
     header = lambda k, d="": one(head, k, d)  # noqa: E731
     default_cards = {c["id"]: c for c in lib["characters"]}

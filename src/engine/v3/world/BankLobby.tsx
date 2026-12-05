@@ -154,7 +154,7 @@ export const buildBankLobby = (mats: Mats, second = false): Piece => {
       g.position.set(Math.cos(a) * 0.38, CEIL - 1.05, Math.sin(a) * 0.38);
       ch.add(g);
     }
-    const l = new THREE.PointLight("#ffd29a", 14, 9, 1.4);
+    const l = new THREE.PointLight("#ffd29a", 10, 9, 1.4); // calibrated on V3WorldTest 6
     l.position.set(0, CEIL - 1.3, 0);
     ch.add(l);
     ch.position.set(-0.6, 0, z);

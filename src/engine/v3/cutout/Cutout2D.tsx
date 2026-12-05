@@ -16,6 +16,9 @@ const Z = { backLimb: 0, frontLeg: 0.002, card: 0.004, face: 0.006, extra: 0.008
 const K: Record<string, number> = { eyes: 0.24, brows: 0.36, mouths: 0.5, emotes: 0.45 };
 // short chibi legs: the head is about a third of the standing height, so faces read on a phone
 const LEG_HD: Record<Build, number> = { adult: 1.05, stout: 0.95, kid: 0.75 };
+/** shortest standing height in head diameters (reference figures stand about 3.5-4 heads): a card's legs grow
+ *  to reach it; an explicit cast `legs` is left as written */
+export const MIN_HD: Record<Build, number> = { adult: 3.3, stout: 3.1, kid: 0 };
 /** expressions that start with a jolt (a stretch that rings out over 12 frames) */
 /** metres a seated rig is drawn toward the lens (more than a seat is deep at a 45 degree view) */
 const SEAT_BIAS = 0.45;
@@ -37,6 +40,8 @@ export type RigFrame = {
   boost?: [number, number, number] | null;
   /** eye direction, -1 screen left .. 1 screen right */
   look: number;
+  /** the eyes ahead of the head turn (faceDx units, screen terms): they arrive EYE_LEAD frames before the face */
+  eyeLead?: number;
   /** contact shadow strength */
   blob: number;
   renderHeight: number;
@@ -58,8 +63,8 @@ export const featureTextures = (set: AssetSet): string[] =>
 
 /** leg length in head diameters: the cast's `legs` share of the standing height, else the card's, else the build's */
 export const legsOf = (card: AssetRec, build: Build, legs?: number) => {
-  if (legs === undefined) return card.legHD ?? LEG_HD[build];
   const upper = (card.hipY! - card.head!.cy) / (2 * card.head!.r) + 0.5; // hip to head top, HD
+  if (legs === undefined) return Math.max(card.legHD ?? LEG_HD[build], MIN_HD[build] - upper);
   return (legs / (1 - legs)) * upper;
 };
 
@@ -389,6 +394,7 @@ export class CutoutRig {
       // faceDx is authored in screen terms (+ = toward screen right); the mirror group flips x for facing -1
       const shift = (f.facing === 0 ? 0 : 0.1) + (pose.faceDx ?? 0) * (mirrored ? -1 : 1) + fs.jitter[0];
       const look = 0.05 * f.look * (mirrored ? -1 : 1);
+      const lead = (f.eyeLead ?? 0) * (mirrored ? -1 : 1);
       const dy = (pose.faceDy ?? 0) + fs.jitter[1];
       const eyeY = -face.eyesY + dy, browY = -face.browsY + dy + fs.browLift, mouthY = -face.mouthY + dy;
       // a turned face reads round: eyes closer together, the far eye and brow narrower
@@ -399,8 +405,10 @@ export class CutoutRig {
       const spread = holed
         ? (Math.abs(holed.holes![1][0] - holed.holes![0][0]) / 2) * (holed.widthFrac! / holed.w)
         : fs.eyeSpread * (this.def.eyeSpread ?? 1) * (1 - 0.18 * turn);
-      this.feature("eyeL", fs.eyeL, shift - spread + look, eyeY, false, sc, Z.face, far(-1));
-      this.feature("eyeR", fs.eyeR, shift + spread + look, eyeY, fs.mirrorEyeR, sc, Z.face, far(1));
+      // a mask's eye holes do not move, so its eyes never lead (CHARACTERS.md masks)
+      const eyesX = look + (holed ? 0 : lead);
+      this.feature("eyeL", fs.eyeL, shift - spread + eyesX, eyeY, false, sc, Z.face, far(-1));
+      this.feature("eyeR", fs.eyeR, shift + spread + eyesX, eyeY, fs.mirrorEyeR, sc, Z.face, far(1));
       this.feature("browL", fs.browL, shift - spread, browY, false, sc, Z.face, far(-1));
       this.feature("browR", fs.browR, shift + spread, browY, fs.mirrorBrowR, sc, Z.face, far(1));
       this.feature("mouth", fs.mouth, shift, mouthY, false, sc);

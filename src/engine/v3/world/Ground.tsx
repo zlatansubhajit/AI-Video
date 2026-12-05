@@ -22,6 +22,43 @@ const lawnTexture = () => {
   return new THREE.CanvasTexture(c);
 };
 
+/** dense tufts around the spot the camera looks at, on world-fixed 2 m cells (positions hashed per cell, so they never
+ *  slide as the camera moves): close shots get a real grass carpet without paying for it across the whole field.
+ *  Refilled only when the looked-at cell or the set of open holes changes. */
+const nearGrass = (mats: Mats, grassAt: (x: number, z: number) => boolean, holes: () => Hole[]) => {
+  const CELL = 2, R = 5, PER = 40;
+  const geo = new THREE.PlaneGeometry(0.3, 0.22);
+  geo.translate(0, 0.1, 0);
+  const mesh = new THREE.InstancedMesh(geo, mats.cutout("tex_grass_tuft", "#5f9c36"), (2 * R + 1) ** 2 * PER * 2);
+  mesh.count = 0;
+  mesh.frustumCulled = false;
+  mesh.receiveShadow = true;
+  const fwd = new THREE.Vector3(), mx = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), s = new THREE.Vector3();
+  let key = "";
+  const update = (ctx: WorldCtx) => {
+    const cam = ctx.camera.position;
+    ctx.camera.getWorldDirection(fwd);
+    const t = fwd.y < -0.01 ? Math.min(6, cam.y / -fwd.y) : 6; // where the view ray meets the ground, at most 6 m out
+    const cx = Math.round((cam.x + fwd.x * t) / CELL), cz = Math.round((cam.z + fwd.z * t) / CELL);
+    const open = holes().filter((h) => holeProgress(h, ctx.frame) > 0);
+    const k = `${cx},${cz},${open.map((h) => h.id).join()}`;
+    if (k === key) return;
+    key = k;
+    let n = 0;
+    for (let i = -R; i <= R; i++) for (let j = -R; j <= R; j++) {
+      const r = rng(((cx + i) * 73856093) ^ ((cz + j) * 19349663));
+      for (let m = 0; m < PER; m++) {
+        const x = (cx + i - 0.5 + r()) * CELL, z = (cz + j - 0.5 + r()) * CELL, a = r() * Math.PI, sc = 0.55 + r() * 0.6;
+        if (!grassAt(x, z) || open.some((h) => Math.hypot(x - h.x, z - h.z) < h.r * 1.6 + 0.2)) continue;
+        for (const d of [0, Math.PI / 2]) mesh.setMatrixAt(n++, mx.compose(p.set(x, 0, z), q.setFromEuler(e.set(0, a + d, 0)), s.setScalar(sc)));
+      }
+    }
+    mesh.count = n;
+    mesh.instanceMatrix.needsUpdate = true;
+  };
+  return { mesh, update };
+};
+
 export const buildGround = (mats: Mats, opts: { base?: "tex_cracked_earth" | "tex_grass" | "tex_cobblestone"; lawns?: Lawn[]; holes?: () => Hole[]; tufts?: number; keepOut?: Zone[] } = {}): Piece => {
   const root = new THREE.Group();
   const base = opts.base ?? "tex_cracked_earth";
@@ -110,9 +147,13 @@ export const buildGround = (mats: Mats, opts: { base?: "tex_cracked_earth" | "te
     }
   }
   if (green.length) root.add(instances(tuftGeo, mats.cutout("tex_grass_tuft", "#5f9c36"), cross(green, 0.9), false));
+  const lawns = opts.lawns ?? [];
+  const near = nearGrass(mats, base === "tex_grass" ? () => true : (x, z) => lawns.some((l) => ((x - l.x) / l.rx) ** 2 + ((z - l.z) / l.rz) ** 2 < 0.8), () => opts.holes?.() ?? []);
+  root.add(near.mesh);
 
   let drawn = "";
   const update = (ctx: WorldCtx) => {
+    near.update(ctx);
     uTilled.value = ctx.state.fieldTilled ?? 0;
     const holes = ctx.state.holesHidden ? [] : (opts.holes?.() ?? []).filter((h) => (h.hideFrom ?? Infinity) > ctx.frame);
     const live = holes.map((h) => [h, holeProgress(h, ctx.frame)] as const).filter(([, p]) => p > 0);

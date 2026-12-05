@@ -100,7 +100,7 @@ Narration: <the first 9 words>
 Look: <what the viewer sees, one line>
 Location: farm | Light: day
 Imitates: R1 (medium shot with action)
-Camera: base MS (dist 2.4, h 1.35, fov 34) | REVEAL_OUT at w5-6 dur 40 | HOLD_PUSH 0.0015
+Camera: base MS (dist 2.4, h 1.35, fov 34) | REVEAL_OUT at w5-6 dur 40 | ARC 30 | HOLD_PUSH 0.004
 Cast: farmer left of the sign, action hammer from +0; expr determined@+0, smug@w4
 World: sign; field cracked, no holes
 Motion: windmill, smoke, clouds

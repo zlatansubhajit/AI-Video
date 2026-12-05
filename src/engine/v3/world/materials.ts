@@ -4,6 +4,8 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { TextureBank } from "../cutout/textures";
 import type { AssetSet } from "../cutout/types";
+import { painted } from "./painters";
+import type { ModelBank } from "./models";
 
 export type Piece = { root: THREE.Object3D; update?: (ctx: WorldCtx) => void };
 
@@ -66,15 +68,17 @@ export type WorldCtx = {
   camera: THREE.Camera;
   night: boolean;
   glow: number;
-  cloud: string;
   /** the preset's fog colour (the backdrop fades into it) */
   fog: string;
+  /** backdrop share of the fog colour (LightPreset3.haze) */
+  haze: number;
   state: WorldState;
 };
 
 export const WORLD_TEXTURES = [
   "tex_cracked_earth", "tex_tilled_soil", "tex_grass", "tex_roof_tiles_grey", "tex_plaster_white", "tex_wood_planks",
   "tex_red_brick", "tex_barn_boards_red", "tex_cobblestone", "tex_dirt_path", "tex_sign_wood_blank",
+  "tex_city_wall_stone", "tex_red_lacquer",
   "tex_sunflower_head", "tex_leaf", "tex_grass_tuft", "tex_dead_grass_tuft",
   "tex_mars_regolith", "tex_mars_cracked", "tex_hab_canvas", "tex_hab_floor", "tex_screen_alert", "tex_screen_feed", "tex_potato_leaf",
 ];
@@ -87,10 +91,10 @@ const FALLBACK: Record<string, string> = {
 
 export type Mats = ReturnType<typeof createMaterials>;
 
-export const createMaterials = (set: AssetSet, bank: TextureBank) => {
+export const createMaterials = (set: AssetSet, bank: TextureBank, models: ModelBank = new Map()) => {
   const std = new Map<string, THREE.MeshStandardMaterial>();
   const map = (id: string) => {
-    const t = bank.get(id);
+    const t = painted(id) ?? bank.get(id);
     if (t) {
       t.wrapS = t.wrapT = THREE.RepeatWrapping;
       t.needsUpdate = true;
@@ -122,14 +126,14 @@ export const createMaterials = (set: AssetSet, bank: TextureBank) => {
     let m = std.get(key);
     if (!m) {
       const t = bank.get(id) ?? null;
-      m = new THREE.MeshStandardMaterial({ map: t, color: t ? "#ffffff" : fallback, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.95, metalness: 0 });
+      m = new THREE.MeshStandardMaterial({ map: t, color: t ? "#ffffff" : fallback, alphaTest: 0.5, alphaToCoverage: true, side: THREE.DoubleSide, roughness: 0.95, metalness: 0 });
       // grass is never frozen (MOTION.md): every tuft card sways
       if (id.includes("grass_tuft")) sway(m);
       std.set(key, m);
     }
     return m;
   };
-  return { set, bank, map, textured, flat, cutout };
+  return { set, bank, models, map, textured, flat, cutout };
 };
 
 export const rng = (seed: number) => {

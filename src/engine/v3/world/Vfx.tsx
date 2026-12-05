@@ -26,19 +26,29 @@ export type VfxEvent = {
 /** a soft light shaft for an open cone or cylinder (WORLD.md: no hard cones): additive, bright where the surface
  *  faces the lens and fading to nothing at the silhouette (Fresnel), fading along its length from the source
  *  (uv.y = 1 at the top of a CylinderGeometry) */
-export const beamMaterial = (color: string, strength = 0.35) =>
+export const beamMaterial = (color: string, strength = 0.35, flatSides = 0) =>
   new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
     side: THREE.DoubleSide,
-    uniforms: { uColor: { value: new THREE.Color(color) }, uK: { value: strength } },
-    vertexShader: `varying vec3 vN; varying vec3 vV; varying float vY;
-      void main() { vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); vY = uv.y; gl_Position = projectionMatrix * mv; }`,
-    fragmentShader: `uniform vec3 uColor; uniform float uK; varying vec3 vN; varying vec3 vV; varying float vY;
-      void main() { float face = pow(abs(dot(normalize(vN), normalize(vV))), 2.5); float along = mix(0.25, 1.0, smoothstep(0.0, 1.0, vY));
+    uniforms: { uColor: { value: new THREE.Color(color) }, uK: { value: strength }, uSides: { value: flatSides } },
+    vertexShader: `varying vec3 vN; varying vec3 vV; varying vec2 vUv2; varying float vY;
+      void main() { vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); vUv2 = uv; vY = uv.y; gl_Position = projectionMatrix * mv; }`,
+    // a round cone fades toward its silhouette; a window beam's flat sides (uSides > 0) fade toward their corners
+    fragmentShader: `uniform vec3 uColor; uniform float uK; uniform float uSides; varying vec3 vN; varying vec3 vV; varying vec2 vUv2; varying float vY;
+      void main() { float face = uSides > 0.0 ? 0.5 * sin(fract(vUv2.x * uSides) * 3.14159) : pow(abs(dot(normalize(vN), normalize(vV))), 2.5); float along = mix(0.25, 1.0, smoothstep(0.0, 1.0, vY));
         gl_FragColor = vec4(uColor * uK * face * along, 1.0); }`,
   });
+
+/** a visible light shaft (WORLD.md "Light shafts"): an open frustum from the light at `from` (radius r0) to where it
+ *  lands at `to` (r1), additive, brightest at the source. 32 sides for a lamp cone, 4 for a window beam. */
+export const lightShaft = (from: THREE.Vector3, to: THREE.Vector3, r0: number, r1: number, color: string, k: number, sides = 32) => {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, from.distanceTo(to), sides, 1, true), beamMaterial(color, k, sides <= 4 ? sides : 0));
+  m.position.copy(from).add(to).multiplyScalar(0.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), to.clone().sub(from).normalize());
+  return m;
+};
 
 type Solid = { geo: THREE.BufferGeometry; color: string; metal: number; count: number; life: number; speed: number; up: number; size: [number, number] };
 

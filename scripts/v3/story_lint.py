@@ -13,9 +13,11 @@ import sys
 from common import PACE_WPS, die, norm_word, read_text, sentences, tokenize
 from script_build import story_narration
 
-WORDS = (130, 190)
-# the hook's contradiction ("..., then ...", "... but ...")
-PIVOT_IN_HOOK = r"\b(then|but|yet|instead|while|and still)\b"
+WORDS = (180, 300)  # SCRIPT_FORMULA.md: 200-280 words (55-75 s at ~3.7 words/s); fail only well outside
+HOOK = (9, 14)
+DATE = r"\b(1[0-9]{3}|20[0-9]{2})\b|\b(january|february|march|april|june|july|august|september|october|november|december)\b|\bin the (year|century)\b"
+OUTRO = r"\b(subscribe|follow for|like and|comment below|part (two|2)|guess the movie|link in|stay tuned)\b"
+NOT_NAMES = {"You", "The", "And", "But", "His", "Her", "Then", "So", "Now", "One", "Two", "Three"}
 # a sentence about what someone thinks or fears: a run of these is the abstract middle the camera cannot show
 ABSTRACT = r"\b(think|thinks|thought|fear|fears|afraid|believe|believes|suspect|suspects|suspicion|wonder|wonders|mind|brain|imagine|imagines|knows|knew|assume|assumes|doubt|guess|psycholog\w*|must be|real|ambush|trap|gambles?|reputation|logic|reason)\b"
 STOP = set("""that this with from have they them then than were been will would could should there their what when where which while about into over after before again just only also very more most some such like back down even much many each both other your you and the for but not are was had has his her him she its our out too one two all any can did does how why who now off""".split())
@@ -39,11 +41,26 @@ def main():
     n = len(words)
     seconds = n / PACE_WPS
     if not WORDS[0] <= n <= WORDS[1]:
-        fails.append(f"{n} words: keep it between {WORDS[0]} and {WORDS[1]} (40-60 s)")
-    if lengths and lengths[0] > 14:
-        warns.append(f"the hook sentence has {lengths[0]} words: aim for 12 or fewer")
-    if sents and not re.search(PIVOT_IN_HOOK, sents[0], re.I):
-        warns.append("the hook has no contradiction: a concrete physical act plus its opposite (\"He threw open his gates for 150,000 invaders, then sat on the wall and played music\")")
+        fails.append(f"{n} words: keep it between {WORDS[0]} and {WORDS[1]} (aim for 200-280, 55-75 s)")
+    if lengths and not HOOK[0] <= lengths[0] <= HOOK[1]:
+        warns.append(f"the hook sentence has {lengths[0]} words: aim for {HOOK[0]}-{HOOK[1]}, the strongest act with the reason hidden")
+    if re.search(DATE, narration, re.I):
+        warns.append("a date or year: tell it the way a kid tells a friend, no dates")
+    # capitalised words that do not open a sentence (shortcut: misses names that open one)
+    names = {w for s in sents for w in re.findall(r"\b[A-Z][a-z]{2,}\b", re.sub(r"[\"“][^\"”]*[\"”]", "", s).lstrip(" ,")[1:])} - NOT_NAMES
+    if len(names) > 1:
+        warns.append(f"{len(names)} names ({', '.join(sorted(names)[:4])}): use 0-1, call the rest by role (the genius, the stranger)")
+    if re.search(OUTRO, narration, re.I):
+        fails.append("an outro or call to action in the narration: end on the reveal (the video loops)")
+    quotes = re.findall(r"[\"“]([^\"”]+)[\"”]", narration)
+    if len(quotes) > 1:
+        warns.append(f"{len(quotes)} quoted lines: give the mocker one line of 4-12 words and paraphrase the rest")
+    for q in quotes:
+        if len(tokenize(q)) > 12:
+            warns.append(f"a quote of {len(tokenize(q))} words (max 12, our own words, never the film's line): {q[:50]}...")
+    short = sum(1 for k in lengths if k <= 4)
+    if lengths and short / len(lengths) > 0.25:
+        warns.append(f"{short} of {len(lengths)} sentences are 4 words or fewer: join them with commas so the voice does not stop-start")
     run, run_words = [], 0
     for s, k in list(zip(sents, lengths)) + [("", 0)]:
         if s and re.search(ABSTRACT, s, re.I):
@@ -62,6 +79,10 @@ def main():
     pivot = re.search(r"\byou see\b", narration, re.I)
     if not pivot and not re.search(r"^Pivot:\s*omitted", text, re.M | re.I):
         warns.append('no "You see," pivot (add it, or write "Pivot: omitted" with a reason in STORY.md)')
+    if pivot:
+        at = len(tokenize(narration[: pivot.start()])) / max(1, n)
+        if not 0.6 <= at <= 0.85:
+            warns.append(f'"You see" at {at:.0%} of the words: place it at 60-85 %, then an everyday analogy')
     if lengths and lengths[-1] > 10:
         warns.append(f"the last sentence has {lengths[-1]} words: end on a short ironic line")
 

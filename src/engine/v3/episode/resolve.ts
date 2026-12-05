@@ -99,6 +99,19 @@ export const trackAt = <T>(track: [number, T][], frame: number): T => {
   return v;
 };
 
+/** the glance before a facing flip (eyes lead the body by up to `lead` frames): the look value to blend toward and
+ *  the blend share. Toward the new side: from a side facing that is "behind" (-1); from facing 0 it is the screen side. */
+export const glanceAt = (facing: [number, -1 | 0 | 1][], frame: number, lead = 3): { target: number; k: number } => {
+  const cur = trackAt(facing, frame);
+  for (const [f, v] of facing) {
+    if (f <= frame || v === cur) continue;
+    if (f - frame > lead) break;
+    const target = cur === 0 ? v : v === -cur ? -1 : 0;
+    return { target, k: target ? (lead + 1 - (f - frame)) / lead : 0 };
+  }
+  return { target: 0, k: 0 };
+};
+
 const resolveHoles = (def: EpisodeV3Def, at: At): Hole[] =>
   (def.holes ?? []).map((h) => {
     const digStart = at(h.digStart, undefined, `(hole ${h.id})`);

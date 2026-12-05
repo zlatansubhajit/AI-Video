@@ -64,6 +64,12 @@ Mix at least two in every cast so a line-up never looks cloned. Legs vary too: t
 standing height, 0.3-0.45, stored as the card's `legHD`), or per cast entry `legs` in `cast.ts`, which wins.
 The head always sits directly on the torso: a card with a neck or a gap is regenerated.
 
+Standing height (feet to head top, in head diameters): the reference figures stand about 3.5-4 heads. The engine
+lengthens a card's legs to at least 3.3 heads for adults and 3.1 for stout builds (`MIN_HD`, `cutout/Cutout2D.tsx`);
+kids are left alone. With a torso of about 2 heads (hip to head top) that means legs of 1.3-1.5 heads, a `legs`
+share of about 0.4-0.45 in a request; ask for that, not 0.3. A cast entry's own `legs` is used as written, so
+set it only for a deliberately short character.
+
 ## Library outfits
 
 | card | look |
@@ -240,6 +246,11 @@ Crowd actions: dig, spoon_dig, swing_pick. Rebake after adding a library charact
 `docker compose run --rm remotion python3 scripts/v3/bake_crowd.py`.
 
 Keep the far draft crowd at or below about 80 for render time.
+
+Crowds and armies sit in the same light as the cast (`cutout/crowdShade.ts`): the scene tint with the cards'
+normalisation, the shadow floor where a cast shadow falls on them (they receive shadows, so rear army rows sit in the
+front rows' shade), the torso gradient toward the sun side and the lavender far side. Banners take the same light.
+Never tint a crowd by hand in a shot. Check: V3WorldTest 4 (aerial diggers) and 9 (army in golden light).
 
 ## New characters
 

@@ -50,6 +50,9 @@ export const softStart = (u: number) => {
 };
 /** moves applied after all others, on top of the framing they produced */
 const LAYERED: MoveType[] = ["ARC", "HOLD_PUSH"];
+/** moves that author a framing: a layered drift left at frame 0 waits until the last of them lands, so every
+ *  glide arrives exactly where it was framed and the orbit and push-in then run around that framing */
+const FRAMING: MoveType[] = ["SNAP_IN", "PUNCH_IN_SMALL", "REVEAL_OUT", "QUICK_PAN", "QUICK_TILT", "TRACK_SLIDE", "CRANE_DOWN", "CRANE_UP", "FLY_THROUGH", "GLIDE"];
 
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 export const smootherstep = (u: number) => { const x = clamp01(u); return x * x * x * (x * (6 * x - 15) + 10); };
@@ -206,9 +209,23 @@ const apply = (s: CameraState, m: ResolvedMove, env: Env) => {
 
 export const evalCamera = (base: CameraBase, moves: ResolvedMove[], env: Env): CameraState => {
   const s: CameraState = { pos: v(base.pos), target: v(base.target), fov: base.fov, roll: base.roll ?? 0 };
-  const ordered = [...moves.filter((m) => !LAYERED.includes(m.type)), ...LAYERED.flatMap((t) => moves.filter((m) => m.type === t))];
-  for (const m of ordered) apply(s, m, env);
+  for (const m of moves) if (!LAYERED.includes(m.type)) apply(s, m, env);
+  const spans = moves.filter((m) => FRAMING.includes(m.type)).map((m) => [m.from ?? 0, (m.from ?? 0) + (m.dur ?? DEFAULT_DUR[m.type] ?? 0)] as [number, number]);
+  const te = driftFrame(env.frame, spans);
+  for (const t of LAYERED) for (const m of moves) if (m.type === t) apply(s, m.from ? m : { ...m, from: 0 }, m.from ? env : { ...env, frame: te });
   return s;
+};
+
+/** Drift clock of a layered move left at the shot start: it runs from frame 0, fades back to zero while a framing
+ *  move plays (so a glide lands exactly on its framing) and restarts when it lands. The camera never freezes. */
+export const driftFrame = (frame: number, spans: [number, number][]) => {
+  let seg = 0;
+  for (const [a, b] of [...spans].sort((x, y) => x[0] - y[0])) {
+    if (frame < a) break;
+    if (frame < b) return Math.max(0, a - seg) * (1 - smootherstep((frame - a) / Math.max(1, b - a)));
+    seg = Math.max(seg, b);
+  }
+  return frame - seg;
 };
 
 export const placeCamera = (cam: THREE.PerspectiveCamera, s: CameraState) => {

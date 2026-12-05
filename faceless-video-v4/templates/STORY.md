@@ -1,6 +1,6 @@
 # Story: <title>
 Slug: <slug>
-Length target: 40-60 s (<n> words, about <s> s)
+Length target: 55-75 s (<n> words, about <s> s)
 Pivot: <the "You see," line, or "omitted (reason)">
 
 ## Logline
@@ -32,5 +32,5 @@ Pivot: <the "You see," line, or "omitted (reason)">
 <one or two sentences>
 
 ## Narration
-<!-- 130-190 words of spoken English, in paragraphs. This text is what the voice reads: SCRIPT.md must
+<!-- 200-280 words of spoken English (SCRIPT_FORMULA.md structure), in paragraphs. This text is what the voice reads: SCRIPT.md must
      match it word for word. -->

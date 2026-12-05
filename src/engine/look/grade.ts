@@ -155,11 +155,14 @@ export class GradeEffect extends Effect {
 // the old dark stills) and washed the new lighting out; these are gentle S-curves at full strength instead.
 //   day: mid knot .60 for median Y' ~.57, darks pressed (.1 -> .085), a hint of violet in shadows.
 //   golden: stronger S (darks .1 -> .09, mids .5 -> .54), blue-violet shadow tint, orange highlight tint, heavier vignette.
+// Round 4 (2026-12-04): fitted to measured Ricks Clips frames (LOOK_TARGETS.md: day / sunset L* p2 ~9, p50 ~53,
+// p98 ~97; violet darks, hue ~330-350 at C* ~14; day highlights neutral, sunset highlights orange, hue ~74 C* ~29).
+// Presets run at full strength (lights.ts).
 export const GRADE_DAY2: GradeParams = {
-  ky: [0, 0.1, 0.28, 0.6, 0.835, 0.945, 1],
-  sat: [1.0, 1.05, 1.0],
-  tintS: [0.01, 0.002], tintM: [0, 0], tintH: [0.006, 0],
-  vig: [0.12, 0.45],
+  ky: [0.0, 0.14, 0.33, 0.6, 0.87, 0.98, 1],
+  sat: [1.0, 1.08, 1.0],
+  tintS: [0.06, 0.045], tintM: [0, 0], tintH: [-0.005, 0],
+  vig: [0.1, 0.45],
 };
 /** Overcast reuses the day curve; a touch less saturation keeps the grey day grey. */
 export const GRADE_OVERCAST: GradeParams = {
@@ -169,22 +172,23 @@ export const GRADE_OVERCAST: GradeParams = {
   vig: [0.12, 0.45],
 };
 export const GRADE_GOLDEN2: GradeParams = {
-  ky: [0, 0.09, 0.245, 0.54, 0.8, 0.93, 1],
-  sat: [1.0, 1.12, 1.15],
-  tintS: [0.02, 0.002], tintM: [0, 0], tintH: [-0.012, 0.006],
-  vig: [0.2, 0.4],
+  ky: [0.1, 0.24, 0.42, 0.7, 0.91, 0.985, 1],
+  sat: [1.0, 1.04, 1.1],
+  tintS: [0.045, 0.03], tintM: [0.0, 0.012], tintH: [-0.03, 0.05],
+  vig: [0.15, 0.4],
 };
 export const GRADE_NIGHT: GradeParams = {
-  ky: [0, 0.06, 0.18, 0.42, 0.72, 0.9, 1],
-  sat: [0.85, 0.95, 1.1],
-  tintS: [0.02, 0.03], tintM: [0.008, 0.012], tintH: [-0.01, 0.01],
+  ky: [0, 0.06, 0.18, 0.42, 0.78, 0.94, 1],
+  sat: [0.8, 0.85, 1.0],
+  tintS: [0.02, 0.045], tintM: [0.008, 0.012], tintH: [-0.01, 0.01],
   vig: [0.25, 0.35],
 };
 export const GRADES: Record<LightName, GradeParams> = { day: GRADE_DAY2, golden: GRADE_GOLDEN2, overcast: GRADE_OVERCAST, night: GRADE_NIGHT };
 export const GRADE_STRENGTH: Record<LightName, number> = { day: 1, golden: 1, overcast: 1, night: 1 };
 /** Apply the preset of a light to the effect (only touches uniforms when the light changes). */
-export function gradeFor(fx: GradeEffect, light: LightName) {
+export function gradeFor(fx: GradeEffect, light: LightName, to?: { light: LightName; t: number }) {
   const tag = fx as unknown as { _light?: string };
-  if (tag._light !== light) { fx.set(GRADES[light]); tag._light = light; }
+  const key = to ? `${light}>${to.light}@${to.t.toFixed(3)}` : light;
+  if (tag._light !== key) { fx.set(GRADES[light], to && GRADES[to.light], to?.t ?? 0); tag._light = key; }
   fx.amount = GRADE_STRENGTH[light];
 }

@@ -5,6 +5,7 @@
 import * as THREE from "three";
 import { Mats, Piece, WorldCtx, box, canvasTexture, rng, rod, shadowed } from "./materials";
 import { FBI } from "./anchors";
+import { lightShaft } from "./Vfx";
 
 const W = 6, BACK = -2.6, FRONT = 4, CEIL = 3.0;
 
@@ -162,6 +163,10 @@ export const buildFbiOffice = (mats: Mats): Piece => {
   const moon = new THREE.PointLight("#8aa0ff", 4, 5, 1.6);
   moon.position.set(wx, wy, BACK + 0.6);
   root.add(moon);
+  // and its beam through the blinds, slanting down into the room (WORLD.md "Light shafts")
+  const beam = lightShaft(new THREE.Vector3(wx, wy, BACK + 0.25), new THREE.Vector3(wx - 0.35, 0, BACK + 1.3), ww * 0.62, ww * 0.8, "#8aa0ff", 0.35, 4);
+  beam.rotateY(Math.PI / 4);
+  root.add(beam);
 
   const update = (ctx: WorldCtx) => {
     bulbMat.color.setRGB(3, 2.6, 1.6).multiplyScalar(1 + 0.03 * Math.sin(ctx.frame * 0.9));

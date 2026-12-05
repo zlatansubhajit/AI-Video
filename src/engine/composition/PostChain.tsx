@@ -3,12 +3,12 @@
 //   -> colour grade. MSAA at the composer.
 // Plates skip this whole chain (their look is baked); kit/glb scenes use it.
 import React, { useEffect, useMemo } from "react";
-import { getInputProps } from "remotion";
+import { getInputProps, useCurrentFrame } from "remotion";
 import * as THREE from "three";
 import { EffectComposer, N8AO } from "@react-three/postprocessing";
 import { BlendFunction, BloomEffect, ToneMappingEffect, ToneMappingMode } from "postprocessing";
 import { InkPass, noInkFallback } from "../look/ink";
-import { LensBlur } from "../look/lensblur";
+import { GrainEffect, LensBlur } from "../look/lensblur";
 import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor } from "../look/grade";
 import { MotionBlurEffect } from "../look/motionblur";
 import type { LightName, Tier } from "../shot/types";
@@ -58,11 +58,13 @@ export const PostChain: React.FC<{
   toggles?: PostToggles;
   /** world root that must not receive ink outlines on its unlit layers */
   world: THREE.Object3D;
+  /** blend the grade toward another light's preset (a light fade inside a setup) */
+  gradeTo?: { light: LightName; t: number };
   /** 0..1 share of the colour grade (default: the preset's own strength) */
   gradeAmount?: number;
   /** camera motion blur vector in UV units; giving the prop (even zero) adds the pass */
   motionBlur?: THREE.Vector2;
-}> = ({ scene, camera, light, dof, focus, tier, toggles, world, gradeAmount, motionBlur }) => {
+}> = ({ scene, camera, light, dof, focus, tier, toggles, world, gradeAmount, motionBlur, gradeTo }) => {
   const on = useMemo(() => ({ ink: true, lens: true, pre: true, bloom: true, grade: true, grain: false, ao: false, ...toggles }), [toggles]);
   const fx = useMemo(() => ({
     ink: new InkPass(scene, camera),
@@ -70,9 +72,11 @@ export const PostChain: React.FC<{
     bloom: makeBloom(tier === "draft" ? 4 : 6),
     tone: new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL }),
     grade: new GradeEffect(GRADES.day, GRADE_STRENGTH.day),
-    grain: null as null,
+    grain: new GrainEffect({ amount: 0.02 }),
     mblur: new MotionBlurEffect(),
   }), [camera, scene, tier]);
+  const frame = useCurrentFrame();
+  fx.grain.seed = frame; // a new grain pattern each frame, the same one on every re-render (deterministic)
   const useBlur = motionBlur !== undefined;
   if (motionBlur) fx.mblur.dir = motionBlur;
 
@@ -88,10 +92,10 @@ export const PostChain: React.FC<{
   if (dbg !== undefined) fx.ink.debug = dbg;
   fx.lens.focus = Math.max(0.3, focus);
   fx.lens.cInf = dof;
-  gradeFor(fx.grade, light);
+  gradeFor(fx.grade, light, gradeTo);
   if (gradeAmount !== undefined) fx.grade.amount = gradeAmount;
 
-  const useLens = on.lens && dof >= 0.25 && tier !== "draft";
+  const useLens = on.lens && dof >= 0.25;
   // EffectComposer (@react-three/postprocessing) removes and re-creates every pass whenever its
   // `children` change identity; with N8AO that also re-creates the composer's depth textures and
   // frees its full-size buffers. Remotion re-renders this component every frame, so keep the
@@ -107,9 +111,10 @@ export const PostChain: React.FC<{
         <primitive object={fx.tone} dispose={null} />
         {on.grade ? <primitive object={fx.grade} dispose={null} /> : null}
         {useBlur ? <primitive object={fx.mblur} dispose={null} /> : null}
+        {on.grain ? <primitive object={fx.grain} dispose={null} /> : null}
       </>
     ),
-    [fx, on.ink, on.ao, on.pre, on.bloom, on.grade, useLens, useBlur],
+    [fx, on.ink, on.ao, on.pre, on.bloom, on.grade, on.grain, useLens, useBlur],
   );
   return <EffectComposer multisampling={tier === "draft" ? 2 : 4}>{passes}</EffectComposer>;
 };

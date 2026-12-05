@@ -5,7 +5,7 @@
   "flap": {
     "angry_yell": ["mouth_yell", "mouth_gritted_small"],
     "yell_happy": ["mouth_laugh", "mouth_dash"],
-    "default": ["mouth_talk_a", "mouth_dash"]
+    "default": ["mouth_talk_a", "mouth_dash", "mouth_talk_o"]
   },
   "browLift": { "shock": 0.12, "scared": 0.07, "small_surprise": 0.05, "yell_happy": 0.06 },
   "shake": ["scared", "angry_yell", "effort"],

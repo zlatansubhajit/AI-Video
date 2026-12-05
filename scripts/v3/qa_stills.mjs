@@ -34,6 +34,7 @@ const strict = args.includes("--strict");
 if (strict) args.splice(args.indexOf("--strict"), 1);
 const every = Number(flag("--every") ?? 0);
 const scale = Number(flag("--scale") ?? 1);
+const extra = JSON.parse(flag("--props") ?? "{}"); // QA switches, e.g. --props '{"ink":true}'
 const [id, outDir, list = ""] = args;
 if (!id || !outDir || (!list && !every)) {
   console.error("usage: node scripts/v3/qa_stills.mjs <compositionId> <outDir> [frame,frame,...] [--every N] [--scale S] [--strict]");
@@ -73,7 +74,7 @@ const browserExecutable = process.env.BROWSER || process.env.REMOTION_BROWSER ||
 const chromiumOptions = { gl: process.env.REMOTION_GL || "angle-egl" };
 const chromeMode = process.env.CHROME_MODE || undefined;
 const options = { browserExecutable, chromiumOptions, logLevel: "error", ...(chromeMode ? { chromeMode } : {}) };
-const inputProps = { qa: true };
+const inputProps = { qa: true, ...extra };
 
 const browser = await openBrowser("chrome", options);
 let failed = 0, warned = 0;

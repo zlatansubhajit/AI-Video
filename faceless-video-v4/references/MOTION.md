@@ -11,13 +11,18 @@ they act, and every action lands on a word.
 
 ## Setups and cuts
 
-- A **setup** is one place and one camera that keeps moving. Mean setup length 2.5-4 s (the reference: about
-  14 setups in 45 s). Inside a setup the camera reframes by gliding (see Camera); it does not cut.
+- A **setup** is one place and one camera that keeps moving. At most 6 hard cuts per Short (Ricks Clips: 0-6);
+  one camera travels between beats (FLY_THROUGH: dive down, rise over an edge, through a window, crane up into a
+  new place or time). Inside a setup the camera reframes by gliding (see Camera), about 3 eased moves per 10 s (measured),
+  each about 10 frames in and 10 out; it does not cut. Time jumps use a 6-8 frame dissolve.
+- **Shot grammar:** the mocker gets a big close-up, leaning into the lens; inserts on the key object hold 3-5 s
+  while the change happens; the payoff is a wide, centred shot with the event coming at the lens.
 - **Opening establishing sweep:** Where the story allows, open with a continuous multi-beat tracking or crane
   sweep across the first 1-2 setups (connecting the hook's physical action to the full location and hero)
   instead of cutting straight to a static close-up.
 - Cut only when the place, the time or the point of view changes, or for a punchline.
-- A setup reframes every 1-1.5 s on average: the voice moves on, the camera follows the subject it names.
+- A setup reframes every 3-4 s on average (the reference: 1.8-3.7 glides per 10 s): the voice moves on, the
+  camera follows the subject it names. Between glides the drift keeps the frame alive; more glides read as busy.
 - **Anti-repetition:** Never repeat the same character at the same shot scale and camera angle (e.g., dead-center
   front-facing MCU) more than twice in a sequence. Alternate angles using over-the-shoulder depth shots,
   profile two-shots, low-angle hero frames and high-angle crowd views.
@@ -26,7 +31,7 @@ they act, and every action lands on a word.
 
 | Move | Frames | Size | Ease |
 |---|---|---|---|
-| base drift (every setup) | whole setup | push 0.2-0.3 % per frame plus an arc of 6-10 degrees around the subject (camspeed.py about 0.07-0.2 px/f on holds: quieter than the older handheld reference in CAMERA.md) | linear, soft start |
+| base drift (every setup) | whole setup, from its first frame | `HOLD_PUSH` 0.004 plus `ARC` about 5 degrees per second of setup (`deg` = 5 x seconds, sign alternating between setups); it fades out during each glide and restarts after it. Holds measure 0.13-0.25 px/f on a still set, 0.2-0.5 with acting (reference median 0.36, LOOK_TARGETS "Camera") | linear, soft start |
 | glide to a new framing | 18-30 | any; position, target and lens together | in-out (smootherstep) |
 | quick reframe on a stressed word | 6-10 | up to 1.6x closer | out (cubic), ends 1 frame before the word |
 | whip to a new subject | 5-8 | 20-60 degrees | in-out, with directional blur |
@@ -63,7 +68,10 @@ they act, and every action lands on a word.
 - **A gesture** = anticipation 2-3 frames (small move the opposite way) -> action 4-8 frames (ease-out) ->
   overshoot 1-2 frames -> settle 3-4 frames -> hold. Nothing snaps; nothing loops unless the story loops it.
 - **Timing:** the gesture peak lands 1 frame before its stressed word. The face changes 1-2 frames before the
-  peak. The eyes lead the head by 2-3 frames when looking somewhere new.
+  peak. The eyes lead the head by 2-3 frames when looking somewhere new. The engine does this, do not key it by hand:
+  during a `head.turn` the eyes sit where the head will be 3 frames later (`eyeLeadAt`, `cutout/parts.ts`), and in
+  the 3 frames before a `facing` flip the eyes glance toward the new side (`glanceAt`, `episode/resolve.ts`;
+  masked eyes stay put). Key the turn or the flip on the beat; the eyes arrive first by themselves.
 - **Body parts are keyed separately:** body (lean, hop, sit, kneel, flop), head (tilt, nod, turn), eyes (look,
   lids, blink), brows, mouth, front hand, back hand, legs, held prop. A beat moves one or two parts, not all.
 - **Listeners react.** A second character reacts 6-10 frames after the main beat (a glance, a brow, a lean).

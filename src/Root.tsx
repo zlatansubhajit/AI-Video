@@ -1,7 +1,7 @@
 import React from "react";
 import { Composition } from "remotion";
 import { V3PoseTest } from "./engine/v3/qa/PoseTest";
-import { V3StyleTest, V3WorldTest } from "./engine/v3/qa/WorldTests";
+import { V3CamTest, V3StyleTest, V3WorldTest } from "./engine/v3/qa/WorldTests";
 import { V3CrowdAtlasBake, crowdBakeMetadata } from "./engine/v3/cutout/CrowdAtlasBake";
 import { EpisodeV3 } from "./engine/v3/episode/EpisodeV3";
 import { V3_EPISODES } from "./engine/v3/episode/registry";
@@ -11,7 +11,8 @@ export const Root: React.FC = () => {
     <>
       {/* v3 QA stills */}
       <Composition id="V3StyleTest" component={V3StyleTest} durationInFrames={1} fps={30} width={1080} height={1920} />
-      <Composition id="V3WorldTest" component={V3WorldTest} durationInFrames={5} fps={30} width={1080} height={1920} />
+      <Composition id="V3WorldTest" component={V3WorldTest} durationInFrames={12} fps={30} width={1080} height={1920} />
+      <Composition id="V3CamTest" component={V3CamTest} durationInFrames={600} fps={30} width={1080} height={1920} />
       <Composition id="V3PoseTest" component={V3PoseTest} durationInFrames={90} fps={30} width={1080} height={1920} />
       <Composition id="V3CrowdAtlasBake" component={V3CrowdAtlasBake} durationInFrames={1} fps={30} width={2048} height={3456} calculateMetadata={crowdBakeMetadata} />
       {/* v3 episodes (src/engine/v3/episode/registry.ts): final and draft */}

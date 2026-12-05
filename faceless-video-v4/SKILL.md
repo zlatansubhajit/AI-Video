@@ -1,6 +1,6 @@
 ---
 name: faceless-video-v4
-description: "Produce reference-quality vertical story Shorts (40-60 s): 2D stick-figure cutout characters in a soft-shaded 3D world, a camera that always moves, characters acted part by part on the words, scene lighting, natural narration. Use for any new faceless story video. Starts a git branch per video, finalises story and script with the user, requests image assets and a thumbnail with ready prompts, builds and renders with Remotion + three.js in Docker, then writes the YouTube title, description and hashtags."
+description: "Produce reference-quality vertical story Shorts (55-75 s): 2D stick-figure cutout characters in a soft-shaded 3D world, a camera that always moves, characters acted part by part on the words, scene lighting, natural narration. Use for any new faceless story video. Starts a git branch per video, finalises story and script with the user, requests image assets and a thumbnail with ready prompts, builds and renders with Remotion + three.js in Docker, then writes the YouTube title, description and hashtags."
 ---
 
 # faceless-video-v4
@@ -28,6 +28,7 @@ Read the reference file for a topic before you do that part of the work (in `fac
 | `references/CAMERA.md` | choosing shots and writing `shots.ts` |
 | `references/CHARACTERS.md` | casting, acting (part keys, gestures, props, masks), crowds |
 | `references/WORLD.md` | picking locations, lighting, effects, adding set pieces |
+| `references/MODELS.md` | 3D kit models: where the model library goes, cataloguing, `sync`, placing with `put()` (no model files in git) |
 | `references/AUDIO_VOICE.md` | voice, timing, music, SFX (phases 5-6) |
 | `references/AUDIO_LIBRARY.md` | writing a cue sheet: the user's reusable music and SFX (reuse first, ask only for what is missing) |
 | `src/episodes/two_cups_both_poisoned/` | the v4 worked example: SCRIPT.md with Beats tables, shots.ts with part keys, glides, transitions, golden_drama |
@@ -89,8 +90,10 @@ Read the reference file for a topic before you do that part of the work (in `fac
 
 1. The input can be one line or a detailed story. Write `src/episodes/<slug>/STORY.md` from
    `templates/STORY.md`, following `references/SCRIPT_FORMULA.md`.
-2. Narration: 130-190 words (40-60 s at 3.3 words/s), plain spoken English, contractions, sentences of about
-   8-16 words, numbers that can become callouts.
+2. Narration: 200-280 words (55-75 s at about 3.7 words/s) in the SCRIPT_FORMULA.md structure: hook on the
+   strongest act with the reason hidden, a mocker and a calm hero, escalation in threes, "You see," at 60-85 % with
+   an everyday analogy, the payoff landing on the mocker and looping to the hook. Comma-joined sentences of about
+   8-16 words, 0-1 names, no dates, film dialogue paraphrased.
 3. `docker compose run --rm remotion python3 scripts/v3/story_lint.py src/episodes/<slug>/STORY.md`. Fix every
    FAIL; judge each WARN (a hook that shares words with the last line is giving the twist away).
 4. Show the narration, the duration estimate, the characters and the locations. If `engine` in `config.json` is
@@ -100,8 +103,8 @@ Read the reference file for a topic before you do that part of the work (in `fac
 ## Phase 2: script and shot list (STOP)
 
 1. Write `src/episodes/<slug>/SCRIPT.md` in the format of `templates/SCRIPT.md`. Each `## Shot` is a **setup**: one
-   place and one moving camera, 2.5-4 s (mean about 3 s, about 18-20 setups for a minute). Reframe inside a setup
-   with GLIDE; cut only for a new place, time or point of view, or a punchline. Setups cover the narration word
+   place and one moving camera; at most 7 setups (6 hard cuts) in a Short, joined by FLY_THROUGH travels where the
+   places connect. Reframe inside a setup with about 3 eased GLIDEs per 10 s over a steady base drift; cut only for a new place or time. Setups cover the narration word
    for word, with no gaps. Every setup has Look, Location (with Light), Imitates, Camera (move names from
    `references/CAMERA.md`), Cast with actions and word-anchored expressions, World, Motion, VFX, SFX, Callouts, and
    a `#### Beats` table (MOTION.md): one row per event on one track (CAM, LIGHT, ENV, VFX, SFX, OUT, and
@@ -288,8 +291,8 @@ Never ship it, and say so when you use it.
    docker compose run --rm remotion python3 scripts/v3/camspeed.py out/qa/<slug>/preview.mp4 --slug <slug>
    ```
 
-   `camspeed.py` flags frozen holds and direction flips. v4 holds (ARC 6-10 + push) measure about 0.07-0.2
-   thumbnail px per frame; under 0.06 means the drift is missing. Whips and pans may flip direction on purpose.
+   `camspeed.py` flags frozen holds and direction flips. v4 holds (ARC 5 deg/s + push 0.004) measure about 0.13-0.25
+   thumbnail px per frame on a still set, more with acting; under 0.1 means the drift is missing or too small. Whips and pans may flip direction on purpose.
 4. Fix and repeat until the sheet is clean. Show it to the user. Commit `qa: <slug>`.
 
 ## Phase 8: handoff
@@ -324,7 +327,8 @@ Never ship it, and say so when you use it.
    - **Description:** 2-3 short sentences (setup, absurd action, payoff), then the fact or number the video
      teaches, then 3-5 hashtags with `#shorts` first.
    - **Tags field:** 10-15 comma-separated, from broad topic to the exact phrases people search.
-   - **Pinned comment:** one question that invites a one-word answer.
+   - **Pinned comment:** one question that invites a one-word answer; for a film or book adaptation, "Guess the
+     movie?" (never in the video: no title card at frame 0, no end card; the cover is a payoff frame).
 2. Never name a film, show, book or real person the story resembles in the title, tags or hashtags; borrowing
    another work's name for search traffic reads as misleading.
 3. Show the copy. On approval, commit `publish: <slug> copy`.

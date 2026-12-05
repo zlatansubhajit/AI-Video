@@ -2,7 +2,7 @@
  "BASE_BRANCH": "u/subhajit/faceless-v4",
  "engine": "elevenlabs",
  "fps": 30,
- "pace": 3.3,
+ "pace": 3.7,
  "voice": {
   "elevenlabs": {
    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",

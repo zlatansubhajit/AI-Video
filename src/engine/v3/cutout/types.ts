@@ -120,7 +120,7 @@ export type AssetRec = {
   file: string;
   w: number;
   h: number;
-  kind: "bust" | "extra" | "prop" | "feature" | "texture" | "part";
+  kind: "bust" | "extra" | "prop" | "feature" | "texture" | "part" | "model";
   url: string;
   // bust
   build?: Build;

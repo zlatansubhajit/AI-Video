@@ -59,14 +59,15 @@ wraparound windscreen over the moving ocean; hero [-1.5,1.4,2.9] -> [0.15,1.05,-
 
 ## Light presets
 
-| `light` | sun | sky (top → horizon) | use |
+| `light` | sun | sky (top → horizon, 4 stops in `LIGHTS3`) | use |
 |---|---|---|---|
-| day | warm white, high | `#3d8fe0` → `#a9d6f5` | default |
-| sunrise | orange, low, long shadows | `#7fb6ea` → `#ffd9a8` | dawn / payoff progression |
-| golden | warm, low | `#5aa0e6` → `#ffe0b0` | afternoon / standard exterior |
+| day | warm white, high | `#4284d3` → `#c9d5f0` | default |
+| sunrise | peach, low key behind the subject, pale airy sky | `#7fa6e0` → `#ffd9a8` | dawn / payoff progression |
+| golden | warm, low | `#8c78c4` → `#ffd08a` | afternoon / standard exterior |
 | overcast_bright | cool, soft | `#9fbfe0` → `#e6eef7` | flat, tired scenes |
-| night | blue moon, stars, glowing windows | `#0b1640` → `#24407a` | night; pair with practical `PointLight` lanterns/fires |
-| interior_warm | warm key and cool fill | n/a | indoor locations |
+| night | blue moon, stars, glowing windows | `#2c467e` → `#3d5890` (slate blue) | night; pair with practical `PointLight` lanterns/fires |
+| dusk | sun on the horizon, lamps lit | `#365296` → `#ff9a5c` | between golden_drama and night |
+| interior_warm | dim warm base, lilac fill; the room lamps are the key | n/a | indoor locations (Indoor light rule below) |
 | golden_drama | very low orange sun (8 degrees), dark violet/indigo fill, deep shadow side on the cards | `#3f6cc0` → `#ffb070` | the punchline close-up; pair with `vignette: 0.7` |
 
 ### Lighting rules (v4.1, MOTION.md)
@@ -89,6 +90,52 @@ wraparound windscreen over the moving ocean; hero [-1.5,1.4,2.9] -> [0.15,1.05,-
   `then: { at, light }` for hard switches (lamp/alarm) and `then: { at, light, fade: 30-60 }` for smooth
   in-setup shifts. Flashbacks enter and leave through `out: { type: "dip_black" }`.
 - Lantern-lit actors at night: `lit: true` / `lantern: true`.
+
+### Preset palette rules (v4.2, measured against LOOK_TARGETS.md)
+
+These live in `LIGHTS3` (`world/lights.ts`); a new or retuned preset follows them, an episode never patches them.
+- **The light carries the hue, not the albedo.** Low-sun presets set `sat` (world albedo saturation, 0.75 for
+  golden) so grass and walls take the sun's colour instead of staying daylight green. Characters are not affected.
+- **Warm key, violet fill:** golden sun `#ffb878`, fill `#b0a4e4`. A blue-grey fill turns sunset shade grey.
+- **Painted backdrops take the air colour:** `haze` (golden 0.4, sunrise 0.3, golden_drama 0.45, dusk 0.5) washes
+  the backdrop toward the fog colour, so a daylit painting reads as sunset distance. Day leaves it at 0.
+- **Grade last, gently:** the grade fixes tone (lifted shadows, mids), never hue. Pushing hue in the grade tints
+  the white heads.
+- **Per-preset fit (2026-12-05, V3WorldTest):** day: sun 2.2, fill `#c6cdf5` at 1.5, `cool` 0.65 (shade
+  pulled toward the lilac fill, not brown), `sat` 1 (below 1 the day turns muddy: vivid fell to 0.02 at 0.8), day
+  grade mids 0.6. Night: a slate sky (`#3d5890`, C* about 33), never a saturated royal blue (vivid doubled to 0.49);
+  night grade highlights lifted (0.78 / 0.94) so lamps and heads stay bright. Sunrise: a low key behind the
+  subject (`key` az 25, el 14) like golden, `sat` 0.85, golden grade at 0.6: a front-lit sunrise washes out.
+  golden_drama and dusk met their bands unchanged (dusk p50 about 33: darker than sunset, brighter than night).
+- **Indoor light (2026-12-05, V3WorldTest 6 bank, 7 hab, 8 FBI office):** the room's own lamps are the key;
+  `interior_warm` is only the base (sun 1.3, lilac fill `#c4c0ea` at 0.85, `cool` 0.6, `sat` 0.9). A room
+  `PointLight` sits about 2 m from the heads at 10-20 cd (bank chandeliers 10, hab key 20), a desk lamp at 0.3-0.5 m
+  at about 9. Lamp light gets a soft knee in the engine: world surfaces unchanged up to 0.8 and never above 1.5
+  (`shade.ts`), a card's summed lamp light unchanged up to 0.25 of the albedo and never above 0.6
+  (`cardshade.ts`), so a lamp beside paper or a head reads as light, not a white blob. Do not raise a room light
+  to brighten a dim room: lower the grade or add a second lamp. Interiors measured: bank L* p50 57, hab 64 (white tent),
+  FBI 38 (a dark office lit by one lamp on purpose). No environment map: twoTone zeroes indirect light.
+- **Light shafts (2026-12-05, V3WorldTest 10 low sun, 11 FBI window):** the reference shows light as visible
+  shapes: a fan of soft rays around a low sun, cones under hanging lamps and spotlights, beams through windows.
+  Sun rays are automatic: every preset with the sun below 20 degrees draws them with the disc and halo
+  (`lights.ts` `rays`), so a low-sun shot should frame the sun over a low horizon (farm hills, open sea);
+  a tall backdrop or wall in front of it hides disc and rays. Lamps and windows take `lightShaft(from, to, r0, r1,
+  color, k, sides)` from `world/Vfx.tsx`: 32 sides for a round lamp cone (k about 0.2, beside a real
+  SpotLight as in the dark alley), 4 sides for a window beam (k about 0.35, the window's light colour, slanting
+  down 40-60 degrees so the camera sees its sides, not its end). One shaft per room or street, where the eye
+  should go; the shaft is the light's shape, not a light, so it brightens nothing.
+- **No ink outlines on the world (A/B 2026-12-05, V3WorldTest 0-9):** world ink (`toggles.ink`, QA switch
+  `qa_stills.mjs --props '{"ink":true}'`) scratches up trees, grass tufts and cloud rims, speckles aerials and
+  pulls the shadow end down (L* p2 7.8 -> 3.8, reference 8.6), vivid share 0.151 -> 0.138. The reference
+  world has no outlines. Keep it off.
+- **Check a preset on stills with `scripts/v4/look_metrics.py`** against the LOOK_TARGETS pass bands, not by eye.
+
+### Surfaces
+
+Every world surface is painted in code (`world/painters.ts`): flat colour fields, thin soft joints, broad soft
+variation, no outlines and no photo noise. A new surface gets a painter, not an image file: same tile size in
+metres as its `textured()` uses, every random element drawn through `wrapX`/`wrap2` (or whole-cycle sines) so it
+tiles, and its mean colour close to the old image's so set tints still hold. 3D kit models: `MODELS.md`.
 
 ### Mandatory exterior horizon & atmosphere rig
 
@@ -178,6 +225,7 @@ never random: `gusts` at plot turns (a reveal, a yell, the poisoning).
 
 Cottage, Porch, Sign, Windmill, Fences, Sunflowers, Corn, Pumpkins, Trees, Hills, Clouds, Smoke, Backdrop,
 TownSquare, Tabletop, Plow, Barn, Ground, DigHoles. `WorldKit.tsx` assembles them into locations.
+GLB models from free kits (cars, buildings, street props) are placed with `put()`: see `MODELS.md`.
 
 ## Set-builder recipe (new location)
 

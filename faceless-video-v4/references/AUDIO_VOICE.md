@@ -3,7 +3,7 @@
 ## The target voice
 
 One male narrator, American English, a bright energetic storyteller with wide intonation; pitch median about
-150-170 Hz; fast and continuous (3.3 words/s); compressed, always over a light music bed.
+150-170 Hz; fast and continuous (3.5-4.5 words/s, about 3.7; the pace comes from the script, never from atempo); compressed, always over a light music bed.
 
 **Never clone the reference narrator.** Clone only a voice the user owns or has licensed.
 

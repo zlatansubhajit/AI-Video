@@ -46,14 +46,14 @@ export const BLINK: readonly string[] = data.blink;
 export const isExpr =(s: string): s is ExprName => s in TABLE;
 
 const blinkCache = new Map<number, number[]>();
-/** frames on which a spontaneous blink starts: every 45..90 frames, seeded */
+/** frames on which a spontaneous blink starts: every 15..69 frames (0.5-2.3 s, the reference rate), seeded */
 const blinks = (seed: number, upTo: number): number[] => {
   let list = blinkCache.get(seed);
   if (!list) {
-    list = [Math.round(20 + hash(seed, 1) * 40)];
+    list = [Math.round(10 + hash(seed, 1) * 30)];
     blinkCache.set(seed, list);
   }
-  while (list[list.length - 1] <= upTo) list.push(list[list.length - 1] + 45 + Math.floor(hash(seed, list.length + 1) * 45));
+  while (list[list.length - 1] <= upTo) list.push(list[list.length - 1] + 15 + Math.floor(hash(seed, list.length + 1) * 54));
   return list;
 };
 
@@ -90,7 +90,8 @@ export const faceAt = (steps: ExprStep[], frame: number, seed: number, flap = 0)
   let mouth = row.mouth;
   if (flap > 0) {
     const pair = FLAP[cur.expr] ?? FLAP.default;
-    mouth = pair[flap === 2 ? 0 : 1];
+    // visemes: 3 = a loud peak, the wide "o" shape when the expression has one
+    mouth = flap === 3 ? pair[2] ?? pair[0] : pair[flap >= 2 ? 0 : 1];
   }
   return {
     expr: cur.expr,
@@ -116,8 +117,8 @@ export const faceAt = (steps: ExprStep[], frame: number, seed: number, flap = 0)
   };
 };
 
-/** Per-frame flap track of spoken lines: 0 = silent, 1 = mouth closed, 2 = open. Open when the voice is
- *  above 35 % of the line's peak; every shape is held at least 3 frames. */
+/** Per-frame flap track of spoken lines: 0 = silent, 1 = mouth closed, 2 = open, 3 = wide open. Open when the
+ *  voice is above 35 % of the line's peak, wide above 75 %; every shape is held at least 3 frames. */
 export const flapTrack = (env: number[], ranges: [number, number][], total: number): Uint8Array => {
   const out = new Uint8Array(total);
   for (const [a, b] of ranges) {
@@ -126,7 +127,8 @@ export const flapTrack = (env: number[], ranges: [number, number][], total: numb
     for (let f = lo; f < hi; f++) peak = Math.max(peak, env[f] ?? 0);
     let state = 1, held = 3;
     for (let f = lo; f < hi; f++) {
-      const want = (env[f] ?? 0) > 0.35 * peak ? 2 : 1;
+      const e = env[f] ?? 0;
+      const want = e > 0.75 * peak ? 3 : e > 0.35 * peak ? 2 : 1;
       if (want !== state && held >= 3) {
         state = want;
         held = 0;

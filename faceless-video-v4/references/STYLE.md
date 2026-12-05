@@ -5,7 +5,7 @@
 | Property | Rule |
 |---|---|
 | Frame | 1080x1920, 30 fps; draft 540x960 |
-| Cuts | hard cuts only, mean 1.5-2.2 s, shortest about 0.45 s on a single punch word |
+| Cuts | at most 6 hard cuts per Short; one camera travels through a connected world between beats |
 | Camera | holds with a slow push, punctuated by snap-ins, quick pans and tilts, a reveal, a fly-through, a crane; impact shake only on heavy hits, never handheld |
 | Captions | one word at a time, hard swap, white rounded bold sans, black outline, centred at about 71 % height, punctuation kept |
 | Callouts | big white text with a black outline in the upper third ("$1", "7 DAYS"); no badge, no tilt |
@@ -14,7 +14,8 @@
 
 ## World
 
-- Soft-shaded, textured 3D with **no ink outlines**. Only the 2D characters have black outlines.
+- Soft-shaded, textured 3D with **no ink outlines** (A/B measured, WORLD.md). Only the 2D characters have black outlines.
+- Light you can see: sun rays around a low sun, cones under lamps, beams through windows (WORLD.md "Light shafts").
 - Clean stylised surfaces: grey roof tiles, white plaster, wood planks, red brick, painted signs; soft shadows,
   ambient occlusion, bright saturated colours, bloom on lit windows and lanterns.
 - Ground: sun-baked cracked earth (tan `#c8a468`, cracks `#7d5a34`) with pale dead-grass tufts. Dug ground is
@@ -35,9 +36,11 @@ code (close to a circle, one short almost-straight stretch whose ends curve a li
 pressed onto a simple painted torso (no neck, no gap) that the code bends into a tapered box, pear, flared cup or
 barrel with uneven sides; hair painted on the head like the costume on the torso; hats as objects sitting on top.
 The costume is flat colours and bold patterns (bands, rivets, chains, painted collar and belt). The art is
-completely flat: no drawn shade, shine or highlight. The engine lights it: the side gradient, a vertical sheen on the
-torso and a light streak on hair and hats (`cutout/materials.ts`, strength per light preset `char.sheen`, default
-0.3, night 0.12). Head-to-torso ratios and torso shapes differ in every cast. Still sleeveless, no capes.
+completely flat: no drawn shade, shine or highlight. The engine lights it: the side gradient and a reflected-light sheen
+that bends around the form: a crescent at a fixed inset from the light-side outline (up and toward the sun), over the
+shoulder and down the torso side, over the hair, hat and cheek. Never a straight vertical stripe, never on the
+outline, faint on the white face (`cutout/materials.ts`, strength per light preset `char.sheen`, default 0.3, night
+0.12; peak about 0.21 on the torso). Head-to-torso ratios and torso shapes differ in every cast. Still sleeveless, no capes.
 
 ## Framing
 
@@ -59,7 +62,7 @@ torso and a light streak on hair and hats (`cutout/materials.ts`, strength per l
 | fake holes with flat dark discs that pop in | `DigHoles`: rims that grow while someone digs and persist |
 | rotate a model about the wrong origin | rotate a group placed at the hub or joint |
 | restart background motion at each cut | drive it from the global frame |
-| hold a shot for 4 s with nothing new | cut every 1.75 s or so |
+| hold a shot for 4 s with nothing new | keep the drift going and glide to a new framing every 3-4 s |
 | handheld shake, or a kick on light moments | snap-ins, quick pans, smooth handheld sway for fear |
 | use two-word coloured uppercase captions or badge callouts | one white word; plain big callouts |
 | use a flat robotic voice or noise beds | a lively natural voice; pluck-and-bass music, sparse ambience (supplied ambience files are fine; no synthetic hiss beds) |

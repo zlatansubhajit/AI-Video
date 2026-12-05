@@ -177,7 +177,11 @@ export type ShotDef = {
   location: "farm" | "porch" | "macro_ground" | "town_square" | "macro_tabletop" | string;
   light: LightName3;
   camera: CameraBase & { moves?: CameraMove[] };
-  /** blur radius at infinity in px at 1080 wide; 0 = everything sharp */
+  /** key light for this setup, measured from the base camera's view axis and frozen for the setup (an orbit does
+   *  not swing it): az 0 = sun straight ahead (backlight), 90 = from screen right, 180 = behind the camera,
+   *  negative = screen left; el = degrees above the horizon. Default: the light preset's own key. */
+  key?: { az: number; el: number };
+  /** blur radius at infinity in px at 1080 wide; 0 = everything sharp (default: by shot size, see defaultDof) */
   dof?: number;
   /** focus distance in metres (default: distance to the camera target) */
   focus?: number;

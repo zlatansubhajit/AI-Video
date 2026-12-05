@@ -122,6 +122,10 @@ export type PartTracks = {
 
 export const emptyParts = (): PartTracks => ({ lean: [], tilt: [], nod: [], turn: [], handF: [], handB: [], eyes: [], brows: [], mouth: [], blink: [], propHand: [], propTilt: [], propBehind: [] });
 
+/** eyes lead the head (MOTION.md): how far the head turn will have moved LEAD frames from now, in faceDx units */
+export const EYE_LEAD = 3;
+export const eyeLeadAt = (t: PartTracks, frame: number) => 0.16 * (numAt(t.turn, frame + EYE_LEAD) - numAt(t.turn, frame));
+
 /** apply the body channels to a pose (in place) */
 export const applyParts = (p: Pose, t: PartTracks, frame: number, geom: RigGeom) => {
   p.lean += numAt(t.lean, frame) * D;

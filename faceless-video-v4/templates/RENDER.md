@@ -12,7 +12,7 @@ docker compose run --rm remotion npx remotion bundle src/index.ts --out-dir ./bu
 # Draft 540x960 (GPU)
 docker compose --profile gpu run --rm remotion-gpu npx remotion render ./build/site <id>Draft out/<slug>_draft.mp4 --gl=angle-egl
 # Final 1080x1920 (GPU draws, NVENC encodes)
-docker compose --profile gpu run --rm remotion-gpu npx remotion render ./build/site <id> out/<slug>_final.mp4 --gl=angle-egl --codec h264 --hardware-acceleration=required --video-bitrate=16M
+docker compose --profile gpu run --rm remotion-gpu npx remotion render ./build/site <id> out/<slug>_final.mp4 --gl=angle-egl --codec h264 --hardware-acceleration=required --video-bitrate=16M --image-format=png
 # If Docker runs out of memory, render the final in segments instead (keep -AudioFile: its default is another video's mix)
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/render_segments.ps1 -Composition <id> -OutFile out/<slug>_final.mp4 -TotalFrames <total_frames> -SegmentSize 250 -Codec h264 -VideoBitrate 16M -AudioFile public/audio/<slug>_mix.mp3
 # Verify

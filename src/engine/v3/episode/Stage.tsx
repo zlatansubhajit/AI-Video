@@ -11,20 +11,22 @@ import { CrowdAtlasData, CrowdField } from "../cutout/CrowdAtlas";
 import { ArmyField } from "../cutout/Army";
 import { blendPose, poseFor, speedOf, withCarry } from "../cutout/poses";
 import { BLINK, faceAt } from "../cutout/face";
-import { applyFaceParts, applyParts } from "../cutout/parts";
+import { applyFaceParts, applyParts, eyeLeadAt } from "../cutout/parts";
 import { HD, AssetSet, Pose } from "../cutout/types";
 import { cardDepthMaterial } from "../cutout/materials";
 import { blobTexture } from "../cutout/textures";
 import { createMaterials, Mats, Piece, WIND, WorldCtx, WorldState, WORLD_TEXTURES } from "../world/materials";
 import { buildLocation, setOf } from "../world/WorldKit";
-import { applyLight3, createRig3, LIGHTS3, mixLight3 } from "../world/lights";
+import { SET_MODELS } from "../world/models";
+import { applyLight3, createRig3, keyed, LIGHTS3, mixLight3 } from "../world/lights";
+import { twoTone } from "../../look/shade";
 import { buildVfx, createLantern, VfxEvent } from "../world/Vfx";
 import { buildCoinRain, buildGlobe, buildGoldRock, buildMark, PathAt, trailDashes } from "../world/inserts";
 import { buildPlow } from "../world/Plow";
 import { buildDrip, buildFlame } from "../world/Flame";
 import { ANCHORS } from "../world/anchors";
 import { evalCamera, placeCamera } from "../camera/moves";
-import { ACTION_PROPS, AUTO_PROP, motionAt, overlayAt, ResolvedActor, ResolvedEpisode, ResolvedShot, shotAtFrame, trackAt, whipYawAt } from "./resolve";
+import { ACTION_PROPS, AUTO_PROP, glanceAt, motionAt, overlayAt, ResolvedActor, ResolvedEpisode, ResolvedShot, shotAtFrame, trackAt, whipYawAt } from "./resolve";
 import { cameraInside, occluderOf, qaLog } from "../qa/telemetry";
 
 const UP = new THREE.Vector3(0, 1, 0);
@@ -40,6 +42,7 @@ export const episodeTextures = (ep: ResolvedEpisode, set: AssetSet): string[] =>
   for (const c of Object.values(ep.def.cast)) ids.push(...characterTextures(c, set));
   for (const s of ep.shots) {
     ids.push(`${s.def.location}_backdrop`); // a new location's painted panorama (kept only if the asset exists)
+    ids.push(...(SET_MODELS[setOf(s.def.location)] ?? []));
     for (const a of s.actors) for (const [, p] of a.prop) if (p && p !== AUTO_PROP) ids.push(p);
     for (const o of s.objects) if (o.def.type === "prop") ids.push(o.def.id);
     if (s.army) ids.push(...s.army.cards, ...(s.army.banners ? ["prop_banner"] : []));
@@ -75,6 +78,7 @@ const actorState = (a: ResolvedActor, frame: number, rig: CutoutRig): ActorState
   const authored = trackAt(a.prop, frame);
   const prop = authored === AUTO_PROP ? (carrying ? "prop_shovel" : ACTION_PROPS[seg.action] ?? null) : authored;
   const pos = new THREE.Vector3(...move.pos);
+  const look = trackAt(a.look, frame), glance = glanceAt(a.facing, frame);
   return {
     pos,
     pose: p,
@@ -85,7 +89,8 @@ const actorState = (a: ResolvedActor, frame: number, rig: CutoutRig): ActorState
       face,
       masked: trackAt(a.mask, frame),
       prop,
-      look: trackAt(a.look, frame),
+      look: look + (glance.target - look) * glance.k,
+      eyeLead: eyeLeadAt(a.parts, frame),
       boost: null,
     },
   };
@@ -126,7 +131,7 @@ type ShotThing = { piece: Piece; billboard?: boolean; lantern?: THREE.Vector3 };
 
 const buildStage = (ep: ResolvedEpisode, assets: V3Assets, atlas: CrowdAtlasData | null, tier: Tier) => {
   const world = new THREE.Group();
-  const mats = createMaterials(assets.set, assets.bank);
+  const mats = createMaterials(assets.set, assets.bank, assets.models);
   const light = createRig3(tier === "draft" ? "draft" : "final");
   world.add(light.group);
   const lantern = createLantern();
@@ -142,6 +147,13 @@ const buildStage = (ep: ResolvedEpisode, assets: V3Assets, atlas: CrowdAtlasData
     let p = sets.get(key);
     if (!p) {
       p = buildLocation(mats, key, { signText: ep.def.signText, priceText: ep.def.priceText, holes: () => ep.holes });
+      // two-tone light on every lit set material (shade.ts): coloured shade at half the lit value, soft terminator
+      p.root.traverse((o) => {
+        const mesh = o as THREE.Mesh;
+        if (!mesh.isMesh) return;
+        for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material])
+          if (m instanceof THREE.MeshStandardMaterial || m instanceof THREE.MeshLambertMaterial || m instanceof THREE.MeshPhongMaterial) twoTone(m);
+      });
       sets.set(key, p);
       world.add(p.root);
     }
@@ -272,14 +284,21 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
   const def = shot.def;
   const local = frame - shot.start;
   const switched = def.then && shot.thenAt !== undefined && frame >= shot.thenAt ? def.then : null;
-  const base = LIGHTS3[def.light];
-  if (!base) throw new Error(`shot ${shot.id}: unknown light "${def.light}"`);
+  if (!LIGHTS3[def.light]) throw new Error(`shot ${shot.id}: unknown light "${def.light}"`);
+  // the key light is turned to this setup's base camera before any blend, so an orbit or a fade never swings it
+  const base = keyed(LIGHTS3[def.light], def.camera, def.key ?? LIGHTS3[def.light].key);
   let preset = base;
+  let nightK = base.night ? 1 : 0;
+  let gradeTo: { light: typeof base.grade; t: number } | undefined;
   if (def.then?.light && shot.thenAt !== undefined && frame >= shot.thenAt) {
-    const to = LIGHTS3[def.then.light];
-    if (!to) throw new Error(`shot ${shot.id}: unknown light "${def.then.light}"`);
+    if (!LIGHTS3[def.then.light]) throw new Error(`shot ${shot.id}: unknown light "${def.then.light}"`);
+    const to = keyed(LIGHTS3[def.then.light], def.camera, def.key ?? LIGHTS3[def.then.light].key);
     const k = def.then.fade ? Math.min(1, (frame - shot.thenAt) / def.then.fade) : 1;
-    preset = k >= 1 ? to : mixLight3(base, to, k * k * (3 - 2 * k));
+    const e = k * k * (3 - 2 * k);
+    preset = k >= 1 ? to : mixLight3(base, to, e);
+    nightK += ((to.night ? 1 : 0) - nightK) * e;
+    // the grade blends across the fade instead of switching half-way (the mixed preset carries base's grade)
+    if (k < 1) { preset = { ...preset, grade: base.grade, gradeAmount: base.gradeAmount + (to.gradeAmount - base.gradeAmount) * e }; gradeTo = { light: to.grade, t: e }; }
   }
 
   // camera
@@ -299,13 +318,14 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
         return new PathAt(o.path).at(o.def.type === "prop" && o.def.linear ? u : u * u * (3 - 2 * u)).x;
       },
     });
-    // impact shake: damped, deterministic, and part of camAt so the motion blur sees it
+    // impact shake: flips direction every frame for 6-8 frames, damped, deterministic, and part of camAt so the
+    // motion blur sees it
     for (const k of shot.shakes) {
-      const d = (shot.start + lf - k.frame) / fps;
-      if (d < 0 || d * fps >= k.frames) continue;
-      const m = k.amp * Math.exp(-5 * d) * (1 - (d * fps) / k.frames);
+      const n = shot.start + lf - k.frame;
+      if (n < 0 || n >= k.frames) continue;
+      const m = k.amp * (1 - n / k.frames) * (Math.floor(n) % 2 ? -1 : 1);
       const right = s.target.clone().sub(s.pos).cross(UP).normalize();
-      const off = right.multiplyScalar(m * Math.sin(40 * d)).add(new THREE.Vector3(0, m * 0.7 * Math.cos(37 * d), 0));
+      const off = right.multiplyScalar(m).add(new THREE.Vector3(0, m * 0.6 * (Math.floor(n / 2) % 2 ? -1 : 1), 0));
       s.pos.add(off);
       s.target.add(off);
     }
@@ -339,9 +359,8 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
     rig.root.visible = trackAt(a.visible, frame);
     if (!rig.root.visible) continue;
     const s = actorState(a, frame, rig);
-    const lit = !!(a.def.lantern || a.def.lit);
-    const warm = lit && preset.night;
-    rig.update({ ...s.rig, camera: cam, blob: preset.blob, renderHeight: height, boost: warm ? [3.0, 2.2, 1.2] : null });
+    // lantern light reaches the card through the card shader's point-light loop (cardshade.ts), not a flat boost
+    rig.update({ ...s.rig, camera: cam, blob: preset.blob, renderHeight: height, boost: null });
     if (QA) qaActors.push({ id: a.id, speaking: (a.flap?.[frame] ?? 0) > 0, fg: !!a.def.fg, pts: rig.qaPoints(), gap: rig.propGap });
     if (a.def.lantern) lanternAt = rig.handWorld().add(new THREE.Vector3(0, -0.16, 0.12));
     const chair = ANCHORS.porch_chair;
@@ -370,7 +389,7 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
     if (typeof v === "number" && typeof from === "number") thenState[n] = from + (v - from) * kState * kState * (3 - 2 * kState);
   }
   const state: WorldState = { ...def.state, ...thenState, signShake, chairRock, gust };
-  const ctx: WorldCtx = { frame, camera: cam, night: preset.night, glow: preset.glow, cloud: preset.cloud, fog: preset.fog.color, state };
+  const ctx: WorldCtx = { frame, camera: cam, night: preset.night, glow: preset.glow, fog: preset.fog.color, haze: preset.haze ?? 0, state };
 
   for (const p of stage.sets.values()) p.root.visible = false;
   const loc = stage.location(def.location);
@@ -403,15 +422,13 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
   const field = stage.crowd(shot);
   if (field) {
     field.mesh.visible = true;
-    const c = preset.char;
-    field.update(frame, cam, c.tint.map((k) => 1 + (k - 1) * c.tintK) as [number, number, number]);
+    field.update(frame, cam); // lit like the cards (crowdShade.ts)
   }
   for (const a of stage.armies.values()) a.root.visible = false;
   const host = stage.army(shot);
   if (host) {
     host.root.visible = true;
-    const c = preset.char;
-    host.update(frame, cam, c.tint.map((k) => 1 + (k - 1) * c.tintK) as [number, number, number], gust);
+    host.update(frame, cam, gust);
     if (QA) qaLog({ type: "crowd", frame, id: shot.id + ":army", variants: host.variants, count: host.count });
   }
   for (const m of PROP_BLOBS) m.opacity = preset.blob;
@@ -439,7 +456,7 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
   // light
   const distance = camState.pos.distanceTo(camState.target);
   const radius = Math.min(32, Math.max(6, Math.round(distance * 1.1)));
-  applyLight3(stage.light, preset, cam, camState.target.clone().setY(0), radius);
+  applyLight3(stage.light, preset, cam, camState.target.clone().setY(0), radius, nightK);
   scene.fog = stage.light.fog;
 
   // focus: distance along the view axis
@@ -452,16 +469,24 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
         scene={scene}
         camera={cam}
         light={preset.grade}
-        dof={def.dof ?? 0}
+        gradeTo={gradeTo}
+        dof={def.dof ?? defaultDof(def.camera)}
         focus={focus}
         tier={tier}
-        toggles={{ ink: false, lens: tier === "final", bloom: true, grade: true, ao: true }}
+        toggles={{ ink: !!(getInputProps() as { ink?: boolean }).ink, lens: true, bloom: true, grade: true, ao: true, grain: tier !== "draft" }}
         world={stage.world}
         gradeAmount={preset.gradeAmount}
         motionBlur={blur}
       />
     </>
   );
+};
+
+/** depth of field by shot size (LOOK_TARGETS: about a third of shots): close-ups and inserts, whose frame is under
+ *  ~1.4 m tall at the subject, get a soft background; medium and wide shots stay sharp */
+export const defaultDof = (c: { pos: number[]; target: number[]; fov: number }) => {
+  const d = Math.hypot(c.pos[0] - c.target[0], c.pos[1] - c.target[1], c.pos[2] - c.target[2]);
+  return 2 * d * Math.tan((c.fov * Math.PI) / 360) < 1.4 ? 5 : 0;
 };
 
 export const crowdNeeded = (ep: ResolvedEpisode) => ep.shots.some((s) => s.crowd.length > 0);

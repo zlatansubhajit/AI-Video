@@ -21,7 +21,7 @@
 <topic>, <topic variant>, <key fact or term>, <format: animated story, cartoon>, <search phrase people type>
 ```
 
-**Pinned comment:** <a question that invites a one-word answer, or the fact as a one-liner>
+**Pinned comment:** <a question that invites a one-word answer ("Guess the movie?" for an adaptation), or the fact as a one-liner>
 
 ## Thumbnail
 

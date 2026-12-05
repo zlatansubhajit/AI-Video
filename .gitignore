@@ -59,3 +59,5 @@ public/audio/*.mp3
 # the audio library (the user's music and SFX, catalogued in faceless-video-v4/references/AUDIO_LIBRARY.md)
 public/audio/music/
 public/audio/sfx/
+# 3D models: built from the user's model library by scripts/v4/models.mjs sync (catalogued in the lib manifest)
+public/assets/v3/lib/models/

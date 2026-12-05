@@ -40,7 +40,7 @@ vec3 outgoingLight = diffuseColor.rgb * tintK;
     // INNER warm rim, golden only: the outermost ~2 px (at 1080 wide) of the HEAD skin / TORSO silhouette on the
     // sun-facing edge. No offset copy: we only test whether the next pixels toward the sun are outside the card.
     // Hats, legs, rifles and other thin parts are skipped (inner sample must be skin, or torso at least ~40 units thick).
-    float warm = smoothstep( 0.2, 0.4, 1.0 - uCharTint.b );
+    float warm = smoothstep( 0.2, 0.4, uCharTint.r - uCharTint.b );   // warm light only (a blue night tint is not "warm")
     float sl = length( sunV.xy );
     vec2 d2 = sunV.xy / max( sl, 1e-4 );
     vec2 duv = 2.0 * uPx * ( d2.x * dFdx( vMapUv ) + d2.y * dFdy( vMapUv ) );
@@ -63,6 +63,29 @@ vec3 outgoingLight = diffuseColor.rgb * tintK;
   #endif
 }
 #endif
+// lamps, fire, lanterns and spots reach the card too: a virtual normal facing the lens, wrapped (front light full,
+// light from behind half), distance falloff capped so a lantern in the hand does not blow the face out; the sum gets
+// a soft knee (unchanged up to 0.25 of the albedo, never above 0.6) so a 30 cd room key reads as light, not a blown head
+vec3 lamps = vec3( 0.0 );
+#if NUM_POINT_LIGHTS > 0
+for ( int i = 0; i < NUM_POINT_LIGHTS; i ++ ) {
+  vec3 lv = pointLights[ i ].position - geometryPosition;
+  float fall = min( getDistanceAttenuation( length( lv ), pointLights[ i ].distance, pointLights[ i ].decay ), 1.5 );
+  lamps += pointLights[ i ].color * fall * ( 0.55 + 0.45 * normalize( lv ).z ) * ( RECIPROCAL_PI * 0.3 );
+}
+#endif
+#if NUM_SPOT_LIGHTS > 0
+for ( int i = 0; i < NUM_SPOT_LIGHTS; i ++ ) {
+  vec3 lv = spotLights[ i ].position - geometryPosition;
+  vec3 ld = normalize( lv );
+  float cone = getSpotAttenuation( spotLights[ i ].coneCos, spotLights[ i ].penumbraCos, dot( ld, spotLights[ i ].direction ) );
+  float fall = min( getDistanceAttenuation( length( lv ), spotLights[ i ].distance, spotLights[ i ].decay ), 1.5 );
+  lamps += spotLights[ i ].color * fall * cone * ( 0.55 + 0.45 * ld.z ) * ( RECIPROCAL_PI * 0.3 );
+}
+#endif
+float lm = max( lamps.r, max( lamps.g, lamps.b ) );
+if ( lm > 0.25 ) lamps *= ( 0.25 + ( lm - 0.25 ) / ( 1.0 + ( lm - 0.25 ) / 0.35 ) ) / lm;
+outgoingLight += diffuseColor.rgb * lamps;
 `;
 
 const DECL = "#include <common>\nuniform vec3 uCharTint; uniform float uCharShade; uniform float uGrad; uniform float uBodyGrad; uniform vec3 uSideTint; uniform vec3 uRimFar;"
@@ -80,7 +103,7 @@ export function cardShade(m: THREE.MeshLambertMaterial) {
       .replace("#include <lights_fragment_begin>", "float sunVis = 1.0;\n" + LFB)
       .replace("vec3 outgoingLight = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + totalEmissiveRadiance;", CARD);
   };
-  m.customProgramCacheKey = () => "card9";
+  m.customProgramCacheKey = () => "card11";
   return m;
 }
 
