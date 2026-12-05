@@ -13,7 +13,7 @@ import { applyCardLight, LIGHTS3, type LightName3 } from "../world/lights";
 import type { ActionName, CharacterDef } from "../cutout/types";
 
 /** tilt: extra head tilt in degrees; hat: swap the hat of a composed card (null = bare head) */
-type Cell = { action: ActionName; card: string; prop?: string; expr: ExprName; mask?: string; facing?: -1 | 0 | 1; tilt?: number; hat?: string | null };
+type Cell = { action: ActionName; card: string; prop?: string; expr: ExprName; mask?: string; facing?: -1 | 0 | 1; tilt?: number; hat?: string | null; extras?: string[] };
 
 const CELLS: Cell[] = [
   { action: "idle", card: "farmer", expr: "smug", facing: 0 },
@@ -54,7 +54,7 @@ const Scene: React.FC<{ assets: V3Assets; cells: Cell[]; cols: number; light: Li
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const { camera, scene } = useThree();
-  const defs = useMemo<CharacterDef[]>(() => cells.map((c) => ({ card: c.card, mask: c.mask, hat: c.hat })), [cells]);
+  const defs = useMemo<CharacterDef[]>(() => cells.map((c) => ({ card: c.card, mask: c.mask, hat: c.hat, extras: c.extras })), [cells]);
   const rigs = useMemo(() => defs.map((d) => new CutoutRig(d, assets.set, assets.bank)), [defs, assets]);
   const rows = Math.ceil(cells.length / cols);
 
@@ -108,7 +108,7 @@ const Scene: React.FC<{ assets: V3Assets; cells: Cell[]; cols: number; light: Li
 export const V3PoseTest: React.FC<{ cells?: Cell[]; cols?: number; slug?: string; light?: LightName3 }> = ({ cells = CELLS, cols = COLS, slug, light = "day" }) => {
   const { width, height } = useVideoConfig();
   const assets = useV3Assets(slug, (set) => [
-    ...cells.flatMap((c) => characterTextures({ card: c.card, mask: c.mask, hat: c.hat }, set)),
+    ...cells.flatMap((c) => characterTextures({ card: c.card, mask: c.mask, hat: c.hat, extras: c.extras }, set)),
     ...cells.flatMap((c) => (c.prop ? [c.prop] : [])),
     ...featureTextures(set),
   ]);
