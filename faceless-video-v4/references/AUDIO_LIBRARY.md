@@ -22,6 +22,10 @@ Where the files live (git-ignored: the user's audio stays on disk; this catalog 
 | `tension/pipa_dread_drone.wav` | tension | 8.0 s | the calm pipa tune over a low uneasy drone | dread, a villain realising something | stopping_150000 |
 | `battle/retreat_drums_horn.wav` | battle | 4.0 s | fast war drums and a horn blast | a charge, a retreat, a stampede | stopping_150000 |
 | `triumph/pipa_flourish_button.wav` | triumph | 3.0 s | one bright pipa flourish ending on a gong | the ironic last line, a button ending | stopping_150000 |
+| `drama/z_heist_drama_pulse.wav` | drama | 11.0 s | synth: driving low pulse and hits (original, scripts/v4/heist_audio.py) | a blast, a charge in, the stakes peak | billionaire_ran_his_own_heist |
+| `intrigue/z_heist_noir_intrigue.wav` | intrigue | 18.5 s | synth: noir bass walk and soft keys | a con, a heist set-up, the explainer middle (low-pass for flashbacks) | billionaire_ran_his_own_heist |
+| `tension/z_heist_tension_drone.wav` | tension | 8.0 s | synth: low uneasy drone | a threat on the phone, waiting, dread | billionaire_ran_his_own_heist |
+| `triumph/z_heist_triumph_stab.wav` | triumph | 3.0 s | synth: one bright stab ending | the ironic last line | billionaire_ran_his_own_heist |
 
 ## SFX
 
@@ -58,3 +62,18 @@ Where the files live (git-ignored: the user's audio stays on disk; this catalog 
 | `whoosh_long_airy` | 3.6 s | a long airy fly-over whoosh with a faint murmur | stopping_150000 |
 | `wind_gust_dust` | 2.0 s | a light wind gust with a little dust | stopping_150000 |
 | `wind_room_tone` | 2.5 s | light wind, room tone for a silence (loop it) | stopping_150000 |
+| `heist_amb_casino_floor` | 12.0 s | synth: casino floor room tone, slot chimes (loop it) | billionaire_ran_his_own_heist |
+| `heist_amb_siren_far` | 5.0 s | synth: distant police siren (loop it) | billionaire_ran_his_own_heist |
+| `heist_amb_van_idle` | 5.0 s | synth: van engine idling (loop it) | billionaire_ran_his_own_heist |
+| `heist_amb_vault_hum` | 6.0 s | synth: low vault air hum (loop it) | billionaire_ran_his_own_heist |
+| `heist_amb_warehouse_hum` | 6.0 s | synth: big empty warehouse room tone (loop it) | billionaire_ran_his_own_heist |
+| `heist_blast` | 2.2 s | synth: an explosion with a low tail | billionaire_ran_his_own_heist |
+| `heist_bomb_beep` | 0.12 s | synth: one timer beep (repeat it) | billionaire_ran_his_own_heist |
+| `heist_car_pass` | 2.2 s | synth: a vehicle pulling away | billionaire_ran_his_own_heist |
+| `heist_cash_riffle` | 0.7 s | synth: a riffle through a stack of bills | billionaire_ran_his_own_heist |
+| `heist_clapper` | 0.3 s | synth: a film clapperboard snap | billionaire_ran_his_own_heist |
+| `heist_cloth` | 0.5 s | synth: a cloth rustle | billionaire_ran_his_own_heist |
+| `heist_hammer` | 0.9 s | synth: a hammer blow on wood | billionaire_ran_his_own_heist |
+| `heist_phone_ring` | 0.45 s | synth: one phone ring burst (repeat it) | billionaire_ran_his_own_heist |
+| `heist_pop` | 0.11 s | synth: a tiny pop, a key tap | billionaire_ran_his_own_heist |
+| `heist_walla_swell` | 2.1 s | synth: a crowd murmur swelling | billionaire_ran_his_own_heist |
