@@ -100,6 +100,7 @@ export class CutoutRig {
   private upper = new THREE.Group();
   private head = new THREE.Group();
   private card: Sprite;
+  private torsoNoMirror: boolean;
   /** composed cards only: the head (face + painted hair) and the hat, children of the head group */
   private headPart: Sprite | null = null;
   private hatPart: Sprite | null = null;
@@ -122,6 +123,7 @@ export class CutoutRig {
     this.geom = geomOf(card, this.build, def.legs);
     this.scale = BUILD_SCALE[this.build] * (def.scale ?? 1);
     this.extras = def.extras ?? card.extras ?? [];
+    this.torsoNoMirror = !!def.torsoNoMirror;
     this.height = (legsOf(card, this.build, def.legs) + this.geom.headY + 0.5) * HD * this.scale;
 
     this.card = card.parts ? this.composedParts(card, card.parts, def) : this.wholeCard(card, def);
@@ -323,10 +325,12 @@ export class CutoutRig {
     this.root.scale.setScalar(k);
     this.turn.rotation.y = Math.atan2(cam.x - f.position.x, cam.z - f.position.z);
     this.mirror.scale.x = mirrored ? -1 : 1;
+    // lettering on the chest (a SWAT vest) must not read backwards: flip the torso back inside the mirrored rig
+    this.card.mesh.scale.x = Math.abs(this.card.mesh.scale.x) * (mirrored && this.torsoNoMirror ? -1 : 1);
 
     // legs: keep the lowest foot on the ground, or use the seat height
     const L = geom.legSeg;
-    const hipX = 0.16;
+    const hipX = pose.hipX ?? 0.16;
     const foot = (a: [number, number]) => -(L * Math.cos(a[0]) + L * Math.cos(a[0] - a[1]));
     const hipH = pose.seatHip ?? -Math.min(foot(pose.leg.back), foot(pose.leg.front));
     this.body.position.set(pose.rootDx * HD, (hipH + pose.rootDy) * HD, 0);
