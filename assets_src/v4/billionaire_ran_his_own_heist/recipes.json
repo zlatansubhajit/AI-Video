@@ -1,9 +1,12 @@
 [
-  {"id": "billionaire", "torso": "tux_white", "torsoShape": "barrel", "torsoSeed": 37, "hair": "hair_slick_silver", "head": {"h": 0.95, "seed": 71}, "torsoW": 1.08, "torsoH": 0.92, "legs": 0.33, "build": "stout"},
+  {"id": "billionaire", "torso": "tux_white", "torsoShape": "barrel", "torsoSeed": 37, "hair": "hair_slick_silver", "head": {"h": 0.95, "seed": 71}, "torsoW": 0.95, "torsoH": 0.82, "legs": 0.33, "build": "stout"},
   {"id": "crew_boss", "torso": "tactical_black", "torsoShape": "taper", "torsoSeed": 39, "hair": "hair_short", "head": {"h": 0.97, "seed": 73}, "torsoW": 0.8, "torsoH": 1.0, "legs": 0.37},
   {"id": "crew_boss_swat", "torso": "swat_vest_navy", "torsoShape": "taper", "torsoSeed": 39, "hair": "hair_short", "hat": "hat_swat_helmet", "head": {"h": 0.97, "seed": 73}, "torsoW": 0.8, "torsoH": 1.0, "legs": 0.37},
+  {"id": "crew_boss_bare", "torso": "tactical_black", "torsoShape": "taper", "torsoSeed": 39, "head": {"h": 0.97, "seed": 73}, "torsoW": 0.8, "torsoH": 1.0, "legs": 0.37},
   {"id": "crew_a", "torso": "tactical_black", "torsoShape": "cup", "torsoSeed": 41, "hair": "hair_band_bun", "head": {"h": 0.94, "seed": 75}, "torsoW": 0.85, "torsoH": 0.85, "legs": 0.35},
   {"id": "crew_a_swat", "torso": "swat_vest_navy", "torsoShape": "cup", "torsoSeed": 41, "hair": "hair_band_bun", "hat": "hat_swat_helmet", "hatTilt": -4, "head": {"h": 0.94, "seed": 75}, "torsoW": 0.85, "torsoH": 0.85, "legs": 0.35},
-  {"id": "crew_b", "torso": "tactical_black", "torsoShape": "barrel", "torsoSeed": 43, "hair": "hair_short", "head": {"h": 0.96, "seed": 77, "lump": 0.5}, "torsoW": 0.95, "torsoH": 0.88, "legs": 0.33, "build": "stout", "extras": ["beard_black"]},
-  {"id": "crew_b_swat", "torso": "swat_vest_navy", "torsoShape": "barrel", "torsoSeed": 43, "hair": "hair_short", "hat": "hat_swat_helmet", "hatTilt": 3, "head": {"h": 0.96, "seed": 77, "lump": 0.5}, "torsoW": 0.95, "torsoH": 0.88, "legs": 0.33, "build": "stout", "extras": ["beard_black"]}
+  {"id": "crew_a_bare", "torso": "tactical_black", "torsoShape": "cup", "torsoSeed": 41, "head": {"h": 0.94, "seed": 75}, "torsoW": 0.85, "torsoH": 0.85, "legs": 0.35},
+  {"id": "crew_b", "torso": "tactical_black", "torsoShape": "barrel", "torsoSeed": 43, "hair": "hair_short", "head": {"h": 0.96, "seed": 77, "lump": 0.5}, "torsoW": 0.95, "torsoH": 0.88, "legs": 0.33, "build": "stout", "extras": ["mst_short_black"]},
+  {"id": "crew_b_swat", "torso": "swat_vest_navy", "torsoShape": "barrel", "torsoSeed": 43, "hair": "hair_short", "hat": "hat_swat_helmet", "hatTilt": 3, "head": {"h": 0.96, "seed": 77, "lump": 0.5}, "torsoW": 0.95, "torsoH": 0.88, "legs": 0.33, "build": "stout", "extras": ["mst_short_black"]},
+  {"id": "crew_b_bare", "torso": "tactical_black", "torsoShape": "barrel", "torsoSeed": 43, "head": {"h": 0.96, "seed": 77, "lump": 0.5}, "torsoW": 0.95, "torsoH": 0.88, "legs": 0.33, "build": "stout"}
 ]

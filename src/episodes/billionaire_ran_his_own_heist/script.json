@@ -1410,16 +1410,22 @@
    "card": "crew_b"
   },
   "boss_mask": {
-   "card": "crew_boss",
-   "mask": "ski_mask_black"
+   "card": "crew_boss_bare",
+   "extras": [
+    "ski_mask_black"
+   ]
   },
   "crew_a_mask": {
-   "card": "crew_a",
-   "mask": "ski_mask_black"
+   "card": "crew_a_bare",
+   "extras": [
+    "ski_mask_black"
+   ]
   },
   "crew_b_mask": {
-   "card": "crew_b",
-   "mask": "ski_mask_black"
+   "card": "crew_b_bare",
+   "extras": [
+    "ski_mask_black"
+   ]
   }
  },
  "assets": {
@@ -1427,9 +1433,16 @@
   "extras": [
    {
     "id": "ski_mask_black",
-    "text": "a plain black knitted ski mask (balaclava) covering the whole head, one wide oval opening across the eyes that shows the flat background, ribbed knit lines, no logo",
-    "slot": "mask",
-    "widthFrac": 2.2,
+    "text": "a plain black knitted ski mask (balaclava) covering the whole head, one slim wide slot across the eyes and an oval mouth hole below it (both show the flat background), ribbed knit lines, no logo (the mouth hole and the slim slot are cut in code, 0.46 head radii apart, so the eyes and the mouth show through)",
+    "slot": "glasses",
+    "widthFrac": 2.5,
+    "bg": "magenta"
+   },
+   {
+    "id": "mst_short_black",
+    "text": "a short neat near-black moustache, slightly arched, ends trimmed short and rounded (not curled)",
+    "slot": "moustache",
+    "widthFrac": 0.85,
     "bg": "magenta"
    }
   ],
@@ -1437,8 +1450,8 @@
    {
     "id": "prop_phone",
     "text": "a modern black smartphone seen from the front, thin gold edge, the screen lit pale blue with a simple green call icon",
-    "lengthHD": 0.32,
-    "axis": "upright_top",
+    "lengthHD": 0.45,
+    "axis": "center",
     "bg": "magenta"
    },
    {
@@ -1501,11 +1514,13 @@
  },
  "cards": [
   "billionaire",
-  "crew_a",
+  "crew_a_bare",
   "crew_a_swat",
   "crew_b",
+  "crew_b_bare",
   "crew_b_swat",
   "crew_boss",
+  "crew_boss_bare",
   "crew_boss_swat",
   "ski_mask_black"
  ],

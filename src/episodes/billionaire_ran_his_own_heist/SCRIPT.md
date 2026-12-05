@@ -46,9 +46,9 @@ crew_a: crew_a_swat
 crew_b: crew_b_swat
 boss_plain: crew_boss
 crew_b_plain: crew_b
-boss_mask: crew_boss, mask ski_mask_black
-crew_a_mask: crew_a, mask ski_mask_black
-crew_b_mask: crew_b, mask ski_mask_black
+boss_mask: crew_boss_bare, extras ski_mask_black
+crew_a_mask: crew_a_bare, extras ski_mask_black
+crew_b_mask: crew_b_bare, extras ski_mask_black
 
 ## Light arc
 Act I, the call (S01): interior_warm after hours on the casino floor behind the glass (neon pink and gold, slot-machine
@@ -100,14 +100,20 @@ parts.json: torsos tux_white, tactical_black, swat_vest_navy; hair hair_slick_si
 Reused from the library: hair_short, hair_band_bun, hair_bun_lock, prop_hammer. -->
 
 ### extra ski_mask_black
-Slot: mask
-Width: 2.2
+Slot: glasses
+Width: 2.5
 Background: magenta
-Description: a plain black knitted ski mask (balaclava) covering the whole head, one wide oval opening across the eyes that shows the flat background, ribbed knit lines, no logo
+Description: a plain black knitted ski mask (balaclava) covering the whole head, one slim wide slot across the eyes and an oval mouth hole below it (both show the flat background), ribbed knit lines, no logo (the mouth hole and the slim slot are cut in code, 0.46 head radii apart, so the eyes and the mouth show through)
+
+### extra mst_short_black
+Slot: moustache
+Width: 0.85
+Background: magenta
+Description: a short neat near-black moustache, slightly arched, ends trimmed short and rounded (not curled)
 
 ### prop prop_phone
-Length: 0.32
-Axis: upright_top
+Length: 0.45
+Axis: center
 Background: magenta
 Description: a modern black smartphone seen from the front, thin gold edge, the screen lit pale blue with a simple green call icon
 

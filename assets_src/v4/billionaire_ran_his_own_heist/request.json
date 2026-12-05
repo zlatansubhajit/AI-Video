@@ -70,10 +70,23 @@
     1024
    ],
    "bg": "magenta",
-   "prompt": "Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.\na plain black knitted ski mask (balaclava) covering the whole head, one wide oval opening across the eyes that shows the flat background, ribbed knit lines, no logo",
-   "slot": "mask",
-   "widthFrac": 2.2,
+   "prompt": "Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.\na plain black knitted ski mask (balaclava) covering the whole head, one slim wide slot across the eyes and an oval mouth hole below it (both show the flat background), ribbed knit lines, no logo (the mouth hole and the slim slot are cut in code, 0.46 head radii apart, so the eyes and the mouth show through)",
+   "slot": "glasses",
+   "widthFrac": 2.5,
    "path": "assets_src/v4/billionaire_ran_his_own_heist/raw/ski_mask_black.png"
+  },
+  {
+   "id": "mst_short_black",
+   "type": "extra",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.\na short neat near-black moustache, slightly arched, ends trimmed short and rounded (not curled)",
+   "slot": "moustache",
+   "widthFrac": 0.85,
+   "path": "assets_src/v4/billionaire_ran_his_own_heist/raw/mst_short_black.png"
   },
   {
    "id": "prop_phone",
@@ -83,9 +96,9 @@
     1024
    ],
    "bg": "magenta",
-   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a modern black smartphone seen from the front, thin gold edge, the screen lit pale blue with a simple green call icon",
-   "lengthHD": 0.32,
-   "axis": "upright_top",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a modern black smartphone seen from the front, thin gold edge, the screen lit pale blue with a simple green call icon",
+   "lengthHD": 0.45,
+   "axis": "center",
    "noMirror": false,
    "path": "assets_src/v4/billionaire_ran_his_own_heist/raw/prop_phone.png"
   },
@@ -167,7 +180,7 @@
     1152
    ],
    "bg": null,
-   "prompt": "Bright stylised 3D cartoon environment concept art for a vertical short, soft-shaded like a modern animated film with clean simple textures and NO black outlines on the environment, saturated colours, soft shadows, a wide establishing view of a Las Vegas casino after hours: a small security booth with a desk, a leather chair and a wall of monitors behind a glass wall; beyond it a red-carpeted casino floor with rows of slot machines with glowing tops, pink and gold neon, crystal chandeliers, a lit stairway down to the vault, and tall glass front doors onto a night street, eye level 1.5 m, plus three small inset views: a close detail, a top-down layout sketch with labelled zones (no other text), and the same place at none. 16:9, 2048x1152.",
+   "prompt": "Bright stylised 3D cartoon environment concept art for a vertical short, soft-shaded like a modern animated film with clean simple textures and NO black outlines on the environment, saturated colours, soft shadows, a wide establishing view of a Las Vegas casino after hours: a closed surveillance office with a desk, a leather chair and a wall of monitors, looking out through a tinted glass window wall; beyond it a red-carpeted casino floor with rows of slot machines with glowing tops, pink and gold neon, crystal chandeliers, a closed grey steel staff-only door to the vault stairs on the left wall, and tall glass front doors onto a night street, eye level 1.5 m, plus three small inset views: a close detail, a top-down layout sketch with labelled zones (no other text), and the same place at none. 16:9, 2048x1152.",
    "path": "assets_src/v4/billionaire_ran_his_own_heist/raw/casino_concept.png"
   },
   {
