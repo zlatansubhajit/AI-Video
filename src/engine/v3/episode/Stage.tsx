@@ -24,6 +24,7 @@ import { buildVfx, createLantern, VfxEvent } from "../world/Vfx";
 import { buildCoinRain, buildGlobe, buildGoldRock, buildMark, PathAt, trailDashes } from "../world/inserts";
 import { buildPlow } from "../world/Plow";
 import { buildDrip, buildFlame } from "../world/Flame";
+import { buildBomb } from "../world/Bomb";
 import { ANCHORS } from "../world/anchors";
 import { evalCamera, placeCamera } from "../camera/moves";
 import { ACTION_PROPS, AUTO_PROP, glanceAt, motionAt, overlayAt, ResolvedActor, ResolvedEpisode, ResolvedShot, shotAtFrame, trackAt, whipYawAt } from "./resolve";
@@ -52,6 +53,13 @@ export const episodeTextures = (ep: ResolvedEpisode, set: AssetSet): string[] =>
 };
 
 type ActorState = { pos: THREE.Vector3; pose: Pose; rig: Omit<RigFrame, "camera" | "renderHeight" | "blob"> };
+
+/** 0..1 hat travel: 12 frames after the latest hatOff key (1 = in the lap), 0 while it is on */
+const hatOffAt = (track: [number, boolean][], frame: number): number => {
+  let k = 0;
+  for (const [f, on] of track) if (f <= frame) k = on ? Math.min(1, (frame - f) / 12) : 0;
+  return k;
+};
 
 const actorState = (a: ResolvedActor, frame: number, rig: CutoutRig): ActorState => {
   let i = 0;
@@ -88,6 +96,7 @@ const actorState = (a: ResolvedActor, frame: number, rig: CutoutRig): ActorState
       pose: p,
       face,
       masked: trackAt(a.mask, frame),
+      hatOff: hatOffAt(a.hatOff, frame),
       prop,
       look: look + (glance.target - look) * glance.k,
       eyeLead: eyeLeadAt(a.parts, frame),
@@ -259,6 +268,8 @@ const buildStage = (ep: ResolvedEpisode, assets: V3Assets, atlas: CrowdAtlasData
         inner = buildFlame(() => ({ from: o.frame, bloom: o.bloom, out: o.out, scale: def.scale, color: def.color }));
       } else if (def.type === "drip") {
         inner = buildDrip(() => ({ from: o.frame ?? shot.start, every: def.every ?? 12, fall: def.fall ?? 0.3, color: def.color, count: def.count }));
+      } else if (def.type === "bomb") {
+        inner = buildBomb(() => ({ from: o.frame, scale: def.scale }));
       } else {
         inner = { root: propCard(mats, "prop_lantern", undefined, 0, false) };
         thing = { billboard: true, lantern: new THREE.Vector3(o.at[0], o.at[1] + 0.22, o.at[2] + 0.12) };

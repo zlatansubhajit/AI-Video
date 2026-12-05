@@ -59,6 +59,7 @@ export type ResolvedActor = {
   look: [number, number][];
   prop: [number, string | null][];
   mask: [number, boolean][];
+  hatOff: [number, boolean][];
   carry: [number, boolean][];
   visible: [number, boolean][];
   flap: Uint8Array | null;
@@ -167,7 +168,7 @@ const resolveActor = (def: EpisodeV3Def, actor: ActorDef, span: TimelineShot, at
   const out: ResolvedActor = {
     def: actor, id: actor.id, character,
     start: placeOf(actor.at, holes, first, where),
-    segments: [], motions: [], expr: [], facing: [], look: [], prop: [], mask: [], carry: [], visible: [],
+    segments: [], motions: [], expr: [], facing: [], look: [], prop: [], mask: [], hatOff: [], carry: [], visible: [],
     flap: null,
     parts: emptyParts(),
     seed: actor.seed ?? [...actor.id].reduce((s, c) => (s * 31 + c.charCodeAt(0)) % 9973, 7) + index,
@@ -222,6 +223,7 @@ const resolveActor = (def: EpisodeV3Def, actor: ActorDef, span: TimelineShot, at
     if (k.look !== undefined || initial) out.look.push([frame, k.look ?? 0]);
     if (k.prop !== undefined || initial) out.prop.push([frame, k.prop === undefined ? (actor.lantern ? "prop_lantern" : AUTO_PROP) : k.prop]);
     if (k.mask !== undefined || initial) out.mask.push([frame, k.mask ?? !!character.mask]);
+    if (k.hatOff !== undefined || initial) out.hatOff.push([frame, k.hatOff ?? false]);
     if (k.carry !== undefined || initial) out.carry.push([frame, !!k.carry]);
     if (k.visible !== undefined || initial) out.visible.push([frame, k.visible ?? true]);
     // part keys: the initial values hold from the start; later keys arrive at their frame
@@ -358,7 +360,7 @@ export const resolveEpisode = (def: EpisodeV3Def): ResolvedEpisode => {
     const objects = (shot.objects ?? []).map((o): ResolvedObject => {
       const anchor =
         o.type === "gold_rock" ? o.peelAt : o.type === "coin_rain" ? o.from ?? "+0" : o.type === "plow" ? o.breakAt
-        : o.type === "flame" ? o.from : o.type === "drip" ? o.from ?? "+0" : undefined;
+        : o.type === "flame" ? o.from : o.type === "drip" ? o.from ?? "+0" : o.type === "bomb" ? o.from : undefined;
       const r: ResolvedObject = { def: o, at: placeOf(o.at, holes, o.type === "plow" ? o.facing ?? 1 : 0, where), frame: anchor ? at(anchor, span, where) : undefined };
       if (o.type === "prop" && o.to) {
         r.path = [r.at, ...(o.via ?? []).map((v) => placeOf(v, holes, 0, where)), placeOf(o.to, holes, 0, where)];

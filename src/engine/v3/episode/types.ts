@@ -25,6 +25,8 @@ export type ActorChange = {
   prop?: string | null;
   /** false takes the head mask off */
   mask?: boolean;
+  /** true: the hat comes off (hand lifts it, then it rests in the lap over 12 frames); false: back on the head */
+  hatOff?: boolean;
   params?: Omit<PoseParams, "pumps" | "hopAt"> & { pumps?: Anchor[]; hopAt?: Anchor };
   /** move to this place (walk or sneak match the stride; the action turns to idle on arrival) */
   to?: Place;
@@ -115,6 +117,8 @@ export type ObjectDef =
   | { type: "mark"; text: string; at: Place; size?: number; color?: string; bg?: string; flat?: boolean; turn?: number; width?: number; from?: Anchor; until?: Anchor; wipe?: boolean }
   /** a 3D desk globe on a brass stand, spinning; `radius` metres */
   | { type: "globe"; at: Place; radius?: number }
+  /** a small time bomb on the floor: dark until `from`, then its red LED blinks every 15 frames; `lit: false` keeps it dead */
+  | { type: "bomb"; at: Place; from?: Anchor; scale?: number }
   /** a lantern resting on the ground */
   | { type: "lantern"; at: Place }
   /** a small flame standing on `at`: appears at `from` with a burst, flares at `bloom`, goes out at `out` */
