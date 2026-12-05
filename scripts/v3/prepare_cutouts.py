@@ -105,8 +105,8 @@ def bust(name, entry, rgba, out_path, head=None):
     return rec, warn
 
 
-def eye_holes(alpha):
-    """centres [[x, y], [x, y]] of the two enclosed see-through holes of a mask or glasses (left to right), or None"""
+def enclosed(alpha):
+    """bool mask of the see-through pixels enclosed by the art (holes), not connected to the image border"""
     clear = alpha < 128
     h, w = clear.shape
     outside = np.zeros((h + 2, w + 2), bool)
@@ -122,8 +122,23 @@ def eye_holes(alpha):
         if (grown == outside).all():
             break
         outside = grown
-    holes = clear & ~outside[1:-1, 1:-1]
-    ys, xs = np.nonzero(holes)
+    return clear & ~outside[1:-1, 1:-1]
+
+
+def top_hole(alpha):
+    """centre [x, y] of the upper hole when the holes stack vertically (one eye slot over a mouth hole), or None"""
+    ys, xs = np.nonzero(enclosed(alpha))
+    if len(xs) < 200:
+        return None
+    rows = np.unique(ys)
+    gaps = np.diff(rows)
+    top = ys <= rows[int(np.argmax(gaps))] if len(gaps) and gaps.max() >= 4 else ys >= 0
+    return [round(float(xs[top].mean()), 1), round(float(ys[top].mean()), 1)]
+
+
+def eye_holes(alpha):
+    """centres [[x, y], [x, y]] of the two enclosed see-through holes of a mask or glasses (left to right), or None"""
+    ys, xs = np.nonzero(enclosed(alpha))
     if len(xs) < 200:
         return None
     cols = np.unique(xs)
@@ -151,6 +166,9 @@ def extra(name, entry, rgba, out_path):
             # the engine puts the anchor on the eyes and spaces the eyes like the holes
             rec["holes"] = holes
             rec["anchor"] = {"x": (holes[0][0] + holes[1][0]) / 2, "y": (holes[0][1] + holes[1][1]) / 2}
+        elif (top := top_hole(img[:, :, 3])):
+            # one wide eye slot (a mouth hole may sit below it): the slot goes on the eyes, the eyes keep their spacing
+            rec["anchor"] = {"x": top[0], "y": top[1]}
     return rec, None
 
 
@@ -160,7 +178,11 @@ if __name__ == "__main__" and os.environ.get("SELFCHECK"):
     a[20:40, 80:100] = 0
     got = eye_holes(a)
     assert got == [[29.5, 29.5], [89.5, 29.5]], got
-    print("eye_holes: ok")
+    s = np.full((100, 120), 255, np.uint8)
+    s[20:35, 20:100] = 0   # eye slot
+    s[60:75, 45:75] = 0    # mouth hole
+    assert eye_holes(s) is None and top_hole(s) == [59.5, 27.0], (eye_holes(s), top_hole(s))
+    print("eye_holes, top_hole: ok")
     sys.exit(0)
 
 
