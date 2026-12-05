@@ -60,6 +60,16 @@ export type WorldState = {
   gust?: number;
   /** city: 0 closed .. 1 wide open */
   gateOpen?: number;
+  /** casino: red/blue police light pulse from the far doors */
+  police?: boolean;
+  /** vault: bare shelves and one paper band */
+  shelvesEmpty?: boolean;
+  /** vault: the cold lamp one step dimmer */
+  lampDim?: boolean;
+  /** vault replica: global frame the film camera's tally light comes on */
+  tallyFrom?: number;
+  /** van: global frame of a passing car's headlight sweep */
+  headlightAt?: number;
 };
 
 export type WorldCtx = {

@@ -34,11 +34,14 @@ import { buildCityWall } from "./CityWall";
 import { buildVillage, VILLAGE_MODELS } from "./Village";
 import { SET_MODELS } from "./models";
 import { buildDarkAlley } from "./DarkAlley";
+import { buildCasino } from "./Casino";
+import { buildVault } from "./Vault";
+import { buildGetawayVan } from "./GetawayVan";
 
-export type LocationId = "farm" | "porch" | "macro_ground" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "bank_lobby_b" | "fbi_office" | "mailroom" | "plane_cabin" | "cockpit" | "cliff_top" | "city_wall" | "city_plain" | "dark_alley" | "village_street";
+export type LocationId = "casino_booth" | "casino_doors" | "vault" | "vault_replica" | "getaway_van" | "farm" | "porch" | "macro_ground" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "bank_lobby_b" | "fbi_office" | "mailroom" | "plane_cabin" | "cockpit" | "cliff_top" | "city_wall" | "city_plain" | "dark_alley" | "village_street";
 
-type SetId = "farm" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "bank_lobby_b" | "fbi_office" | "mailroom" | "plane_cabin" | "cockpit" | "cliff_top" | "city" | "dark_alley" | "village_street";
-const OWN_SETS: SetId[] = ["town_square", "macro_tabletop", "mars_surface", "hab_interior", "mission_control", "bank_lobby", "bank_lobby_b", "fbi_office", "mailroom", "plane_cabin", "cockpit", "cliff_top", "city", "dark_alley", "village_street"];
+type SetId = "casino" | "vault" | "vault_replica" | "getaway_van" | "farm" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "bank_lobby_b" | "fbi_office" | "mailroom" | "plane_cabin" | "cockpit" | "cliff_top" | "city" | "dark_alley" | "village_street";
+const OWN_SETS: SetId[] = ["town_square", "macro_tabletop", "mars_surface", "hab_interior", "mission_control", "bank_lobby", "bank_lobby_b", "fbi_office", "mailroom", "plane_cabin", "cockpit", "cliff_top", "city", "dark_alley", "village_street", "casino", "vault", "vault_replica", "getaway_van"];
 SET_MODELS.village_street = VILLAGE_MODELS;
 
 export type LocationOpts = {
@@ -48,7 +51,7 @@ export type LocationOpts = {
 };
 
 /** locations that share one 3D set */
-export const setOf = (id: string): SetId => (id === "city_wall" || id === "city_plain" ? "city" : OWN_SETS.includes(id as SetId) ? (id as SetId) : "farm");
+export const setOf = (id: string): SetId => (id === "city_wall" || id === "city_plain" ? "city" : id === "casino_booth" || id === "casino_doors" ? "casino" : OWN_SETS.includes(id as SetId) ? (id as SetId) : "farm");
 
 const FARM_LAWNS: Lawn[] = [
   { x: 7.6, z: -8.2, rx: 7, rz: 5.6 },
@@ -197,5 +200,9 @@ const buildSet = (mats: Mats, id: string, opts: LocationOpts): Piece => {
   if (set === "city") return buildCityWall(mats);
   if (set === "dark_alley") return buildDarkAlley(mats);
   if (set === "village_street") return buildVillage(mats);
+  if (set === "casino") return buildCasino(mats);
+  if (set === "vault") return buildVault(mats);
+  if (set === "vault_replica") return buildVault(mats, true);
+  if (set === "getaway_van") return buildGetawayVan(mats);
   return buildFarm(mats, opts);
 };
