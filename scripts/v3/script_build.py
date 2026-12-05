@@ -15,7 +15,8 @@ import sys
 from common import (ENGINE, PACE_WPS, ROOT, die, episode_dir, library, norm_word, parse_anchor, read_text, rel,
                     tokenize, write_json)
 
-LOCATIONS = ["farm", "porch", "macro_ground", "town_square", "macro_tabletop", "mars_surface", "hab_interior", "mission_control", "bank_lobby", "fbi_office", "mailroom", "plane_cabin", "cockpit", "bank_lobby_b", "cliff_top", "city_wall", "city_plain", "dark_alley", "village_street"]
+LOCATIONS = ["farm", "porch", "macro_ground", "town_square", "macro_tabletop", "mars_surface", "hab_interior", "mission_control", "bank_lobby", "fbi_office", "mailroom", "plane_cabin", "cockpit", "bank_lobby_b", "cliff_top", "city_wall", "city_plain", "dark_alley", "village_street", "casino_booth", "casino_doors", "vault", "vault_replica",
+"getaway_van"]
 DIRECTION_FIELDS = {
     "acting": "each action verb -> whose hand does it on which prop, with wind-up and recoil; the face chain",
     "sightlines": "who looks at whom or what (facing, look, head.turn); 'lens' only for a deliberate wink",
@@ -506,11 +507,11 @@ def build(slug):
             warn(f"Shot {s['id']}", f"about {d * 30:.0f} frames: under {MIN_FRAMES}, build_timeline would merge it")
         else:
             # reference: 1.8-3.7 eased moves per 10 s (LOOK_TARGETS "Camera")
-            n = len(re.findall(r"\b(GLIDE|FLY_THROUGH|CRANE_UP|CRANE_DOWN|REVEAL_OUT|SNAP_IN|TRAVEL)\b", one(by_id[s["id"]], "camera")))
-            if d > 5.0 and n < d / 5:
-                warn(f"Shot {s['id']}", f"about {d:.1f} s with {n} eased moves: aim for about 3 per 10 s (MOTION.md)")
-            elif n > max(1, d / 2):
-                warn(f"Shot {s['id']}", f"about {d:.1f} s with {n} eased moves: busier than the reference (about 3 per 10 s)")
+            eased = len(re.findall(r"\b(GLIDE|FLY_THROUGH|CRANE_UP|CRANE_DOWN|REVEAL_OUT|SNAP_IN|TRAVEL)\b", one(by_id[s["id"]], "camera")))
+            if d > 5.0 and eased < d / 5:
+                warn(f"Shot {s['id']}", f"about {d:.1f} s with {eased} eased moves: aim for about 3 per 10 s (MOTION.md)")
+            elif eased > max(1, d / 2):
+                warn(f"Shot {s['id']}", f"about {d:.1f} s with {eased} eased moves: busier than the reference (about 3 per 10 s)")
             arc = re.search(r"\bARC\s+(-?\d+(?:\.\d+)?)", one(by_id[s["id"]], "camera"))
             if not arc or abs(float(arc.group(1))) < 3 * d:
                 warn(f"Shot {s['id']}", f"base drift {'missing' if not arc else 'ARC ' + arc.group(1)}: use ARC about {5 * d:.0f} (5 deg per second of setup) + HOLD_PUSH 0.004 (MOTION.md)")
