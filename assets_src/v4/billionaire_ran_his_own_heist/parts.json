@@ -1,13 +1,1 @@
-{
-  "torso": [
-    {"id": "tux_white", "text": "a white tuxedo dinner jacket painted on the can: two wide white lapels edged in gold meeting in a V over a black shirt front, a black bow tie at the top centre, a gold pocket square on the left chest, two black buttons"},
-    {"id": "tactical_black", "text": "a plain black tactical sweater: a dark grey chest rig painted on it, two straps crossing the chest, three dark grey pouches in a row across the stomach, a black belt with a grey buckle"},
-    {"id": "swat_vest_navy", "text": "a dark navy body-armour vest over a black shirt: a light grey rectangular chest panel with the word SWAT in bold white block letters, four dark navy pouches across the stomach, a black belt"}
-  ],
-  "hair": [
-    {"id": "hair_slick_silver", "text": "slicked-back silver-grey hair combed straight back from a high hairline, a neat side part on the left, a few long comb lines"}
-  ],
-  "hat": [
-    {"id": "hat_swat_helmet", "text": "a black tactical helmet: a rounded dome with a short rim all round, a grey rail strip along the side, a clear visor flipped up on the front of the dome"}
-  ]
-}
+{"torso": [], "hair": [], "hat": []}
