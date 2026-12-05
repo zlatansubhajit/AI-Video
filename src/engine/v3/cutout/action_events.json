@@ -6,6 +6,6 @@
   "swing_pick": { "period": 26, "impact": 14, "clod": 15 },
   "plow_push": { "period": 30, "impact": 14 },
   "count_coins": { "period": 20, "impact": 10 },
-  "walk": { "period": 22, "impact": 0 },
+  "walk": { "period": 19, "impact": 0 },
   "sneak": { "period": 36, "impact": 0 }
 }

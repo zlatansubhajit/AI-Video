@@ -4,7 +4,7 @@
 // doors and the billionaire holding the door at (0.4, 0, -24). Background motion (global frame): the dome lamp hums,
 // the casino neon flickers across the street, a passing car's headlight sweep (state.headlights).
 import * as THREE from "three";
-import { Mats, Piece, WorldCtx, box, canvasTexture, rod, shadowed } from "./materials";
+import { Mats, Piece, WorldCtx, box, canvasTexture, shadowed } from "./materials";
 import { VAN } from "./anchors";
 
 const HW = 0.85, FRONT = 2.4, CEIL = 1.9;
@@ -60,10 +60,10 @@ export const buildGetawayVan = (mats: Mats): Piece => {
   box(root, mats.flat("#14141a"), 40, 0.1, 40, 0, -0.12, -22);
   box(root, mats.flat("#3a3340"), 40, 0.08, 6, 0, -0.06, -26);
   // dome lamp (warm), neon pink wash from the windows, headlight sweep
-  const dome = new THREE.PointLight("#ffd0a0", 11, 5, 1.5);
+  const dome = new THREE.PointLight("#ffbe78", 28, 7, 1.4); // bright warm dome: the cast glows amber under it
   dome.position.set(0, 1.5, -0.6);
   root.add(dome);
-  const domeMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.03, 14), new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffe6c0").multiplyScalar(1.6), toneMapped: false }));
+  const domeMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.03, 14), new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffe0b0").multiplyScalar(2.4), toneMapped: false }));
   domeMesh.position.set(0, 1.84, -0.6);
   root.add(domeMesh);
   const pink = new THREE.PointLight("#ff4aa8", 3.5, 5, 1.5);
@@ -71,15 +71,15 @@ export const buildGetawayVan = (mats: Mats): Piece => {
   root.add(pink);
   const head = new THREE.PointLight("#fff6dc", 0, 9, 1.4);
   root.add(head);
-  const bagMat = mats.flat("#16171b", { roughness: 0.85 });
-  for (const [x, z] of [[-0.1, -0.9], [0.35, -0.5], [-0.15, 0.3]]) {
-    const b = box(root, bagMat, 0.8, 0.32, 0.38, x, 0.2, z);
-    b.rotation.y = x * 2;
-    rod(root, mats.flat("#2a2c30"), [x - 0.15, 0.36, z], [x + 0.15, 0.36, z], 0.02);
-  }
+  // the cash in the open bags glows green from state.cashGlowFrom (the bags are prop cards in the aisle)
+  const cash = new THREE.PointLight("#4dff7a", 0, 3.2, 1.5);
+  cash.position.set(0, 0.55, 0.95); // in front of both bag cards (they face the lens), so their cash lights up too
+  root.add(cash);
   const update = (ctx: WorldCtx) => {
     const f = ctx.frame;
-    dome.intensity = 11 * (1 + 0.03 * Math.sin(f * 0.9));
+    dome.intensity = 28 * (1 + 0.03 * Math.sin(f * 0.9));
+    const g0 = ctx.state.cashGlowFrom;
+    cash.intensity = g0 !== undefined && f >= g0 ? 6 * Math.min(1, (f - g0) / 10) * (1 + 0.08 * Math.sin(f * 0.4)) : 0;
     pink.intensity = 3.5 * (1 + 0.18 * Math.sin(f * 0.31) * (Math.sin(f * 0.07) > 0.6 ? 1 : 0.3));
     const h = ctx.state.headlightAt;
     const d = h === undefined ? -1 : f - h;

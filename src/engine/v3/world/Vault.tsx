@@ -248,7 +248,8 @@ export const buildVault = (mats: Mats, replica = false): Piece => {
     box(bracing, plyMat, 2 * HW + 0.8, CEIL + 0.5, 0.12, 0, (CEIL + 0.5) / 2, BACK - 0.56);
     const stud = mats.flat("#b08850");
     for (let z = BACK; z <= FRONT; z += 1.5) for (const s of [-1, 1]) box(bracing, stud, 0.1, CEIL + 0.5, 0.1, s * (HW + 0.36), (CEIL + 0.5) / 2, z);
-    for (const s of [-1, 1]) rod(bracing, stud, [s * (HW + 0.4), 0, FRONT + 0.2], [s * (HW + 1.6), 2.4, FRONT + 2.4], 0.05);
+    // one raking brace, on the right: a left one crossed the prop table and whoever stands behind it
+    rod(bracing, stud, [HW + 0.4, 0, FRONT + 0.2], [HW + 1.6, 2.4, FRONT + 2.4], 0.05);
     root.add(shadowedGroup(bracing));
     // the warehouse: concrete floor, corrugated walls, a brick wall, trusses
     const wh = new THREE.Group();

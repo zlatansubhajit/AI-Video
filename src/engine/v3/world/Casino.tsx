@@ -183,9 +183,12 @@ export const buildCasino = (mats: Mats): Piece => {
   shadowed(desk);
   root.add(desk);
   const [cx, , cz] = BOOTH.chair;
-  const chair = cardPlane(mats, "prop_exec_chair", 1.9);
+  // 1.45 m tall: cushion at ~0.63 m, just over a seated rig's hip (0.95 HD), the back up behind his shoulders; the
+  // card stands on his hip, so the cushion's back half is under him whether he leans back or forward
+  const chair = cardPlane(mats, "prop_exec_chair", 1.45);
+  const chairAt = new THREE.Vector3(cx + 0.02, 0, cz - 0.06);
   if (chair) {
-    chair.g.position.set(cx + 0.02, 0, cz - 0.06);
+    chair.g.position.copy(chairAt);
     root.add(chair.g);
   }
 
@@ -420,7 +423,15 @@ export const buildCasino = (mats: Mats): Piece => {
     redL.intensity = on * (red ? 22 : 2);
     blueL.intensity = on * (red ? 2 : 22);
     hinge.rotation.y = -(ctx.state.gateOpen ?? 0) * 1.35;
-    if (chair) faceCamera(chair.g, ctx.camera);
+    if (chair) {
+      // a seated rig is drawn 0.45 m nearer the lens (Cutout2D SEAT_BIAS): draw the chair the same way, just behind
+      // him and scaled about the lens, so it keeps its picture but never slides out from under him as the camera moves
+      const cam = ctx.camera.position, d = cam.distanceTo(chairAt);
+      const k = d > 1 ? (d - 0.36) / d : 1;
+      chair.g.position.lerpVectors(cam, chairAt, k);
+      chair.g.scale.setScalar(k);
+      chair.g.rotation.y = Math.atan2(cam.x - chairAt.x, cam.z - chairAt.z);
+    }
     if (parked) faceCamera(parked.g, ctx.camera);
     // SWAT van: rolls in from the right, brakes by the kerb in front of the doors, and drives off to the left
     if (swat) {

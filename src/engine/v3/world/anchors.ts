@@ -87,7 +87,7 @@ export const BOOTH = { deskY: 0.78, chair: [0.35, 0, 0.45] as [number, number, n
 export const CASINO = { staffDoor: [-4.4, 0, -13] as [number, number, number], doorZ: -13, door: [0.66, 0, -13] as [number, number, number], aisle: -11 };
 /** vault set: gold floor logo (vault only), the CCTV corner camera, round door z; the replica's film camera on a tripod */
 export const VAULT = { logo: [0, 0, -1.5] as [number, number, number], cctv: [2.4, 2.8, -5.6] as [number, number, number], doorZ: -6, front: 3 };
-export const REPLICA = { camera: [1.4, 0, 6.2] as [number, number, number], table: [-4.4, 0, 4.4] as [number, number, number] };
+export const REPLICA = { camera: [1.4, 0, 6.2] as [number, number, number], table: [-4.8, 0, 4.6] as [number, number, number] };
 /** getaway van interior: benches at x +-0.65, rear windows at z -2.2 */
 export const VAN = { benchX: 0.45, rearZ: -2.2 };
 

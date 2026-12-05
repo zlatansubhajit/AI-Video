@@ -5,7 +5,7 @@ import { CHAR, TONE, untone } from "../../look/shade";
 import { V3K } from "../cutout/materials";
 import type { LightName } from "../../shot/types";
 
-export type LightName3 = "day" | "sunrise" | "golden" | "golden_drama" | "dusk" | "overcast_bright" | "night" | "interior_warm" | "mars" | "alarm" | "control_room";
+export type LightName3 = "day" | "sunrise" | "golden" | "golden_drama" | "dusk" | "overcast_bright" | "night" | "night_lamp" | "interior_warm" | "mars" | "alarm" | "control_room";
 
 type RGB = [number, number, number];
 
@@ -76,6 +76,16 @@ export const LIGHTS3: Record<LightName3, LightPreset3> = {
     sky: ["#3d5890", "#37528a", "#314c84", "#2c467e"], skyE: [3, 12, 30],
     fog: { color: "#3d5890", near: 20, far: 300 }, grade: "night", gradeAmount: 0.6,
     char: { ...dayChar, tint: [0.24, 0.3, 0.5], tintK: 1, norm: 0, shade: 0.9, grad: 0.06, bodyGrad: 0.18, side: [0.85, 0.88, 1.0], rimFar: [0.2, 0.34, 0.7] }, cloud: ["#4a62a0", "#3a4f86", "#2a3a6a"], night: true, glow: 2.4, blob: 0.2, key: { az: 120, el: 55 },
+  },
+  /** night outside, but the scene is lit from above by a warm bright lamp (a van dome light, a lantern): the cast
+   *  reads cream and amber against the dark like the reference cartoons, not night-blue */
+  night_lamp: {
+    sun: { color: "#ffc07a", intensity: 2.4, elev: 72, az: -10 },
+    hemi: { sky: "#6a4a7a", ground: "#3a2418", intensity: 0.7 },
+    sky: ["#1c2440", "#1a2240", "#18203c", "#161e38"], skyE: [3, 12, 30],
+    fog: { color: "#1c2440", near: 20, far: 120 }, grade: "night", gradeAmount: 0.2,
+    char: { ...dayChar, tint: [1.0, 0.84, 0.64], tintK: 0.85, norm: 0.6, shade: 0.72, grad: 0.16, bodyGrad: 0.3, side: [0.78, 0.7, 0.9], rimFar: [0.25, 0.2, 0.45] },
+    cloud: ["#4a62a0", "#3a4f86", "#2a3a6a"], night: true, glow: 2.4, blob: 0.4, sat: 0.95, cool: 0.4,
   },
   interior_warm: {
     sun: { color: "#ffe2b8", intensity: 1.3, elev: 55, az: -25 },

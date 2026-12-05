@@ -87,7 +87,8 @@ const LUTE_REST = 18;
 const frontTo = (p: Pose, c: Ctx, x: number, y: number, bend?: number) => { p.arm.front = reach(c.geom.shoulderX, c.geom.shoulderY, x, y, c.geom.armSeg, bend); };
 const backTo = (p: Pose, c: Ctx, x: number, y: number, bend?: number) => { p.arm.back = reach(-c.geom.shoulderX, c.geom.shoulderY, x, y, c.geom.armSeg, bend); };
 
-const stride = (action: "walk" | "sneak") => (action === "walk" ? 2.6 : 1.1);
+// walk: 1.4 HD per cycle of two steps (0.7 HD a step): short steps; the swing angle follows from the leg length
+const stride = (action: "walk" | "sneak") => (action === "walk" ? 1.4 : 1.1);
 /** natural ground speed in HD per frame (stride length / stride time: feet do not skate) */
 export const speedOf = (action: "walk" | "sneak") => stride(action) / ACTION_EVENTS[action].period;
 
@@ -104,17 +105,35 @@ const ACTIONS: Record<ActionName, (c: Ctx) => Pose> = {
     const p = rest();
     const u = mod(c.dist / stride("walk") + hash(c.seed), 1) * TAU;
     const co = Math.cos(u), si = Math.sin(u);
-    // 36 degree swing keeps the 2.6 HD stride on the short chibi legs (feet do not skate); knees never lock straight
-    p.leg.front = [36 * co * D, (8 + 40 * Math.max(0, -si)) * D];
-    p.leg.back = [-36 * co * D, (8 + 40 * Math.max(0, si)) * D];
-    // weight: the body rises over the passing leg and drops onto each step, leaning into the walk
-    p.bob = 0.035 * (1 - Math.abs(co));
-    // wider on foot contact, taller mid-stride
-    p.squash = -0.03 * Math.cos(2 * u);
-    p.lean = 6 * D;
-    p.headTilt = -0.03 * Math.sin(2 * u);
-    p.arm.front = deg(6 - 26 * co, 22);
-    p.arm.back = deg(-6 + 26 * co, 22);
+    // like the reference cartoons: short quick steps on nearly straight stick legs, an upright body with a small bob,
+    // arms that barely swing. Only the stepping leg bends (the knee lifts it clear); the planted leg stays straight.
+    const swingF = Math.max(0, -si), swingB = Math.max(0, si);
+    if (c.params.frontal) {
+      // toward or away from the lens: the legs stay under the hips and take turns lifting (hip half the knee bend
+      // keeps the foot under the hip), the body sways onto the planted leg and rocks a little
+      p.leg.front = [14 * swingF * D, 28 * swingF * D];
+      p.leg.back = [14 * swingB * D, 28 * swingB * D];
+      p.rootDx = 0.03 * co;
+      p.rock = 2.2 * co * D;
+      p.bob = 0.018 * (1 - Math.abs(co));
+      p.arm.front = deg(12 + 5 * co, 48);
+      p.arm.back = deg(-12 + 5 * co, -48);
+      return p;
+    }
+    // the planted foot sweeps 0.35 HD either side of the hip: asin of that over the leg (2 segments), so long-legged
+    // cards take the same short steps instead of a wide scissor
+    const sw = Math.asin(Math.min(0.6, stride("walk") / 4 / (2 * c.geom.legSeg)));
+    p.hipX = 0.03;
+    p.leg.front = [sw * co, (3 + 22 * swingF) * D];
+    p.leg.back = [-sw * co, (3 + 22 * swingB) * D];
+    // weight: the body rises over the passing leg and settles onto each step
+    p.bob = 0.02 * (1 - Math.abs(co));
+    p.squash = -0.015 * Math.cos(2 * u);
+    p.lean = 3 * D;
+    p.headTilt = -0.015 * Math.sin(2 * u);
+    // elbows bent: the hands ride by the hips, so the arms never read as a second pair of legs
+    p.arm.front = deg(10 - 12 * co, 50);
+    p.arm.back = deg(-6 + 12 * co, 50);
     return p;
   },
   sneak: (c) => {
@@ -523,5 +542,6 @@ export const blendPose = (a: Pose, b: Pose, u: number): Pose => {
     leg: { back: pair(a.leg.back, b.leg.back), front: pair(a.leg.front, b.leg.front) },
     headTilt: lerp(a.headTilt, b.headTilt, k),
     squash: lerp(a.squash ?? 0, b.squash ?? 0, k),
+    hipX: lerp(a.hipX ?? 0.16, b.hipX ?? 0.16, k),
   };
 };

@@ -25,6 +25,8 @@ export type CharacterDef = {
   eyeSpread?: number;
   /** composed cards: swap the hat for another hat part (e.g. "v42_soldier__hat"), or null for bare-headed */
   hat?: string | null;
+  /** the torso art carries lettering ("SWAT" on a vest): it is never drawn mirrored when the rig faces left */
+  torsoNoMirror?: boolean;
 };
 
 export type ActionName =
@@ -38,6 +40,8 @@ export type PoseParams = {
   angle?: number;
   /** megaphone_yell: local frames on which the free arm pumps */
   pumps?: number[];
+  /** walk: set by the stage while the actor faces the lens (facing 0): legs lift in place instead of scissoring */
+  frontal?: boolean;
   /** sit_rock / count_coins: false keeps the character standing */
   seated?: boolean;
   /** count_coins / hold: hand height above the hip in HD (default about 0.45; raise it to work on a table) */
@@ -85,6 +89,8 @@ export type Pose = {
   rock: number;
   /** hip height in HD when seated, otherwise null (lowest foot stays on the ground) */
   seatHip: number | null;
+  /** half the distance between the hip joints in HD (default 0.16); a side-view walk narrows it so the legs make a V, not an X */
+  hipX?: number;
   /** 0..1 progress of lifting the mask off */
   maskLift: number;
   /** ink arms hidden */
