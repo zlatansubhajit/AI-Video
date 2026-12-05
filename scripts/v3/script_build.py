@@ -511,6 +511,9 @@ def build(slug):
                 warn(f"Shot {s['id']}", f"about {d:.1f} s with {n} eased moves: aim for about 3 per 10 s (MOTION.md)")
             elif n > max(1, d / 2):
                 warn(f"Shot {s['id']}", f"about {d:.1f} s with {n} eased moves: busier than the reference (about 3 per 10 s)")
+            arc = re.search(r"\bARC\s+(-?\d+(?:\.\d+)?)", one(by_id[s["id"]], "camera"))
+            if not arc or abs(float(arc.group(1))) < 3 * d:
+                warn(f"Shot {s['id']}", f"base drift {'missing' if not arc else 'ARC ' + arc.group(1)}: use ARC about {5 * d:.0f} (5 deg per second of setup) + HOLD_PUSH 0.004 (MOTION.md)")
     # every setup after the first is a hard cut: one camera travels between beats instead (CAMERA.md, LOOK_TARGETS.md)
     if len(shots) - 1 > 6:
         warn("Rhythm", f"{len(shots) - 1} hard cuts (max 6): join places with a FLY_THROUGH travel and reframe with GLIDEs inside a setup")

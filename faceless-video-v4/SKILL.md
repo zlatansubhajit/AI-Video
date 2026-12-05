@@ -28,6 +28,7 @@ Read the reference file for a topic before you do that part of the work (in `fac
 | `references/CAMERA.md` | choosing shots and writing `shots.ts` |
 | `references/CHARACTERS.md` | casting, acting (part keys, gestures, props, masks), crowds |
 | `references/WORLD.md` | picking locations, lighting, effects, adding set pieces |
+| `references/LOOK_TARGETS.md` | QA (phase 7): the pass bands every draft and final must meet (grade and camera numbers measured from the reference) |
 | `references/MODELS.md` | 3D kit models: where the model library goes, cataloguing, `sync`, placing with `put()` (no model files in git) |
 | `references/AUDIO_VOICE.md` | voice, timing, music, SFX (phases 5-6) |
 | `references/AUDIO_LIBRARY.md` | writing a cue sheet: the user's reusable music and SFX (reuse first, ask only for what is missing) |
@@ -153,7 +154,10 @@ Read the reference file for a topic before you do that part of the work (in `fac
 1. `docker compose run --rm remotion python3 scripts/v3/assets_request.py --slug <slug>` writes
    `assets_src/v4/<slug>/ASSETS_REQUEST.md`: rules, then one entry per new asset (prompt, background, size, file
    name), then a checklist. New locations get a concept sheet (a layout and colour reference for you, never
-   rendered), their textures, and optionally a backdrop strip.
+   rendered) and, outdoors, a `<location>_backdrop`. Never request image textures for world surfaces: they are
+   painted in code (`world/painters.ts`; WORLD.md "Surfaces"). A new location is built to WORLD.md: painted
+   surfaces, "Indoor light" for interiors, one light shaft where the eye should go, no world ink, and gets a
+   V3WorldTest frame.
 2. Append a `## Thumbnail` section to that file, filled in from `templates/THUMBNAIL.md` for this story: the
    hook's action, the hero card, and one or two things wildly out of proportion or out of place, taken from the
    story's twist. The hero stays calm (bored, smug) against the chaos. It is optional and `--check` ignores it.
@@ -262,6 +266,11 @@ Never ship it, and say so when you use it.
      shots have foreground detail and something tall in the top third, not half the frame bare ground;
    - world: reactions come from the set (gust, dust, coloured flash light, light fade) before floating icons;
      cutaways sit in the same set; the light follows the `## Light arc`.
+   - look (LOOK_TARGETS.md, STYLE.md, WORLD.md): white heads tinted by the scene light, never grey and never pure
+     white at night; the rim sheen bends round the light-side outline; darks violet-magenta, never olive or
+     brown; no surface beside a lamp burnt to white; close-ups and inserts have depth of field; a low-sun shot
+     frames the sun over a low horizon (rays show); interiors have a light shaft where the eye should go;
+     standing adults look at least 3.3 heads tall; crowds are lit and shadowed like the cast.
 3. Motion QA (v4, required). Stills cannot show timing. Render the draft and pull dense strips of the busiest
    setups (6-8 frames per second), then check each beat lands on its word, the anticipation and settle are there,
    and nothing snaps or swings:
@@ -293,6 +302,18 @@ Never ship it, and say so when you use it.
 
    `camspeed.py` flags frozen holds and direction flips. v4 holds (ARC 5 deg/s + push 0.004) measure about 0.13-0.25
    thumbnail px per frame on a still set, more with acting; under 0.1 means the drift is missing or too small. Whips and pans may flip direction on purpose.
+   Then the numbers against the reference, on the whole draft (and again on the final in phase 8):
+
+   ```powershell
+   docker compose run --rm remotion python3 scripts/v4/look_metrics.py out/<slug>_draft.mp4 --camera --json out/look/<slug>_draft.json
+   docker compose run --rm remotion python3 scripts/v4/side_sheet.py out/qa/<slug> faceless-video-v4/references/private/ricks --tag day
+   ```
+
+   Every row of LOOK_TARGETS "Pass bands" must pass for the episode's lights: L* p2/p50/p98 and vivid share in
+   band, dark band not olive, camera moving at least 55 % of frames, 2-4 eased moves per 10 s, at most 6 hard
+   cuts. A miss is fixed in the shots (more drift, fewer glides, fewer cuts) or reported to the user with the
+   number; never ship a miss silently. The side sheet (`--tag` sunset or night to match the light) is for your
+   eye only: reference frames are private and never shown in published work.
 4. Fix and repeat until the sheet is clean. Show it to the user. Commit `qa: <slug>`.
 
 ## Phase 8: handoff
