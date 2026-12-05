@@ -6,6 +6,7 @@ import type { Tier } from "../../shot/types";
 import { CrowdAtlasData, loadCrowdAtlas } from "../cutout/CrowdAtlas";
 import { Captions } from "../overlays/Captions";
 import { Callouts } from "../overlays/Callouts";
+import { Cctv } from "../overlays/Cctv";
 import { crowdNeeded, episodeTextures, Stage } from "./Stage";
 import { overlayAt, resolveEpisode, shotAtFrame } from "./resolve";
 import { useV3Assets } from "./useAssets";
@@ -60,6 +61,7 @@ export const EpisodeV3: React.FC<{ def: EpisodeV3Def }> = ({ def }) => {
       {shot.def.vignette ? (
         <AbsoluteFill style={{ background: `radial-gradient(ellipse 75% 60% at 50% 42%, rgba(0,0,0,0) 45%, rgba(12,6,20,${shot.def.vignette}) 100%)` }} />
       ) : null}
+      {shot.def.cctv ? <Cctv frame={frame} /> : null}
       {veil.alpha > 0 ? <AbsoluteFill style={{ background: veil.color, opacity: veil.alpha }} /> : null}
       {assets && def.captions !== false ? <Captions words={def.words} /> : null}
       {assets ? <Callouts list={shot.callouts} /> : null}

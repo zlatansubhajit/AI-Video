@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { Mats, Piece, WorldCtx, box, canvasTexture, rod, shadowed } from "./materials";
 import { VAN } from "./anchors";
 
-const HW = 1.05, FRONT = 2.4, CEIL = 1.9;
+const HW = 0.85, FRONT = 2.4, CEIL = 1.9;
 
 const casinoFront = () =>
   canvasTexture(512, 256, (g) => {

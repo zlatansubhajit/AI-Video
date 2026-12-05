@@ -16,7 +16,7 @@ import { HD, AssetSet, Pose } from "../cutout/types";
 import { cardDepthMaterial } from "../cutout/materials";
 import { blobTexture } from "../cutout/textures";
 import { createMaterials, Mats, Piece, WIND, WorldCtx, WorldState, WORLD_TEXTURES } from "../world/materials";
-import { buildLocation, setOf } from "../world/WorldKit";
+import { buildLocation, SET_CARDS, setOf } from "../world/WorldKit";
 import { SET_MODELS } from "../world/models";
 import { applyLight3, createRig3, keyed, LIGHTS3, mixLight3 } from "../world/lights";
 import { twoTone } from "../../look/shade";
@@ -43,7 +43,7 @@ export const episodeTextures = (ep: ResolvedEpisode, set: AssetSet): string[] =>
   for (const c of Object.values(ep.def.cast)) ids.push(...characterTextures(c, set));
   for (const s of ep.shots) {
     ids.push(`${s.def.location}_backdrop`); // a new location's painted panorama (kept only if the asset exists)
-    ids.push(...(SET_MODELS[setOf(s.def.location)] ?? []));
+    ids.push(...(SET_MODELS[setOf(s.def.location)] ?? []), ...(SET_CARDS[setOf(s.def.location)] ?? []));
     for (const a of s.actors) for (const [, p] of a.prop) if (p && p !== AUTO_PROP) ids.push(p);
     for (const o of s.objects) if (o.def.type === "prop") ids.push(o.def.id);
     if (s.army) ids.push(...s.army.cards, ...(s.army.banners ? ["prop_banner"] : []));

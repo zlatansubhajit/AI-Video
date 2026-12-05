@@ -11,7 +11,7 @@ export const Root: React.FC = () => {
     <>
       {/* v3 QA stills */}
       <Composition id="V3StyleTest" component={V3StyleTest} durationInFrames={1} fps={30} width={1080} height={1920} />
-      <Composition id="V3WorldTest" component={V3WorldTest} durationInFrames={17} fps={30} width={1080} height={1920} />
+      <Composition id="V3WorldTest" component={V3WorldTest} durationInFrames={18} fps={30} width={1080} height={1920} />
       <Composition id="V3CamTest" component={V3CamTest} durationInFrames={600} fps={30} width={1080} height={1920} />
       <Composition id="V3PoseTest" component={V3PoseTest} durationInFrames={90} fps={30} width={1080} height={1920} />
       <Composition id="V3CrowdAtlasBake" component={V3CrowdAtlasBake} durationInFrames={1} fps={30} width={2048} height={3456} calculateMetadata={crowdBakeMetadata} />

@@ -70,6 +70,8 @@ export type WorldState = {
   tallyFrom?: number;
   /** van: global frame of a passing car's headlight sweep */
   headlightAt?: number;
+  /** casino street: [arrive, leave] global frames of the SWAT van card */
+  swatVan?: [number, number];
 };
 
 export type WorldCtx = {

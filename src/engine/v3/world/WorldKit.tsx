@@ -34,7 +34,7 @@ import { buildCityWall } from "./CityWall";
 import { buildVillage, VILLAGE_MODELS } from "./Village";
 import { SET_MODELS } from "./models";
 import { buildDarkAlley } from "./DarkAlley";
-import { buildCasino } from "./Casino";
+import { buildCasino, CASINO_CARDS } from "./Casino";
 import { buildVault } from "./Vault";
 import { buildGetawayVan } from "./GetawayVan";
 
@@ -43,6 +43,9 @@ export type LocationId = "casino_booth" | "casino_doors" | "vault" | "vault_repl
 type SetId = "casino" | "vault" | "vault_replica" | "getaway_van" | "farm" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "bank_lobby_b" | "fbi_office" | "mailroom" | "plane_cabin" | "cockpit" | "cliff_top" | "city" | "dark_alley" | "village_street";
 const OWN_SETS: SetId[] = ["town_square", "macro_tabletop", "mars_surface", "hab_interior", "mission_control", "bank_lobby", "bank_lobby_b", "fbi_office", "mailroom", "plane_cabin", "cockpit", "cliff_top", "city", "dark_alley", "village_street", "casino", "vault", "vault_replica", "getaway_van"];
 SET_MODELS.village_street = VILLAGE_MODELS;
+
+/** library cards a set draws itself (preloaded with the episode textures) */
+export const SET_CARDS: Record<string, string[]> = { casino: CASINO_CARDS };
 
 export type LocationOpts = {
   signText?: string;
