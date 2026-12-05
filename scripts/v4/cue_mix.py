@@ -90,6 +90,7 @@ def clip(src, start, end, total, opt):
     if "lp" in opt:
         x = dsp.lp(x, opt["lp"])
     fi, fo = int(opt.get("fin", 0.3) * SR), int(opt.get("fout", 0.3 if end is not None else 0.02) * SR)
+    fi, fo = min(fi, x.shape[1] // 2), min(fo, x.shape[1] // 2)
     x[:, :fi] *= np.linspace(0, 1, fi)
     x[:, x.shape[1] - fo:] *= np.linspace(1, 0, fo)
     return x
@@ -99,7 +100,13 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--slug", required=True)
     ap.add_argument("--cues", required=True)
+    ap.add_argument("--plan", help="JSON {music: [...], sfx: [...]} replacing the built-in cue lists")
     args = ap.parse_args()
+    music_cues, sfx_cues = MUSIC, SFX
+    if args.plan:
+        import json
+        plan = json.load(open(args.plan))
+        music_cues, sfx_cues = [tuple(c) for c in plan["music"]], [tuple(c) for c in plan["sfx"]]
 
     timeline = read_json(audio_path(args.slug, "timeline.json"))
     words = read_json(audio_path(args.slug, "words.json"))
@@ -110,18 +117,19 @@ def main():
 
     def load(name):
         if name not in files:
-            files[name] = decode(os.path.join(args.cues, name + ".wav"), 2)
+            own = os.path.join(args.cues, name + ".wav")
+            files[name] = decode(own if os.path.exists(own) else os.path.join(ba.ROOT, "public", "audio", "sfx", name + ".wav"), 2)
         return files[name]
 
     music = np.zeros((2, n))
-    for name, a, b, db, opt in MUSIC:
+    for name, a, b, db, opt in music_cues:
         x = clip(load(name), a, b, n, opt)
         ref = ba.lufs(fill(load(name), max(load(name).shape[1], 3 * SR)))  # level of the whole file, not the faded clip
         dsp.place(music, x, a, 10 ** ((v - ba.MUSIC_BELOW_VOICE + db - ref) / 20))
     music *= ba.duck(words, n)[None, :]
 
     sfx = np.zeros((2, n))
-    for name, a, b, db, opt in SFX:
+    for name, a, b, db, opt in sfx_cues:
         x = clip(load(name), a, b, n, opt)
         peak = dsp.momentary_max(np.pad(x, ((0, 0), (0, max(0, int(0.4 * SR) - x.shape[1])))))
         if not np.isfinite(peak):

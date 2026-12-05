@@ -189,7 +189,7 @@ export type ShotDef = {
   dof?: number;
   /** focus distance in metres (default: distance to the camera target) */
   focus?: number;
-  state?: Pick<WorldState, "fieldTilled" | "harvest" | "holesHidden" | "alarm" | "screens" | "steam" | "rain" | "soil" | "neighbor" | "gateOpen" | "police" | "shelvesEmpty" | "lampDim" | "tallyFrom" | "headlightAt">;
+  state?: Pick<WorldState, "fieldTilled" | "harvest" | "holesHidden" | "alarm" | "screens" | "steam" | "rain" | "soil" | "neighbor" | "gateOpen" | "police" | "shelvesEmpty" | "lampDim" | "tallyFrom" | "headlightAt" | "swatVan">;
   /** switch the light and/or world state part-way through the shot (alarm goes off, rain starts) */
   then?: { at: Anchor; light?: LightName3; state?: ShotDef["state"];
     /** frames the light and numeric state (gateOpen) take to change, starting at `at` (default 0 = a cut: alarm, lamp) */
@@ -203,6 +203,8 @@ export type ShotDef = {
   /** transition into the next shot (MOTION.md): dip through dark or white, a light flash on the cut, or a
    *  blurred whip pan out of this shot and into the next (`dir` 1 = toward screen right). Default: hard cut */
   out?: Transition;
+  /** security-camera look over this setup (scan lines, REC dot, clock, cool grade): a feed shot */
+  cctv?: boolean;
   /** darkened frame edges, 0..1 (a dramatic close-up) */
   vignette?: number;
   /** wind gusts peaking at these anchors (MOTION.md: keyed to beats, never random) */

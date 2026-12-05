@@ -43,7 +43,7 @@ const gesturePoint = (g: HandGesture, geom: RigGeom): [number, number] => {
     case "forward": return [0.95, sy - 0.1];
     case "behind": return [-0.42, 0.28];
     case "low": return [0.55, -0.15];
-    case "ear": return [0.3, hy - 0.06]; // a phone at the ear
+    case "ear": return [0.62, hy - 0.05]; // a phone held beside the head, at the ear
   }
 };
 
