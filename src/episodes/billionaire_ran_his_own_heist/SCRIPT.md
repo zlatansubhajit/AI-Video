@@ -184,47 +184,47 @@ Depth: monitor bezels sliding past the lens in the first glide; the desk edge an
 #### Beats
 | at | s | track | beat |
 |---|---|---|---|
-| +0 | | CAM | close along the monitor wall, arcing toward the chair, push 0.004 |
-| +0 | | LIGHT | interior_warm: cool blue monitor glow from screen left is his key; pink and gold neon behind the glass |
-| +0 | | ENV | slots chase, neon flickers, monitor scan lines roll; feed: the quiet vault, door shut |
-| +0 | | billionaire.body | seated, leaning back 10 degrees, still |
-| +0 | | billionaire.hand_f | steepled at the chest with the back hand (held) |
-| w3-30 | | CAM | GLIDE 30f in-out, arc 0.6 m, round onto his face (MCU) |
-| w2 | | billionaire.eyes | half-lidded on the screens (smug), one slow blink at w5 |
-| w9-3 | | billionaire.hand_f | after-you palm toward the screens (offer), 8f gesture |
-| w9-2 | | billionaire.mouth | expr scheming |
-| w10 | | billionaire.head | tilts 8 degrees, held for the phrase |
-| w14 | | billionaire.hand_f | back to the steeple (8f); expr smug; head level |
-| w17-26 | | CAM | GLIDE 26f in-out up and over his right shoulder onto the centre screen (the feed: the vault door shut, cash shelves) |
-| w21 | | ENV | feed: the CCTV view pans slowly along the cash shelves (the feed camera, not ours) |
-| w21-2 | | billionaire.hand_f | flicks the hundred-dollar bill taut toward the screen (forward, 6f), then back to the chest |
-| w33 | | billionaire.hand_f | drops the bill on the desk (prop gone from the hand) |
-| w28-2 | | billionaire.mouth | expr determined; small nod 0.15 ("nobody can crack") |
-| w32 | | SFX | ring (ding x3, every 12f) |
-| w32 | | VFX | the desk phone's screen pulses blue on each ring |
-| w33-1 | | billionaire.eyes | drop to the phone |
-| w34-18 | | CAM | GLIDE 18f down to the phone on the desk, his hand entering the frame |
-| w35-4 | | billionaire.body | leans 15 degrees forward into the reach |
-| w35-2 | | billionaire.mouth | expr small_surprise |
-| w35-4 | | billionaire.hand_b | takes the phone (8f, wind-up 2f), the desk phone gone |
-| w36 | | billionaire.hand_b | phone to his left ear (ear, 8f); lean back to 10 |
-| w38-20 | | CAM | GLIDE 20f in-out back to MS, his face and the monitor wall |
-| w39 | | billionaire.brows | expr skeptical (one brow up) at the calm voice |
-| w41-2 | | billionaire.head | turns toward the screens (turn -0.4, 6f) |
-| w42-2 | | billionaire.mouth | expr determined |
-| w42 | | SFX | soft whoosh as the push starts |
-| w44-30 | | CAM | GLIDE 30f in-out into the centre screen until the feed fills the frame (scan lines, REC dot) |
-| w44 | | ENV | feed: masked men in the vault, boss_mask at the centre with a phone at his ear |
-| w47-3 | | ENV | feed: crew_a_mask leans 35 degrees into the duffel and shoves cash stacks in, three pushes (w47, w49, w51) |
-| w47 | | SFX | coins (cash thrown into the bag) |
-| w53 | | ENV | feed: boss_mask holds up five fingers then flat palm ("half") |
-| w62-2 | | ENV | feed: boss_mask points at the bomb on the floor |
-| w62 | | VFX | feed: red LED on the bomb starts blinking (every 15f), red glow |
-| w62 | | SFX | snap (the arming click) |
+| +0 | 0.00 | CAM | close along the monitor wall, arcing toward the chair, push 0.004 |
+| +0 | 0.00 | LIGHT | interior_warm: cool blue monitor glow from screen left is his key; pink and gold neon behind the glass |
+| +0 | 0.00 | ENV | slots chase, neon flickers, monitor scan lines roll; feed: the quiet vault, door shut |
+| +0 | 0.00 | billionaire.body | seated, leaning back 10 degrees, still |
+| +0 | 0.00 | billionaire.hand_f | steepled at the chest with the back hand (held) |
+| w3-30 | 0.20 | CAM | GLIDE 30f in-out, arc 0.6 m, round onto his face (MCU) |
+| w2 | 0.80 | billionaire.eyes | half-lidded on the screens (smug), one slow blink at w5 |
+| w9-3 | 3.03 | billionaire.hand_f | after-you palm toward the screens (offer), 8f gesture |
+| w9-2 | 3.07 | billionaire.mouth | expr scheming |
+| w10 | 3.40 | billionaire.head | tilts 8 degrees, held for the phrase |
+| w14 | 4.33 | billionaire.hand_f | back to the steeple (8f); expr smug; head level |
+| w17-26 | 4.27 | CAM | GLIDE 26f in-out up and over his right shoulder onto the centre screen (the feed: the vault door shut, cash shelves) |
+| w21 | 6.27 | ENV | feed: the CCTV view pans slowly along the cash shelves (the feed camera, not ours) |
+| w21-2 | 6.20 | billionaire.hand_f | flicks the hundred-dollar bill taut toward the screen (forward, 6f), then back to the chest |
+| w33 | 10.00 | billionaire.hand_f | drops the bill on the desk (prop gone from the hand) |
+| w28-2 | 8.37 | billionaire.mouth | expr determined; small nod 0.15 ("nobody can crack") |
+| w32 | 9.70 | SFX | ring (ding x3, every 12f) |
+| w32 | 9.70 | VFX | the desk phone's screen pulses blue on each ring |
+| w33-1 | 9.97 | billionaire.eyes | drop to the phone |
+| w34-18 | 9.57 | CAM | GLIDE 18f down to the phone on the desk, his hand entering the frame |
+| w35-4 | 10.33 | billionaire.body | leans 15 degrees forward into the reach |
+| w35-2 | 10.40 | billionaire.mouth | expr small_surprise |
+| w35-4 | 10.33 | billionaire.hand_b | takes the phone (8f, wind-up 2f), the desk phone gone |
+| w36 | 11.03 | billionaire.hand_b | phone to his left ear (ear, 8f); lean back to 10 |
+| w38-20 | 10.63 | CAM | GLIDE 20f in-out back to MS, his face and the monitor wall |
+| w39 | 11.60 | billionaire.brows | expr skeptical (one brow up) at the calm voice |
+| w41-2 | 12.33 | billionaire.head | turns toward the screens (turn -0.4, 6f) |
+| w42-2 | 12.57 | billionaire.mouth | expr determined |
+| w42 | 12.63 | SFX | soft whoosh as the push starts |
+| w44-30 | 12.43 | CAM | GLIDE 30f in-out into the centre screen until the feed fills the frame (scan lines, REC dot) |
+| w44 | 13.43 | ENV | feed: masked men in the vault, boss_mask at the centre with a phone at his ear |
+| w47-3 | 14.13 | ENV | feed: crew_a_mask leans 35 degrees into the duffel and shoves cash stacks in, three pushes (w47, w49, w51) |
+| w47 | 14.23 | SFX | coins (cash thrown into the bag) |
+| w53 | 16.07 | ENV | feed: boss_mask holds up five fingers then flat palm ("half") |
+| w62-2 | 18.13 | ENV | feed: boss_mask points at the bomb on the floor |
+| w62 | 18.20 | VFX | feed: red LED on the bomb starts blinking (every 15f), red glow |
+| w62 | 18.20 | SFX | snap (the arming click) |
 
 ## Shot S02
 Words: w66-w122
-Narration: The billionaire leans back and smirks, "Take your time, boys, I've got all night." Under the desk, his thumb texts the cops, and SWAT rolls up in two minutes. Then a blast lights up every screen, and smoke fills the vault. He grins, the fools just blew up their only way out, and sends SWAT charging in.
+Narration: The billionaire leans back and smirks, [style:sarcastic] "Take your time, boys, I've got all night." Under the desk, his thumb texts the cops, and SWAT rolls up in two minutes. Then a blast lights up every screen, and smoke fills the vault. He grins, the fools just blew up their only way out, and sends SWAT charging in.
 Look: the mocker's big close-up, low and leaning into the lens with the phone at his ear; down under the desk where his other thumb texts on a second phone; up behind him through the glass as three SWAT officers jog in from the far doors in red and blue light; whip back to his face as an orange blast lights every screen, then smoke-grey; he grins and points, and the SWAT team runs for the vault stairs behind the glass
 Location: casino_booth | Light: interior_warm
 Imitates: ref mocker close-up (MOTION.md shot grammar), R9 (closer on the speaker), R12 (pan to the reveal)
@@ -247,46 +247,46 @@ Depth: the desk edge and his shoulder as the foreground; the monitor wall glow o
 #### Beats
 | at | s | track | beat |
 |---|---|---|---|
-| +0 | | CAM | low CU, the billionaire leaning into the lens, arc 50 degrees left over the setup, push 0.004 |
-| +0 | | LIGHT | interior_warm, monitor glow key from screen left |
-| +0 | | billionaire.hand_b | phone at his ear (held all setup) |
-| w68-6 | | billionaire.body | leans back 20 degrees (8f, overshoot 2f, settle) |
-| w68 | | SFX | hmph (a pleased breath) |
-| w71-2 | | billionaire.mouth | expr smug, one brow up |
-| w72 | | billionaire.head | tilts 7 degrees (phrase 1) |
-| w76-9 | | CAM | GLIDE 8f ease-out closer, ends 1f before "I've" |
-| w76-2 | | billionaire.head | tilts -7 degrees (phrase 2); expr scheming |
-| w79 | | billionaire.eyes | one slow blink |
-| w80-8 | | billionaire.hand_f | to his jacket (chest), takes out the second phone |
-| w80+2 | | CAM | GLIDE 20f in-out down under the desk onto his front hand (ending) |
-| w80 | | billionaire.hand_f | low under the desk with the second phone (prop prop_phone on hand_f) |
-| w85-2 | | billionaire.mouth | expr determined |
-| w85 | | billionaire.hand_f | three thumb taps: small 4f dips at w85, w86, w87 |
-| w85 | | VFX | phone-screen glow on his thumb, three small blue pulses |
-| w89 | | LIGHT | red/blue police pulse washes in from the far doors (alternating every 10f) |
-| w89 | | crew_a.legs | SWAT jog in from the doors (boss, crew_a, crew_b staggered), arrive w94 |
-| w90-26 | | CAM | GLIDE 26f in-out, arc -0.8 m, up behind his left shoulder through the glass onto the SWAT team |
-| w91 | | billionaire.head | turns over his shoulder toward them (turn 0.4, 6f); expr scheming |
-| w94 | | boss.body | stops, faces the booth; small nod (listener) at w94+8 |
-| w95 | | billionaire.hand_f | back up empty to the armrest (second phone away) |
-| w97-8 | | CAM | QUICK_PAN 7f back onto his face and the monitor wall, motion blur |
-| w97-2 | | billionaire.mouth | expr shock (eyes snap wide) |
-| w97 | | VFX | orange flash from every screen, the whole wall whites out 3f; desk dust shivers |
-| w97 | | LIGHT | then: orange flash light from the monitor wall on his face, fades back over 20f |
-| w97 | | billionaire.body | snaps back 30 degrees, head tilt back 10 (snap 2f), shake 6f, recovers 4f |
-| w97 | | SFX | thud + crackle (the blast through the speakers) |
-| w103 | | VFX | screens go smoke-grey and stay |
-| w103 | | LIGHT | then.fade 30: the monitor glow cools and dims |
-| w108-20 | | CAM | GLIDE 20f in-out to MCU on the grin, the grey screens behind |
-| w107-2 | | billionaire.mouth | expr grin_teeth |
-| w107 | | SFX | sting |
-| w110 | | billionaire.head | thrown back 12 degrees, expr yell_happy (laughing at the fools) |
-| w113 | | billionaire.head | level again (6f) |
-| w119-24 | | CAM | GLIDE 24f in-out to the two-plane MS: him close, SWAT behind the glass |
-| w119-2 | | billionaire.mouth | expr determined |
-| w119-3 | | billionaire.hand_f | points hard at the stair beyond the glass (anticipation back 2f, thrust 6f); lean 20 forward |
-| w119 | | boss.legs | runs for the vault stair; crew_a at w119+3, crew_b at w119+5 |
-| end-7 | | OUT | dip to dark 7f each side (minutes later) |
+| +0 | 19.13 | CAM | low CU, the billionaire leaning into the lens, arc 50 degrees left over the setup, push 0.004 |
+| +0 | 19.13 | LIGHT | interior_warm, monitor glow key from screen left |
+| +0 | 19.13 | billionaire.hand_b | phone at his ear (held all setup) |
+| w68-6 | 19.70 | billionaire.body | leans back 20 degrees (8f, overshoot 2f, settle) |
+| w68 | 19.90 | SFX | hmph (a pleased breath) |
+| w71-2 | 20.60 | billionaire.mouth | expr smug, one brow up |
+| w72 | 21.33 | billionaire.head | tilts 7 degrees (phrase 1) |
+| w76-9 | 22.20 | CAM | GLIDE 8f ease-out closer, ends 1f before "I've" |
+| w76-2 | 22.43 | billionaire.head | tilts -7 degrees (phrase 2); expr scheming |
+| w79 | 23.07 | billionaire.eyes | one slow blink |
+| w80-8 | 23.23 | billionaire.hand_f | to his jacket (chest), takes out the second phone |
+| w80+2 | 23.57 | CAM | GLIDE 20f in-out down under the desk onto his front hand (ending) |
+| w80 | 23.50 | billionaire.hand_f | low under the desk with the second phone (prop prop_phone on hand_f) |
+| w85-2 | 24.73 | billionaire.mouth | expr determined |
+| w85 | 24.80 | billionaire.hand_f | three thumb taps: small 4f dips at w85, w86, w87 |
+| w85 | 24.80 | VFX | phone-screen glow on his thumb, three small blue pulses |
+| w89 | 26.07 | LIGHT | red/blue police pulse washes in from the far doors (alternating every 10f) |
+| w89 | 26.07 | crew_a.legs | SWAT jog in from the doors (boss, crew_a, crew_b staggered), arrive w94 |
+| w90-26 | 25.57 | CAM | GLIDE 26f in-out, arc -0.8 m, up behind his left shoulder through the glass onto the SWAT team |
+| w91 | 26.70 | billionaire.head | turns over his shoulder toward them (turn 0.4, 6f); expr scheming |
+| w94 | 27.13 | boss.body | stops, faces the booth; small nod (listener) at w94+8 |
+| w95 | 27.57 | billionaire.hand_f | back up empty to the armrest (second phone away) |
+| w97-8 | 27.60 | CAM | QUICK_PAN 7f back onto his face and the monitor wall, motion blur |
+| w97-2 | 27.80 | billionaire.mouth | expr shock (eyes snap wide) |
+| w97 | 27.87 | VFX | orange flash from every screen, the whole wall whites out 3f; desk dust shivers |
+| w97 | 27.87 | LIGHT | then: orange flash light from the monitor wall on his face, fades back over 20f |
+| w97 | 27.87 | billionaire.body | snaps back 30 degrees, head tilt back 10 (snap 2f), shake 6f, recovers 4f |
+| w97 | 27.87 | SFX | thud + crackle (the blast through the speakers) |
+| w103 | 29.53 | VFX | screens go smoke-grey and stay |
+| w103 | 29.53 | LIGHT | then.fade 30: the monitor glow cools and dims |
+| w108-20 | 30.23 | CAM | GLIDE 20f in-out to MCU on the grin, the grey screens behind |
+| w107-2 | 30.63 | billionaire.mouth | expr grin_teeth |
+| w107 | 30.70 | SFX | sting |
+| w110 | 31.63 | billionaire.head | thrown back 12 degrees, expr yell_happy (laughing at the fools) |
+| w113 | 32.47 | billionaire.head | level again (6f) |
+| w119-24 | 33.07 | CAM | GLIDE 24f in-out to the two-plane MS: him close, SWAT behind the glass |
+| w119-2 | 33.80 | billionaire.mouth | expr determined |
+| w119-3 | 33.77 | billionaire.hand_f | points hard at the stair beyond the glass (anticipation back 2f, thrust 6f); lean 20 forward |
+| w119 | 33.87 | boss.legs | runs for the vault stair; crew_a at w119+3, crew_b at w119+5 |
+| end-7 | 35.20 | OUT | dip to dark 7f each side (minutes later) |
 
 ## Shot S03
 Words: w123-w139
@@ -313,23 +313,23 @@ Depth: a slot machine edge and a velvet rope post in the foreground; the officer
 #### Beats
 | at | s | track | beat |
 |---|---|---|---|
-| +0 | | CAM | MS three-quarter on the doors, arc 24 degrees right, push 0.004 |
-| +0 | | LIGHT | interior_warm lobby, night street beyond, red/blue pulse every 10f |
-| +0 | | billionaire.body | standing still by the door, hands at his sides; expr happy_closed |
-| +0 | | boss.legs | the squad marches in step toward the doors (staggered 8f) |
-| w127 | | VFX | dust puff off the swinging bags (w127, w131) |
-| w127 | | SFX | heavy footfalls with the bag thumps (thud x3) |
-| w131 | | billionaire.mouth | expr smug as the first officer nears |
-| w133 | | crew_b.mouth | expr effort, hugging the bag (lean 8) |
-| w135 | | boss.head | glances at the billionaire (turn -0.3, 6f), then forward at w136+4 |
-| w135+6 | | billionaire.head | nods 0.2 to him (listener reacts) |
-| w137-22 | | CAM | GLIDE 22f in-out to MCU billionaire at the door, the officers passing between us and the glass |
-| w137-6 | | billionaire.hand_b | reaches the push bar (lean 20, wind-up 2f, push 6f), the door leaf swings open |
-| w137-4 | | SFX | creak (the door) |
-| w137-2 | | billionaire.mouth | expr grin_teeth |
-| w137 | | VFX | warm glint along the opened glass |
-| w138 | | billionaire.hand_f | small after-you sweep (offer, 8f) |
-| end | | OUT | hard cut |
+| +0 | 35.43 | CAM | MS three-quarter on the doors, arc 24 degrees right, push 0.004 |
+| +0 | 35.43 | LIGHT | interior_warm lobby, night street beyond, red/blue pulse every 10f |
+| +0 | 35.43 | billionaire.body | standing still by the door, hands at his sides; expr happy_closed |
+| +0 | 35.43 | boss.legs | the squad marches in step toward the doors (staggered 8f) |
+| w127 | 36.67 | VFX | dust puff off the swinging bags (w127, w131) |
+| w127 | 36.67 | SFX | heavy footfalls with the bag thumps (thud x3) |
+| w131 | 37.63 | billionaire.mouth | expr smug as the first officer nears |
+| w133 | 38.17 | crew_b.mouth | expr effort, hugging the bag (lean 8) |
+| w135 | 38.97 | boss.head | glances at the billionaire (turn -0.3, 6f), then forward at w136+4 |
+| w135+6 | 39.17 | billionaire.head | nods 0.2 to him (listener reacts) |
+| w137-22 | 38.53 | CAM | GLIDE 22f in-out to MCU billionaire at the door, the officers passing between us and the glass |
+| w137-6 | 39.07 | billionaire.hand_b | reaches the push bar (lean 20, wind-up 2f, push 6f), the door leaf swings open |
+| w137-4 | 39.13 | SFX | creak (the door) |
+| w137-2 | 39.20 | billionaire.mouth | expr grin_teeth |
+| w137 | 39.27 | VFX | warm glint along the opened glass |
+| w138 | 39.57 | billionaire.hand_f | small after-you sweep (offer, 8f) |
+| end | 40.07 | OUT | hard cut |
 
 ## Shot S04
 Words: w140-w163
@@ -353,23 +353,23 @@ Depth: the round door's thick steel rim framing him in the opening shot; the log
 #### Beats
 | at | s | track | beat |
 |---|---|---|---|
-| +0 | | CAM | MS from inside toward the open round door, arc 30 degrees left, push 0.004 |
-| +0 | | LIGHT | interior_warm base, one cold white lamp cone over the logo (light shaft), vignette 0.4 |
-| +0 | | billionaire.legs | steps in through the door (walk to w145) |
-| w142 | | SFX | cloth (his steps) |
-| w146 | | billionaire.mouth | expr neutral, the smile gone |
-| w147-20 | | CAM | GLIDE 20f in-out up to a high three-quarter over the logo onto his face |
-| w147-1 | | billionaire.head | nods 0.5 down (6f), eyes down; lean 25 forward |
-| w148 | | VFX | a cold glint slides across the gold logo |
-| w150-2 | | billionaire.mouth | expr small_surprise |
-| w153-2 | | billionaire.mouth | expr shock (eyes snap wide, double-take wobble 8 degrees each way over 10f) |
-| w153-1 | | billionaire.hand_f | to his stomach (6f), body sags 10 more, knees soften |
-| w153 | | LIGHT | then.fade 12: the cold lamp dims a step |
-| w153-2 | | SFX | sting |
-| w159-28 | | CAM | GLIDE 28f in-out up to the CCTV camera in the corner, him small below |
-| w158 | | billionaire.mouth | expr scared |
-| w159 | | ENV | the CCTV red LED blinks (every 15f) |
-| end-8 | | OUT | dip to dark 8f each side (weeks earlier) |
+| +0 | 40.07 | CAM | MS from inside toward the open round door, arc 30 degrees left, push 0.004 |
+| +0 | 40.07 | LIGHT | interior_warm base, one cold white lamp cone over the logo (light shaft), vignette 0.4 |
+| +0 | 40.07 | billionaire.legs | steps in through the door (walk to w145) |
+| w142 | 40.43 | SFX | cloth (his steps) |
+| w146 | 41.60 | billionaire.mouth | expr neutral, the smile gone |
+| w147-20 | 41.17 | CAM | GLIDE 20f in-out up to a high three-quarter over the logo onto his face |
+| w147-1 | 41.80 | billionaire.head | nods 0.5 down (6f), eyes down; lean 25 forward |
+| w148 | 42.00 | VFX | a cold glint slides across the gold logo |
+| w150-2 | 42.13 | billionaire.mouth | expr small_surprise |
+| w153-2 | 42.67 | billionaire.mouth | expr shock (eyes snap wide, double-take wobble 8 degrees each way over 10f) |
+| w153-1 | 42.70 | billionaire.hand_f | to his stomach (6f), body sags 10 more, knees soften |
+| w153 | 42.73 | LIGHT | then.fade 12: the cold lamp dims a step |
+| w153-2 | 42.67 | SFX | sting |
+| w159-28 | 43.60 | CAM | GLIDE 28f in-out up to the CCTV camera in the corner, him small below |
+| w158 | 44.23 | billionaire.mouth | expr scared |
+| w159 | 44.53 | ENV | the CCTV red LED blinks (every 15f) |
+| end-8 | 45.67 | OUT | dip to dark 8f each side (weeks earlier) |
 
 ## Shot S05
 Words: w164-w197
@@ -395,24 +395,24 @@ Depth: scaffold poles and cables in the foreground; the copy's open front framin
 #### Beats
 | at | s | track | beat |
 |---|---|---|---|
-| +0 | | CAM | wide over the warehouse onto the copy, arc 40 degrees right, push 0.004 |
-| +0 | | LIGHT | interior_warm, one warm work-light shaft slanting into the copy |
-| +0 | | ENV | dust motes drift in the shaft |
-| w165-3 | | crew_b_plain.hand_f | hammer: anticipation 2f, strike 5f, recoil 3f, on w165, w167, w169; lean 15 |
-| w165 | | VFX | sawdust and splinters off each blow |
-| w175-26 | | CAM | GLIDE 26f in-out down behind the boss and the film camera |
-| w172 | | crew_b_plain.legs | walks off screen right with the hammer |
-| w175-3 | | boss_plain.hand_f | points at the actors (action!), 8f; expr smug |
-| w175 | | ENV | the film camera's red tally light on |
-| w176 | | crew_a_mask.hand_f | shoves cash into the duffel, lean 35, two pushes (w176, w178) |
-| w179 | | crew_a_mask.legs | walks to the prop table |
-| w182-24 | | CAM | GLIDE 24f in-out, arc 0.7 m, to the prop table |
-| w184-4 | | crew_a_mask.hand_b | whips the cloth off the cake (6f) |
-| w186-6 | | crew_a_mask.hand_f | both hands lift the cake to chest height, presenting (8f); expr happy_closed at w186-2 |
-| w186 | | VFX | small sparkle off the cake |
-| w188 | | boss_plain.mouth | expr happy_closed (laughs, head tilt 8) |
-| w195-26 | | CAM | GLIDE 26f in-out down into the copy, low over its bare grey floor |
-| end-8 | | OUT | dip to dark 8f each side (back to the real vault) |
+| +0 | 45.93 | CAM | wide over the warehouse onto the copy, arc 40 degrees right, push 0.004 |
+| +0 | 45.93 | LIGHT | interior_warm, one warm work-light shaft slanting into the copy |
+| +0 | 45.93 | ENV | dust motes drift in the shaft |
+| w165-3 | 46.27 | crew_b_plain.hand_f | hammer: anticipation 2f, strike 5f, recoil 3f, on w165, w167, w169; lean 15 |
+| w165 | 46.37 | VFX | sawdust and splinters off each blow |
+| w175-26 | 47.70 | CAM | GLIDE 26f in-out down behind the boss and the film camera |
+| w172 | 47.83 | crew_b_plain.legs | walks off screen right with the hammer |
+| w175-3 | 48.47 | boss_plain.hand_f | points at the actors (action!), 8f; expr smug |
+| w175 | 48.57 | ENV | the film camera's red tally light on |
+| w176 | 48.83 | crew_a_mask.hand_f | shoves cash into the duffel, lean 35, two pushes (w176, w178) |
+| w179 | 49.60 | crew_a_mask.legs | walks to the prop table |
+| w182-24 | 49.47 | CAM | GLIDE 24f in-out, arc 0.7 m, to the prop table |
+| w184-4 | 50.87 | crew_a_mask.hand_b | whips the cloth off the cake (6f) |
+| w186-6 | 51.10 | crew_a_mask.hand_f | both hands lift the cake to chest height, presenting (8f); expr happy_closed at w186-2 |
+| w186 | 51.30 | VFX | small sparkle off the cake |
+| w188 | 51.70 | boss_plain.mouth | expr happy_closed (laughs, head tilt 8) |
+| w195-26 | 52.60 | CAM | GLIDE 26f in-out down into the copy, low over its bare grey floor |
+| end-8 | 54.03 | OUT | dip to dark 8f each side (back to the real vault) |
 
 ## Shot S06
 Words: w198-w218
@@ -436,17 +436,17 @@ Depth: the logo filling the bottom of the frame in the macro; the shelves as tal
 #### Beats
 | at | s | track | beat |
 |---|---|---|---|
-| +0 | | CAM | low macro over the logo, drifting right 0.5 m, arc 28 degrees left, push 0.004 |
-| +0 | | LIGHT | interior_warm, cold white lamp cone on the logo, vignette 0.5 |
-| w207-9 | | CAM | GLIDE 8f ease-out closer on the logo, ends 1f before "logo" |
-| w206 | | VFX | slow glint across the gold logo |
-| w208 | | ENV | camera passes over the clean floor: no scorch, no smoke |
-| w215-28 | | CAM | GLIDE 28f in-out up to MS of the billionaire among the empty shelves |
-| w214 | | billionaire.hand_f | slides along the empty shelf (lean 20, 12f) |
-| w216-2 | | billionaire.mouth | expr sad_cry |
-| w216 | | LIGHT | then.fade 30: the lamp dims |
-| w217 | | billionaire.hand_f | lifts the lone paper band off the shelf (prop swap to the band) |
-| end | | OUT | hard cut |
+| +0 | 54.30 | CAM | low macro over the logo, drifting right 0.5 m, arc 28 degrees left, push 0.004 |
+| +0 | 54.30 | LIGHT | interior_warm, cold white lamp cone on the logo, vignette 0.5 |
+| w207-9 | 55.93 | CAM | GLIDE 8f ease-out closer on the logo, ends 1f before "logo" |
+| w206 | 55.97 | VFX | slow glint across the gold logo |
+| w208 | 56.80 | ENV | camera passes over the clean floor: no scorch, no smoke |
+| w215-28 | 57.53 | CAM | GLIDE 28f in-out up to MS of the billionaire among the empty shelves |
+| w214 | 58.30 | billionaire.hand_f | slides along the empty shelf (lean 20, 12f) |
+| w216-2 | 58.63 | billionaire.mouth | expr sad_cry |
+| w216 | 58.70 | LIGHT | then.fade 30: the lamp dims |
+| w217 | 59.00 | billionaire.hand_f | lifts the lone paper band off the shelf (prop swap to the band) |
+| end | 59.70 | OUT | hard cut |
 
 ## Shot S07
 Words: w219-w251
@@ -473,28 +473,28 @@ Depth: a bench edge and a helmet in the foreground; the crew at about 45 %; the 
 #### Beats
 | at | s | track | beat |
 |---|---|---|---|
-| +0 | | CAM | MS across the van from the rear corner, arc 45 degrees right, push 0.004 |
-| +0 | | LIGHT | night: warm dome lamp, casino neon pink through the rear windows, vignette 0.7 |
-| +0 | | boss.body | seated still, helmet on, gear bag at his feet |
-| w230-22 | | CAM | GLIDE 22f in-out to the boss and crew_a |
-| w229-2 | | boss.hand_f | grips the helmet and lifts it off (wind-up 2f, lift 6f), to his lap; expr calm_closed |
-| w229+2 | | crew_a.hand_f | helmet off (6f); expr happy_closed at w230 |
-| w229+5 | | crew_b.hand_f | helmet off (6f); expr grin_teeth at w231 |
-| w229-2 | | SFX | cloth x3 (helmets off) |
-| w233-6 | | boss.hand_f | leans 35 down into the gear bag and pulls the zip (8f) |
-| w236-20 | | CAM | GLIDE 20f in-out down onto the open bag |
-| w235 | | VFX | warm gold glow rises out of the bag, cash stacks visible |
-| w235 | | SFX | coins |
-| w235 | | boss.mouth | expr smug |
-| w240-6 | | boss.hand_b | lifts one hundred-dollar bill out of the bag and snaps it taut (prop prop_hundred_bill, 8f) |
-| w240 | | ENV | a passing car's headlights sweep across the van |
-| w246-30 | | CAM | GLIDE 30f in-out, arc -0.5 m, past the crew to the rear windows: across the street the billionaire still holds the casino door |
-| w244 | | boss.head | turns to the rear window (turn -0.3, 6f) |
-| w246 | | billionaire.hand_f | small wave toward the street (far, 10f) |
-| w249-6 | | boss.hand_f | picks up the clapperboard from the bench, raises it (8f) |
-| w249 | | boss.mouth | expr smug, head level |
-| w251-18 | | CAM | GLIDE 18f in-out back to MCU boss |
-| w251-1 | | boss.prop | the clapper arm snaps shut (anticipation 2f, snap 3f, recoil 3f) |
-| w251-1 | | SFX | snap (the clapper) |
-| w251-2 | | boss.eyes | wink to the lens (deliberate) |
-| w251 | | VFX | small dust puff off the clapper |
+| +0 | 59.70 | CAM | MS across the van from the rear corner, arc 45 degrees right, push 0.004 |
+| +0 | 59.70 | LIGHT | night: warm dome lamp, casino neon pink through the rear windows, vignette 0.7 |
+| +0 | 59.70 | boss.body | seated still, helmet on, gear bag at his feet |
+| w230-22 | 61.30 | CAM | GLIDE 22f in-out to the boss and crew_a |
+| w229-2 | 61.83 | boss.hand_f | grips the helmet and lifts it off (wind-up 2f, lift 6f), to his lap; expr calm_closed |
+| w229+2 | 61.97 | crew_a.hand_f | helmet off (6f); expr happy_closed at w230 |
+| w229+5 | 62.07 | crew_b.hand_f | helmet off (6f); expr grin_teeth at w231 |
+| w229-2 | 61.83 | SFX | cloth x3 (helmets off) |
+| w233-6 | 62.70 | boss.hand_f | leans 35 down into the gear bag and pulls the zip (8f) |
+| w236-20 | 62.97 | CAM | GLIDE 20f in-out down onto the open bag |
+| w235 | 63.40 | VFX | warm gold glow rises out of the bag, cash stacks visible |
+| w235 | 63.40 | SFX | coins |
+| w235 | 63.40 | boss.mouth | expr smug |
+| w240-6 | 64.23 | boss.hand_b | lifts one hundred-dollar bill out of the bag and snaps it taut (prop prop_hundred_bill, 8f) |
+| w240 | 64.43 | ENV | a passing car's headlights sweep across the van |
+| w246-30 | 65.10 | CAM | GLIDE 30f in-out, arc -0.5 m, past the crew to the rear windows: across the street the billionaire still holds the casino door |
+| w244 | 65.70 | boss.head | turns to the rear window (turn -0.3, 6f) |
+| w246 | 66.10 | billionaire.hand_f | small wave toward the street (far, 10f) |
+| w249-6 | 66.63 | boss.hand_f | picks up the clapperboard from the bench, raises it (8f) |
+| w249 | 66.83 | boss.mouth | expr smug, head level |
+| w251-18 | 66.50 | CAM | GLIDE 18f in-out back to MCU boss |
+| w251-1 | 67.07 | boss.prop | the clapper arm snaps shut (anticipation 2f, snap 3f, recoil 3f) |
+| w251-1 | 67.07 | SFX | snap (the clapper) |
+| w251-2 | 67.03 | boss.eyes | wink to the lens (deliberate) |
+| w251 | 67.10 | VFX | small dust puff off the clapper |

@@ -1,0 +1,54 @@
+{
+ "total_frames": 2046,
+ "shots": [
+  {
+   "id": "S01",
+   "start": 0,
+   "end": 574,
+   "firstWord": 0,
+   "lastWord": 65
+  },
+  {
+   "id": "S02",
+   "start": 574,
+   "end": 1063,
+   "firstWord": 66,
+   "lastWord": 122
+  },
+  {
+   "id": "S03",
+   "start": 1063,
+   "end": 1202,
+   "firstWord": 123,
+   "lastWord": 139
+  },
+  {
+   "id": "S04",
+   "start": 1202,
+   "end": 1378,
+   "firstWord": 140,
+   "lastWord": 163
+  },
+  {
+   "id": "S05",
+   "start": 1378,
+   "end": 1629,
+   "firstWord": 164,
+   "lastWord": 197
+  },
+  {
+   "id": "S06",
+   "start": 1629,
+   "end": 1791,
+   "firstWord": 198,
+   "lastWord": 218
+  },
+  {
+   "id": "S07",
+   "start": 1791,
+   "end": 2046,
+   "firstWord": 219,
+   "lastWord": 251
+  }
+ ]
+}

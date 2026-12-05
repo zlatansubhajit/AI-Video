@@ -1,0 +1,1766 @@
+[
+ {
+  "idx": 0,
+  "word": "A",
+  "start_s": 0.1,
+  "end_s": 0.164,
+  "duration_s": 0.064
+ },
+ {
+  "idx": 1,
+  "word": "billionaire",
+  "start_s": 0.234,
+  "end_s": 0.733,
+  "duration_s": 0.499
+ },
+ {
+  "idx": 2,
+  "word": "watched",
+  "start_s": 0.791,
+  "end_s": 1.128,
+  "duration_s": 0.337
+ },
+ {
+  "idx": 3,
+  "word": "thieves",
+  "start_s": 1.186,
+  "end_s": 1.5,
+  "duration_s": 0.314
+ },
+ {
+  "idx": 4,
+  "word": "rob",
+  "start_s": 1.569,
+  "end_s": 1.778,
+  "duration_s": 0.209
+ },
+ {
+  "idx": 5,
+  "word": "his",
+  "start_s": 1.848,
+  "end_s": 1.952,
+  "duration_s": 0.104
+ },
+ {
+  "idx": 6,
+  "word": "vault",
+  "start_s": 2.022,
+  "end_s": 2.266,
+  "duration_s": 0.244
+ },
+ {
+  "idx": 7,
+  "word": "live,",
+  "start_s": 2.324,
+  "end_s": 2.637,
+  "duration_s": 0.313
+ },
+ {
+  "idx": 8,
+  "word": "then",
+  "start_s": 2.846,
+  "end_s": 3.079,
+  "duration_s": 0.233
+ },
+ {
+  "idx": 9,
+  "word": "held",
+  "start_s": 3.148,
+  "end_s": 3.357,
+  "duration_s": 0.209
+ },
+ {
+  "idx": 10,
+  "word": "the",
+  "start_s": 3.404,
+  "end_s": 3.473,
+  "duration_s": 0.069
+ },
+ {
+  "idx": 11,
+  "word": "door",
+  "start_s": 3.508,
+  "end_s": 3.706,
+  "duration_s": 0.198
+ },
+ {
+  "idx": 12,
+  "word": "for",
+  "start_s": 3.775,
+  "end_s": 3.88,
+  "duration_s": 0.105
+ },
+ {
+  "idx": 13,
+  "word": "them.",
+  "start_s": 3.926,
+  "end_s": 4.089,
+  "duration_s": 0.163
+ },
+ {
+  "idx": 14,
+  "word": "Deep",
+  "start_s": 4.337,
+  "end_s": 4.604,
+  "duration_s": 0.267
+ },
+ {
+  "idx": 15,
+  "word": "under",
+  "start_s": 4.685,
+  "end_s": 4.883,
+  "duration_s": 0.198
+ },
+ {
+  "idx": 16,
+  "word": "his",
+  "start_s": 4.952,
+  "end_s": 5.045,
+  "duration_s": 0.093
+ },
+ {
+  "idx": 17,
+  "word": "Vegas",
+  "start_s": 5.126,
+  "end_s": 5.382,
+  "duration_s": 0.256
+ },
+ {
+  "idx": 18,
+  "word": "casino",
+  "start_s": 5.44,
+  "end_s": 5.811,
+  "duration_s": 0.371
+ },
+ {
+  "idx": 19,
+  "word": "sits",
+  "start_s": 5.881,
+  "end_s": 6.09,
+  "duration_s": 0.209
+ },
+ {
+  "idx": 20,
+  "word": "a",
+  "start_s": 6.125,
+  "end_s": 6.165,
+  "duration_s": 0.04
+ },
+ {
+  "idx": 21,
+  "word": "hundred",
+  "start_s": 6.276,
+  "end_s": 6.601,
+  "duration_s": 0.325
+ },
+ {
+  "idx": 22,
+  "word": "and",
+  "start_s": 6.624,
+  "end_s": 6.694,
+  "duration_s": 0.07
+ },
+ {
+  "idx": 23,
+  "word": "sixty",
+  "start_s": 6.763,
+  "end_s": 7.054,
+  "duration_s": 0.291
+ },
+ {
+  "idx": 24,
+  "word": "million",
+  "start_s": 7.112,
+  "end_s": 7.379,
+  "duration_s": 0.267
+ },
+ {
+  "idx": 25,
+  "word": "dollars,",
+  "start_s": 7.425,
+  "end_s": 7.762,
+  "duration_s": 0.337
+ },
+ {
+  "idx": 26,
+  "word": "behind",
+  "start_s": 8.006,
+  "end_s": 8.308,
+  "duration_s": 0.302
+ },
+ {
+  "idx": 27,
+  "word": "a",
+  "start_s": 8.366,
+  "end_s": 8.406,
+  "duration_s": 0.04
+ },
+ {
+  "idx": 28,
+  "word": "door",
+  "start_s": 8.435,
+  "end_s": 8.609,
+  "duration_s": 0.174
+ },
+ {
+  "idx": 29,
+  "word": "nobody",
+  "start_s": 8.679,
+  "end_s": 8.993,
+  "duration_s": 0.314
+ },
+ {
+  "idx": 30,
+  "word": "can",
+  "start_s": 9.039,
+  "end_s": 9.155,
+  "duration_s": 0.116
+ },
+ {
+  "idx": 31,
+  "word": "crack.",
+  "start_s": 9.202,
+  "end_s": 9.503,
+  "duration_s": 0.301
+ },
+ {
+  "idx": 32,
+  "word": "Then",
+  "start_s": 9.706,
+  "end_s": 9.927,
+  "duration_s": 0.221
+ },
+ {
+  "idx": 33,
+  "word": "his",
+  "start_s": 9.996,
+  "end_s": 10.112,
+  "duration_s": 0.116
+ },
+ {
+  "idx": 34,
+  "word": "phone",
+  "start_s": 10.171,
+  "end_s": 10.438,
+  "duration_s": 0.267
+ },
+ {
+  "idx": 35,
+  "word": "rings,",
+  "start_s": 10.472,
+  "end_s": 10.786,
+  "duration_s": 0.314
+ },
+ {
+  "idx": 36,
+  "word": "and",
+  "start_s": 11.018,
+  "end_s": 11.169,
+  "duration_s": 0.151
+ },
+ {
+  "idx": 37,
+  "word": "a",
+  "start_s": 11.215,
+  "end_s": 11.255,
+  "duration_s": 0.04
+ },
+ {
+  "idx": 38,
+  "word": "calm",
+  "start_s": 11.308,
+  "end_s": 11.541,
+  "duration_s": 0.233
+ },
+ {
+  "idx": 39,
+  "word": "voice",
+  "start_s": 11.599,
+  "end_s": 11.842,
+  "duration_s": 0.243
+ },
+ {
+  "idx": 40,
+  "word": "says,",
+  "start_s": 11.866,
+  "end_s": 12.144,
+  "duration_s": 0.278
+ },
+ {
+  "idx": 41,
+  "word": "check",
+  "start_s": 12.388,
+  "end_s": 12.609,
+  "duration_s": 0.221
+ },
+ {
+  "idx": 42,
+  "word": "your",
+  "start_s": 12.643,
+  "end_s": 12.736,
+  "duration_s": 0.093
+ },
+ {
+  "idx": 43,
+  "word": "monitors.",
+  "start_s": 12.76,
+  "end_s": 13.212,
+  "duration_s": 0.452
+ },
+ {
+  "idx": 44,
+  "word": "Masked",
+  "start_s": 13.425,
+  "end_s": 13.773,
+  "duration_s": 0.348
+ },
+ {
+  "idx": 45,
+  "word": "men",
+  "start_s": 13.843,
+  "end_s": 14.017,
+  "duration_s": 0.174
+ },
+ {
+  "idx": 46,
+  "word": "are",
+  "start_s": 14.075,
+  "end_s": 14.191,
+  "duration_s": 0.116
+ },
+ {
+  "idx": 47,
+  "word": "stuffing",
+  "start_s": 14.226,
+  "end_s": 14.539,
+  "duration_s": 0.313
+ },
+ {
+  "idx": 48,
+  "word": "his",
+  "start_s": 14.574,
+  "end_s": 14.655,
+  "duration_s": 0.081
+ },
+ {
+  "idx": 49,
+  "word": "cash",
+  "start_s": 14.714,
+  "end_s": 15.004,
+  "duration_s": 0.29
+ },
+ {
+  "idx": 50,
+  "word": "into",
+  "start_s": 15.05,
+  "end_s": 15.19,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 51,
+  "word": "duffel",
+  "start_s": 15.248,
+  "end_s": 15.503,
+  "duration_s": 0.255
+ },
+ {
+  "idx": 52,
+  "word": "bags.",
+  "start_s": 15.561,
+  "end_s": 15.886,
+  "duration_s": 0.325
+ },
+ {
+  "idx": 53,
+  "word": "Walk",
+  "start_s": 16.078,
+  "end_s": 16.31,
+  "duration_s": 0.232
+ },
+ {
+  "idx": 54,
+  "word": "out",
+  "start_s": 16.368,
+  "end_s": 16.461,
+  "duration_s": 0.093
+ },
+ {
+  "idx": 55,
+  "word": "with",
+  "start_s": 16.496,
+  "end_s": 16.6,
+  "duration_s": 0.104
+ },
+ {
+  "idx": 56,
+  "word": "half,",
+  "start_s": 16.658,
+  "end_s": 16.89,
+  "duration_s": 0.232
+ },
+ {
+  "idx": 57,
+  "word": "the",
+  "start_s": 17.134,
+  "end_s": 17.216,
+  "duration_s": 0.082
+ },
+ {
+  "idx": 58,
+  "word": "voice",
+  "start_s": 17.274,
+  "end_s": 17.494,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 59,
+  "word": "says,",
+  "start_s": 17.517,
+  "end_s": 17.773,
+  "duration_s": 0.256
+ },
+ {
+  "idx": 60,
+  "word": "or",
+  "start_s": 17.934,
+  "end_s": 18.039,
+  "duration_s": 0.105
+ },
+ {
+  "idx": 61,
+  "word": "we",
+  "start_s": 18.085,
+  "end_s": 18.166,
+  "duration_s": 0.081
+ },
+ {
+  "idx": 62,
+  "word": "blow",
+  "start_s": 18.213,
+  "end_s": 18.398,
+  "duration_s": 0.185
+ },
+ {
+  "idx": 63,
+  "word": "up",
+  "start_s": 18.445,
+  "end_s": 18.515,
+  "duration_s": 0.07
+ },
+ {
+  "idx": 64,
+  "word": "the",
+  "start_s": 18.561,
+  "end_s": 18.631,
+  "duration_s": 0.07
+ },
+ {
+  "idx": 65,
+  "word": "rest.",
+  "start_s": 18.677,
+  "end_s": 18.967,
+  "duration_s": 0.29
+ },
+ {
+  "idx": 66,
+  "word": "The",
+  "start_s": 19.188,
+  "end_s": 19.304,
+  "duration_s": 0.116
+ },
+ {
+  "idx": 67,
+  "word": "billionaire",
+  "start_s": 19.362,
+  "end_s": 19.861,
+  "duration_s": 0.499
+ },
+ {
+  "idx": 68,
+  "word": "leans",
+  "start_s": 19.896,
+  "end_s": 20.163,
+  "duration_s": 0.267
+ },
+ {
+  "idx": 69,
+  "word": "back",
+  "start_s": 20.233,
+  "end_s": 20.453,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 70,
+  "word": "and",
+  "start_s": 20.511,
+  "end_s": 20.593,
+  "duration_s": 0.082
+ },
+ {
+  "idx": 71,
+  "word": "smirks,",
+  "start_s": 20.662,
+  "end_s": 21.103,
+  "duration_s": 0.441
+ },
+ {
+  "idx": 72,
+  "word": "\"Take",
+  "start_s": 21.336,
+  "end_s": 21.533,
+  "duration_s": 0.197
+ },
+ {
+  "idx": 73,
+  "word": "your",
+  "start_s": 21.568,
+  "end_s": 21.661,
+  "duration_s": 0.093
+ },
+ {
+  "idx": 74,
+  "word": "time,",
+  "start_s": 21.696,
+  "end_s": 21.928,
+  "duration_s": 0.232
+ },
+ {
+  "idx": 75,
+  "word": "boys,",
+  "start_s": 21.975,
+  "end_s": 22.3,
+  "duration_s": 0.325
+ },
+ {
+  "idx": 76,
+  "word": "I've",
+  "start_s": 22.509,
+  "end_s": 22.683,
+  "duration_s": 0.174
+ },
+ {
+  "idx": 77,
+  "word": "got",
+  "start_s": 22.706,
+  "end_s": 22.834,
+  "duration_s": 0.128
+ },
+ {
+  "idx": 78,
+  "word": "all",
+  "start_s": 22.88,
+  "end_s": 23.008,
+  "duration_s": 0.128
+ },
+ {
+  "idx": 79,
+  "word": "night.\"",
+  "start_s": 23.054,
+  "end_s": 23.287,
+  "duration_s": 0.233
+ },
+ {
+  "idx": 80,
+  "word": "Under",
+  "start_s": 23.493,
+  "end_s": 23.705,
+  "duration_s": 0.212
+ },
+ {
+  "idx": 81,
+  "word": "the",
+  "start_s": 23.752,
+  "end_s": 23.821,
+  "duration_s": 0.069
+ },
+ {
+  "idx": 82,
+  "word": "desk,",
+  "start_s": 23.879,
+  "end_s": 24.146,
+  "duration_s": 0.267
+ },
+ {
+  "idx": 83,
+  "word": "his",
+  "start_s": 24.355,
+  "end_s": 24.495,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 84,
+  "word": "thumb",
+  "start_s": 24.541,
+  "end_s": 24.738,
+  "duration_s": 0.197
+ },
+ {
+  "idx": 85,
+  "word": "texts",
+  "start_s": 24.797,
+  "end_s": 25.017,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 86,
+  "word": "the",
+  "start_s": 25.052,
+  "end_s": 25.122,
+  "duration_s": 0.07
+ },
+ {
+  "idx": 87,
+  "word": "cops,",
+  "start_s": 25.168,
+  "end_s": 25.551,
+  "duration_s": 0.383
+ },
+ {
+  "idx": 88,
+  "word": "and",
+  "start_s": 25.818,
+  "end_s": 25.969,
+  "duration_s": 0.151
+ },
+ {
+  "idx": 89,
+  "word": "SWAT",
+  "start_s": 26.05,
+  "end_s": 26.364,
+  "duration_s": 0.314
+ },
+ {
+  "idx": 90,
+  "word": "rolls",
+  "start_s": 26.422,
+  "end_s": 26.666,
+  "duration_s": 0.244
+ },
+ {
+  "idx": 91,
+  "word": "up",
+  "start_s": 26.712,
+  "end_s": 26.793,
+  "duration_s": 0.081
+ },
+ {
+  "idx": 92,
+  "word": "in",
+  "start_s": 26.84,
+  "end_s": 26.898,
+  "duration_s": 0.058
+ },
+ {
+  "idx": 93,
+  "word": "two",
+  "start_s": 26.933,
+  "end_s": 27.072,
+  "duration_s": 0.139
+ },
+ {
+  "idx": 94,
+  "word": "minutes.",
+  "start_s": 27.13,
+  "end_s": 27.444,
+  "duration_s": 0.314
+ },
+ {
+  "idx": 95,
+  "word": "Then",
+  "start_s": 27.58,
+  "end_s": 27.754,
+  "duration_s": 0.174
+ },
+ {
+  "idx": 96,
+  "word": "a",
+  "start_s": 27.789,
+  "end_s": 27.829,
+  "duration_s": 0.04
+ },
+ {
+  "idx": 97,
+  "word": "blast",
+  "start_s": 27.87,
+  "end_s": 28.137,
+  "duration_s": 0.267
+ },
+ {
+  "idx": 98,
+  "word": "lights",
+  "start_s": 28.196,
+  "end_s": 28.416,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 99,
+  "word": "up",
+  "start_s": 28.463,
+  "end_s": 28.544,
+  "duration_s": 0.081
+ },
+ {
+  "idx": 100,
+  "word": "every",
+  "start_s": 28.613,
+  "end_s": 28.881,
+  "duration_s": 0.268
+ },
+ {
+  "idx": 101,
+  "word": "screen,",
+  "start_s": 28.95,
+  "end_s": 29.287,
+  "duration_s": 0.337
+ },
+ {
+  "idx": 102,
+  "word": "and",
+  "start_s": 29.345,
+  "end_s": 29.438,
+  "duration_s": 0.093
+ },
+ {
+  "idx": 103,
+  "word": "smoke",
+  "start_s": 29.519,
+  "end_s": 29.821,
+  "duration_s": 0.302
+ },
+ {
+  "idx": 104,
+  "word": "fills",
+  "start_s": 29.856,
+  "end_s": 30.111,
+  "duration_s": 0.255
+ },
+ {
+  "idx": 105,
+  "word": "the",
+  "start_s": 30.158,
+  "end_s": 30.227,
+  "duration_s": 0.069
+ },
+ {
+  "idx": 106,
+  "word": "vault.",
+  "start_s": 30.262,
+  "end_s": 30.541,
+  "duration_s": 0.279
+ },
+ {
+  "idx": 107,
+  "word": "He",
+  "start_s": 30.706,
+  "end_s": 30.834,
+  "duration_s": 0.128
+ },
+ {
+  "idx": 108,
+  "word": "grins,",
+  "start_s": 30.892,
+  "end_s": 31.252,
+  "duration_s": 0.36
+ },
+ {
+  "idx": 109,
+  "word": "the",
+  "start_s": 31.482,
+  "end_s": 31.575,
+  "duration_s": 0.093
+ },
+ {
+  "idx": 110,
+  "word": "fools",
+  "start_s": 31.645,
+  "end_s": 31.923,
+  "duration_s": 0.278
+ },
+ {
+  "idx": 111,
+  "word": "just",
+  "start_s": 31.993,
+  "end_s": 32.155,
+  "duration_s": 0.162
+ },
+ {
+  "idx": 112,
+  "word": "blew",
+  "start_s": 32.213,
+  "end_s": 32.422,
+  "duration_s": 0.209
+ },
+ {
+  "idx": 113,
+  "word": "up",
+  "start_s": 32.457,
+  "end_s": 32.539,
+  "duration_s": 0.082
+ },
+ {
+  "idx": 114,
+  "word": "their",
+  "start_s": 32.573,
+  "end_s": 32.713,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 115,
+  "word": "only",
+  "start_s": 32.771,
+  "end_s": 32.968,
+  "duration_s": 0.197
+ },
+ {
+  "idx": 116,
+  "word": "way",
+  "start_s": 33.026,
+  "end_s": 33.165,
+  "duration_s": 0.139
+ },
+ {
+  "idx": 117,
+  "word": "out,",
+  "start_s": 33.223,
+  "end_s": 33.398,
+  "duration_s": 0.175
+ },
+ {
+  "idx": 118,
+  "word": "and",
+  "start_s": 33.665,
+  "end_s": 33.792,
+  "duration_s": 0.127
+ },
+ {
+  "idx": 119,
+  "word": "sends",
+  "start_s": 33.862,
+  "end_s": 34.117,
+  "duration_s": 0.255
+ },
+ {
+  "idx": 120,
+  "word": "SWAT",
+  "start_s": 34.187,
+  "end_s": 34.593,
+  "duration_s": 0.406
+ },
+ {
+  "idx": 121,
+  "word": "charging",
+  "start_s": 34.663,
+  "end_s": 35.046,
+  "duration_s": 0.383
+ },
+ {
+  "idx": 122,
+  "word": "in.",
+  "start_s": 35.104,
+  "end_s": 35.255,
+  "duration_s": 0.151
+ },
+ {
+  "idx": 123,
+  "word": "Minutes",
+  "start_s": 35.51,
+  "end_s": 35.832,
+  "duration_s": 0.322
+ },
+ {
+  "idx": 124,
+  "word": "later,",
+  "start_s": 35.89,
+  "end_s": 36.134,
+  "duration_s": 0.244
+ },
+ {
+  "idx": 125,
+  "word": "the",
+  "start_s": 36.192,
+  "end_s": 36.261,
+  "duration_s": 0.069
+ },
+ {
+  "idx": 126,
+  "word": "squad",
+  "start_s": 36.308,
+  "end_s": 36.621,
+  "duration_s": 0.313
+ },
+ {
+  "idx": 127,
+  "word": "marches",
+  "start_s": 36.679,
+  "end_s": 37.004,
+  "duration_s": 0.325
+ },
+ {
+  "idx": 128,
+  "word": "back",
+  "start_s": 37.062,
+  "end_s": 37.248,
+  "duration_s": 0.186
+ },
+ {
+  "idx": 129,
+  "word": "out",
+  "start_s": 37.306,
+  "end_s": 37.422,
+  "duration_s": 0.116
+ },
+ {
+  "idx": 130,
+  "word": "with",
+  "start_s": 37.457,
+  "end_s": 37.573,
+  "duration_s": 0.116
+ },
+ {
+  "idx": 131,
+  "word": "heavy",
+  "start_s": 37.631,
+  "end_s": 37.84,
+  "duration_s": 0.209
+ },
+ {
+  "idx": 132,
+  "word": "black",
+  "start_s": 37.887,
+  "end_s": 38.119,
+  "duration_s": 0.232
+ },
+ {
+  "idx": 133,
+  "word": "gear",
+  "start_s": 38.177,
+  "end_s": 38.351,
+  "duration_s": 0.174
+ },
+ {
+  "idx": 134,
+  "word": "bags,",
+  "start_s": 38.409,
+  "end_s": 38.699,
+  "duration_s": 0.29
+ },
+ {
+  "idx": 135,
+  "word": "and",
+  "start_s": 38.966,
+  "end_s": 39.117,
+  "duration_s": 0.151
+ },
+ {
+  "idx": 136,
+  "word": "he",
+  "start_s": 39.164,
+  "end_s": 39.222,
+  "duration_s": 0.058
+ },
+ {
+  "idx": 137,
+  "word": "holds",
+  "start_s": 39.28,
+  "end_s": 39.535,
+  "duration_s": 0.255
+ },
+ {
+  "idx": 138,
+  "word": "the",
+  "start_s": 39.582,
+  "end_s": 39.651,
+  "duration_s": 0.069
+ },
+ {
+  "idx": 139,
+  "word": "door.",
+  "start_s": 39.686,
+  "end_s": 39.942,
+  "duration_s": 0.256
+ },
+ {
+  "idx": 140,
+  "word": "Then",
+  "start_s": 40.118,
+  "end_s": 40.292,
+  "duration_s": 0.174
+ },
+ {
+  "idx": 141,
+  "word": "he",
+  "start_s": 40.327,
+  "end_s": 40.374,
+  "duration_s": 0.047
+ },
+ {
+  "idx": 142,
+  "word": "steps",
+  "start_s": 40.42,
+  "end_s": 40.71,
+  "duration_s": 0.29
+ },
+ {
+  "idx": 143,
+  "word": "into",
+  "start_s": 40.734,
+  "end_s": 40.884,
+  "duration_s": 0.15
+ },
+ {
+  "idx": 144,
+  "word": "his",
+  "start_s": 40.954,
+  "end_s": 41.047,
+  "duration_s": 0.093
+ },
+ {
+  "idx": 145,
+  "word": "vault,",
+  "start_s": 41.105,
+  "end_s": 41.407,
+  "duration_s": 0.302
+ },
+ {
+  "idx": 146,
+  "word": "looks",
+  "start_s": 41.589,
+  "end_s": 41.786,
+  "duration_s": 0.197
+ },
+ {
+  "idx": 147,
+  "word": "down",
+  "start_s": 41.833,
+  "end_s": 41.972,
+  "duration_s": 0.139
+ },
+ {
+  "idx": 148,
+  "word": "at",
+  "start_s": 41.995,
+  "end_s": 42.053,
+  "duration_s": 0.058
+ },
+ {
+  "idx": 149,
+  "word": "the",
+  "start_s": 42.076,
+  "end_s": 42.146,
+  "duration_s": 0.07
+ },
+ {
+  "idx": 150,
+  "word": "floor,",
+  "start_s": 42.193,
+  "end_s": 42.448,
+  "duration_s": 0.255
+ },
+ {
+  "idx": 151,
+  "word": "and",
+  "start_s": 42.494,
+  "end_s": 42.564,
+  "duration_s": 0.07
+ },
+ {
+  "idx": 152,
+  "word": "his",
+  "start_s": 42.599,
+  "end_s": 42.692,
+  "duration_s": 0.093
+ },
+ {
+  "idx": 153,
+  "word": "stomach",
+  "start_s": 42.727,
+  "end_s": 43.075,
+  "duration_s": 0.348
+ },
+ {
+  "idx": 154,
+  "word": "drops.",
+  "start_s": 43.121,
+  "end_s": 43.493,
+  "duration_s": 0.372
+ },
+ {
+  "idx": 155,
+  "word": "You",
+  "start_s": 43.742,
+  "end_s": 43.823,
+  "duration_s": 0.081
+ },
+ {
+  "idx": 156,
+  "word": "see,",
+  "start_s": 43.869,
+  "end_s": 43.997,
+  "duration_s": 0.128
+ },
+ {
+  "idx": 157,
+  "word": "that",
+  "start_s": 44.044,
+  "end_s": 44.171,
+  "duration_s": 0.127
+ },
+ {
+  "idx": 158,
+  "word": "live",
+  "start_s": 44.229,
+  "end_s": 44.473,
+  "duration_s": 0.244
+ },
+ {
+  "idx": 159,
+  "word": "feed",
+  "start_s": 44.52,
+  "end_s": 44.74,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 160,
+  "word": "wasn't",
+  "start_s": 44.81,
+  "end_s": 45.112,
+  "duration_s": 0.302
+ },
+ {
+  "idx": 161,
+  "word": "live",
+  "start_s": 45.181,
+  "end_s": 45.448,
+  "duration_s": 0.267
+ },
+ {
+  "idx": 162,
+  "word": "at",
+  "start_s": 45.472,
+  "end_s": 45.53,
+  "duration_s": 0.058
+ },
+ {
+  "idx": 163,
+  "word": "all.",
+  "start_s": 45.576,
+  "end_s": 45.808,
+  "duration_s": 0.232
+ },
+ {
+  "idx": 164,
+  "word": "Weeks",
+  "start_s": 46.014,
+  "end_s": 46.305,
+  "duration_s": 0.291
+ },
+ {
+  "idx": 165,
+  "word": "earlier,",
+  "start_s": 46.351,
+  "end_s": 46.699,
+  "duration_s": 0.348
+ },
+ {
+  "idx": 166,
+  "word": "the",
+  "start_s": 46.781,
+  "end_s": 46.85,
+  "duration_s": 0.069
+ },
+ {
+  "idx": 167,
+  "word": "crew",
+  "start_s": 46.897,
+  "end_s": 47.083,
+  "duration_s": 0.186
+ },
+ {
+  "idx": 168,
+  "word": "built",
+  "start_s": 47.129,
+  "end_s": 47.303,
+  "duration_s": 0.174
+ },
+ {
+  "idx": 169,
+  "word": "a",
+  "start_s": 47.35,
+  "end_s": 47.39,
+  "duration_s": 0.04
+ },
+ {
+  "idx": 170,
+  "word": "copy",
+  "start_s": 47.419,
+  "end_s": 47.686,
+  "duration_s": 0.267
+ },
+ {
+  "idx": 171,
+  "word": "of",
+  "start_s": 47.733,
+  "end_s": 47.779,
+  "duration_s": 0.046
+ },
+ {
+  "idx": 172,
+  "word": "his",
+  "start_s": 47.826,
+  "end_s": 47.919,
+  "duration_s": 0.093
+ },
+ {
+  "idx": 173,
+  "word": "vault",
+  "start_s": 47.977,
+  "end_s": 48.244,
+  "duration_s": 0.267
+ },
+ {
+  "idx": 174,
+  "word": "and",
+  "start_s": 48.348,
+  "end_s": 48.511,
+  "duration_s": 0.163
+ },
+ {
+  "idx": 175,
+  "word": "filmed",
+  "start_s": 48.569,
+  "end_s": 48.812,
+  "duration_s": 0.243
+ },
+ {
+  "idx": 176,
+  "word": "the",
+  "start_s": 48.836,
+  "end_s": 48.905,
+  "duration_s": 0.069
+ },
+ {
+  "idx": 177,
+  "word": "whole",
+  "start_s": 48.952,
+  "end_s": 49.161,
+  "duration_s": 0.209
+ },
+ {
+  "idx": 178,
+  "word": "robbery",
+  "start_s": 49.207,
+  "end_s": 49.556,
+  "duration_s": 0.349
+ },
+ {
+  "idx": 179,
+  "word": "there.",
+  "start_s": 49.602,
+  "end_s": 49.857,
+  "duration_s": 0.255
+ },
+ {
+  "idx": 180,
+  "word": "Like",
+  "start_s": 50.014,
+  "end_s": 50.188,
+  "duration_s": 0.174
+ },
+ {
+  "idx": 181,
+  "word": "a",
+  "start_s": 50.211,
+  "end_s": 50.251,
+  "duration_s": 0.04
+ },
+ {
+  "idx": 182,
+  "word": "cooking",
+  "start_s": 50.281,
+  "end_s": 50.537,
+  "duration_s": 0.256
+ },
+ {
+  "idx": 183,
+  "word": "show,",
+  "start_s": 50.583,
+  "end_s": 50.792,
+  "duration_s": 0.209
+ },
+ {
+  "idx": 184,
+  "word": "where",
+  "start_s": 51.001,
+  "end_s": 51.163,
+  "duration_s": 0.162
+ },
+ {
+  "idx": 185,
+  "word": "the",
+  "start_s": 51.187,
+  "end_s": 51.256,
+  "duration_s": 0.069
+ },
+ {
+  "idx": 186,
+  "word": "cake",
+  "start_s": 51.291,
+  "end_s": 51.512,
+  "duration_s": 0.221
+ },
+ {
+  "idx": 187,
+  "word": "was",
+  "start_s": 51.535,
+  "end_s": 51.639,
+  "duration_s": 0.104
+ },
+ {
+  "idx": 188,
+  "word": "baked",
+  "start_s": 51.709,
+  "end_s": 51.965,
+  "duration_s": 0.256
+ },
+ {
+  "idx": 189,
+  "word": "the",
+  "start_s": 52.011,
+  "end_s": 52.081,
+  "duration_s": 0.07
+ },
+ {
+  "idx": 190,
+  "word": "night",
+  "start_s": 52.115,
+  "end_s": 52.255,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 191,
+  "word": "before.",
+  "start_s": 52.29,
+  "end_s": 52.754,
+  "duration_s": 0.464
+ },
+ {
+  "idx": 192,
+  "word": "But",
+  "start_s": 52.897,
+  "end_s": 53.048,
+  "duration_s": 0.151
+ },
+ {
+  "idx": 193,
+  "word": "the",
+  "start_s": 53.071,
+  "end_s": 53.141,
+  "duration_s": 0.07
+ },
+ {
+  "idx": 194,
+  "word": "fake",
+  "start_s": 53.199,
+  "end_s": 53.419,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 195,
+  "word": "floor",
+  "start_s": 53.454,
+  "end_s": 53.698,
+  "duration_s": 0.244
+ },
+ {
+  "idx": 196,
+  "word": "was",
+  "start_s": 53.756,
+  "end_s": 53.86,
+  "duration_s": 0.104
+ },
+ {
+  "idx": 197,
+  "word": "bare,",
+  "start_s": 53.93,
+  "end_s": 54.244,
+  "duration_s": 0.314
+ },
+ {
+  "idx": 198,
+  "word": "and",
+  "start_s": 54.36,
+  "end_s": 54.499,
+  "duration_s": 0.139
+ },
+ {
+  "idx": 199,
+  "word": "his",
+  "start_s": 54.534,
+  "end_s": 54.627,
+  "duration_s": 0.093
+ },
+ {
+  "idx": 200,
+  "word": "real",
+  "start_s": 54.696,
+  "end_s": 54.894,
+  "duration_s": 0.198
+ },
+ {
+  "idx": 201,
+  "word": "floor",
+  "start_s": 54.952,
+  "end_s": 55.207,
+  "duration_s": 0.255
+ },
+ {
+  "idx": 202,
+  "word": "has",
+  "start_s": 55.265,
+  "end_s": 55.37,
+  "duration_s": 0.105
+ },
+ {
+  "idx": 203,
+  "word": "a",
+  "start_s": 55.416,
+  "end_s": 55.456,
+  "duration_s": 0.04
+ },
+ {
+  "idx": 204,
+  "word": "brand",
+  "start_s": 55.509,
+  "end_s": 55.764,
+  "duration_s": 0.255
+ },
+ {
+  "idx": 205,
+  "word": "new",
+  "start_s": 55.811,
+  "end_s": 55.915,
+  "duration_s": 0.104
+ },
+ {
+  "idx": 206,
+  "word": "gold",
+  "start_s": 55.973,
+  "end_s": 56.182,
+  "duration_s": 0.209
+ },
+ {
+  "idx": 207,
+  "word": "logo.",
+  "start_s": 56.229,
+  "end_s": 56.565,
+  "duration_s": 0.336
+ },
+ {
+  "idx": 208,
+  "word": "Not",
+  "start_s": 56.802,
+  "end_s": 56.976,
+  "duration_s": 0.174
+ },
+ {
+  "idx": 209,
+  "word": "one",
+  "start_s": 57.034,
+  "end_s": 57.22,
+  "duration_s": 0.186
+ },
+ {
+  "idx": 210,
+  "word": "scorch",
+  "start_s": 57.255,
+  "end_s": 57.58,
+  "duration_s": 0.325
+ },
+ {
+  "idx": 211,
+  "word": "mark",
+  "start_s": 57.614,
+  "end_s": 57.8,
+  "duration_s": 0.186
+ },
+ {
+  "idx": 212,
+  "word": "on",
+  "start_s": 57.87,
+  "end_s": 57.951,
+  "duration_s": 0.081
+ },
+ {
+  "idx": 213,
+  "word": "it,",
+  "start_s": 57.986,
+  "end_s": 58.09,
+  "duration_s": 0.104
+ },
+ {
+  "idx": 214,
+  "word": "and",
+  "start_s": 58.288,
+  "end_s": 58.404,
+  "duration_s": 0.116
+ },
+ {
+  "idx": 215,
+  "word": "every",
+  "start_s": 58.462,
+  "end_s": 58.648,
+  "duration_s": 0.186
+ },
+ {
+  "idx": 216,
+  "word": "shelf",
+  "start_s": 58.694,
+  "end_s": 58.938,
+  "duration_s": 0.244
+ },
+ {
+  "idx": 217,
+  "word": "is",
+  "start_s": 58.996,
+  "end_s": 59.054,
+  "duration_s": 0.058
+ },
+ {
+  "idx": 218,
+  "word": "empty.",
+  "start_s": 59.101,
+  "end_s": 59.379,
+  "duration_s": 0.278
+ },
+ {
+  "idx": 219,
+  "word": "That",
+  "start_s": 59.753,
+  "end_s": 59.92,
+  "duration_s": 0.167
+ },
+ {
+  "idx": 220,
+  "word": "SWAT",
+  "start_s": 59.99,
+  "end_s": 60.35,
+  "duration_s": 0.36
+ },
+ {
+  "idx": 221,
+  "word": "team",
+  "start_s": 60.373,
+  "end_s": 60.582,
+  "duration_s": 0.209
+ },
+ {
+  "idx": 222,
+  "word": "he",
+  "start_s": 60.64,
+  "end_s": 60.71,
+  "duration_s": 0.07
+ },
+ {
+  "idx": 223,
+  "word": "waved",
+  "start_s": 60.779,
+  "end_s": 61.012,
+  "duration_s": 0.233
+ },
+ {
+  "idx": 224,
+  "word": "out",
+  "start_s": 61.035,
+  "end_s": 61.139,
+  "duration_s": 0.104
+ },
+ {
+  "idx": 225,
+  "word": "the",
+  "start_s": 61.174,
+  "end_s": 61.244,
+  "duration_s": 0.07
+ },
+ {
+  "idx": 226,
+  "word": "front",
+  "start_s": 61.302,
+  "end_s": 61.499,
+  "duration_s": 0.197
+ },
+ {
+  "idx": 227,
+  "word": "door",
+  "start_s": 61.534,
+  "end_s": 61.685,
+  "duration_s": 0.151
+ },
+ {
+  "idx": 228,
+  "word": "was",
+  "start_s": 61.743,
+  "end_s": 61.859,
+  "duration_s": 0.116
+ },
+ {
+  "idx": 229,
+  "word": "the",
+  "start_s": 61.906,
+  "end_s": 61.975,
+  "duration_s": 0.069
+ },
+ {
+  "idx": 230,
+  "word": "crew.",
+  "start_s": 62.033,
+  "end_s": 62.289,
+  "duration_s": 0.256
+ },
+ {
+  "idx": 231,
+  "word": "And",
+  "start_s": 62.498,
+  "end_s": 62.637,
+  "duration_s": 0.139
+ },
+ {
+  "idx": 232,
+  "word": "those",
+  "start_s": 62.684,
+  "end_s": 62.869,
+  "duration_s": 0.185
+ },
+ {
+  "idx": 233,
+  "word": "gear",
+  "start_s": 62.916,
+  "end_s": 63.102,
+  "duration_s": 0.186
+ },
+ {
+  "idx": 234,
+  "word": "bags",
+  "start_s": 63.148,
+  "end_s": 63.357,
+  "duration_s": 0.209
+ },
+ {
+  "idx": 235,
+  "word": "held",
+  "start_s": 63.403,
+  "end_s": 63.554,
+  "duration_s": 0.151
+ },
+ {
+  "idx": 236,
+  "word": "every",
+  "start_s": 63.624,
+  "end_s": 63.81,
+  "duration_s": 0.186
+ },
+ {
+  "idx": 237,
+  "word": "dollar",
+  "start_s": 63.856,
+  "end_s": 64.112,
+  "duration_s": 0.256
+ },
+ {
+  "idx": 238,
+  "word": "of",
+  "start_s": 64.158,
+  "end_s": 64.205,
+  "duration_s": 0.047
+ },
+ {
+  "idx": 239,
+  "word": "his",
+  "start_s": 64.263,
+  "end_s": 64.355,
+  "duration_s": 0.092
+ },
+ {
+  "idx": 240,
+  "word": "hundred",
+  "start_s": 64.425,
+  "end_s": 64.704,
+  "duration_s": 0.279
+ },
+ {
+  "idx": 241,
+  "word": "and",
+  "start_s": 64.727,
+  "end_s": 64.797,
+  "duration_s": 0.07
+ },
+ {
+  "idx": 242,
+  "word": "sixty",
+  "start_s": 64.843,
+  "end_s": 65.133,
+  "duration_s": 0.29
+ },
+ {
+  "idx": 243,
+  "word": "million.",
+  "start_s": 65.18,
+  "end_s": 65.528,
+  "duration_s": 0.348
+ },
+ {
+  "idx": 244,
+  "word": "He",
+  "start_s": 65.714,
+  "end_s": 65.807,
+  "duration_s": 0.093
+ },
+ {
+  "idx": 245,
+  "word": "didn't",
+  "start_s": 65.854,
+  "end_s": 66.051,
+  "duration_s": 0.197
+ },
+ {
+  "idx": 246,
+  "word": "just",
+  "start_s": 66.098,
+  "end_s": 66.237,
+  "duration_s": 0.139
+ },
+ {
+  "idx": 247,
+  "word": "get",
+  "start_s": 66.272,
+  "end_s": 66.399,
+  "duration_s": 0.127
+ },
+ {
+  "idx": 248,
+  "word": "robbed,",
+  "start_s": 66.469,
+  "end_s": 66.771,
+  "duration_s": 0.302
+ },
+ {
+  "idx": 249,
+  "word": "he",
+  "start_s": 66.817,
+  "end_s": 66.864,
+  "duration_s": 0.047
+ },
+ {
+  "idx": 250,
+  "word": "got",
+  "start_s": 66.922,
+  "end_s": 67.05,
+  "duration_s": 0.128
+ },
+ {
+  "idx": 251,
+  "word": "directed.",
+  "start_s": 67.084,
+  "end_s": 67.584,
+  "duration_s": 0.5
+ }
+]
