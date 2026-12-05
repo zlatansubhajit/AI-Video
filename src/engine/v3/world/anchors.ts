@@ -82,6 +82,15 @@ export const CITY = {
 /** dark alley: half lane width, the street lamp (arm end 0.3 m toward -x) and the spot of light on the ground */
 export const ALLEY = { halfWidth: 1.5, lamp: [0.6, 3.2, -1] as [number, number, number], bill: [0, 0, 0] as [number, number, number] };
 
+/** casino (casino_booth, casino_doors): desk top y, leather chair, monitor wall face x, centre screen, staff door, front glass doors (z), push-bar side of the right leaf */
+export const BOOTH = { deskY: 0.78, chair: [0.35, 0, 0.45] as [number, number, number], wallX: -1.7, screen: [-1.69, 1.6, 0] as [number, number, number], glassZ: -1.6 };
+export const CASINO = { staffDoor: [-3, 0, -9] as [number, number, number], doorZ: -16, door: [0.6, 0, -16] as [number, number, number], truck: [-4, 0, -22] as [number, number, number], van: [3, 0, -26] as [number, number, number] };
+/** vault set: gold floor logo (vault only), the CCTV corner camera, round door z; the replica's film camera on a tripod */
+export const VAULT = { logo: [0, 0, -0.6] as [number, number, number], cctv: [2, 2.6, -3.7] as [number, number, number], doorZ: -4 };
+export const REPLICA = { camera: [0.5, 0, 3.4] as [number, number, number], table: [-1.7, 0, 2.6] as [number, number, number] };
+/** getaway van interior: benches at x +-0.65, rear windows at z -2.2 */
+export const VAN = { benchX: 0.65, rearZ: -2.2 };
+
 export const ANCHORS: Record<string, [number, number, number]> = {
   sign: [0, 0, 0],
   porch_chair: [PORCH_AT.x + CHAIR.x, DECK_Y, PORCH_AT.z + CHAIR.z],
