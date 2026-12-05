@@ -47,26 +47,121 @@
    "id": "S01",
    "words": [
     0,
-    65
+    13
    ],
-   "narration": "A billionaire watched thieves rob his vault live, then held the door for them. Deep under his Vegas casino sits a hundred and sixty million dollars, behind a door nobody can crack. Then his phone rings, and a calm voice says, check your monitors. Masked men are stuffing his cash into duffel bags. Walk out with half, the voice says, or we blow up the rest.",
-   "look": "the opening sweep: along the glowing monitor wall (masked men on the centre screen) round to the billionaire's smug face in his leather chair; over his shoulder onto the centre screen (the shut vault, the cash, the round door); down to the desk phone as it rings; he answers, turns to the screens, and the camera pushes into the centre screen until the CCTV feed fills the frame: masked men stuffing cash into duffels, the boss on a phone points at a blinking bomb",
+   "narration": "A billionaire watched thieves rob his vault live, then held the door for them.",
+   "look": "the opening sweep: along the glowing CRT monitor wall (the vault feed on the centre screen) smoothly round to the billionaire leaning back in his big leather executive chair, smug, then the camera pushes back into the centre screen until the feed fills the frame",
    "location": "casino_booth",
    "light": "interior_warm",
-   "imitates": "R1 + R1b (opening sweep along the set onto the hero), then R13 (track into a detail)",
-   "camera": "close along the monitor wall (1.4 m, h 1.6, fov 32) | GLIDE ending w3 dur 30 arc 0.6 to MCU billionaire seated (2.4 m, h 1.35, fov 30) | GLIDE ending w17 dur 26 to OTS high behind his right shoulder onto the centre screen (h 1.9, fov 34) | GLIDE ending w34-1 dur 18 down to the desk phone (0.9 m, h 1.0, fov 30) | GLIDE ending w38 dur 20 back to MS billionaire (2.6 m, h 1.3, fov 32) | GLIDE ending w44-1 dur 30 into the centre screen until it fills the frame | ARC 85 | HOLD_PUSH 0.004",
+   "imitates": "R1 (opening sweep onto the hero)",
+   "camera": "close along the monitor wall (h 1.6, fov 36) | GLIDE ending w4 dur 36 to MS billionaire in his chair (3.2 m, h 1.35, fov 34) | GLIDE ending w13 dur 22 into the centre screen until it fills the frame | ARC 5 | HOLD_PUSH 0.004",
    "cast": [
-    "billionaire at BOOTH.chair, action sit_rock, facing -1 (toward the monitor wall), look -1; expr smug@+0, scheming@w9-2, smug@w14, determined@w28-2, small_surprise@w35-2, skeptical@w39, determined@w42-2"
+    "billionaire at BOOTH.chair, action sit_rock, facing -1, look -1; expr smug@+0, scheming@w9-2, smug@w13-6"
    ],
-   "world": "monitor wall on, the feed (## Engine needs 2) on the centre screen; a crisp prop_hundred_bill rolled in his front hand from +0 (he flicks it on \"hundred\", w21, and drops it on the desk at w33); prop_phone on the desk until w35-4, then in his back hand at his ear; a gold watch glint; the casino floor behind the glass (slots blinking, neon); the feed from w44: boss_mask, crew_a_mask, crew_b_mask, two prop_duffel_open, cash shelves, the bomb",
-   "motion": "slot machine lights chase, neon flicker, chandelier glow breathes, monitor scan lines roll",
-   "vfx": "the desk phone's screen pulses blue with each ring (w32-w35); on the feed: a red LED blink on the bomb from w62 (every 15f), red glow on the bomb on w62",
-   "sfx": [
+   "world": "CRT monitor wall on, the vault feed on the centre screen; the executive chair; the enclosed surveillance office with its glass wall over the casino floor",
+   "motion": "slot lights chase beyond the glass, neon flickers, monitor scan lines roll",
+   "vfx": "none",
+   "sfx": [],
+   "callouts": [],
+   "speaks": [],
+   "beats": [
     {
-     "name": "walla",
      "at": "+0",
-     "gain": -18.0
+     "s": "0.00",
+     "track": "CAM",
+     "beat": "close along the monitor wall arcing round onto him, push 0.004"
     },
+    {
+     "at": "+0",
+     "s": "0.00",
+     "track": "LIGHT",
+     "beat": "interior_warm, cool monitor glow from screen left"
+    },
+    {
+     "at": "w9-3",
+     "s": "0.00",
+     "track": "billionaire.hand_f",
+     "beat": "after-you palm toward the screens (offer)"
+    },
+    {
+     "at": "w13-22",
+     "s": "0.00",
+     "track": "CAM",
+     "beat": "GLIDE 22f into the centre screen until the feed fills the frame"
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "words": [
+    14,
+    31
+   ],
+   "narration": "Deep under his Vegas casino sits a hundred and sixty million dollars, behind a door nobody can crack.",
+   "look": "the feed: a CCTV view from the open side of the film-set vault, the camera falls a long way down into the room: shelves packed with banded cash that glints, then the huge steel round vault door at the back",
+   "location": "vault_replica",
+   "light": "interior_warm",
+   "imitates": "R13 (track into a detail)",
+   "camera": "wide high from the open front (pos 0.5, 3.6, 13, fov 56) | GLIDE ending w19 dur 70 down a long way into the vault (h 1.8, fov 44) | GLIDE ending w26 dur 36 along the packed cash shelves | GLIDE ending w31 dur 44 to the strong round vault door (fov 36) | ARC 5 | HOLD_PUSH 0.004",
+   "cast": [],
+   "world": "the vault interior with full cash shelves glinting and the thick round door at the back; CCTV overlay (scan lines, REC dot, cool grade)",
+   "motion": "cash glints twinkle, dust motes drift, CCTV scan lines roll",
+   "vfx": "none",
+   "sfx": [],
+   "callouts": [],
+   "speaks": [],
+   "beats": [
+    {
+     "at": "+0",
+     "s": "0.00",
+     "track": "CAM",
+     "beat": "wide high CCTV, then a long descent into the vault, push 0.004"
+    },
+    {
+     "at": "+0",
+     "s": "0.00",
+     "track": "ENV",
+     "beat": "cash glints, CCTV overlay"
+    },
+    {
+     "at": "w21",
+     "s": "0.00",
+     "track": "VFX",
+     "beat": "the cash shines (hundred)"
+    },
+    {
+     "at": "w26-36",
+     "s": "0.00",
+     "track": "CAM",
+     "beat": "GLIDE 36f along the packed shelves"
+    },
+    {
+     "at": "w31-44",
+     "s": "0.00",
+     "track": "CAM",
+     "beat": "GLIDE 44f to the round door"
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "words": [
+    32,
+    43
+   ],
+   "narration": "Then his phone rings, and a calm voice says, check your monitors.",
+   "look": "back in the office: the desk phone rings and lights up, he picks it up and holds it to his ear, listening calmly with one eyebrow up",
+   "location": "casino_booth",
+   "light": "interior_warm",
+   "imitates": "R9 (closer on the speaker)",
+   "camera": "MS billionaire seated (3.0 m, h 1.3, fov 34) | GLIDE ending w35 dur 18 down to the desk phone (1.2 m, h 1.0, fov 32) | GLIDE ending w40 dur 20 back to MS billionaire (3.2 m, h 1.3, fov 34) | ARC 4 | HOLD_PUSH 0.004",
+   "cast": [
+    "billionaire at BOOTH.chair, action sit_rock, facing -1, look -1; expr smug@+0, small_surprise@w35-2, skeptical@w39, determined@w42-2"
+   ],
+   "world": "prop_phone on the desk until w35-4, then at his ear",
+   "motion": "phone screen pulses blue with each ring, monitor glow",
+   "vfx": "the desk phone's screen pulses blue with each ring (w32-w35)",
+   "sfx": [
     {
      "name": "ding",
      "at": "w32",
@@ -76,12 +171,76 @@
     {
      "name": "cloth",
      "at": "w35-4"
+    }
+   ],
+   "callouts": [],
+   "speaks": [],
+   "beats": [
+    {
+     "at": "+0",
+     "s": "0.00",
+     "track": "CAM",
+     "beat": "MS, arc, push 0.004"
     },
     {
-     "name": "whoosh",
-     "at": "w42",
-     "gain": -6.0
+     "at": "w32",
+     "s": "0.00",
+     "track": "SFX",
+     "beat": "ring"
     },
+    {
+     "at": "w32",
+     "s": "0.00",
+     "track": "VFX",
+     "beat": "phone screen pulses blue"
+    },
+    {
+     "at": "w34-18",
+     "s": "0.00",
+     "track": "CAM",
+     "beat": "GLIDE 18f down to the phone"
+    },
+    {
+     "at": "w35-4",
+     "s": "0.00",
+     "track": "billionaire.hand_b",
+     "beat": "takes the phone (8f)"
+    },
+    {
+     "at": "w36",
+     "s": "0.00",
+     "track": "billionaire.hand_b",
+     "beat": "phone to his ear (ear)"
+    },
+    {
+     "at": "w38-20",
+     "s": "0.00",
+     "track": "CAM",
+     "beat": "GLIDE 20f back to MS"
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "words": [
+    44,
+    65
+   ],
+   "narration": "Masked men are stuffing his cash into duffel bags. Walk out with half, the voice says, or we blow up the rest.",
+   "look": "the feed again: from the open front of the vault set a CCTV view of three masked men stuffing banded cash into open duffel bags; the boss on a phone at the centre points at a blinking bomb on the floor",
+   "location": "vault_replica",
+   "light": "interior_warm",
+   "imitates": "R3 (people in a detail)",
+   "camera": "CCTV high from the open front (pos 1.4, 2.8, 5.4, fov 54) | GLIDE ending w52 dur 40 closer onto the stuffing crew (fov 44) | GLIDE ending w62 dur 30 to the boss and the bomb | ARC 4 | HOLD_PUSH 0.004",
+   "cast": [
+    "boss_mask at (0.3, 0, -3.4), action idle, facing 0; expr determined@+0",
+    "crew_a_mask at (-1.1, 0, -2.0), action idle, facing 1; expr neutral@+0",
+    "crew_b_mask at (1.3, 0, -1.8), action idle, facing -1; expr neutral@+0"
+   ],
+   "world": "two prop_duffel_open on the floor, stacks of cash (prop_cash_stack) thrown in; a bomb with a red blinking LED from w62; CCTV overlay",
+   "motion": "cash glints, scan lines, the bomb LED blinks",
+   "vfx": "red LED blink on the bomb from w62 (every 15f)",
+   "sfx": [
     {
      "name": "coins",
      "at": "w47"
@@ -96,249 +255,54 @@
    "beats": [
     {
      "at": "+0",
-     "s": "",
+     "s": "0.00",
      "track": "CAM",
-     "beat": "close along the monitor wall, arcing toward the chair, push 0.004"
-    },
-    {
-     "at": "+0",
-     "s": "",
-     "track": "LIGHT",
-     "beat": "interior_warm: cool blue monitor glow from screen left is his key; pink and gold neon behind the glass"
-    },
-    {
-     "at": "+0",
-     "s": "",
-     "track": "ENV",
-     "beat": "slots chase, neon flickers, monitor scan lines roll; feed: the quiet vault, door shut"
-    },
-    {
-     "at": "+0",
-     "s": "",
-     "track": "billionaire.body",
-     "beat": "seated, leaning back 10 degrees, still"
-    },
-    {
-     "at": "+0",
-     "s": "",
-     "track": "billionaire.hand_f",
-     "beat": "steepled at the chest with the back hand (held)"
-    },
-    {
-     "at": "w3-30",
-     "s": "",
-     "track": "CAM",
-     "beat": "GLIDE 30f in-out, arc 0.6 m, round onto his face (MCU)"
-    },
-    {
-     "at": "w2",
-     "s": "",
-     "track": "billionaire.eyes",
-     "beat": "half-lidded on the screens (smug), one slow blink at w5"
-    },
-    {
-     "at": "w9-3",
-     "s": "",
-     "track": "billionaire.hand_f",
-     "beat": "after-you palm toward the screens (offer), 8f gesture"
-    },
-    {
-     "at": "w9-2",
-     "s": "",
-     "track": "billionaire.mouth",
-     "beat": "expr scheming"
-    },
-    {
-     "at": "w10",
-     "s": "",
-     "track": "billionaire.head",
-     "beat": "tilts 8 degrees, held for the phrase"
-    },
-    {
-     "at": "w14",
-     "s": "",
-     "track": "billionaire.hand_f",
-     "beat": "back to the steeple (8f); expr smug; head level"
-    },
-    {
-     "at": "w17-26",
-     "s": "",
-     "track": "CAM",
-     "beat": "GLIDE 26f in-out up and over his right shoulder onto the centre screen (the feed: the vault door shut, cash shelves)"
-    },
-    {
-     "at": "w21",
-     "s": "",
-     "track": "ENV",
-     "beat": "feed: the CCTV view pans slowly along the cash shelves (the feed camera, not ours)"
-    },
-    {
-     "at": "w21-2",
-     "s": "",
-     "track": "billionaire.hand_f",
-     "beat": "flicks the hundred-dollar bill taut toward the screen (forward, 6f), then back to the chest"
-    },
-    {
-     "at": "w33",
-     "s": "",
-     "track": "billionaire.hand_f",
-     "beat": "drops the bill on the desk (prop gone from the hand)"
-    },
-    {
-     "at": "w28-2",
-     "s": "",
-     "track": "billionaire.mouth",
-     "beat": "expr determined; small nod 0.15 (\"nobody can crack\")"
-    },
-    {
-     "at": "w32",
-     "s": "",
-     "track": "SFX",
-     "beat": "ring (ding x3, every 12f)"
-    },
-    {
-     "at": "w32",
-     "s": "",
-     "track": "VFX",
-     "beat": "the desk phone's screen pulses blue on each ring"
-    },
-    {
-     "at": "w33-1",
-     "s": "",
-     "track": "billionaire.eyes",
-     "beat": "drop to the phone"
-    },
-    {
-     "at": "w34-18",
-     "s": "",
-     "track": "CAM",
-     "beat": "GLIDE 18f down to the phone on the desk, his hand entering the frame"
-    },
-    {
-     "at": "w35-4",
-     "s": "",
-     "track": "billionaire.body",
-     "beat": "leans 15 degrees forward into the reach"
-    },
-    {
-     "at": "w35-2",
-     "s": "",
-     "track": "billionaire.mouth",
-     "beat": "expr small_surprise"
-    },
-    {
-     "at": "w35-4",
-     "s": "",
-     "track": "billionaire.hand_b",
-     "beat": "takes the phone (8f, wind-up 2f), the desk phone gone"
-    },
-    {
-     "at": "w36",
-     "s": "",
-     "track": "billionaire.hand_b",
-     "beat": "phone to his left ear (ear, 8f); lean back to 10"
-    },
-    {
-     "at": "w38-20",
-     "s": "",
-     "track": "CAM",
-     "beat": "GLIDE 20f in-out back to MS, his face and the monitor wall"
-    },
-    {
-     "at": "w39",
-     "s": "",
-     "track": "billionaire.brows",
-     "beat": "expr skeptical (one brow up) at the calm voice"
-    },
-    {
-     "at": "w41-2",
-     "s": "",
-     "track": "billionaire.head",
-     "beat": "turns toward the screens (turn -0.4, 6f)"
-    },
-    {
-     "at": "w42-2",
-     "s": "",
-     "track": "billionaire.mouth",
-     "beat": "expr determined"
-    },
-    {
-     "at": "w42",
-     "s": "",
-     "track": "SFX",
-     "beat": "soft whoosh as the push starts"
-    },
-    {
-     "at": "w44-30",
-     "s": "",
-     "track": "CAM",
-     "beat": "GLIDE 30f in-out into the centre screen until the feed fills the frame (scan lines, REC dot)"
-    },
-    {
-     "at": "w44",
-     "s": "",
-     "track": "ENV",
-     "beat": "feed: masked men in the vault, boss_mask at the centre with a phone at his ear"
+     "beat": "CCTV high wide, push 0.004"
     },
     {
      "at": "w47-3",
-     "s": "",
-     "track": "ENV",
-     "beat": "feed: crew_a_mask leans 35 degrees into the duffel and shoves cash stacks in, three pushes (w47, w49, w51)"
-    },
-    {
-     "at": "w47",
-     "s": "",
-     "track": "SFX",
-     "beat": "coins (cash thrown into the bag)"
+     "s": "0.00",
+     "track": "crew_a_mask.hand_f",
+     "beat": "leans 35 into the duffel and shoves cash in, three pushes"
     },
     {
      "at": "w53",
-     "s": "",
-     "track": "ENV",
-     "beat": "feed: boss_mask holds up five fingers then flat palm (\"half\")"
+     "s": "0.00",
+     "track": "boss_mask.hand_f",
+     "beat": "five fingers then flat palm (half)"
     },
     {
      "at": "w62-2",
-     "s": "",
-     "track": "ENV",
-     "beat": "feed: boss_mask points at the bomb on the floor"
+     "s": "0.00",
+     "track": "boss_mask.hand_f",
+     "beat": "points at the bomb"
     },
     {
      "at": "w62",
-     "s": "",
+     "s": "0.00",
      "track": "VFX",
-     "beat": "feed: red LED on the bomb starts blinking (every 15f), red glow"
-    },
-    {
-     "at": "w62",
-     "s": "",
-     "track": "SFX",
-     "beat": "snap (the arming click)"
+     "beat": "bomb LED starts blinking"
     }
    ]
   },
   {
-   "id": "S02",
+   "id": "S05",
    "words": [
     66,
-    122
+    87
    ],
-   "narration": "The billionaire leans back and smirks, [style:sarcastic] \"Take your time, boys, I've got all night.\" Under the desk, his thumb texts the cops, and SWAT rolls up in two minutes. Then a blast lights up every screen, and smoke fills the vault. He grins, the fools just blew up their only way out, and sends SWAT charging in.",
-   "look": "the mocker's big close-up, low and leaning into the lens with the phone at his ear; down under the desk where his other thumb texts on a second phone; up behind him through the glass as three SWAT officers jog in from the far doors in red and blue light; whip back to his face as an orange blast lights every screen, then smoke-grey; he grins and points, and the SWAT team runs for the vault stairs behind the glass",
+   "narration": "The billionaire leans back and smirks, [style:sarcastic] \"Take your time, boys, I've got all night.\" Under the desk, his thumb texts the cops,",
+   "look": "the mocker's medium close-up in his big chair: leaning back and smirking with the phone at his ear, then down under the desk his thumb texts the cops",
    "location": "casino_booth",
    "light": "interior_warm",
-   "imitates": "ref mocker close-up (MOTION.md shot grammar), R9 (closer on the speaker), R12 (pan to the reveal)",
-   "camera": "low CU billionaire (1.9 m, h 1.15, fov 28) | GLIDE ending w76-1 dur 8 ease out closer on \"boys\" (fov 25) | GLIDE ending w80+2 dur 20 down under the desk onto his front hand (0.8 m, h 0.55, fov 30) | GLIDE ending w90 dur 26 arc -0.8 up to OTS behind his left shoulder through the glass onto the casino floor (h 1.6, fov 36) | QUICK_PAN ending w97-1 dur 7 back to MCU billionaire with the monitor wall | GLIDE ending w108 dur 20 to MCU on the grin with the grey screens (fov 27) | GLIDE ending w119-1 dur 24 to MS two-plane: him in the foreground, the SWAT team behind the glass | ARC -70 | HOLD_PUSH 0.004",
+   "imitates": "ref mocker close-up",
+   "camera": "MS billionaire (3.0 m, h 1.25, fov 32) | GLIDE ending w76-1 dur 10 ease out closer (2.5 m, fov 28) | GLIDE ending w84 dur 24 down to MS including his hands and the desk (3.0 m, h 0.95, fov 36) | ARC -5 | HOLD_PUSH 0.004",
    "cast": [
-    "billionaire at BOOTH.chair, action sit_rock, facing -1, prop prop_phone in the back hand at his ear; expr smug@+0, smug@w71-2, scheming@w76-2, determined@w85-2, scheming@w91, shock@w97-2, grin_teeth@w107-2, yell_happy@w110, determined@w119-2",
-    "boss on the casino floor from w89: walk from the front doors (0.8, 0, -15) to (0.6, 0, -6) until w94, idle, facing 0; walk at w119 to the vault stair (-3, 0, -9) until w122",
-    "crew_a walk from (-0.4, 0, -15.5) to (-0.7, 0, -6.6) until w94; walk at w119+3 to the vault stair until end",
-    "crew_b walk from (1.6, 0, -16) to (1.5, 0, -7.2) until w94; walk at w119+5 to the vault stair until end"
+    "billionaire at BOOTH.chair, action sit_rock, facing -1, prop prop_phone in the back hand at his ear; expr smug@+0, smug@w71-2, scheming@w76-2, determined@w85-2"
    ],
-   "world": "a second prop_phone in his front hand under the desk from w80; monitor wall with the feed: the masked men until w97, the blast at w97 (orange whiteout 3f), smoke from w103; the far doors with the SWAT truck's red/blue lights outside from w89",
-   "motion": "slots chase, neon flicker, monitor scan lines roll, police lights pulse red/blue from w89",
-   "vfx": "a phone-screen glow on his thumb (w85); orange flash from the whole monitor wall at w97 (lights his face and the desk), smoke-grey screens from w103; a dust shiver off the desk at w97",
+   "world": "his phone at his ear; a second phone appears under the desk edge in his front hand",
+   "motion": "monitor glow, slot lights beyond the glass",
+   "vfx": "none",
    "sfx": [
     {
      "name": "hmph",
@@ -349,37 +313,6 @@
      "at": "w85",
      "count": 3,
      "period": 4
-    },
-    {
-     "name": "swell",
-     "at": "w89",
-     "gain": -6.0
-    },
-    {
-     "name": "walla",
-     "at": "w89",
-     "gain": -16.0
-    },
-    {
-     "name": "thud",
-     "at": "w97"
-    },
-    {
-     "name": "crackle",
-     "at": "w97"
-    },
-    {
-     "name": "whoosh",
-     "at": "w97-8"
-    },
-    {
-     "name": "sting",
-     "at": "w107"
-    },
-    {
-     "name": "whoosh",
-     "at": "w119-24",
-     "gain": -6.0
     }
    ],
    "callouts": [],
@@ -395,279 +328,220 @@
    "beats": [
     {
      "at": "+0",
-     "s": "",
+     "s": "0.00",
      "track": "CAM",
-     "beat": "low CU, the billionaire leaning into the lens, arc 50 degrees left over the setup, push 0.004"
-    },
-    {
-     "at": "+0",
-     "s": "",
-     "track": "LIGHT",
-     "beat": "interior_warm, monitor glow key from screen left"
-    },
-    {
-     "at": "+0",
-     "s": "",
-     "track": "billionaire.hand_b",
-     "beat": "phone at his ear (held all setup)"
+     "beat": "MS, arc, push 0.004"
     },
     {
      "at": "w68-6",
-     "s": "",
+     "s": "0.00",
      "track": "billionaire.body",
-     "beat": "leans back 20 degrees (8f, overshoot 2f, settle)"
-    },
-    {
-     "at": "w68",
-     "s": "",
-     "track": "SFX",
-     "beat": "hmph (a pleased breath)"
-    },
-    {
-     "at": "w71-2",
-     "s": "",
-     "track": "billionaire.mouth",
-     "beat": "expr smug, one brow up"
+     "beat": "leans back 20 degrees"
     },
     {
      "at": "w72",
-     "s": "",
+     "s": "0.00",
      "track": "billionaire.head",
-     "beat": "tilts 7 degrees (phrase 1)"
+     "beat": "tilts 7 degrees"
     },
     {
-     "at": "w76-9",
-     "s": "",
+     "at": "w76-10",
+     "s": "0.00",
      "track": "CAM",
-     "beat": "GLIDE 8f ease-out closer, ends 1f before \"I've\""
-    },
-    {
-     "at": "w76-2",
-     "s": "",
-     "track": "billionaire.head",
-     "beat": "tilts -7 degrees (phrase 2); expr scheming"
-    },
-    {
-     "at": "w79",
-     "s": "",
-     "track": "billionaire.eyes",
-     "beat": "one slow blink"
-    },
-    {
-     "at": "w80-8",
-     "s": "",
-     "track": "billionaire.hand_f",
-     "beat": "to his jacket (chest), takes out the second phone"
-    },
-    {
-     "at": "w80+2",
-     "s": "",
-     "track": "CAM",
-     "beat": "GLIDE 20f in-out down under the desk onto his front hand (ending)"
+     "beat": "GLIDE 10f closer on boys"
     },
     {
      "at": "w80",
-     "s": "",
+     "s": "0.00",
      "track": "billionaire.hand_f",
-     "beat": "low under the desk with the second phone (prop prop_phone on hand_f)"
-    },
-    {
-     "at": "w85-2",
-     "s": "",
-     "track": "billionaire.mouth",
-     "beat": "expr determined"
+     "beat": "low under the desk"
     },
     {
      "at": "w85",
-     "s": "",
+     "s": "0.00",
      "track": "billionaire.hand_f",
-     "beat": "three thumb taps: small 4f dips at w85, w86, w87"
+     "beat": "three thumb taps"
     },
     {
-     "at": "w85",
-     "s": "",
-     "track": "VFX",
-     "beat": "phone-screen glow on his thumb, three small blue pulses"
-    },
-    {
-     "at": "w89",
-     "s": "",
-     "track": "LIGHT",
-     "beat": "red/blue police pulse washes in from the far doors (alternating every 10f)"
-    },
-    {
-     "at": "w89",
-     "s": "",
-     "track": "crew_a.legs",
-     "beat": "SWAT jog in from the doors (boss, crew_a, crew_b staggered), arrive w94"
-    },
-    {
-     "at": "w90-26",
-     "s": "",
+     "at": "w84-24",
+     "s": "0.00",
      "track": "CAM",
-     "beat": "GLIDE 26f in-out, arc -0.8 m, up behind his left shoulder through the glass onto the SWAT team"
-    },
-    {
-     "at": "w91",
-     "s": "",
-     "track": "billionaire.head",
-     "beat": "turns over his shoulder toward them (turn 0.4, 6f); expr scheming"
-    },
-    {
-     "at": "w94",
-     "s": "",
-     "track": "boss.body",
-     "beat": "stops, faces the booth; small nod (listener) at w94+8"
-    },
-    {
-     "at": "w95",
-     "s": "",
-     "track": "billionaire.hand_f",
-     "beat": "back up empty to the armrest (second phone away)"
-    },
-    {
-     "at": "w97-8",
-     "s": "",
-     "track": "CAM",
-     "beat": "QUICK_PAN 7f back onto his face and the monitor wall, motion blur"
-    },
-    {
-     "at": "w97-2",
-     "s": "",
-     "track": "billionaire.mouth",
-     "beat": "expr shock (eyes snap wide)"
-    },
-    {
-     "at": "w97",
-     "s": "",
-     "track": "VFX",
-     "beat": "orange flash from every screen, the whole wall whites out 3f; desk dust shivers"
-    },
-    {
-     "at": "w97",
-     "s": "",
-     "track": "LIGHT",
-     "beat": "then: orange flash light from the monitor wall on his face, fades back over 20f"
-    },
-    {
-     "at": "w97",
-     "s": "",
-     "track": "billionaire.body",
-     "beat": "snaps back 30 degrees, head tilt back 10 (snap 2f), shake 6f, recovers 4f"
-    },
-    {
-     "at": "w97",
-     "s": "",
-     "track": "SFX",
-     "beat": "thud + crackle (the blast through the speakers)"
-    },
-    {
-     "at": "w103",
-     "s": "",
-     "track": "VFX",
-     "beat": "screens go smoke-grey and stay"
-    },
-    {
-     "at": "w103",
-     "s": "",
-     "track": "LIGHT",
-     "beat": "then.fade 30: the monitor glow cools and dims"
-    },
-    {
-     "at": "w108-20",
-     "s": "",
-     "track": "CAM",
-     "beat": "GLIDE 20f in-out to MCU on the grin, the grey screens behind"
-    },
-    {
-     "at": "w107-2",
-     "s": "",
-     "track": "billionaire.mouth",
-     "beat": "expr grin_teeth"
-    },
-    {
-     "at": "w107",
-     "s": "",
-     "track": "SFX",
-     "beat": "sting"
-    },
-    {
-     "at": "w110",
-     "s": "",
-     "track": "billionaire.head",
-     "beat": "thrown back 12 degrees, expr yell_happy (laughing at the fools)"
-    },
-    {
-     "at": "w113",
-     "s": "",
-     "track": "billionaire.head",
-     "beat": "level again (6f)"
-    },
-    {
-     "at": "w119-24",
-     "s": "",
-     "track": "CAM",
-     "beat": "GLIDE 24f in-out to the two-plane MS: him close, SWAT behind the glass"
-    },
-    {
-     "at": "w119-2",
-     "s": "",
-     "track": "billionaire.mouth",
-     "beat": "expr determined"
-    },
-    {
-     "at": "w119-3",
-     "s": "",
-     "track": "billionaire.hand_f",
-     "beat": "points hard at the stair beyond the glass (anticipation back 2f, thrust 6f); lean 20 forward"
-    },
-    {
-     "at": "w119",
-     "s": "",
-     "track": "boss.legs",
-     "beat": "runs for the vault stair; crew_a at w119+3, crew_b at w119+5"
-    },
-    {
-     "at": "end-7",
-     "s": "",
-     "track": "OUT",
-     "beat": "dip to dark 7f each side (minutes later)"
+     "beat": "GLIDE 24f down to include the desk"
     }
    ]
   },
   {
-   "id": "S03",
+   "id": "S06",
+   "words": [
+    88,
+    94
+   ],
+   "narration": "and SWAT rolls up in two minutes.",
+   "look": "outside the casino at night: a black SWAT van rolls in from the right and brakes at the kerb; three SWAT officers step out and hurry along the pavement to the front doors; the van pulls away",
+   "location": "casino_doors",
+   "light": "interior_warm",
+   "imitates": "R3 (people cross the frame)",
+   "camera": "wide street view of the casino front from across the road (pos 0, 1.7, -27, fov 40) | GLIDE ending w93 dur 36 closer on the doors and pavement (fov 34) | ARC 4 | HOLD_PUSH 0.004",
+   "cast": [
+    "boss at (4.2, 0, -16.6), action idle, facing 1, visible false; walk from w90 to (0.9, 0, -14.4)",
+    "crew_a at (4.9, 0, -16.8), action idle, facing 1, visible false; walk from w90+3 to (0.2, 0, -14.4)",
+    "crew_b at (5.5, 0, -16.6), action idle, facing 1, visible false; walk from w90+6 to (-0.5, 0, -14.4)"
+   ],
+   "world": "the prop_swat_van card arrives, brakes and leaves; the casino facade, awning and neon; police lights pulse red and blue from w88",
+   "motion": "police lights pulse, neon flickers",
+   "vfx": "none",
+   "sfx": [
+    {
+     "name": "swell",
+     "at": "w88"
+    }
+   ],
+   "callouts": [],
+   "speaks": [],
+   "beats": [
+    {
+     "at": "+0",
+     "s": "0.00",
+     "track": "CAM",
+     "beat": "wide street, arc, push 0.004"
+    },
+    {
+     "at": "w88",
+     "s": "0.00",
+     "track": "LIGHT",
+     "beat": "red/blue police pulse"
+    },
+    {
+     "at": "w88",
+     "s": "0.00",
+     "track": "ENV",
+     "beat": "the SWAT van rolls in from the right"
+    },
+    {
+     "at": "w90",
+     "s": "0.00",
+     "track": "boss.legs",
+     "beat": "walks to the doors, crew_a and crew_b follow"
+    },
+    {
+     "at": "w93",
+     "s": "0.00",
+     "track": "ENV",
+     "beat": "the van drives off"
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "words": [
+    95,
+    122
+   ],
+   "narration": "Then a blast lights up every screen, and smoke fills the vault. He grins, the fools just blew up their only way out, and sends SWAT charging in.",
+   "look": "back in the office: an orange blast lights every screen and he snaps back, the screens go smoke-grey, he grins and laughs, then points hard; behind the glass the SWAT team has filed in and, on his word, runs for the staff door",
+   "location": "casino_booth",
+   "light": "interior_warm",
+   "imitates": "R12 (pan to the reveal)",
+   "camera": "MS billionaire with the monitor wall (3.0 m, h 1.3, fov 34) | GLIDE ending w108 dur 20 to MCU on the grin with the grey screens (2.8 m, fov 30) | GLIDE ending w119-1 dur 24 to MS two-plane: him in the foreground, the SWAT team behind the glass | ARC -5 | HOLD_PUSH 0.004",
+   "cast": [
+    "billionaire at BOOTH.chair, action sit_rock, facing -1, prop prop_phone in the back hand at his ear; expr shock@w97-2, grin_teeth@w107-2, yell_happy@w110, determined@w119-2",
+    "boss at the casino floor, walk from the front doors; crew_a; crew_b"
+   ],
+   "world": "monitor wall: the blast at w97 (orange whiteout), smoke-grey from w103; the casino floor beyond the glass; police light washing the glass",
+   "motion": "police lights pulse, monitor scan lines",
+   "vfx": "orange flash from the whole monitor wall at w97; a dust shiver off the desk",
+   "sfx": [
+    {
+     "name": "thud",
+     "at": "w97"
+    },
+    {
+     "name": "crackle",
+     "at": "w97"
+    },
+    {
+     "name": "sting",
+     "at": "w107"
+    },
+    {
+     "name": "whoosh",
+     "at": "w119-24"
+    }
+   ],
+   "callouts": [],
+   "speaks": [],
+   "beats": [
+    {
+     "at": "+0",
+     "s": "0.00",
+     "track": "CAM",
+     "beat": "MS, arc, push 0.004"
+    },
+    {
+     "at": "w97",
+     "s": "0.00",
+     "track": "VFX",
+     "beat": "orange flash from every screen"
+    },
+    {
+     "at": "w97",
+     "s": "0.00",
+     "track": "billionaire.body",
+     "beat": "snaps back 30 degrees, shake 6f"
+    },
+    {
+     "at": "w103",
+     "s": "0.00",
+     "track": "VFX",
+     "beat": "screens go smoke-grey"
+    },
+    {
+     "at": "w108-20",
+     "s": "0.00",
+     "track": "CAM",
+     "beat": "GLIDE 20f to MCU on the grin"
+    },
+    {
+     "at": "w119-24",
+     "s": "0.00",
+     "track": "CAM",
+     "beat": "GLIDE 24f to the two-plane MS"
+    },
+    {
+     "at": "w119",
+     "s": "0.00",
+     "track": "boss.legs",
+     "beat": "runs for the staff door"
+    }
+   ]
+  },
+  {
+   "id": "S08",
    "words": [
     123,
     139
    ],
    "narration": "Minutes later, the squad marches back out with heavy black gear bags, and he holds the door.",
-   "look": "inside the casino front doors, night street beyond the glass with the SWAT truck's red/blue lights and a grey van across the street; the three SWAT officers march past the camera toward the doors, each lugging a heavy black gear bag; the billionaire, beaming, pushes the glass door open and holds it, nodding each one through",
+   "look": "inside the casino front doors: the three SWAT officers march along the hall from the staff door to the glass doors, each lugging a heavy black gear bag; the billionaire, beaming, pushes the glass door open and holds it",
    "location": "casino_doors",
    "light": "interior_warm",
-   "imitates": "R3 (people cross in front of the camera), R2 (medium, then close on the key word)",
-   "camera": "MS three-quarter on the doors from inside (3.6 m, h 1.4, fov 36), the billionaire right of the doors | GLIDE ending w137-1 dur 22 to MCU billionaire at the door, the officers passing between us and the glass | ARC 24 | HOLD_PUSH 0.004",
+   "imitates": "R3 (people cross in front of the camera)",
+   "camera": "MS across the hall toward the doors from inside (pos -3.2, 1.4, -6.8, fov 40) | GLIDE ending w137-1 dur 22 to MCU billionaire at the door | ARC 5 | HOLD_PUSH 0.004",
    "cast": [
-    "billionaire at (1.3, 0, -15.6), action idle, facing -1 (toward the officers); expr happy_closed@+0, smug@w131, grin_teeth@w137-2",
-    "boss walk from (-1.8, 0, -11.5) to (0.3, 0, -16.6) until w139, prop prop_gear_bag in the front hand low, lean 12 to the bag side; facing 1; expr neutral@+0",
-    "crew_a walk from (-2.6, 0, -11) to (-0.4, 0, -15.4) until end, prop prop_gear_bag, lean 12; facing 1; expr neutral@+0",
-    "crew_b walk from (-3.4, 0, -10.6) to (-1.2, 0, -14.6) until end, prop prop_gear_bag in both hands at the chest, lean 8; facing 1; expr neutral@+0"
+    "billionaire at (1.9, 0, -12.2), action idle, facing -1; expr happy_closed@+0, smug@w131, grin_teeth@w137-2",
+    "boss walk from the staff door to the glass door with prop prop_gear_bag",
+    "crew_a walk with prop prop_gear_bag",
+    "crew_b walk with prop prop_gear_bag"
    ],
-   "world": "the right door leaf (## Engine needs 3) shut until w137-6, pushed open and held from w137; outside: SWAT truck with lights pulsing at (-4, 0, -22), the grey van across the street at (3, 0, -26), street lamps",
-   "motion": "police lights pulse red/blue through the glass, neon sign outside flickers, chandelier glow breathes",
-   "vfx": "dust puff off each bag's bottom as the heavy bags swing (w127, w131); a warm glint on the opened glass at w137",
+   "world": "the right door leaf swings open from w137-6; police light through the glass; the street beyond",
+   "motion": "police lights pulse",
+   "vfx": "none",
    "sfx": [
-    {
-     "name": "walla",
-     "at": "+0",
-     "gain": -20.0
-    },
     {
      "name": "thud",
      "at": "w127",
      "count": 3,
-     "period": 10,
-     "gain": -6.0
+     "period": 10
     },
     {
      "name": "creak",
@@ -679,126 +553,48 @@
    "beats": [
     {
      "at": "+0",
-     "s": "",
+     "s": "0.00",
      "track": "CAM",
-     "beat": "MS three-quarter on the doors, arc 24 degrees right, push 0.004"
+     "beat": "MS across the hall, arc, push 0.004"
     },
     {
      "at": "+0",
-     "s": "",
-     "track": "LIGHT",
-     "beat": "interior_warm lobby, night street beyond, red/blue pulse every 10f"
-    },
-    {
-     "at": "+0",
-     "s": "",
-     "track": "billionaire.body",
-     "beat": "standing still by the door, hands at his sides; expr happy_closed"
-    },
-    {
-     "at": "+0",
-     "s": "",
+     "s": "0.00",
      "track": "boss.legs",
-     "beat": "the squad marches in step toward the doors (staggered 8f)"
-    },
-    {
-     "at": "w127",
-     "s": "",
-     "track": "VFX",
-     "beat": "dust puff off the swinging bags (w127, w131)"
-    },
-    {
-     "at": "w127",
-     "s": "",
-     "track": "SFX",
-     "beat": "heavy footfalls with the bag thumps (thud x3)"
-    },
-    {
-     "at": "w131",
-     "s": "",
-     "track": "billionaire.mouth",
-     "beat": "expr smug as the first officer nears"
-    },
-    {
-     "at": "w133",
-     "s": "",
-     "track": "crew_b.mouth",
-     "beat": "expr effort, hugging the bag (lean 8)"
-    },
-    {
-     "at": "w135",
-     "s": "",
-     "track": "boss.head",
-     "beat": "glances at the billionaire (turn -0.3, 6f), then forward at w136+4"
-    },
-    {
-     "at": "w135+6",
-     "s": "",
-     "track": "billionaire.head",
-     "beat": "nods 0.2 to him (listener reacts)"
-    },
-    {
-     "at": "w137-22",
-     "s": "",
-     "track": "CAM",
-     "beat": "GLIDE 22f in-out to MCU billionaire at the door, the officers passing between us and the glass"
+     "beat": "the squad marches toward the doors"
     },
     {
      "at": "w137-6",
-     "s": "",
+     "s": "0.00",
      "track": "billionaire.hand_b",
-     "beat": "reaches the push bar (lean 20, wind-up 2f, push 6f), the door leaf swings open"
-    },
-    {
-     "at": "w137-4",
-     "s": "",
-     "track": "SFX",
-     "beat": "creak (the door)"
-    },
-    {
-     "at": "w137-2",
-     "s": "",
-     "track": "billionaire.mouth",
-     "beat": "expr grin_teeth"
-    },
-    {
-     "at": "w137",
-     "s": "",
-     "track": "VFX",
-     "beat": "warm glint along the opened glass"
+     "beat": "reaches the push bar, the door swings open"
     },
     {
      "at": "w138",
-     "s": "",
+     "s": "0.00",
      "track": "billionaire.hand_f",
-     "beat": "small after-you sweep (offer, 8f)"
-    },
-    {
-     "at": "end",
-     "s": "",
-     "track": "OUT",
-     "beat": "hard cut"
+     "beat": "after-you sweep"
     }
    ]
   },
   {
-   "id": "S04",
+   "id": "S09",
    "words": [
     140,
     163
    ],
    "narration": "Then he steps into his vault, looks down at the floor, and his stomach drops. You see, that live feed wasn't live at all.",
-   "look": "inside the real vault looking out through the open round door: the billionaire steps in, still smug, under the one cold lamp; he looks down at the gold crown logo at his feet, clean and bright, and his face falls; the camera rises to the CCTV camera in the corner, its red light blinking",
+   "look": "he steps through the round vault door into his vault under one cold lamp, looks down at the clean gold crown logo and his stomach drops; the camera rises to the CCTV camera in the corner",
    "location": "vault",
    "light": "interior_warm",
-   "imitates": "R21 (tilt down to the discovery), R13 (slide onto a detail)",
-   "camera": "MS from inside the vault toward the round door (3.4 m, h 1.4, fov 34) | GLIDE ending w147 dur 20 to a high three-quarter over the logo onto his face (h 2.2, fov 32) | GLIDE ending w159 dur 28 up to the CCTV camera in the corner, him small below | ARC -30 | HOLD_PUSH 0.004",
+   "imitates": "R21 (tilt down to the discovery)",
+   "camera": "MS from inside the vault toward the round door (pos 0.5, 1.4, 2.2, fov 38) | GLIDE ending w147 dur 20 to a high three-quarter over the logo onto his face | GLIDE ending w159 dur 28 up to the CCTV camera in the corner | ARC -5 | HOLD_PUSH 0.004",
    "cast": [
-    "billionaire walk from (0, 0, -4.4) to (0.1, 0, -1.3) until w145, idle; expr smug@+0, neutral@w146, small_surprise@w150-2, shock@w153-2, scared@w158"
+    "billionaire walk from (0, 0, -7.4) to (0.1, 0, -2.4); expr smug@+0, neutral@w146, small_surprise@w150-2, shock@w153-2, scared@w158"
    ],
-   "world": "round door open; cash shelves dim at the sides (state.shelvesEmpty true, kept in shadow so the emptiness is saved for S06); the gold logo at VAULT.logo lit by the cold lamp; the CCTV camera with a red LED blinking every 15f; no smoke, no scorch",
-   "motion": "the cold lamp hums (glow breathes), the CCTV LED blinks",
-   "vfx": "a cold glint across the logo as he looks down (w148); the light dims a step on \"drops\" (LIGHT row)",
+   "world": "the thick round door open, the corridor behind; shelves empty in shadow; the gold crown logo under the cold lamp; the CCTV camera with its LED",
+   "motion": "the cold lamp hums, the CCTV LED blinks",
+   "vfx": "none",
    "sfx": [
     {
      "name": "cloth",
@@ -806,8 +602,7 @@
     },
     {
      "name": "swell",
-     "at": "w150",
-     "gain": -8.0
+     "at": "w150"
     },
     {
      "name": "sting",
@@ -815,8 +610,7 @@
     },
     {
      "name": "shimmer",
-     "at": "w159",
-     "gain": -10.0
+     "at": "w159"
     }
    ],
    "callouts": [],
@@ -824,128 +618,56 @@
    "beats": [
     {
      "at": "+0",
-     "s": "",
+     "s": "0.00",
      "track": "CAM",
-     "beat": "MS from inside toward the open round door, arc 30 degrees left, push 0.004"
+     "beat": "MS toward the door, arc, push 0.004"
     },
     {
      "at": "+0",
-     "s": "",
-     "track": "LIGHT",
-     "beat": "interior_warm base, one cold white lamp cone over the logo (light shaft), vignette 0.4"
-    },
-    {
-     "at": "+0",
-     "s": "",
+     "s": "0.00",
      "track": "billionaire.legs",
-     "beat": "steps in through the door (walk to w145)"
-    },
-    {
-     "at": "w142",
-     "s": "",
-     "track": "SFX",
-     "beat": "cloth (his steps)"
-    },
-    {
-     "at": "w146",
-     "s": "",
-     "track": "billionaire.mouth",
-     "beat": "expr neutral, the smile gone"
+     "beat": "steps in through the door"
     },
     {
      "at": "w147-20",
-     "s": "",
+     "s": "0.00",
      "track": "CAM",
-     "beat": "GLIDE 20f in-out up to a high three-quarter over the logo onto his face"
-    },
-    {
-     "at": "w147-1",
-     "s": "",
-     "track": "billionaire.head",
-     "beat": "nods 0.5 down (6f), eyes down; lean 25 forward"
-    },
-    {
-     "at": "w148",
-     "s": "",
-     "track": "VFX",
-     "beat": "a cold glint slides across the gold logo"
-    },
-    {
-     "at": "w150-2",
-     "s": "",
-     "track": "billionaire.mouth",
-     "beat": "expr small_surprise"
-    },
-    {
-     "at": "w153-2",
-     "s": "",
-     "track": "billionaire.mouth",
-     "beat": "expr shock (eyes snap wide, double-take wobble 8 degrees each way over 10f)"
+     "beat": "GLIDE 20f up to a high three-quarter"
     },
     {
      "at": "w153-1",
-     "s": "",
+     "s": "0.00",
      "track": "billionaire.hand_f",
-     "beat": "to his stomach (6f), body sags 10 more, knees soften"
-    },
-    {
-     "at": "w153",
-     "s": "",
-     "track": "LIGHT",
-     "beat": "then.fade 12: the cold lamp dims a step"
-    },
-    {
-     "at": "w153-2",
-     "s": "",
-     "track": "SFX",
-     "beat": "sting"
+     "beat": "to his stomach"
     },
     {
      "at": "w159-28",
-     "s": "",
+     "s": "0.00",
      "track": "CAM",
-     "beat": "GLIDE 28f in-out up to the CCTV camera in the corner, him small below"
-    },
-    {
-     "at": "w158",
-     "s": "",
-     "track": "billionaire.mouth",
-     "beat": "expr scared"
-    },
-    {
-     "at": "w159",
-     "s": "",
-     "track": "ENV",
-     "beat": "the CCTV red LED blinks (every 15f)"
-    },
-    {
-     "at": "end-8",
-     "s": "",
-     "track": "OUT",
-     "beat": "dip to dark 8f each side (weeks earlier)"
+     "beat": "GLIDE 28f up to the CCTV camera"
     }
    ]
   },
   {
-   "id": "S05",
+   "id": "S10",
    "words": [
     164,
     197
    ],
    "narration": "Weeks earlier, the crew built a copy of his vault and filmed the whole robbery there. Like a cooking show, where the cake was baked the night before. But the fake floor was bare,",
-   "look": "a warehouse: the plywood copy of the vault, open at the front; crew_b hammers the last shelf board; then the boss behind a film camera on a tripod directs crew_a, in a ski mask, stuffing cash into a duffel; glide to the prop table where crew_a, still in the ski mask, plays TV chef and lifts out a finished cake; down to the copy's bare grey floor",
+   "look": "weeks earlier in a large warehouse: a three-sided vault set open at the front, the crew hammers a shelf, the boss directs from behind a film camera, the masked crew stuffs a duffel; at the prop table the masked crew member takes a bowl of dough and swaps in a finished cake; the camera drops to the bare floor",
    "location": "vault_replica",
    "light": "interior_warm",
    "imitates": "R18 (travel through the set), R26 (macro on a table detail)",
-   "camera": "wide over the warehouse onto the copy (5.5 m, h 2.4, fov 40) | GLIDE ending w175 dur 26 to MS behind the boss and the film camera, the copy in frame (h 1.5, fov 34) | GLIDE ending w182 dur 24 arc 0.7 to MS at the prop table (2.4 m, h 1.3, fov 32) | GLIDE ending w195 dur 26 down to the bare floor inside the copy (1.2 m, h 0.5, fov 32) | ARC 40 | HOLD_PUSH 0.004",
+   "camera": "wide over the warehouse onto the set (pos 1.2, 3.0, 11, fov 46) | GLIDE ending w175 dur 26 to MS behind the boss and the film camera | GLIDE ending w182 dur 24 arc 0.7 to MS at the prop table | GLIDE ending w195 dur 26 down to the bare floor inside the set | ARC 5 | HOLD_PUSH 0.004",
    "cast": [
-    "crew_b_plain at (1.7, 0, -1.4), action hammer, facing 1 (at the shelf), until w172; walk at w172 off screen right to (3.4, 0, 1.2) until w178",
-    "boss_plain at REPLICA.camera, action idle, facing -1 (into the copy), handF on the film camera; expr scheming@+0, smug@w175, happy_closed@w188",
-    "crew_a_mask at (-0.8, 0, -1.2), action idle, facing 1; walk at w179 to the prop table (-1.6, 0, 2.2) until w182; expr neutral@+0, happy_closed@w186-2"
+    "crew_b_plain at (1.9, 0, -2.4), action hammer, facing 1; expr determined@+0",
+    "boss_plain at (2.4, 0, 6.0), action idle, facing -1; expr scheming@+0, smug@w175, happy_closed@w188",
+    "crew_a_mask at (-1.0, 0, -1.4), action idle, facing 1; expr neutral@+0, happy_closed@w186-2"
    ],
-   "world": "the copy (no logo, bare grey floor, cash shelves full, the round door painted plywood); an open prop_duffel_open in the copy; the bomb prop (unlit); the work light with its warm shaft; prop_cake on the prop table under a cloth until w184-4; a smoke machine and cables",
-   "motion": "work light hums, dust motes in the shaft drift, the film camera's red tally light blinks",
-   "vfx": "sawdust and splinters off each hammer blow (w165, w167, w169); dust motes in the shaft; a small sparkle off the cake when it appears (w186)",
+   "world": "the vault set (three walls, open front) inside the warehouse; a bowl of dough (prop_dough_bowl) on the prop table, swapped for prop_cake at w185; prop_duffel_open; the film camera with its red tally light; two work lights with warm shafts",
+   "motion": "work lights hum, dust motes drift, the tally light blinks",
+   "vfx": "none",
    "sfx": [
     {
      "name": "hammer",
@@ -967,8 +689,7 @@
     },
     {
      "name": "whoosh",
-     "at": "w192-6",
-     "gain": -8.0
+     "at": "w192-6"
     }
    ],
    "callouts": [],
@@ -976,147 +697,78 @@
    "beats": [
     {
      "at": "+0",
-     "s": "",
+     "s": "0.00",
      "track": "CAM",
-     "beat": "wide over the warehouse onto the copy, arc 40 degrees right, push 0.004"
-    },
-    {
-     "at": "+0",
-     "s": "",
-     "track": "LIGHT",
-     "beat": "interior_warm, one warm work-light shaft slanting into the copy"
-    },
-    {
-     "at": "+0",
-     "s": "",
-     "track": "ENV",
-     "beat": "dust motes drift in the shaft"
+     "beat": "wide over the warehouse, arc, push 0.004"
     },
     {
      "at": "w165-3",
-     "s": "",
+     "s": "0.00",
      "track": "crew_b_plain.hand_f",
-     "beat": "hammer: anticipation 2f, strike 5f, recoil 3f, on w165, w167, w169; lean 15"
-    },
-    {
-     "at": "w165",
-     "s": "",
-     "track": "VFX",
-     "beat": "sawdust and splinters off each blow"
+     "beat": "hammer blows on w165, w167, w169"
     },
     {
      "at": "w175-26",
-     "s": "",
+     "s": "0.00",
      "track": "CAM",
-     "beat": "GLIDE 26f in-out down behind the boss and the film camera"
-    },
-    {
-     "at": "w172",
-     "s": "",
-     "track": "crew_b_plain.legs",
-     "beat": "walks off screen right with the hammer"
-    },
-    {
-     "at": "w175-3",
-     "s": "",
-     "track": "boss_plain.hand_f",
-     "beat": "points at the actors (action!), 8f; expr smug"
-    },
-    {
-     "at": "w175",
-     "s": "",
-     "track": "ENV",
-     "beat": "the film camera's red tally light on"
-    },
-    {
-     "at": "w176",
-     "s": "",
-     "track": "crew_a_mask.hand_f",
-     "beat": "shoves cash into the duffel, lean 35, two pushes (w176, w178)"
-    },
-    {
-     "at": "w179",
-     "s": "",
-     "track": "crew_a_mask.legs",
-     "beat": "walks to the prop table"
+     "beat": "GLIDE 26f behind the boss"
     },
     {
      "at": "w182-24",
-     "s": "",
+     "s": "0.00",
      "track": "CAM",
-     "beat": "GLIDE 24f in-out, arc 0.7 m, to the prop table"
+     "beat": "GLIDE 24f to the prop table"
     },
     {
-     "at": "w184-4",
-     "s": "",
-     "track": "crew_a_mask.hand_b",
-     "beat": "whips the cloth off the cake (6f)"
-    },
-    {
-     "at": "w186-6",
-     "s": "",
+     "at": "w184",
+     "s": "0.00",
      "track": "crew_a_mask.hand_f",
-     "beat": "both hands lift the cake to chest height, presenting (8f); expr happy_closed at w186-2"
+     "beat": "lifts the dough bowl off the table"
     },
     {
      "at": "w186",
-     "s": "",
-     "track": "VFX",
-     "beat": "small sparkle off the cake"
-    },
-    {
-     "at": "w188",
-     "s": "",
-     "track": "boss_plain.mouth",
-     "beat": "expr happy_closed (laughs, head tilt 8)"
+     "s": "0.00",
+     "track": "crew_a_mask.hand_f",
+     "beat": "places the cake where the bowl stood"
     },
     {
      "at": "w195-26",
-     "s": "",
+     "s": "0.00",
      "track": "CAM",
-     "beat": "GLIDE 26f in-out down into the copy, low over its bare grey floor"
-    },
-    {
-     "at": "end-8",
-     "s": "",
-     "track": "OUT",
-     "beat": "dip to dark 8f each side (back to the real vault)"
+     "beat": "GLIDE 26f down to the bare floor"
     }
    ]
   },
   {
-   "id": "S06",
+   "id": "S11",
    "words": [
     198,
     218
    ],
    "narration": "and his real floor has a brand new gold logo. Not one scorch mark on it, and every shelf is empty.",
-   "look": "low over the real floor, the gold crown logo shining under the cold lamp, the camera slides across it: clean, no scorch, no smoke; it rises to the billionaire standing among bare steel shelves, his hand on an empty one",
+   "look": "low over the real floor, the gold crown logo shining under the cold lamp, clean with no scorch; the camera rises to the billionaire among bare steel shelves, his hand on an empty one",
    "location": "vault",
    "light": "interior_warm",
-   "imitates": "R22 (macro on the key object, then the change), R21 (tilt to the person)",
-   "camera": "low macro over the logo (1.1 m, h 0.35, fov 32) | DRIFT right 0.5 m | GLIDE ending w207-1 dur 8 ease out closer on \"gold\" (fov 27) | GLIDE ending w215 dur 28 up to MS billionaire among the empty shelves (2.8 m, h 1.4, fov 34) | ARC -28 | HOLD_PUSH 0.004",
+   "imitates": "R22 (macro on the key object, then the change)",
+   "camera": "low macro over the logo (1.4 m, h 0.4, fov 34) | GLIDE ending w207-1 dur 8 ease out closer | GLIDE ending w215 dur 28 up to MS billionaire among the empty shelves | ARC -5 | HOLD_PUSH 0.004",
    "cast": [
-    "billionaire at (1.3, 0, -1.6), action idle, facing 1 (toward the right shelves); expr shock@+0, sad_cry@w216-2"
+    "billionaire at (1.5, 0, -2.2), action idle, facing 1; expr shock@+0, sad_cry@w216-2"
    ],
-   "world": "the gold logo at VAULT.logo, spotless; state.shelvesEmpty true (bare steel, one paper cash band on a shelf); no smoke, no scorch",
-   "motion": "the cold lamp glow breathes, a cash band flutters in the air vent draft",
-   "vfx": "a slow glint across the logo on \"gold\" (w206); dust motes in the lamp cone",
+   "world": "the logo spotless; bare shelves with one paper band; no smoke, no scorch",
+   "motion": "the cold lamp breathes",
+   "vfx": "none",
    "sfx": [
     {
      "name": "shimmer",
-     "at": "w206",
-     "gain": -6.0
+     "at": "w206"
     },
     {
      "name": "creak",
-     "at": "w214",
-     "gain": -8.0
+     "at": "w214"
     },
     {
      "name": "crickets",
-     "at": "w216",
-     "gain": -8.0
+     "at": "w216"
     }
    ],
    "callouts": [],
@@ -1124,93 +776,57 @@
    "beats": [
     {
      "at": "+0",
-     "s": "",
+     "s": "0.00",
      "track": "CAM",
-     "beat": "low macro over the logo, drifting right 0.5 m, arc 28 degrees left, push 0.004"
-    },
-    {
-     "at": "+0",
-     "s": "",
-     "track": "LIGHT",
-     "beat": "interior_warm, cold white lamp cone on the logo, vignette 0.5"
-    },
-    {
-     "at": "w207-9",
-     "s": "",
-     "track": "CAM",
-     "beat": "GLIDE 8f ease-out closer on the logo, ends 1f before \"logo\""
+     "beat": "low macro, drift, push 0.004"
     },
     {
      "at": "w206",
-     "s": "",
+     "s": "0.00",
      "track": "VFX",
-     "beat": "slow glint across the gold logo"
-    },
-    {
-     "at": "w208",
-     "s": "",
-     "track": "ENV",
-     "beat": "camera passes over the clean floor: no scorch, no smoke"
+     "beat": "a slow glint across the logo"
     },
     {
      "at": "w215-28",
-     "s": "",
+     "s": "0.00",
      "track": "CAM",
-     "beat": "GLIDE 28f in-out up to MS of the billionaire among the empty shelves"
+     "beat": "GLIDE 28f up to MS billionaire"
     },
     {
      "at": "w214",
-     "s": "",
+     "s": "0.00",
      "track": "billionaire.hand_f",
-     "beat": "slides along the empty shelf (lean 20, 12f)"
-    },
-    {
-     "at": "w216-2",
-     "s": "",
-     "track": "billionaire.mouth",
-     "beat": "expr sad_cry"
+     "beat": "slides along the empty shelf"
     },
     {
      "at": "w216",
-     "s": "",
+     "s": "0.00",
      "track": "LIGHT",
-     "beat": "then.fade 30: the lamp dims"
-    },
-    {
-     "at": "w217",
-     "s": "",
-     "track": "billionaire.hand_f",
-     "beat": "lifts the lone paper band off the shelf (prop swap to the band)"
-    },
-    {
-     "at": "end",
-     "s": "",
-     "track": "OUT",
-     "beat": "hard cut"
+     "beat": "the lamp dims"
     }
    ]
   },
   {
-   "id": "S07",
+   "id": "S12",
    "words": [
     219,
     251
    ],
    "narration": "That SWAT team he waved out the front door was the crew. And those gear bags held every dollar of his hundred and sixty million. He didn't just get robbed, he got directed.",
-   "look": "the back of the grey van at night, three SWAT officers on the benches with the gear bags at their feet; on \"was the crew\" they pull their helmets off, calm faces; the boss unzips a gear bag: cash glows inside; the camera glides past them to the rear windows: across the street the billionaire still stands in the lit casino doorway, holding the door; back to the boss, who raises a clapperboard and snaps it shut on \"directed\", and winks",
+   "look": "the back of the grey van at night: three SWAT officers lean in around the gear bags on two close benches and take their helmets off, calm faces; the boss opens a bag of glowing cash; the camera glides to the rear windows where the billionaire still holds the casino door across the street; back to the boss who snaps a clapperboard shut on directed and winks",
    "location": "getaway_van",
    "light": "night",
-   "imitates": "R23 (mask comes off), R28 (ends on a wink with a punch-in)",
-   "camera": "MS across the van from the rear corner (2.3 m, h 1.25, fov 36) | GLIDE ending w230 dur 22 to MS on the boss and crew_a | GLIDE ending w236 dur 20 down to the bag at their feet (1.2 m, h 0.7, fov 32) | GLIDE ending w246 dur 30 arc -0.5 past the crew to the rear windows and the casino doors across the street (fov 30) | GLIDE ending w251-1 dur 18 back to MCU boss (2 m, h 1.15, fov 28) | ARC 45 | HOLD_PUSH 0.004",
+   "imitates": "R23 (mask comes off), R28 (ends on a wink)",
+   "camera": "MS across the van (pos 0, 1.25, 1.5, fov 56) | GLIDE ending w230 dur 22 to the boss and crew_a | GLIDE ending w236 dur 20 down to the bag | GLIDE ending w246 dur 30 arc -0.5 to the rear windows | GLIDE ending w251-1 dur 18 back to MCU boss with the clapperboard in frame | ARC 4 | HOLD_PUSH 0.004",
    "cast": [
-    "boss seated at (-0.6, 0, -0.6), action sit_rock, facing 1; hat off at w229-2 (## Engine needs 5); expr neutral@+0, calm_closed@w229, smug@w235, smug@w249, wink@w251-2",
-    "crew_a seated at (0.6, 0, -0.4), action sit_rock, facing -1; hat off at w229+2; expr neutral@+0, happy_closed@w230",
-    "crew_b seated at (0.6, 0, -1.4), action sit_rock, facing -1; hat off at w229+5; expr neutral@+0, grin_teeth@w231",
-    "billionaire across the street at (0.4, 0, -24), action idle, facing 0, handB on the door; expr happy_closed@+0"
+    "boss seated at (-0.42, 0, -0.7), action sit_rock, facing 1; hat off at w229-2; expr neutral@+0, calm_closed@w229, smug@w235, wink@w251-2",
+    "crew_a seated at (0.42, 0, -0.5), action sit_rock, facing -1; hat off at w229+2; expr neutral@+0, happy_closed@w230",
+    "crew_b seated at (0.42, 0, -1.3), action sit_rock, facing -1; hat off at w229+5; expr neutral@+0, grin_teeth@w231",
+    "billionaire across the street at (0.4, 0, -24), action idle, facing 0; expr happy_closed@+0"
    ],
-   "world": "two prop_gear_bag on the floor; one opens at w233: prop_gear_bag gone at w233, prop_duffel_open in its place; the boss's back hand lifts one prop_hundred_bill out of it on \"hundred\" (w240) and snaps it taut; prop_clapperboard on the bench by the boss until w249-6, then in his front hand; the casino front across the street with the door held open",
-   "motion": "the dome lamp hums, casino neon flickers across the street, a passing car's headlight sweep at w240",
-   "vfx": "warm gold glow rising out of the opened bag (w235); a neon pink rim on the rear windows; a small dust puff from the clapper snap (w251)",
+   "world": "two prop_gear_bag on the floor, one opens (prop_duffel_open) at w233; prop_clapperboard on the bench, prop_clapperboard_closed when it snaps; the casino front across the street",
+   "motion": "the dome lamp hums, the neon flickers, a car's headlights sweep at w240",
+   "vfx": "none",
    "sfx": [
     {
      "name": "cloth",
@@ -1224,8 +840,7 @@
     },
     {
      "name": "whoosh",
-     "at": "w244-30",
-     "gain": -8.0
+     "at": "w244-30"
     },
     {
      "name": "snap",
@@ -1237,153 +852,45 @@
    "beats": [
     {
      "at": "+0",
-     "s": "",
+     "s": "0.00",
      "track": "CAM",
-     "beat": "MS across the van from the rear corner, arc 45 degrees right, push 0.004"
-    },
-    {
-     "at": "+0",
-     "s": "",
-     "track": "LIGHT",
-     "beat": "night: warm dome lamp, casino neon pink through the rear windows, vignette 0.7"
-    },
-    {
-     "at": "+0",
-     "s": "",
-     "track": "boss.body",
-     "beat": "seated still, helmet on, gear bag at his feet"
-    },
-    {
-     "at": "w230-22",
-     "s": "",
-     "track": "CAM",
-     "beat": "GLIDE 22f in-out to the boss and crew_a"
+     "beat": "MS across the van, arc, push 0.004"
     },
     {
      "at": "w229-2",
-     "s": "",
+     "s": "0.00",
      "track": "boss.hand_f",
-     "beat": "grips the helmet and lifts it off (wind-up 2f, lift 6f), to his lap; expr calm_closed"
-    },
-    {
-     "at": "w229+2",
-     "s": "",
-     "track": "crew_a.hand_f",
-     "beat": "helmet off (6f); expr happy_closed at w230"
-    },
-    {
-     "at": "w229+5",
-     "s": "",
-     "track": "crew_b.hand_f",
-     "beat": "helmet off (6f); expr grin_teeth at w231"
-    },
-    {
-     "at": "w229-2",
-     "s": "",
-     "track": "SFX",
-     "beat": "cloth x3 (helmets off)"
+     "beat": "lifts the helmet off to the lap"
     },
     {
      "at": "w233-6",
-     "s": "",
+     "s": "0.00",
      "track": "boss.hand_f",
-     "beat": "leans 35 down into the gear bag and pulls the zip (8f)"
-    },
-    {
-     "at": "w236-20",
-     "s": "",
-     "track": "CAM",
-     "beat": "GLIDE 20f in-out down onto the open bag"
-    },
-    {
-     "at": "w235",
-     "s": "",
-     "track": "VFX",
-     "beat": "warm gold glow rises out of the bag, cash stacks visible"
-    },
-    {
-     "at": "w235",
-     "s": "",
-     "track": "SFX",
-     "beat": "coins"
-    },
-    {
-     "at": "w235",
-     "s": "",
-     "track": "boss.mouth",
-     "beat": "expr smug"
-    },
-    {
-     "at": "w240-6",
-     "s": "",
-     "track": "boss.hand_b",
-     "beat": "lifts one hundred-dollar bill out of the bag and snaps it taut (prop prop_hundred_bill, 8f)"
-    },
-    {
-     "at": "w240",
-     "s": "",
-     "track": "ENV",
-     "beat": "a passing car's headlights sweep across the van"
+     "beat": "unzips the bag"
     },
     {
      "at": "w246-30",
-     "s": "",
+     "s": "0.00",
      "track": "CAM",
-     "beat": "GLIDE 30f in-out, arc -0.5 m, past the crew to the rear windows: across the street the billionaire still holds the casino door"
-    },
-    {
-     "at": "w244",
-     "s": "",
-     "track": "boss.head",
-     "beat": "turns to the rear window (turn -0.3, 6f)"
-    },
-    {
-     "at": "w246",
-     "s": "",
-     "track": "billionaire.hand_f",
-     "beat": "small wave toward the street (far, 10f)"
+     "beat": "GLIDE 30f to the rear windows"
     },
     {
      "at": "w249-6",
-     "s": "",
+     "s": "0.00",
      "track": "boss.hand_f",
-     "beat": "picks up the clapperboard from the bench, raises it (8f)"
-    },
-    {
-     "at": "w249",
-     "s": "",
-     "track": "boss.mouth",
-     "beat": "expr smug, head level"
-    },
-    {
-     "at": "w251-18",
-     "s": "",
-     "track": "CAM",
-     "beat": "GLIDE 18f in-out back to MCU boss"
+     "beat": "raises the clapperboard to face height"
     },
     {
      "at": "w251-1",
-     "s": "",
+     "s": "0.00",
      "track": "boss.prop",
-     "beat": "the clapper arm snaps shut (anticipation 2f, snap 3f, recoil 3f)"
-    },
-    {
-     "at": "w251-1",
-     "s": "",
-     "track": "SFX",
-     "beat": "snap (the clapper)"
+     "beat": "the clapper snaps shut"
     },
     {
      "at": "w251-2",
-     "s": "",
+     "s": "0.00",
      "track": "boss.eyes",
-     "beat": "wink to the lens (deliberate)"
-    },
-    {
-     "at": "w251",
-     "s": "",
-     "track": "VFX",
-     "beat": "small dust puff off the clapper"
+     "beat": "wink to the lens"
     }
    ]
   }
@@ -1488,6 +995,55 @@
     "lengthHD": 0.6,
     "axis": "center",
     "bg": "magenta"
+   },
+   {
+    "id": "prop_exec_chair",
+    "text": "a big comfortable high-back executive office chair in glossy black leather with deep button tufting, a tall padded headrest, thick padded armrests and a chrome swivel base, seen from a three-quarter side view with its seat facing screen left, empty",
+    "lengthHD": 1.3,
+    "axis": "center",
+    "bg": "magenta"
+   },
+   {
+    "id": "prop_slot_a",
+    "text": "a tall upright casino slot machine seen from the front: an arched pink and gold neon marquee on top, a lit screen with three spinning reels showing red sevens and cherries, a row of round glowing buttons, a coin tray, a purple and gold cabinet with chrome trim",
+    "lengthHD": 1.9,
+    "axis": "center",
+    "bg": "magenta"
+   },
+   {
+    "id": "prop_slot_b",
+    "text": "a tall upright casino slot machine seen from the front: an arched blue and gold neon marquee on top, a lit screen with three reels showing gold bars and diamonds, a row of round glowing buttons, a coin tray, a deep red and gold cabinet with chrome trim",
+    "lengthHD": 1.9,
+    "axis": "center",
+    "bg": "magenta"
+   },
+   {
+    "id": "prop_swat_van",
+    "text": "a black armoured SWAT van seen from the side, facing screen right, flat roof with a red and blue light bar, a bold white SWAT on its side, small barred windows, big black tyres, a front bull bar, no people",
+    "lengthHD": 4.8,
+    "axis": "center",
+    "bg": "magenta"
+   },
+   {
+    "id": "prop_getaway_van",
+    "text": "a plain dull grey panel van seen from the side, facing screen right, no windows in the back, no writing, slightly dirty, black tyres, no people",
+    "lengthHD": 4.4,
+    "axis": "center",
+    "bg": "magenta"
+   },
+   {
+    "id": "prop_dough_bowl",
+    "text": "a big round steel mixing bowl heaped with a smooth pale lump of raw dough dusted with flour, a wooden spoon resting in it, seen from the front at a slight angle from above",
+    "lengthHD": 0.55,
+    "axis": "center",
+    "bg": "magenta"
+   },
+   {
+    "id": "prop_clapperboard_closed",
+    "text": "a classic film clapperboard snapped shut: black slate with the white diagonal-striped clapper arm closed flat on top, the slate left blank, same design as the open clapperboard",
+    "lengthHD": 0.6,
+    "axis": "center",
+    "bg": "magenta"
    }
   ],
   "textures": [],
@@ -1526,11 +1082,14 @@
  ],
  "propsUsed": [
   "prop_cake",
+  "prop_cash_stack",
   "prop_clapperboard",
+  "prop_clapperboard_closed",
+  "prop_dough_bowl",
   "prop_duffel_open",
   "prop_gear_bag",
   "prop_hammer",
-  "prop_hundred_bill",
-  "prop_phone"
+  "prop_phone",
+  "prop_swat_van"
  ]
 }

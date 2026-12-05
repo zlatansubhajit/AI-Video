@@ -25,4 +25,6 @@ export const BILLIONAIRE_RAN_HIS_OWN_HEIST: EpisodeV3Def = {
   cast: CAST,
   shots: SHOTS,
   holes: HOLES,
+  /** no word captions: every line is spoken (captions only for unspoken information) */
+  captions: false,
 };

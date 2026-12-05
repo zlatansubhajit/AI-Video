@@ -1,6 +1,6 @@
 # Asset request: billionaire_ran_his_own_heist
 
-13 required images. Reply **"assets placed"** when they are saved.
+21 required images. Reply **"assets placed"** when they are saved.
 
 ## Rules (read first)
 1. Generate the style master first, approve it, and attach `assets_src/v4/lib/raw/style_master.png` as the style/character reference to every other generation. Keep the same model, aspect ratio and seed if the tool has one.
@@ -25,12 +25,20 @@ docker compose run --rm remotion python3 scripts/v3/assets_request.py --slug bil
 - [ ] `assets_src/v4/billionaire_ran_his_own_heist/raw/parts_hair_1.png`
 - [ ] `assets_src/v4/billionaire_ran_his_own_heist/raw/parts_hats_1.png`
 - [ ] `assets_src/v4/billionaire_ran_his_own_heist/raw/ski_mask_black.png`
+- [ ] `assets_src/v4/billionaire_ran_his_own_heist/raw/mst_short_black.png`
 - [ ] `assets_src/v4/billionaire_ran_his_own_heist/raw/prop_phone.png`
 - [ ] `assets_src/v4/billionaire_ran_his_own_heist/raw/prop_cash_stack.png`
 - [ ] `assets_src/v4/billionaire_ran_his_own_heist/raw/prop_duffel_open.png`
 - [ ] `assets_src/v4/billionaire_ran_his_own_heist/raw/prop_gear_bag.png`
 - [ ] `assets_src/v4/billionaire_ran_his_own_heist/raw/prop_cake.png`
 - [ ] `assets_src/v4/billionaire_ran_his_own_heist/raw/prop_clapperboard.png`
+- [ ] `assets_src/v4/billionaire_ran_his_own_heist/raw/prop_exec_chair.png`
+- [ ] `assets_src/v4/billionaire_ran_his_own_heist/raw/prop_slot_a.png`
+- [ ] `assets_src/v4/billionaire_ran_his_own_heist/raw/prop_slot_b.png`
+- [ ] `assets_src/v4/billionaire_ran_his_own_heist/raw/prop_swat_van.png`
+- [ ] `assets_src/v4/billionaire_ran_his_own_heist/raw/prop_getaway_van.png`
+- [ ] `assets_src/v4/billionaire_ran_his_own_heist/raw/prop_dough_bowl.png`
+- [ ] `assets_src/v4/billionaire_ran_his_own_heist/raw/prop_clapperboard_closed.png`
 - [ ] `assets_src/v4/billionaire_ran_his_own_heist/raw/casino_concept.png`
 - [ ] `assets_src/v4/billionaire_ran_his_own_heist/raw/vault_concept.png`
 - [ ] `assets_src/v4/billionaire_ran_his_own_heist/raw/getaway_van_concept.png`
@@ -98,7 +106,18 @@ BACKGROUND: perfectly flat solid magenta #FF00FF, nothing else; no shadow, no te
 
 ```
 Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
-a plain black knitted ski mask (balaclava) covering the whole head, one wide oval opening across the eyes that shows the flat background, ribbed knit lines, no logo
+a plain black knitted ski mask (balaclava) covering the whole head, one slim wide slot across the eyes and an oval mouth hole below it (both show the flat background), ribbed knit lines, no logo (the mouth hole and the slim slot are cut in code, 0.46 head radii apart, so the eyes and the mouth show through)
+```
+
+### mst_short_black
+- Type: extra
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/billionaire_ran_his_own_heist/raw/mst_short_black.png`
+
+```
+Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
+a short neat near-black moustache, slightly arched, ends trimmed short and rounded (not curled)
 ```
 
 ### prop_phone
@@ -108,7 +127,7 @@ a plain black knitted ski mask (balaclava) covering the whole head, one wide ova
 - Save as: `assets_src/v4/billionaire_ran_his_own_heist/raw/prop_phone.png`
 
 ```
-Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a modern black smartphone seen from the front, thin gold edge, the screen lit pale blue with a simple green call icon
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a modern black smartphone seen from the front, thin gold edge, the screen lit pale blue with a simple green call icon
 ```
 
 ### prop_cash_stack
@@ -148,7 +167,7 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 - Save as: `assets_src/v4/billionaire_ran_his_own_heist/raw/prop_cake.png`
 
 ```
-Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT, seen from the front, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a perfect round two-layer cake with white frosting, a red cherry on top and neat piped rosettes, on a white cake stand
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a perfect round two-layer cake with white frosting, a red cherry on top and neat piped rosettes, on a white cake stand
 ```
 
 ### prop_clapperboard
@@ -161,6 +180,76 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a classic film clapperboard: black slate with white diagonal stripes on the hinged clapper arm, the slate left blank
 ```
 
+### prop_exec_chair
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/billionaire_ran_his_own_heist/raw/prop_exec_chair.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a big comfortable high-back executive office chair in glossy black leather with deep button tufting, a tall padded headrest, thick padded armrests and a chrome swivel base, seen from a three-quarter side view with its seat facing screen left, empty
+```
+
+### prop_slot_a
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/billionaire_ran_his_own_heist/raw/prop_slot_a.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a tall upright casino slot machine seen from the front: an arched pink and gold neon marquee on top, a lit screen with three spinning reels showing red sevens and cherries, a row of round glowing buttons, a coin tray, a purple and gold cabinet with chrome trim
+```
+
+### prop_slot_b
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/billionaire_ran_his_own_heist/raw/prop_slot_b.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a tall upright casino slot machine seen from the front: an arched blue and gold neon marquee on top, a lit screen with three reels showing gold bars and diamonds, a row of round glowing buttons, a coin tray, a deep red and gold cabinet with chrome trim
+```
+
+### prop_swat_van
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/billionaire_ran_his_own_heist/raw/prop_swat_van.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a black armoured SWAT van seen from the side, facing screen right, flat roof with a red and blue light bar, a bold white SWAT on its side, small barred windows, big black tyres, a front bull bar, no people
+```
+
+### prop_getaway_van
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/billionaire_ran_his_own_heist/raw/prop_getaway_van.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a plain dull grey panel van seen from the side, facing screen right, no windows in the back, no writing, slightly dirty, black tyres, no people
+```
+
+### prop_dough_bowl
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/billionaire_ran_his_own_heist/raw/prop_dough_bowl.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a big round steel mixing bowl heaped with a smooth pale lump of raw dough dusted with flour, a wooden spoon resting in it, seen from the front at a slight angle from above
+```
+
+### prop_clapperboard_closed
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/billionaire_ran_his_own_heist/raw/prop_clapperboard_closed.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a classic film clapperboard snapped shut: black slate with the white diagonal-striped clapper arm closed flat on top, the slate left blank, same design as the open clapperboard
+```
+
 ### casino_concept
 - Type: concept
 - Size: 2048x1152
@@ -168,7 +257,7 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 - Save as: `assets_src/v4/billionaire_ran_his_own_heist/raw/casino_concept.png`
 
 ```
-Bright stylised 3D cartoon environment concept art for a vertical short, soft-shaded like a modern animated film with clean simple textures and NO black outlines on the environment, saturated colours, soft shadows, a wide establishing view of a Las Vegas casino after hours: a small security booth with a desk, a leather chair and a wall of monitors behind a glass wall; beyond it a red-carpeted casino floor with rows of slot machines with glowing tops, pink and gold neon, crystal chandeliers, a lit stairway down to the vault, and tall glass front doors onto a night street, eye level 1.5 m, plus two small inset views: a close detail and a top-down layout sketch with labelled zones (no other text). 16:9, 2048x1152.
+Bright stylised 3D cartoon environment concept art for a vertical short, soft-shaded like a modern animated film with clean simple textures and NO black outlines on the environment, saturated colours, soft shadows, a wide establishing view of a Las Vegas casino after hours: a closed surveillance office with a desk, a leather chair and a wall of monitors, looking out through a tinted glass window wall; beyond it a red-carpeted casino floor with rows of slot machines with glowing tops, pink and gold neon, crystal chandeliers, a closed grey steel staff-only door to the vault stairs on the left wall, and tall glass front doors onto a night street, eye level 1.5 m, plus three small inset views: a close detail, a top-down layout sketch with labelled zones (no other text), and the same place at none. 16:9, 2048x1152.
 ```
 
 ### vault_concept
@@ -178,7 +267,7 @@ Bright stylised 3D cartoon environment concept art for a vertical short, soft-sh
 - Save as: `assets_src/v4/billionaire_ran_his_own_heist/raw/vault_concept.png`
 
 ```
-Bright stylised 3D cartoon environment concept art for a vertical short, soft-shaded like a modern animated film with clean simple textures and NO black outlines on the environment, saturated colours, soft shadows, a wide establishing view of a steel bank vault under the casino: a huge round vault door standing open, steel shelves on both side walls stacked with banded green cash, a gold crown logo inlaid in the dark floor, a CCTV camera in the corner; and its plywood copy in a warehouse with a film camera on a tripod and a work light, eye level 1.5 m, plus two small inset views: a close detail and a top-down layout sketch with labelled zones (no other text). 16:9, 2048x1152.
+Bright stylised 3D cartoon environment concept art for a vertical short, soft-shaded like a modern animated film with clean simple textures and NO black outlines on the environment, saturated colours, soft shadows, a wide establishing view of a steel bank vault under the casino: a huge round vault door standing open, steel shelves on both side walls stacked with banded green cash, a gold crown logo inlaid in the dark floor, a CCTV camera in the corner; and its plywood copy in a warehouse with a film camera on a tripod and a work light, eye level 1.5 m, plus three small inset views: a close detail, a top-down layout sketch with labelled zones (no other text), and the same place at none. 16:9, 2048x1152.
 ```
 
 ### getaway_van_concept
@@ -188,40 +277,6 @@ Bright stylised 3D cartoon environment concept art for a vertical short, soft-sh
 - Save as: `assets_src/v4/billionaire_ran_his_own_heist/raw/getaway_van_concept.png`
 
 ```
-Bright stylised 3D cartoon environment concept art for a vertical short, soft-shaded like a modern animated film with clean simple textures and NO black outlines on the environment, saturated colours, soft shadows, a wide establishing view of the back of a plain grey van at night: two benches, black gear bags on the floor, a warm dome lamp, two rear windows looking across the street at the casino's neon front doors, eye level 1.5 m, plus two small inset views: a close detail and a top-down layout sketch with labelled zones (no other text). 16:9, 2048x1152.
+Bright stylised 3D cartoon environment concept art for a vertical short, soft-shaded like a modern animated film with clean simple textures and NO black outlines on the environment, saturated colours, soft shadows, a wide establishing view of the back of a plain grey van at night: two benches, black gear bags on the floor, a warm dome lamp, two rear windows looking across the street at the casino's neon front doors, eye level 1.5 m, plus three small inset views: a close detail, a top-down layout sketch with labelled zones (no other text), and the same place at none. 16:9, 2048x1152.
 ```
 
-
-## Thumbnail (optional, not checked)
-
-Generate after the characters are approved. Attach `assets_src/v4/lib/raw/style_master.png` and
-`public/assets/v3/billionaire_ran_his_own_heist/billionaire.png` (the composed hero card) so the hero matches the video. Save the chosen image as
-`assets_src/v4/billionaire_ran_his_own_heist/thumbnail.png` (outside `raw/`, so ingest ignores it). Add the title text yourself
-afterwards: image models garble lettering.
-
-### Main prompt (vertical 9:16, 1080x1920)
-
-```
-Same art style, line weight and colours as the attached reference images: 2D flat vector cartoon, bold uniform black outlines, flat saturated colours with one soft shade, no texture noise. Vertical 9:16 YouTube Shorts thumbnail, 1080x1920.
-
-SCENE: the tall glass front doors of a Las Vegas casino at night, pink and gold neon above, red and blue police light washing the red carpet.
-
-CENTRE: the hero from the reference: a stout billionaire with a white circle head, slicked-back silver hair, a white tuxedo jacket with gold lapels and a black bow tie, thin black stick arms and legs, black dot hands, holding the glass door wide open with one hand and making a polite after-you sweep with the other, a smug, pleased half-lidded smile.
-
-THE ABSURD PART: three SWAT officers in black helmets marching out past him, each hauling a gigantic black duffel bag several times bigger than himself, the zips bursting open with green banded cash spilling out and hundred-dollar bills fluttering in the air behind them.
-
-FOREGROUND: a black-and-white film clapperboard lying on the carpet in the bottom corner, oversized.
-
-Composition: the hero's face and the bursting bags in the upper two thirds, big and readable at small size; warm neon pink-gold against cold police blue; leave a clear empty band across the top 15 % for title text. No letters, no numbers, no logos, no watermark.
-```
-
-### Alternates
-
-1. The billionaire leaning back in a leather chair with his feet up on the security desk, smugly eating popcorn while every monitor behind him shows masked robbers and an explosion.
-2. The scale flipped: the billionaire tiny in the doorway, holding the door for one enormous SWAT officer whose gear bag is as big as the casino doors.
-
-### Text overlay (pick one, 2-5 words, caps)
-
-- HE HELD THE DOOR
-- HE LET THEM WALK OUT?!
-- ROBBED BY HIS OWN SWAT 🎬💰

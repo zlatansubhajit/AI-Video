@@ -173,6 +173,104 @@
    "path": "assets_src/v4/billionaire_ran_his_own_heist/raw/prop_clapperboard.png"
   },
   {
+   "id": "prop_exec_chair",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a big comfortable high-back executive office chair in glossy black leather with deep button tufting, a tall padded headrest, thick padded armrests and a chrome swivel base, seen from a three-quarter side view with its seat facing screen left, empty",
+   "lengthHD": 1.3,
+   "axis": "center",
+   "noMirror": false,
+   "path": "assets_src/v4/billionaire_ran_his_own_heist/raw/prop_exec_chair.png"
+  },
+  {
+   "id": "prop_slot_a",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a tall upright casino slot machine seen from the front: an arched pink and gold neon marquee on top, a lit screen with three spinning reels showing red sevens and cherries, a row of round glowing buttons, a coin tray, a purple and gold cabinet with chrome trim",
+   "lengthHD": 1.9,
+   "axis": "center",
+   "noMirror": false,
+   "path": "assets_src/v4/billionaire_ran_his_own_heist/raw/prop_slot_a.png"
+  },
+  {
+   "id": "prop_slot_b",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a tall upright casino slot machine seen from the front: an arched blue and gold neon marquee on top, a lit screen with three reels showing gold bars and diamonds, a row of round glowing buttons, a coin tray, a deep red and gold cabinet with chrome trim",
+   "lengthHD": 1.9,
+   "axis": "center",
+   "noMirror": false,
+   "path": "assets_src/v4/billionaire_ran_his_own_heist/raw/prop_slot_b.png"
+  },
+  {
+   "id": "prop_swat_van",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a black armoured SWAT van seen from the side, facing screen right, flat roof with a red and blue light bar, a bold white SWAT on its side, small barred windows, big black tyres, a front bull bar, no people",
+   "lengthHD": 4.8,
+   "axis": "center",
+   "noMirror": false,
+   "path": "assets_src/v4/billionaire_ran_his_own_heist/raw/prop_swat_van.png"
+  },
+  {
+   "id": "prop_getaway_van",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a plain dull grey panel van seen from the side, facing screen right, no windows in the back, no writing, slightly dirty, black tyres, no people",
+   "lengthHD": 4.4,
+   "axis": "center",
+   "noMirror": false,
+   "path": "assets_src/v4/billionaire_ran_his_own_heist/raw/prop_getaway_van.png"
+  },
+  {
+   "id": "prop_dough_bowl",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a big round steel mixing bowl heaped with a smooth pale lump of raw dough dusted with flour, a wooden spoon resting in it, seen from the front at a slight angle from above",
+   "lengthHD": 0.55,
+   "axis": "center",
+   "noMirror": false,
+   "path": "assets_src/v4/billionaire_ran_his_own_heist/raw/prop_dough_bowl.png"
+  },
+  {
+   "id": "prop_clapperboard_closed",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a classic film clapperboard snapped shut: black slate with the white diagonal-striped clapper arm closed flat on top, the slate left blank, same design as the open clapperboard",
+   "lengthHD": 0.6,
+   "axis": "center",
+   "noMirror": false,
+   "path": "assets_src/v4/billionaire_ran_his_own_heist/raw/prop_clapperboard_closed.png"
+  },
+  {
    "id": "casino_concept",
    "type": "concept",
    "size": [
