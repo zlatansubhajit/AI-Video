@@ -11,8 +11,10 @@ Layout (metres, a default camera looks toward -Z, +X is screen right). Built in 
 casino set (locations casino_booth, casino_doors):
   security booth: desk along x at z 0 (top 0.78), leather chair BOOTH.chair (0.35, 0, 0.45); the monitor wall on the
   left wall at x -1.7 (3 x 3 screens, centre screen 1.2 m wide at y 1.6, facing +x); a desk phone at (0.05, 0.78, 0.1);
-  glass wall behind the chair at z -1.6; beyond it the casino floor (z -2 .. -16): rows of slot machines with
-  blinking tops, red carpet, neon signs, chandeliers; the stair down to the vault at (-3, 0, -9) under a lit sign;
+  tinted glass window wall behind the chair at z -1.6 (the booth is a closed surveillance office overlooking the
+  floor, not a cubicle on it); beyond it the casino floor (z -2 .. -16): rows of slot machines with blinking tops,
+  red carpet, neon signs, chandeliers; a closed grey steel staff-only door on the floor's left wall at (-3, 0, -9)
+  with a small lit sign and a velvet rope (the vault stair is behind it, never shown; no open stair hole);
   the front glass doors at the far end (z -16, x -1.2 .. 1.2) onto the night street.
   front doors (casino_doors): the same doors seen from inside, CASINO.door (0.6, 0, -16) is the right leaf's push
   bar side; the street outside: a black SWAT truck with red/blue lights at (-4, 0, -22), the plain grey van across
@@ -76,7 +78,7 @@ triumph@w219
 
 ## Engine needs
 1. Sets: `casino` (locations casino_booth, casino_doors: booth, monitor wall, glass wall, casino floor with slot
-   machines, neon, chandeliers, vault stair, front glass doors, the night street with the SWAT truck and the van),
+   machines, neon, chandeliers, staff door to the vault stair, front glass doors, the night street with the SWAT truck and the van),
    `vault` (locations vault, vault_replica: steel room, round door, cash shelves with `state.shelvesEmpty`, the gold
    floor logo (vault only), CCTV corner camera; vault_replica adds the warehouse, film camera on a tripod, work light,
    prop table, smoke machine, and drops the logo), `getaway_van` (interior, dome lamp, rear windows onto the casino
@@ -140,7 +142,7 @@ Background: magenta
 Description: a classic film clapperboard: black slate with white diagonal stripes on the hinged clapper arm, the slate left blank
 
 ### location casino
-Description: a Las Vegas casino after hours: a small security booth with a desk, a leather chair and a wall of monitors behind a glass wall; beyond it a red-carpeted casino floor with rows of slot machines with glowing tops, pink and gold neon, crystal chandeliers, a lit stairway down to the vault, and tall glass front doors onto a night street
+Description: a Las Vegas casino after hours: a closed surveillance office with a desk, a leather chair and a wall of monitors, looking out through a tinted glass window wall; beyond it a red-carpeted casino floor with rows of slot machines with glowing tops, pink and gold neon, crystal chandeliers, a closed grey steel staff-only door to the vault stairs on the left wall, and tall glass front doors onto a night street
 Second time: none
 Backdrop: none
 
