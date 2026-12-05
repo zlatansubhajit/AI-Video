@@ -40,6 +40,37 @@ then `docker compose run --rm remotion python3 scripts/v3/contact_sheet.py out/q
 | Random money flash at 64-65 s | removed (held bill and sparkles) |
 | Clapperboard out of frame, should snap with a noise | `prop_clapperboard_closed` generated; boss raises the open slate, swaps to closed on w251-1; final camera target x -0.55. Verify it is in frame |
 
+## Second review (2026-12-05) and fixes
+
+| Request | Fix |
+|---|---|
+| Billionaire not seated in the chair | chair card 1.45 m (cushion ~0.63 m, at his hip), centred on his hip, and drawn along the camera ray just behind the seated rig (the rig's SEAT_BIAS trick, `Casino.tsx`), so it stays under him from every angle |
+| 25 s: still holding the phone at his ear while "his thumb texts" | S05 w80: phone comes down to his lap, upright (`propTilt -90`), in front; the other hand taps it until w87 |
+| SWAT arrival shot from outside looked dull | S06 is now inside the hall looking out through the open door: van brakes, officers jump out and walk to the door; the van (`SWAT_VAN`) pulls away at w117, behind the glass in S07 |
+| Smoke in the vault feed was gone | S07 swings to the monitor wall w101..w108; smoke cue moved to w101 (`index.ts`) so it is thick while on screen |
+| 51 s: masked man inside the table and a pole, eyes blown | prop table moved to `REPLICA.table` (-4.8, 0, 4.6); he walks round to stand behind it facing camera; left raking brace removed (`Vault.tsx`); cake appears 0.5 m to his left so his face stays clear |
+| Cash bags not visible | both gear bags turn into open cash duffels at w233, in front of the helmets, with sparkles; low shot re-aimed |
+| Clapper held to his head | it was rotated 90 degrees: any `propHand`/`propTilt` key makes the base angle -90 (`parts.ts`), so `propTilt -90` = upright; held at `["forward", -0.1, 0.45]`, snaps shut on w251-1; final camera re-aimed so it is in frame |
+| (found) "SWAT" read backwards on left-facing officers | new `CharacterDef.torsoNoMirror` (Cutout2D flips the torso back); set for the three SWAT cards |
+
+## Third review (2026-12-05) and fixes
+
+| Request | Fix |
+|---|---|
+| Walking looks bad everywhere; study the reference Short (youtube.com/shorts/7dGWuCeZ8Ic) | studied frame by frame: short quick steps on near-straight stick legs, upright body, small bob and sway, arms barely swing, feet planted. Engine walk (`poses.ts`): side view swings +-27 deg (was 36), only the stepping knee bends (planted leg straight), bob 0.02, lean 3 deg, arms +-14 deg; stride 1.8 HD per cycle, period 20 f (`action_events.json`) = ~1.33 m/s natural pace (was ~1.75). New frontal walk: while facing 0 the Stage sets `params.frontal` and the legs lift in turn under the hips, the body sways and rocks onto the planted leg (no sideways scissoring toward the lens). S07 officer paths shortened so they arrive before their idle key at the slower pace |
+| 64 s cash bags inside furniture | the van had built-in 3D bag boxes on the floor (`GetawayVan.tsx`); removed. Both open cash bags sit in the aisle (x 0, z 0.3 and -0.4, 0.42 m wide) |
+| Cash should glow green, falling on surroundings | `state.cashGlowFrom` (S12: w233): green point light in front of the bags (it must sit on the lens side of the cards to light the cash) fading in over 10 f with a slow shimmer |
+
+Fourth review: SWAT walks still bad (wide X scissor, arms reading as extra legs on the long-legged SWAT cards).
+Walk now: stride 1.4 HD / period 19 f (~1.1 m/s), swing angle = asin(0.35 HD / leg length) so every card takes the
+same short step, `Pose.hipX` 0.03 in the side walk (legs make a V from one hip point, not an X), elbows bent 50 deg
+(hands ride at the hips). S07 approach and S08 march walks carry `until` (w112, w137-8) so they arrive on the words.
+Van cash bags moved to the open floor in front of the benches (z 0.6 and 0.12), glow light at z 0.95. New light
+preset `night_lamp` (warm amber key from above, cream/amber cast, dark night outside) for S12, vignette 0.45, dome
+lamp 28 warm. Not changed: S12 w246 move crops crew_a's helmet (QA flag at 66.3 s), present before.
+
+Walk timing is not re-checked for every shot: walks forced by `until` (S09, S10) still step quicker than the natural pace.
+
 ## Structure now
 
 12 setups (the user's changes forced it; the skill limit is 7, say so): S01 booth, S02 feed dive, S03 phone, S04 feed crew,

@@ -26,6 +26,8 @@ const appear = (id: string, at: V3, when: string, length?: number): ObjectDef =>
 
 // the office camera pose reused across the booth setups
 const MS: { pos: V3; target: V3; fov: number } = { pos: [0.4, 1.4, 3.5], target: [0.1, 1.25, 0.4], fov: 52 };
+/** the SWAT van brakes outside on "and SWAT rolls up" (S06) and pulls away while S07 looks out over the hall */
+const SWAT_VAN: [number, number] = [wordFrame(88), wordFrame(117)];
 const billionaire = (extra: Partial<ActorDef> = {}): ActorDef => ({ id: "billionaire", at: BOOTH.chair, facing: -1, action: "sit_rock", look: -1, ...extra });
 
 export const SHOTS: ShotDef[] = [
@@ -135,10 +137,10 @@ export const SHOTS: ShotDef[] = [
     // S05: leaning back in his chair, smirking, phone at his ear; under the desk his thumb texts the cops
     id: "S05", location: "casino_booth", light: "interior_warm", out: { type: "dip_black", frames: 5 },
     camera: {
-      pos: [0.4, 1.4, 3.5], target: [0.1, 1.25, 0.4], fov: 52,
+      pos: [0.4, 1.4, 3.2], target: [0.1, 1.25, 0.4], fov: 54,
       moves: [
         { type: "GLIDE", ending: "w76-1", dur: 10, ease: "out", to: { fov: 44 } },
-        { type: "GLIDE", ending: "w84", dur: 24, to: { pos: [0.6, 1.1, 3.4], target: [0.2, 0.9, 0.3], fov: 56 } },
+        { type: "GLIDE", ending: "w84", dur: 24, to: { pos: [0.6, 1.1, 3.15], target: [0.2, 0.9, 0.3], fov: 58 } },
         ...drift(-5),
       ],
     },
@@ -150,45 +152,52 @@ export const SHOTS: ShotDef[] = [
         { at: "w72", head: { tilt: 7 }, ease: 5 },
         { at: "w76-2", head: { tilt: -7 }, expr: "scheming", brows: null, ease: 5 },
         { at: "w79", blink: true },
-        { at: "w80", handF: "low", lean: 8, ease: 8 },
+        // "Under the desk": the phone comes down from the ear to his lap (upright, in front), the other hand taps it
+        { at: "w80", handB: [0.6, 0.02], propBehind: false, propTilt: -90, handF: [0.62, 0.16], lean: 8, ease: 10 },
+        { at: "w84", handF: [0.6, 0.06], ease: 3 },
+        { at: "w84+4", handF: [0.64, 0.14], ease: 3 },
         { at: "w85-2", expr: "determined" },
-        { at: "w85", handF: [0.55, -0.2], ease: 3 },
-        { at: "w86", handF: "low", ease: 3 },
-        { at: "w86+3", handF: [0.55, -0.2], ease: 3 },
-        { at: "w87", handF: "low", ease: 3 },
+        { at: "w85", handF: [0.58, 0.04], ease: 3 },
+        { at: "w85+4", handF: [0.64, 0.14], ease: 3 },
+        { at: "w86", handF: [0.62, 0.05], ease: 3 },
+        { at: "w86+4", handF: [0.6, 0.15], ease: 3 },
+        { at: "w87", handF: [0.6, 0.04], ease: 2 },
       ],
     })],
-    vfx: [{ kind: "sparkle", at: "w85", pos: [0.3, 0.7, 0.55], every: 4, count: 3, scale: 0.1, color: "#7fb0ff" }],
+    vfx: [{ kind: "sparkle", at: "w87", pos: [0.3, 0.55, 0.6], count: 1, scale: 0.12, color: "#7fb0ff" }],
   },
   {
-    // S06: outside the casino: the SWAT van rolls in, the officers hurry along the pavement to the doors, the van leaves
-    id: "S06", location: "casino_doors", light: "interior_warm", state: { police: true, swatVan: [wordFrame(88), wordFrame(88) + 40] },
+    // S06: from inside the hall, past the slot banks: the SWAT van brakes outside the glass doors in red and blue,
+    // the officers jump out and head for the open door (the van pulls away behind the glass in S07)
+    id: "S06", location: "casino_doors", light: "interior_warm", state: { police: true, gateOpen: 1, swatVan: SWAT_VAN },
     camera: {
-      pos: [-1.0, 1.7, -30], target: [-0.3, 1.9, -13], fov: 48,
+      pos: [0.3, 1.6, -3.2], target: [-0.6, 1.3, -18], fov: 56,
       moves: [
-        { type: "GLIDE", ending: "end-2", dur: 40, to: { pos: [-0.8, 1.6, -26], target: [-0.3, 1.4, -15], fov: 44 } },
+        { type: "GLIDE", ending: "end-1", dur: 50, to: { pos: [0.2, 1.55, -4.8], target: [-0.5, 1.2, -18], fov: 50 } },
         ...drift(4),
       ],
     },
     cast: [
-      { id: "boss", at: [-0.5, 0, -17.2], facing: -1, action: "idle", expr: "neutral", visible: false, keys: [
-        { at: "w89+4", visible: true, action: "walk", to: [0.9, 0, -14.3] },
+      { id: "boss", at: [-1.0, 0, -17.6], facing: 0, action: "idle", expr: "determined", visible: false, keys: [
+        { at: "w88+27", visible: true, action: "walk", to: [0.6, 0, -13.4] },
       ] },
-      { id: "crew_a", at: [-1.2, 0, -17.2], facing: -1, action: "idle", expr: "neutral", visible: false, keys: [
-        { at: "w89+8", visible: true, action: "walk", to: [0.3, 0, -14.4] },
+      { id: "crew_a", at: [-1.9, 0, -17.8], facing: 0, action: "idle", expr: "neutral", visible: false, keys: [
+        { at: "w88+32", visible: true, action: "walk", to: [0.3, 0, -13.6] },
       ] },
-      { id: "crew_b", at: [-1.9, 0, -17.2], facing: -1, action: "idle", expr: "neutral", visible: false, keys: [
-        { at: "w89+12", visible: true, action: "walk", to: [-0.4, 0, -14.5] },
+      { id: "crew_b", at: [-2.7, 0, -17.8], facing: 0, action: "idle", expr: "neutral", visible: false, keys: [
+        { at: "w88+37", visible: true, action: "walk", to: [0.0, 0, -13.8] },
       ] },
     ],
   },
   {
     // S07: the orange blast, the grey screens, the grin; behind the glass the SWAT team files in and runs for the staff door
-    id: "S07", location: "casino_booth", light: "interior_warm", state: { police: true }, out: { type: "dip_black", frames: 7 },
+    // between the blast and the grin the camera swings onto the monitor wall: grey smoke fills the vault feed
+    id: "S07", location: "casino_booth", light: "interior_warm", state: { police: true, swatVan: SWAT_VAN }, out: { type: "dip_black", frames: 7 },
     camera: {
       pos: [0.4, 1.4, 3.5], target: [0.1, 1.25, 0.4], fov: 52,
       moves: [
-        { type: "GLIDE", ending: "w108", dur: 20, to: { pos: [0.5, 1.4, 3.3], target: [0.2, 1.3, 0.45], fov: 44 } },
+        { type: "GLIDE", ending: "w101", dur: 18, to: { pos: [0.1, 1.6, 2.5], target: [-1.7, 1.55, 0.9], fov: 44 } },
+        { type: "GLIDE", ending: "w108", dur: 16, to: { pos: [0.5, 1.4, 3.3], target: [0.2, 1.3, 0.45], fov: 44 } },
         { type: "GLIDE", ending: "w119-1", dur: 24, to: { pos: [1.4, 1.4, 3.2], target: [-0.3, 1.2, -6], fov: 50 } },
         ...drift(-5),
       ],
@@ -206,15 +215,15 @@ export const SHOTS: ShotDef[] = [
           { at: "w119-2", expr: "determined", handF: "point", lean: 12, ease: 6 },
         ],
       }),
-      { id: "boss", at: [0.9, 0, -12.4], facing: 0, action: "walk", to: [0.4, 0, -6.4], expr: "neutral", keys: [
+      { id: "boss", at: [0.9, 0, -12.4], facing: 0, action: "walk", to: [0.4, 0, -6.4], until: "w112", expr: "neutral", keys: [
         { at: "w112", action: "idle", facing: 0 },
         { at: "w119", action: "walk", to: [...CASINO.staffDoor] as V3, facing: -1 },
       ] },
-      { id: "crew_a", at: [1.5, 0, -12.8], facing: 0, action: "walk", to: [-0.6, 0, -6.0], expr: "neutral", keys: [
+      { id: "crew_a", at: [1.3, 0, -12.0], facing: 0, action: "walk", to: [-0.5, 0, -6.5], until: "w112", expr: "neutral", keys: [
         { at: "w112", action: "idle", facing: 0 },
         { at: "w119+3", action: "walk", to: [-3.6, 0, -12.2], facing: -1 },
       ] },
-      { id: "crew_b", at: [2.1, 0, -13.0], facing: 0, action: "walk", to: [1.5, 0, -6.6], expr: "neutral", keys: [
+      { id: "crew_b", at: [1.9, 0, -12.2], facing: 0, action: "walk", to: [1.5, 0, -6.8], until: "w112", expr: "neutral", keys: [
         { at: "w112", action: "idle", facing: 0 },
         { at: "w119+5", action: "walk", to: [-3.0, 0, -12.0], facing: -1 },
       ] },
@@ -240,9 +249,9 @@ export const SHOTS: ShotDef[] = [
         { at: "w137-2", expr: "grin_teeth" },
         { at: "w138", lean: 8, handF: "offer", ease: 8 },
       ] },
-      { id: "boss", at: [-4.0, 0, -12.2], facing: 1, action: "walk", to: [0.65, 0, -12.9], expr: "neutral", lean: 12, prop: "prop_gear_bag", propHand: "front" },
-      { id: "crew_a", at: [-4.8, 0, -12.0], facing: 1, action: "walk", to: [-0.4, 0, -12.1], expr: "neutral", lean: 12, prop: "prop_gear_bag", propHand: "front" },
-      { id: "crew_b", at: [-5.6, 0, -12.2], facing: 1, action: "walk", to: [-1.4, 0, -12.1], expr: "determined", lean: 8, prop: "prop_gear_bag", handF: "chest", handB: "chest" },
+      { id: "boss", at: [-4.0, 0, -12.2], facing: 1, action: "walk", to: [0.65, 0, -12.9], until: "w137-8", expr: "neutral", lean: 12, prop: "prop_gear_bag", propHand: "front" },
+      { id: "crew_a", at: [-4.8, 0, -12.0], facing: 1, action: "walk", to: [-0.4, 0, -12.1], until: "w137-8", expr: "neutral", lean: 12, prop: "prop_gear_bag", propHand: "front" },
+      { id: "crew_b", at: [-5.6, 0, -12.2], facing: 1, action: "walk", to: [-1.4, 0, -12.1], until: "w137-8", expr: "determined", lean: 8, prop: "prop_gear_bag", handF: "chest", handB: "chest" },
     ],
     vfx: [{ kind: "sparkle", at: "w137", pos: [0.3, 1.4, -12.8], scale: 0.25, count: 1, color: "#ffe0a0" }],
   },
@@ -279,7 +288,7 @@ export const SHOTS: ShotDef[] = [
       pos: [1.2, 3.0, 11], target: [0, 1.4, 0], fov: 46,
       moves: [
         { type: "GLIDE", ending: "w175", dur: 26, to: { pos: [3.2, 1.7, 8.6], target: [0.4, 1.2, 0.8], fov: 38 } },
-        { type: "GLIDE", ending: "w182", dur: 24, arc: 0.7, to: { pos: [-1.0, 1.6, 8.0], target: [-4.0, 1.0, 4.3], fov: 52 } },
+        { type: "GLIDE", ending: "w182", dur: 24, arc: 0.7, to: { pos: [-3.7, 1.6, 8.4], target: [REPLICA.table[0], 1.1, REPLICA.table[2] - 0.4], fov: 46 } },
         { type: "GLIDE", ending: "w195", dur: 26, to: { pos: [0.6, 0.7, 2.4], target: [0.2, 0, 0.4], fov: 34 } },
         ...drift(5),
       ],
@@ -294,12 +303,13 @@ export const SHOTS: ShotDef[] = [
         { at: "w180", handF: "forward", ease: 8 },
         { at: "w188", expr: "happy_closed", head: { tilt: 8 }, ease: 6 },
       ] },
-      { id: "crew_a_mask", at: [-1.8, 0, 2.2], facing: 1, action: "idle", expr: "neutral", keys: [
+      // fills the bag at the vault's open side, then walks round to stand behind the prop table like a TV cook
+      { id: "crew_a_mask", at: [-1.7, 0, 3.4], facing: 1, action: "idle", expr: "neutral", keys: [
         { at: "w173", handF: "low", lean: 30, ease: 5 },
         { at: "w174", handF: "forward", lean: 15, ease: 5 },
-        { at: "w175+4", handF: "low", lean: 30, ease: 5 },
-        { at: "w177", handF: null, lean: 0, action: "walk", to: [-3.5, 0, 4.2], until: "w182", facing: -1 },
-        { at: "w182", action: "idle", facing: -1 },
+        { at: "w175-4", handF: null, lean: 0, ease: 4 },
+        { at: "w175", action: "walk", to: [REPLICA.table[0], 0, REPLICA.table[2] - 0.85], until: "w182", facing: -1 },
+        { at: "w182", action: "idle", facing: 0 },
         { at: "w184-3", handF: "forward", ease: 6 },
         { at: "w184", prop: "prop_dough_bowl", propHand: "front", ease: 1 },
         { at: "w185", handF: "chest", ease: 5 },
@@ -308,15 +318,15 @@ export const SHOTS: ShotDef[] = [
       ] },
     ],
     objects: [
-      { type: "prop", id: "prop_duffel_open", at: [-1.4, 0, 0.4], length: 1.1 },
+      { type: "prop", id: "prop_duffel_open", at: [-1.0, 0, 2.9], length: 1.1 },
       { type: "bomb", at: [0.9, 0, -1.4] },
       { type: "prop", id: "prop_dough_bowl", at: [REPLICA.table[0], 0.95, REPLICA.table[2]], length: 0.5, gone: "w184" },
       appear("prop_dough_bowl", [REPLICA.table[0] - 0.75, 0.95, REPLICA.table[2] + 0.2], "w186", 0.5),
-      appear("prop_cake", [REPLICA.table[0] + 0.05, 0.95, REPLICA.table[2]], "w187", 0.6),
+      appear("prop_cake", [REPLICA.table[0] + 0.5, 0.95, REPLICA.table[2]], "w187", 0.6),
     ],
     vfx: [
       { kind: "splinters", at: "w165", pos: [2.2, 1.0, -2.4], every: 8, count: 3, scale: 0.3 },
-      { kind: "sparkle", at: "w187", pos: [REPLICA.table[0], 1.3, REPLICA.table[2]], count: 1, scale: 0.3, color: "#fff2c0" },
+      { kind: "sparkle", at: "w187", pos: [REPLICA.table[0] + 0.5, 1.3, REPLICA.table[2]], count: 1, scale: 0.3, color: "#fff2c0" },
     ],
   },
   {
@@ -342,14 +352,14 @@ export const SHOTS: ShotDef[] = [
   },
   {
     // S12: the van at night: helmets off (leaning in), the bag of cash glows, the clapperboard snaps shut on "directed"
-    id: "S12", location: "getaway_van", light: "night", vignette: 0.7, state: { headlightAt: wordFrame(240) },
+    id: "S12", location: "getaway_van", light: "night_lamp", vignette: 0.45, state: { headlightAt: wordFrame(240), cashGlowFrom: wordFrame(233) },
     camera: {
       pos: [0, 1.2, 2.0], target: [0, 1.1, -1.0], fov: 62,
       moves: [
         { type: "GLIDE", ending: "w230", dur: 22, to: { pos: [0.05, 1.2, 1.7], target: [0, 1.1, -0.7], fov: 58 } },
-        { type: "GLIDE", ending: "w236", dur: 20, to: { pos: [0, 1.15, 1.2], target: [0, 0.3, -0.9], fov: 50 } },
+        { type: "GLIDE", ending: "w236", dur: 20, to: { pos: [0, 1.15, 1.2], target: [0, 0.2, 0.25], fov: 52 } },
         { type: "GLIDE", ending: "w246", dur: 30, arc: -0.5, to: { pos: [0.2, 1.2, 0.4], target: [0.4, 1.2, -2.4], fov: 44 } },
-        { type: "GLIDE", ending: "w251-1", dur: 18, to: { pos: [0.15, 1.4, 1.6], target: [-0.55, 1.35, -0.6], fov: 44 } },
+        { type: "GLIDE", ending: "w251-1", dur: 18, to: { pos: [0.25, 1.4, 1.6], target: [-0.2, 1.4, -0.6], fov: 48 } },
         ...drift(4),
       ],
     },
@@ -360,9 +370,11 @@ export const SHOTS: ShotDef[] = [
         { at: "w233-6", handF: "low", lean: 30, ease: 8 },
         { at: "w235", expr: "smug", lean: 6, handF: null, ease: 8 },
         { at: "w244", head: { turn: -0.3 }, ease: 6 },
-        { at: "w249-6", prop: "prop_clapperboard", propHand: "front", handF: "raise", head: { turn: 0 }, ease: 8 },
-        { at: "w251-3", propTilt: -12, ease: 2 },
-        { at: "w251-1", prop: "prop_clapperboard_closed", propTilt: 0, ease: 1, style: "snap" },
+        // the slate held out upright at shoulder height beside his face (propTilt -90 = the card's own upright),
+        // a small wind-up, then the sticks snap shut
+        { at: "w249-6", prop: "prop_clapperboard", propHand: "front", propTilt: -90, handF: ["forward", -0.1, 0.45], head: { turn: 0 }, ease: 8 },
+        { at: "w251-3", propTilt: -98, ease: 2 },
+        { at: "w251-1", prop: "prop_clapperboard_closed", propTilt: -90, ease: 1, style: "snap" },
         { at: "w251-2", eyes: "eye_closed_line" },
       ] },
       { id: "crew_a", at: [0.42, 0, -0.5], facing: -1, action: "sit_rock", expr: "neutral", lean: 8, keys: [
@@ -378,11 +390,18 @@ export const SHOTS: ShotDef[] = [
       { id: "billionaire", at: [0.4, 0, -24], facing: 0, action: "idle", expr: "happy_closed", handB: "raise", keys: [{ at: "w246", handF: "raise", ease: 10 }] },
     ],
     objects: [
-      { type: "prop", id: "prop_gear_bag", at: [-0.1, 0, -0.9], length: 0.9, gone: "w233" },
-      appear("prop_duffel_open", [-0.1, 0, -0.9], "w233", 0.9),
-      { type: "prop", id: "prop_gear_bag", at: [0.2, 0, -0.1], length: 0.9 },
+      // both gear bags turn out to be stuffed with cash on "those gear bags": on the open floor in front of the
+      // benches (clear of the seated legs), one behind the other, both in the low shot
+      { type: "prop", id: "prop_gear_bag", at: [0, 0, 0.6], length: 0.42, gone: "w233" },
+      appear("prop_duffel_open", [0, 0, 0.6], "w233", 0.42),
+      { type: "prop", id: "prop_gear_bag", at: [0, 0, 0.12], length: 0.42, gone: "w233" },
+      appear("prop_duffel_open", [0, 0, 0.12], "w233", 0.42),
       { type: "prop", id: "prop_clapperboard", at: [-0.62, 0.45, -0.3], length: 0.4, gone: "w249-6" },
     ],
-    vfx: [{ kind: "dust", at: "w251", pos: [-0.35, 1.0, -0.4], scale: 0.2, count: 1 }],
+    vfx: [
+      { kind: "sparkle", at: "w233", pos: [0, 0.3, 0.6], every: 8, count: 4, scale: 0.25, color: "#ffe28a" },
+      { kind: "sparkle", at: "w233+4", pos: [0, 0.3, 0.12], every: 8, count: 4, scale: 0.25, color: "#ffe28a" },
+      { kind: "dust", at: "w251", pos: [-0.35, 1.0, -0.4], scale: 0.2, count: 1 },
+    ],
   },
 ];

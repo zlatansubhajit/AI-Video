@@ -9,8 +9,8 @@ import { CAST } from "./cast";
 import { HOLES, SHOTS, wordFrame } from "./shots";
 import { FEED } from "../../engine/v3/world/Feed";
 
-// the security feed's story beats on the global frame: masked men from w44, boss points w62-2, bomb LED w62, blast w97, smoke w103
-FEED.cues = { crew: wordFrame(44), point: wordFrame(62) - 2, bomb: wordFrame(62), blast: wordFrame(97), smoke: wordFrame(103) };
+// the security feed's story beats on the global frame: masked men from w44, boss points w62-2, bomb LED w62, blast w97, smoke from w101 (thick by w107, while S07 looks at the monitor wall)
+FEED.cues = { crew: wordFrame(44), point: wordFrame(62) - 2, bomb: wordFrame(62), blast: wordFrame(97), smoke: wordFrame(101) };
 
 export const BILLIONAIRE_RAN_HIS_OWN_HEIST: EpisodeV3Def = {
   slug: "billionaire_ran_his_own_heist",
