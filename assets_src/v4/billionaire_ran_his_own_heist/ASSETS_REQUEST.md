@@ -280,3 +280,37 @@ Bright stylised 3D cartoon environment concept art for a vertical short, soft-sh
 Bright stylised 3D cartoon environment concept art for a vertical short, soft-shaded like a modern animated film with clean simple textures and NO black outlines on the environment, saturated colours, soft shadows, a wide establishing view of the back of a plain grey van at night: two benches, black gear bags on the floor, a warm dome lamp, two rear windows looking across the street at the casino's neon front doors, eye level 1.5 m, plus three small inset views: a close detail, a top-down layout sketch with labelled zones (no other text), and the same place at none. 16:9, 2048x1152.
 ```
 
+
+## Thumbnail
+
+Generate after the characters are approved. Attach `assets_src/v4/lib/raw/style_master.png` and
+`assets_src/v4/billionaire_ran_his_own_heist/raw/parts_torsos_1.png` (the white tuxedo) so the billionaire matches the
+video. Save the pick as `assets_src/v4/billionaire_ran_his_own_heist/thumbnail.png` (outside `raw/`). Add the title text
+yourself afterwards.
+
+### Main prompt (vertical 9:16, 1080x1920)
+
+```
+Same art style, line weight and colours as the attached reference images: 2D flat vector cartoon, bold uniform black outlines, flat saturated colours with one soft shade, no texture noise. Vertical 9:16 YouTube Shorts thumbnail, 1080x1920.
+
+SCENE: the grand front doors of a neon-lit casino at night, red and blue police light washing the marble floor.
+
+CENTRE: a stout billionaire with a smooth white egg-shaped head, slicked-back silver hair, white tuxedo jacket with gold lapels and a black bow tie, thin black stick arms and legs, black dot hands, politely holding one door wide open with a smug, bored smile.
+
+THE ABSURD PART: three SWAT officers in navy armour and black helmets march out past him, each carrying a huge black gear bag bursting open with stacks of green cash, bills flying out, the bags almost as big as the officers.
+
+FOREGROUND: a black film clapperboard lying on the floor in the corner, half in frame.
+
+Composition: the billionaire's face and the overflowing cash bags in the upper two thirds, big and readable at small size; warm gold casino light against cold blue police light; leave a clear empty band across the top 15 % for title text. No letters, no numbers, no logos, no watermark.
+```
+
+### Alternates
+
+1. The billionaire leaning back in a huge executive chair before a wall of monitors showing masked thieves, feet on the desk, while behind him the same thieves in SWAT gear tiptoe out with cash bags.
+2. Scale flipped: the billionaire tiny at the bottom holding the door, an enormous open vault door behind him with an empty shelf and one gold logo on the floor.
+
+### Text overlay (pick one, 2-5 words, caps)
+
+- HE HELD THE DOOR
+- ROBBED BY HIS OWN SWAT?!
+- $160M, NOT ONE SCRATCH 💸🎬
