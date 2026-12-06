@@ -35,6 +35,41 @@ Read the reference file for a topic before you do that part of the work (in `fac
 | `src/episodes/two_cups_both_poisoned/` | the v4 worked example: SCRIPT.md with Beats tables, shots.ts with part keys, glides, transitions, golden_drama |
 | `examples/no_treasure_sign/` | the older (v3, fast-cut) example: STORY.md, SCRIPT.md, ASSETS_REQUEST.md, shots.ts |
 
+## Token budget (follow in every phase)
+
+A video is long work, and every turn re-sends the whole conversation. Keep the conversation short and the inputs small:
+
+1. **One phase per session.** At every STOP, update `src/episodes/<slug>/STATE.md` (from `templates/STATE.md`) and
+   commit it with the phase's commit. Then end the turn with: the thing to approve, and "after approving, start a
+   new session with `/faceless-video-v4 resume <slug>` on <model> (table below)". Small fixes inside the same
+   phase stay in the session; if the session still grows long, run `/compact`.
+2. **Resume.** Called as `resume <slug>`: `git switch video/<slug>`, read `STATE.md`, then read only the phase
+   section it names and the reference files that section's table row requires. Trust STATE.md's decisions; never
+   re-read earlier phases' references or re-ask approved choices.
+3. **Model per phase** (tell the user in the STOP line; they switch it in the app):
+
+   | Phases | Model, effort |
+   |---|---|
+   | 1 story, 2 script and shot list | Opus, high |
+   | 0, 3 asset request, 4 ingest, 5 voice, 8 handoff, 9 publish copy | Sonnet, medium |
+   | 6 build, 7 QA | Sonnet, high (Opus only for an engine piece Sonnet failed at) |
+
+4. **Quiet commands.** Never let a long log into the conversation. Pipe Docker, Remotion and Python output to its
+   tail: `... 2>&1 | Select-Object -Last 20` (PowerShell) or `... 2>&1 | tail -20` (Bash); for anything longer, write
+   it to `scratch/<step>.log` and search it for `error|FAIL|WARN`. Add `--log=error` to `remotion render` and
+   `remotion bundle`, and `-v error` to ffmpeg.
+5. **Numbers before images.** Every image you open costs about 1-2k tokens. Read the JSON or text report first
+   (`qa_report.json`, `camspeed.py`, `look_metrics.py`, `script_build.py`, `story_lint.py`); open an image only to
+   judge a FAIL/WARN or a check that has no number. Open a sheet once, at a small scale; re-check a fix with a
+   still of that one frame, not a new sheet. A sheet or still the user approves, they open themselves: give the
+   path, do not view it on their behalf.
+6. **Large files by search.** Never read all of `shots.ts`, `SCRIPT.md`, a big reference or the worked example's
+   `shots.ts`. Find the setup or section with Grep (`## Shot 4`, a setup id, a heading) and read only those lines;
+   change it with targeted edits. Never re-read a file you just edited.
+7. **Delegate image work.** Image generation (ai-studio-images) and looking at asset QA sheets run in a subagent
+   (`Agent`, model `sonnet`). It gets the file paths and prompts, does the work, and returns only file paths and
+   a short list of problems, so the screenshots never enter this conversation.
+
 ## Rules (break none of them)
 
 1. Everything that runs Node or Python runs in Docker: `docker compose run --rm remotion ...` (voice and
@@ -51,7 +86,7 @@ Read the reference file for a topic before you do that part of the work (in `fac
 6. Commit at the points named below, with the given message. Never push unless the user asks. Per-video media
    is git-ignored and stays on disk only: raw and ingested art, thumbnails, voice and mix audio, renders. Commit
    the text files (story, script, shots, asset request, timing JSON); only the shared library art is committed.
-7. Stop at every STOP and show the user the thing to approve.
+7. Stop at every STOP and show the user the thing to approve, with `STATE.md` updated (Token budget 1).
 8. Motion (MOTION.md): the camera never stops (every setup has ARC + HOLD_PUSH), characters never idle-rock,
    every gesture and expression lands on a word, every plot action gets a readable coloured effect.
 
@@ -69,6 +104,8 @@ Read the reference file for a topic before you do that part of the work (in `fac
    ```powershell
    docker compose run --rm remotion python3 scripts/v3/new_episode.py --slug <slug>
    ```
+
+   Copy `faceless-video-v4/templates/STATE.md` to `src/episodes/<slug>/STATE.md` and fill in the branch and phase.
 
 5. Library check. If `public/assets/v3/lib/manifest.json` does not exist, the shared art has not been ingested:
    renders use stand-in art with a "PLACEHOLDER ART" watermark. Tell the user. The request is
@@ -163,9 +200,12 @@ Read the reference file for a topic before you do that part of the work (in `fac
    story's twist. The hero stays calm (bored, smug) against the chaos. It is optional and `--check` ignores it.
 3. If it says nothing new is needed, say so, still give the thumbnail prompt, and go to phase 5.
 4. Tell the user where the file is, and to attach `assets_src/v4/lib/raw/style_master.png` as the style
-   reference to every generation. **STOP.** (You can generate them yourself with the `ai-studio-images` skill
-   when the user asks: characters at 2:3 1K with a library card as a second, shape reference; props 1:1; a
-   second state of a prop with the first state attached.)
+   reference to every generation. **STOP.** (You can generate them when the user asks, always in a subagent
+   (Token budget 7): `Agent` with model `sonnet`, told to use the `ai-studio-images` skill on
+   `assets_src/v4/<slug>/ASSETS_REQUEST.md`, save each file under its `Save as:` path, and return only the saved
+   paths and any entry that failed. Characters at 2:3 1K with a library card as a second, shape reference; props
+   1:1; a second state of a prop with the first state attached. Do not view the results yourself; phase 4's QA
+   does that.)
 5. When they say the assets are placed:
    `docker compose run --rm remotion python3 scripts/v3/assets_request.py --slug <slug> --check`.
    If files are missing, list them and **STOP** again.
@@ -178,10 +218,12 @@ Read the reference file for a topic before you do that part of the work (in `fac
    docker compose run --rm remotion python3 scripts/v3/qa_sheet.py --manifest public/assets/v3/lib/manifest.json --manifest public/assets/v3/<slug>/manifest.json --out scratch/qa_<slug>.png
    ```
 
-2. If a card fails or looks wrong, say which one and why, and give a corrected prompt. **STOP** until it is
-   replaced. Small measurement errors can be fixed in `assets_src/v4/<slug>/overrides.json` instead
-   (see `references/CHARACTERS.md`).
-3. Show the QA sheet. **STOP** for approval. Commit `assets: <slug> ingested`.
+2. Judge the sheet in a subagent (`Agent`, model `sonnet`): give it `scratch/qa_<slug>.png`, the card and prop
+   rules from `references/CHARACTERS.md` ("Modular characters", the no-sleeves and head rules) and ask for one line per
+   asset that fails or looks wrong, with the reason. If a card fails, say which one and why, and give a corrected
+   prompt. **STOP** until it is replaced. Small measurement errors can be fixed in
+   `assets_src/v4/<slug>/overrides.json` instead (see `references/CHARACTERS.md`).
+3. Give the user the QA sheet's path. **STOP** for approval. Commit `assets: <slug> ingested`.
 4. Before requesting anything new, check the library (`prompts/library.json`, `assets_src/v4/lib/recipes.json`):
    reuse its props, textures, part sheets and recipes. New assets are promoted at the end (phase 8 step 2).
 
@@ -224,7 +266,9 @@ Never ship it, and say so when you use it.
    `look` point at the subject, `then.fade` carries the light arc, world reactions are `gusts` and VFX. Expressions
    already add their own lean, jolt, tint and shake (CHARACTERS.md); key `lean` only for the action itself, and
    leave room in a close-up for a forward lean. Use word anchors, never raw frame numbers, so a new voice take does not break the timing (anchors
-   cannot chain; compute offsets in code). Compare with `src/episodes/two_cups_both_poisoned/shots.ts`.
+   cannot chain; compute offsets in code). For a pattern, Grep `src/episodes/two_cups_both_poisoned/shots.ts` for
+   the key you need (`handF`, `GLIDE`, `out:`) and read only those lines. Write `shots.ts` one setup per edit; do not
+   re-read the file between setups.
 3. New locations: build set pieces in `src/engine/v3/world/` with the set-builder recipe in
    `references/WORLD.md`. New actions or props likewise, and every item of the script's `## Engine needs`. Commit engine files on their own as
    `v4-engine: <piece>`.
@@ -232,10 +276,13 @@ Never ship it, and say so when you use it.
    docker compose run --rm remotion python3 scripts/v3/build_audio.py --slug <slug>
    docker compose run --rm remotion python3 scripts/v3/new_episode.py --slug <slug> --register
    docker compose run --rm remotion npx tsc --noEmit
-   docker compose run --rm remotion npx remotion bundle src/index.ts --out-dir=./build/site
+   docker compose run --rm remotion npx remotion bundle src/index.ts --out-dir=./build/site --log=error
    ```
 
 ## Phase 7: QA
+
+Order matters for cost (Token budget 5): numbers first, stills before the draft, images only where a number or a
+check with no number sends you. Fix every step's misses before moving on, so the draft renders once.
 
 1. Render stills at every shot midpoint and every camera landing, callout and VFX peak, then make one sheet:
 
@@ -245,7 +292,10 @@ Never ship it, and say so when you use it.
    docker compose run --rm remotion python3 scripts/v3/contact_sheet.py out/qa/<slug> --slug <slug>
    ```
 
-2. Look at the sheet, then at any suspicious still at full size. Check each:
+   First read `out/qa/<slug>/qa_report.json` (Grep it for `FAIL|WARN`) and fix every telemetry FAIL (step 3 lists
+   them); re-render only those frames. Then run the camera sweep from step 3 the same way, report first.
+
+2. Open the sheet once, then a full-size still only for a frame the sheet or the report flags. Check each:
    - faces readable, not hidden by hats, props, set pieces or each other;
    - hats and hair sit low on the heads (no plates floating on top);
    - characters and key props are inside the frame; the subject of the line is what you see first;
@@ -271,9 +321,10 @@ Never ship it, and say so when you use it.
      brown; no surface beside a lamp burnt to white; close-ups and inserts have depth of field; a low-sun shot
      frames the sun over a low horizon (rays show); interiors have a light shaft where the eye should go;
      standing adults look at least 3.3 heads tall; crowds are lit and shadowed like the cast.
-3. Motion QA (v4, required). Stills cannot show timing. Render the draft and pull dense strips of the busiest
-   setups (6-8 frames per second), then check each beat lands on its word, the anticipation and settle are there,
-   and nothing snaps or swings:
+3. Motion QA (v4, required). Stills cannot show timing. Render the draft only once steps 1-2 are clean. Run the
+   numeric checks below (`camspeed.py`, `look_metrics.py`) before any strip. Then pull dense strips (6-8 frames per
+   second) of at most the 2 busiest setups plus any setup a number flagged, and check each beat lands on its word,
+   the anticipation and settle are there, and nothing snaps or swings:
 
    ```powershell
    docker compose run --rm remotion ffmpeg -v error -y -ss <start s> -t <len s> -i out/<slug>_draft.mp4 -vf "fps=8,scale=200:-1,tile=10x3" -frames:v 1 scratch/strip.jpg
@@ -296,7 +347,7 @@ Never ship it, and say so when you use it.
    Then the camera check on the whole draft:
 
    ```powershell
-   docker compose --profile gpu run --rm remotion-gpu npx remotion render ./build/site <id>Draft out/qa/<slug>/preview.mp4 --frames=0-449 --gl=angle-egl
+   docker compose --profile gpu run --rm remotion-gpu npx remotion render ./build/site <id>Draft out/qa/<slug>/preview.mp4 --frames=0-449 --gl=angle-egl --log=error
    docker compose run --rm remotion python3 scripts/v3/camspeed.py out/qa/<slug>/preview.mp4 --slug <slug>
    ```
 
@@ -313,8 +364,10 @@ Never ship it, and say so when you use it.
    band, dark band not olive, camera moving at least 55 % of frames, 2-4 eased moves per 10 s, at most 6 hard
    cuts. A miss is fixed in the shots (more drift, fewer glides, fewer cuts) or reported to the user with the
    number; never ship a miss silently. The side sheet (`--tag` sunset or night to match the light) is for your
-   eye only: reference frames are private and never shown in published work.
-4. Fix and repeat until the sheet is clean. Show it to the user. Commit `qa: <slug>`.
+   eye only: reference frames are private and never shown in published work. Open it only when a look number
+   misses its band.
+4. Fix and repeat until the report and the numbers are clean; re-check each fix with a still of that frame, not a
+   new sheet or draft. Give the user the sheet's path. Commit `qa: <slug>`.
 
 ## Phase 8: handoff
 
