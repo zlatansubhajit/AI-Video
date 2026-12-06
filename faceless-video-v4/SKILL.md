@@ -219,7 +219,7 @@ A video is long work, and every turn re-sends the whole conversation. Keep the c
    ```
 
 2. Judge the sheet in a subagent (`Agent`, model `sonnet`): give it `scratch/qa_<slug>.png`, the card and prop
-   rules from `references/CHARACTERS.md` ("Modular characters", the no-sleeves and head rules) and ask for one line per
+   rules from `references/CHARACTERS.md` ("Modular characters"; bust cards sleeveless, no cuffs or side capes) and ask for one line per
    asset that fails or looks wrong, with the reason. If a card fails, say which one and why, and give a corrected
    prompt. **STOP** until it is replaced. Small measurement errors can be fixed in
    `assets_src/v4/<slug>/overrides.json` instead (see `references/CHARACTERS.md`).
