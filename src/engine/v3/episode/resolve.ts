@@ -68,7 +68,7 @@ export type ResolvedActor = {
   parts: PartTracks;
 };
 
-export type ResolvedObject = { def: ObjectDef; at: V3; frame?: number; /** prop: hidden from this frame */ gone?: number; /** flame: bloom and out frames; prop: move end */ bloom?: number; out?: number; /** prop: path from `at` to `to` */ path?: V3[] };
+export type ResolvedObject = { def: ObjectDef; at: V3; frame?: number; /** prop: hidden from this frame */ gone?: number; /** static prop: shown from this frame */ appear?: number; /** flame: bloom and out frames; prop: move end */ bloom?: number; out?: number; /** prop: path from `at` to `to` */ path?: V3[] };
 
 export type ResolvedShot = {
   def: ShotDef;
@@ -368,6 +368,7 @@ export const resolveEpisode = (def: EpisodeV3Def): ResolvedEpisode => {
         r.out = at(o.until ?? "end", span, where);
       }
       if (o.type === "prop" && o.gone) r.gone = at(o.gone, span, where);
+      if (o.type === "prop" && !o.to && o.from) r.appear = at(o.from, span, where);
       if (o.type === "mark") {
         if (/^[?X!]$/i.test(o.text.trim())) console.warn(`shot ${span.id}: mark "${o.text}" is a banned callout glyph (WORLD.md): paint a world sign or drop it`);
         r.frame = at(o.from ?? "+0", span, where);
