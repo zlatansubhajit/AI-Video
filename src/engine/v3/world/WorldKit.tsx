@@ -27,6 +27,9 @@ import { buildMarsSurface } from "./MarsSurface";
 import { buildMissionControl } from "./MissionControl";
 import { buildBankLobby } from "./BankLobby";
 import { buildFbiOffice } from "./FbiOffice";
+import { buildTowerBase } from "./TowerBase";
+import { buildHotelSalon } from "./HotelSalon";
+import { buildHarbourNY } from "./HarbourNY";
 import { buildMailroom } from "./Mailroom";
 import { buildCockpit, buildPlaneCabin } from "./PlaneCabin";
 import { buildCliffTop } from "./CliffTop";
@@ -38,10 +41,10 @@ import { buildCasino, CASINO_CARDS } from "./Casino";
 import { buildVault } from "./Vault";
 import { buildGetawayVan } from "./GetawayVan";
 
-export type LocationId = "casino_booth" | "casino_doors" | "vault" | "vault_replica" | "getaway_van" | "farm" | "porch" | "macro_ground" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "bank_lobby_b" | "fbi_office" | "mailroom" | "plane_cabin" | "cockpit" | "cliff_top" | "city_wall" | "city_plain" | "dark_alley" | "village_street";
+export type LocationId = "casino_booth" | "casino_doors" | "vault" | "vault_replica" | "getaway_van" | "farm" | "porch" | "macro_ground" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "bank_lobby_b" | "fbi_office" | "mailroom" | "plane_cabin" | "cockpit" | "cliff_top" | "city_wall" | "city_plain" | "dark_alley" | "village_street" | "tower_base" | "hotel_salon" | "harbour_ny";
 
-type SetId = "casino" | "vault" | "vault_replica" | "getaway_van" | "farm" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "bank_lobby_b" | "fbi_office" | "mailroom" | "plane_cabin" | "cockpit" | "cliff_top" | "city" | "dark_alley" | "village_street";
-const OWN_SETS: SetId[] = ["town_square", "macro_tabletop", "mars_surface", "hab_interior", "mission_control", "bank_lobby", "bank_lobby_b", "fbi_office", "mailroom", "plane_cabin", "cockpit", "cliff_top", "city", "dark_alley", "village_street", "casino", "vault", "vault_replica", "getaway_van"];
+type SetId = "casino" | "vault" | "vault_replica" | "getaway_van" | "farm" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "bank_lobby_b" | "fbi_office" | "mailroom" | "plane_cabin" | "cockpit" | "cliff_top" | "city" | "dark_alley" | "village_street" | "tower_base" | "hotel_salon" | "harbour_ny";
+const OWN_SETS: SetId[] = ["town_square", "macro_tabletop", "mars_surface", "hab_interior", "mission_control", "bank_lobby", "bank_lobby_b", "fbi_office", "mailroom", "plane_cabin", "cockpit", "cliff_top", "city", "dark_alley", "village_street", "casino", "vault", "vault_replica", "getaway_van", "tower_base", "hotel_salon", "harbour_ny"];
 SET_MODELS.village_street = VILLAGE_MODELS;
 
 /** library cards a set draws itself (preloaded with the episode textures) */
@@ -203,6 +206,9 @@ const buildSet = (mats: Mats, id: string, opts: LocationOpts): Piece => {
   if (set === "city") return buildCityWall(mats);
   if (set === "dark_alley") return buildDarkAlley(mats);
   if (set === "village_street") return buildVillage(mats);
+  if (set === "tower_base") return buildTowerBase(mats);
+  if (set === "hotel_salon") return buildHotelSalon(mats);
+  if (set === "harbour_ny") return buildHarbourNY(mats);
   if (set === "casino") return buildCasino(mats);
   if (set === "vault") return buildVault(mats);
   if (set === "vault_replica") return buildVault(mats, true);

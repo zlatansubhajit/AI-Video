@@ -74,6 +74,16 @@ export type WorldState = {
   cashGlowFrom?: number;
   /** casino street: [arrive, leave] global frames of the SWAT van card */
   swatVan?: [number, number];
+  /** hotel salon: 0 morning .. 1 evening .. 2 night (eases over then.fade) */
+  salonTime?: number;
+  /** hotel salon: 0 closed .. 1 burst open */
+  doorsOpen?: number;
+  /** harbour: 0 liner far down the dock .. 1 stopped alongside */
+  ship?: number;
+  /** fbi_office read as the 1920s: no modern phone */
+  period?: boolean;
+  /** macro_tabletop by day: curtains drawn, one window shaft */
+  roomDay?: boolean;
 };
 
 export type WorldCtx = {

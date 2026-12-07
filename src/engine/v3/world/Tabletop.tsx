@@ -3,6 +3,7 @@
 import * as THREE from "three";
 import { Mats, Piece, WorldCtx, box, canvasTexture, rng, shadowed } from "./materials";
 import { TABLE_Y } from "./anchors";
+import { lightShaft } from "./Vfx";
 
 const wallpaper = () =>
   canvasTexture(256, 256, (g) => {
@@ -82,9 +83,21 @@ export const buildTabletop = (mats: Mats): Piece => {
   motel.add(glow);
   root.add(motel);
 
+  // roomDay (a cheap rented room abroad): a window behind the table, curtains drawn but for a gap, one shaft
+  const room = new THREE.Group();
+  box(room, mats.flat("#e8e0cc"), 1.5, 1.2, 0.05, 1.25, 1.75, -3.5);
+  box(room, new THREE.MeshBasicMaterial({ color: "#f4e8c8", toneMapped: false }), 0.3, 1.1, 0.02, 1.25, 1.75, -3.47);
+  for (const s of [-1, 1]) box(room, mats.flat("#6a3a3a", { roughness: 1 }), 0.62, 1.5, 0.08, 1.25 + s * 0.52, 1.75, -3.4);
+  room.add(lightShaft(new THREE.Vector3(1.25, 1.9, -3.4), new THREE.Vector3(0.2, 0.75, -1.4), 0.25, 0.7, "#ffe8b0", 0.35, 4));
+  const sunRoom = new THREE.PointLight("#ffe0a8", 6, 5, 1.6);
+  sunRoom.position.set(1.0, 1.9, -2.8);
+  room.add(sunRoom);
+  root.add(room);
+
   const update = (ctx: WorldCtx) => {
     day.visible = !ctx.night;
     motel.visible = ctx.night;
+    room.visible = !!ctx.state.roomDay && !ctx.night;
     // neon: on 50 frames, a double flicker, on again
     const f = ((ctx.frame % 70) + 70) % 70;
     const on = !(f > 50 && f < 54) && !(f > 57 && f < 60);

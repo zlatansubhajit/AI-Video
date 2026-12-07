@@ -132,7 +132,7 @@ export const buildFbiOffice = (mats: Mats): Piece => {
   paperStack(desk, mats, -0.3, dy, dz + 0.12, 0.12, 7);
   box(desk, mats.flat("#6a6a6a", { roughness: 0.5 }), 0.36, 0.08, 0.26, 0.45, dy + 0.04, dz - 0.15);
   paperStack(desk, mats, 0.45, dy + 0.02, dz - 0.15, 0.1, 9);
-  box(desk, mats.flat("#141414", { roughness: 0.4 }), 0.22, 0.08, 0.18, 0.72, dy + 0.04, dz + 0.15);
+  const phone = box(desk, mats.flat("#141414", { roughness: 0.4 }), 0.22, 0.08, 0.18, 0.72, dy + 0.04, dz + 0.15);
   const brass = mats.flat("#b88a3a", { roughness: 0.4 });
   rod(desk, brass, [-0.15, dy, dz - 0.2], [-0.15, dy + 0.38, dz - 0.2], 0.015);
   const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.14, 0.12, 14, 1, true, 0, Math.PI), mats.flat("#1f8a4a", { roughness: 0.35, side: THREE.DoubleSide }));
@@ -169,6 +169,7 @@ export const buildFbiOffice = (mats: Mats): Piece => {
   root.add(beam);
 
   const update = (ctx: WorldCtx) => {
+    phone.visible = !ctx.state.period; // 1920s: the modern desk phone goes
     bulbMat.color.setRGB(3, 2.6, 1.6).multiplyScalar(1 + 0.03 * Math.sin(ctx.frame * 0.9));
     lamp.intensity = 9 * (1 + 0.03 * Math.sin(ctx.frame * 0.9));
   };
