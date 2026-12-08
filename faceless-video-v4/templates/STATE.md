@@ -2,9 +2,9 @@
 <!-- The handoff between sessions. A fresh session reads only this file, then the next phase's section of SKILL.md.
      Keep it under ~40 lines: decisions and open items, not a log. Update it at every STOP and commit. -->
 Branch: video/<slug>
-Phase: <0-9, and the step> (<waiting on the user for X | ready to start>)
+Phase: <0-10, and the step; in phase 8 the review round N> (<waiting on the user for X | ready to start>)
 Next: <the very next action, one line>
-Next session model: <Opus | Sonnet>, effort <high | medium>
+Next session model: <Opus | Sonnet>, effort <high | medium> (orchestrator; executors per SKILL.md Orchestrator 7)
 
 ## Decisions (the user approved these; do not re-ask)
 - Title: <working title>
@@ -16,3 +16,6 @@ Next session model: <Opus | Sonnet>, effort <high | medium>
 
 ## Open issues
 - <a QA FAIL not yet fixed, an asset still missing, an `## Engine needs` item not built>
+
+## Draft review rounds (phase 8; one short section per round)
+- Round <N> (<date>): <notes in a line>; fixed: <what, commits>; not verified: <what>

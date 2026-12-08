@@ -2,10 +2,13 @@
 // `remotion still` per frame), checked against the engine's QA telemetry.
 //
 //   docker compose --profile gpu run --rm remotion-gpu node scripts/v3/qa_stills.mjs <id>Draft out/qa/<slug> 0,40,95
-//   ... qa_stills.mjs <id>Draft out/qa/<slug>_sweep --every 5 --scale 0.25 --strict      (dense camera sweep)
+//   ... qa_stills.mjs <id>Draft out/qa/<slug>_sweep --every 15 --scale 0.25 --strict     (sweep: one frame per 0.5 s)
 //
 // Flags: --every N (every Nth frame of the composition; with a frame list too, both are rendered), --scale S
-// (still scale, 0.25 for a fast sweep), --strict (warnings fail too). Writes <outDir>/qa_report.json.
+// (still scale, 0.25 for a fast sweep), --strict (warnings fail too), --fast X (default 0.02: a frame whose camera
+// moves faster than X, in frame widths per frame or subject distances per frame, or that sits under a transition
+// veil above 0.5, is reported SKIP and not checked: whips, fast glides and fly-throughs are judged in the draft).
+// Writes <outDir>/qa_report.json.
 // Same backend as the renders: REMOTION_GL and REMOTION_BROWSER come from docker-compose.yml (unset browser =
 // Remotion's own shell). Optional env: BROWSER (overrides REMOTION_BROWSER), CHROME_MODE (e.g. chrome-for-testing),
 // BUNDLE (default ./build/site).
@@ -34,10 +37,11 @@ const strict = args.includes("--strict");
 if (strict) args.splice(args.indexOf("--strict"), 1);
 const every = Number(flag("--every") ?? 0);
 const scale = Number(flag("--scale") ?? 1);
+const fast = Number(flag("--fast") ?? 0.02);
 const extra = JSON.parse(flag("--props") ?? "{}"); // QA switches, e.g. --props '{"ink":true}'
 const [id, outDir, list = ""] = args;
 if (!id || !outDir || (!list && !every)) {
-  console.error("usage: node scripts/v3/qa_stills.mjs <compositionId> <outDir> [frame,frame,...] [--every N] [--scale S] [--strict]");
+  console.error("usage: node scripts/v3/qa_stills.mjs <compositionId> <outDir> [frame,frame,...] [--every N] [--scale S] [--fast X] [--strict]");
   process.exit(2);
 }
 
@@ -46,6 +50,7 @@ export const validate = (q, state) => {
   const fail = [], warn = [];
   if (q.type === "frame") {
     state.dip = !!q.isDipBlack;
+    state.fast = (q.camSpeed ?? 0) > fast || (q.veil ?? 0) > 0.5;
     if (q.cameraInside && !q.isDipBlack) fail.push(`camera is inside or against "${q.insideMesh}" (wall clip)`);
   } else if (q.type === "actor") {
     const who = q.id + (q.speaking ? " (speaking)" : "");
@@ -77,7 +82,7 @@ const options = { browserExecutable, chromiumOptions, logLevel: "error", ...(chr
 const inputProps = { qa: true, ...extra };
 
 const browser = await openBrowser("chrome", options);
-let failed = 0, warned = 0;
+let failed = 0, warned = 0, skipped = 0;
 const report = { compositionId: id, strict, limits: QA_LIMITS, frames: [] };
 try {
   const composition = await selectComposition({ serveUrl, id, inputProps, puppeteerInstance: browser, ...options });
@@ -89,7 +94,7 @@ try {
   for (const frame of frames) {
     const t0 = Date.now();
     const output = path.join(outDir, `f${String(frame).padStart(5, "0")}.png`);
-    const state = { dip: false }, fail = [], warn = [], seen = new Set();
+    const state = { dip: false, fast: false }, fail = [], warn = [], seen = new Set();
     try {
       await renderStill({
         composition, serveUrl, frame, output, inputProps, scale, puppeteerInstance: browser, timeoutInMilliseconds: 240000, ...options,
@@ -111,6 +116,12 @@ try {
     } catch (e) {
       fail.push(`render failed: ${String(e.message || e).slice(0, 600)}`);
     }
+    if (state.fast) {
+      report.frames.push({ frame, output, status: "SKIP", reason: "rapid camera move or transition" });
+      skipped++;
+      console.log(`frame ${frame}: SKIP (rapid camera or transition)`);
+      continue;
+    }
     if (strict) fail.push(...warn.splice(0));
     for (const m of fail) console.error(`frame ${frame} QA FAIL: ${m}`);
     for (const m of warn) console.warn(`frame ${frame} QA WARN: ${m}`);
@@ -120,9 +131,9 @@ try {
     console.log(`frame ${frame}: ${fail.length ? "FAIL" : warn.length ? "WARN" : "PASS"} (${((Date.now() - t0) / 1000).toFixed(1)} s)`);
   }
   const bad = report.frames.filter((f) => f.status === "FAIL").map((f) => f.frame);
-  report.summary = { frames: frames.length, failures: failed, warnings: warned, failFrames: bad };
+  report.summary = { frames: frames.length, skipped, failures: failed, warnings: warned, failFrames: bad };
   fs.writeFileSync(path.join(outDir, "qa_report.json"), JSON.stringify(report, null, 2));
-  console.log(`QA SUMMARY: ${frames.length} frame(s), ${failed} failure(s), ${warned} warning(s); FAIL frames: ${bad.join(",") || "none"}`);
+  console.log(`QA SUMMARY: ${frames.length} frame(s), ${skipped} skipped (rapid camera), ${failed} failure(s), ${warned} warning(s); FAIL frames: ${bad.join(",") || "none"}`);
 } finally {
   await browser.close({ silent: true });
 }

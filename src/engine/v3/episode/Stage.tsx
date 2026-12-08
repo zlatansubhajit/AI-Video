@@ -413,7 +413,11 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
     loc.root.updateMatrixWorld(true);
     const veil = overlayAt(ep, frame);
     const inside = cameraInside(cam, loc.root);
-    qaLog({ type: "frame", frame, shot: shot.id, cameraInside: inside.inside, insideMesh: inside.mesh, insideDist: inside.dist, isDipBlack: veil.alpha > 0.85 && veil.color !== "#ffffff" });
+    // camera speed for the QA sampler (skips rapid moves): max of the aim point's screen travel (fraction of the
+    // frame per frame) and the camera's own travel as a fraction of its distance to the aim point, per frame
+    const pa = camAt(t0).pos, pb = camAt(t1).pos;
+    const camSpeed = t1 > t0 ? Math.max(blur.length() * 2, pa.distanceTo(pb) / (t1 - t0) / Math.max(0.1, camState.pos.distanceTo(camState.target))) : 0;
+    qaLog({ type: "frame", frame, shot: shot.id, cameraInside: inside.inside, insideMesh: inside.mesh, insideDist: inside.dist, isDipBlack: veil.alpha > 0.85 && veil.color !== "#ffffff", camSpeed: +camSpeed.toFixed(4), veil: +veil.alpha.toFixed(2) });
     const r3 = (v: number) => +v.toFixed(3);
     for (const q of qaActors) {
       const c = q.pts.head.clone().project(cam);
