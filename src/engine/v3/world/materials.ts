@@ -78,8 +78,9 @@ export type WorldState = {
   salonTime?: number;
   /** hotel salon: 0 closed .. 1 burst open */
   doorsOpen?: number;
-  /** harbour: 0 liner far down the dock .. 1 stopped alongside */
+  /** harbour: global frame the liner stops alongside (it slides in linearly over shipDur frames; unset = already there) */
   ship?: number;
+  shipDur?: number;
   /** fbi_office read as the 1920s: no modern phone */
   period?: boolean;
   /** macro_tabletop by day: curtains drawn, one window shaft */

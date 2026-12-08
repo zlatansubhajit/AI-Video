@@ -225,8 +225,8 @@ export const buildHotelSalon = (mats: Mats): Piece => {
     (shaft.material as THREE.Material).transparent = true;
     // drapes stay still: billowing swung them through the window frames and sconces (user review)
     const open = smooth(ctx.state.doorsOpen ?? 0);
-    leaves[0].rotation.y = open * 1.9; // left leaf swings toward +z (the lens)
-    leaves[1].rotation.y = -open * 1.9;
+    leaves[0].rotation.y = -open * 1.9; // leaf extends +x from its hinge: negative y-rotation swings it toward +z (the lens)
+    leaves[1].rotation.y = open * 1.9;
     burstFlash.intensity = 40 * Math.max(0, (ctx.state.doorsOpen ?? 0) - 0.05) * (1 - (ctx.state.doorsOpen ?? 0));
   };
   return { root, update };

@@ -19,6 +19,9 @@ const water = () =>
     }
   });
 
+/** metres the liner slides in from */
+export const SLIDE = 8;
+
 export const buildHarbourNY = (mats: Mats): Piece => {
   const root = new THREE.Group();
   const planks = mats.textured("tex_wood_planks", "#6a5038");
@@ -152,8 +155,8 @@ export const buildHarbourNY = (mats: Mats): Piece => {
   for (const p of world) root.add(p.root);
   const update = (ctx: WorldCtx) => {
     // arrives from -x (30 m away) and eases to rest; the ship's motion is the state, never a prop sliding on its own
-    const k = Math.max(0, Math.min(1, ctx.state.ship ?? 1));
-    ship.position.x = -30 * (1 - k);
+    const dur = ctx.state.shipDur ?? 42, k = ctx.state.ship === undefined ? 0 : Math.max(0, Math.min(1, (ctx.state.ship - ctx.frame) / dur));
+    ship.position.x = -SLIDE * k; // linear: an actor riding the rail moves the same way (motionAt)
     refl.forEach((m, i) => {
       m.scale.x = 1 + 0.35 * Math.sin(ctx.frame * 0.13 + i * 1.9);
       (m.material as THREE.MeshBasicMaterial).opacity = 0.3 + 0.1 * Math.sin(ctx.frame * 0.21 + i);
