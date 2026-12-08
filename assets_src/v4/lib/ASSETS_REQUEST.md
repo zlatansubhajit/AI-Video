@@ -1,6 +1,6 @@
 # Asset request: shared v3 library
 
-101 required images. Reply **"assets placed"** when they are saved.
+121 required images. Reply **"assets placed"** when they are saved.
 
 ## Rules (read first)
 1. Generate the style master first, approve it, and attach `assets_src/v4/lib/raw/style_master.png` as the style/character reference to every other generation. Keep the same model, aspect ratio and seed if the tool has one.
@@ -55,6 +55,11 @@ docker compose run --rm remotion python3 scripts/v3/assets_request.py --check as
 - [ ] `assets_src/v4/lib/raw/parts_torsos_4.png`
 - [ ] `assets_src/v4/lib/raw/parts_hair_3.png`
 - [ ] `assets_src/v4/lib/raw/parts_hats_4.png`
+- [ ] `assets_src/v4/lib/raw/parts_torsos_5.png`
+- [ ] `assets_src/v4/lib/raw/parts_torsos_6.png`
+- [ ] `assets_src/v4/lib/raw/parts_hair_4.png`
+- [ ] `assets_src/v4/lib/raw/parts_hats_5.png`
+- [ ] `assets_src/v4/lib/raw/parts_hats_6.png`
 - [ ] `assets_src/v4/lib/raw/mst_farmer_red.png`
 - [ ] `assets_src/v4/lib/raw/mst_banker_grey.png`
 - [ ] `assets_src/v4/lib/raw/mst_baker_brown.png`
@@ -105,6 +110,21 @@ docker compose run --rm remotion python3 scripts/v3/assets_request.py --check as
 - [ ] `assets_src/v4/lib/raw/prop_slot_a.png`
 - [ ] `assets_src/v4/lib/raw/prop_slot_b.png`
 - [ ] `assets_src/v4/lib/raw/prop_swat_van.png`
+- [ ] `assets_src/v4/lib/raw/prop_bill_long.png`
+- [ ] `assets_src/v4/lib/raw/prop_bill_tray.png`
+- [ ] `assets_src/v4/lib/raw/prop_cigar.png`
+- [ ] `assets_src/v4/lib/raw/prop_envelope.png`
+- [ ] `assets_src/v4/lib/raw/prop_fish_crate.png`
+- [ ] `assets_src/v4/lib/raw/prop_key_brass.png`
+- [ ] `assets_src/v4/lib/raw/prop_letter.png`
+- [ ] `assets_src/v4/lib/raw/prop_letter_stamped.png`
+- [ ] `assets_src/v4/lib/raw/prop_limo.png`
+- [ ] `assets_src/v4/lib/raw/prop_newspaper.png`
+- [ ] `assets_src/v4/lib/raw/prop_newspaper_pile.png`
+- [ ] `assets_src/v4/lib/raw/prop_phone_candlestick.png`
+- [ ] `assets_src/v4/lib/raw/prop_rubber_stamp.png`
+- [ ] `assets_src/v4/lib/raw/prop_suitcase.png`
+- [ ] `assets_src/v4/lib/raw/prop_suitcase_cash.png`
 - [ ] `assets_src/v4/lib/raw/tex_cracked_earth.png`
 - [ ] `assets_src/v4/lib/raw/tex_tilled_soil.png`
 - [ ] `assets_src/v4/lib/raw/tex_grass.png`
@@ -759,6 +779,101 @@ LINES AND COLOUR: bold black outline (about 4 % of the circle's width); thinner 
 BACKGROUND: perfectly flat solid magenta #FF00FF, nothing else; no shadow, no text, no watermark.
 ```
 
+### parts_torsos_5
+- Type: parts
+- Size: 1536x1024
+- Background: magenta #FF00FF
+- torso parts, in this order: suit_grey_vest, suit_brown_tweed, dress_plum_pearls, police_tunic_navy
+- Save as: `assets_src/v4/lib/raw/parts_torsos_5.png`
+
+```
+2D flat cartoon costume pieces, FRONT VIEW, landscape canvas 1536x1024. Four separate TORSOS in a row, evenly spaced, empty background around each, bottoms on one baseline. Keep the bottom-right corner of the canvas empty. Draw ONLY the torso: NO head, NO neck, NO arms, NO legs, NO hands.
+EACH TORSO is one plain straight-sided can, all the same size and shape, about 1.5 times as tall as it is wide, symmetrical: straight vertical sides, rounded shoulders, a rounded bottom, a shallow dip at the top centre where a head will sit. Keep the silhouette plain and straight: the code bends it into a tapered box, a pear, a flared cup or a barrel and makes the two sides uneven, so all the character is in the paint. SLEEVELESS: nothing sticks out past the outline: no sleeves, no cape, no loose cloth, no shoulder pads past the sides.
+CLOTHES ARE PAINT: the costume is painted onto the can as flat colour areas and bold simple patterns; no fabric folds, no wrinkles, no 3D armour plates.
+LINES AND COLOUR: bold black outline, the same weight on all of them (about 1.2 % of the canvas width); thinner lines for pattern edges; completely flat saturated colours: NO shading, NO shine, NO gloss, NO highlight streak, NO shadow underneath (light and gloss are added later by the renderer).
+1 a slick con man's grey three-piece suit painted on the can: two wide charcoal-grey lapels meeting in a V over a buttoned light-grey waistcoat, a white shirt collar and a dark red tie at the top centre, a white pocket square on the left chest, a thin gold watch chain across the waistcoat.
+2 a modest brown tweed work suit: narrow brown lapels in a V over a tan waistcoat with four small buttons, a white shirt collar, a short crooked green tie, small dark-brown speckles all over the brown cloth.
+3 a 1920s plum-purple drop-waist dress: a plain straight shape with a darker plum sash band low across the hips, a small round neckline at the top centre, a long string of white pearls painted in a loop down the chest.
+4 a 1920s French policeman's dark navy tunic: a stiff red collar band at the top, two straight rows of round brass buttons down the front, a black belt with a brass buckle, a small silver badge on the left chest.
+BACKGROUND: perfectly flat solid magenta #FF00FF, nothing else; no shadow, no ground, no text, no watermark.
+```
+
+### parts_torsos_6
+- Type: parts
+- Size: 1536x1024
+- Background: magenta #FF00FF
+- torso parts, in this order: suit_pinstripe_navy, coat_work_olive, suit_check_tan, waistcoat_red_stripes
+- Save as: `assets_src/v4/lib/raw/parts_torsos_6.png`
+
+```
+2D flat cartoon costume pieces, FRONT VIEW, landscape canvas 1536x1024. Four separate TORSOS in a row, evenly spaced, empty background around each, bottoms on one baseline. Keep the bottom-right corner of the canvas empty. Draw ONLY the torso: NO head, NO neck, NO arms, NO legs, NO hands.
+EACH TORSO is one plain straight-sided can, all the same size and shape, about 1.5 times as tall as it is wide, symmetrical: straight vertical sides, rounded shoulders, a rounded bottom, a shallow dip at the top centre where a head will sit. Keep the silhouette plain and straight: the code bends it into a tapered box, a pear, a flared cup or a barrel and makes the two sides uneven, so all the character is in the paint. SLEEVELESS: nothing sticks out past the outline: no sleeves, no cape, no loose cloth, no shoulder pads past the sides.
+CLOTHES ARE PAINT: the costume is painted onto the can as flat colour areas and bold simple patterns; no fabric folds, no wrinkles, no 3D armour plates.
+LINES AND COLOUR: bold black outline, the same weight on all of them (about 1.2 % of the canvas width); thinner lines for pattern edges; completely flat saturated colours: NO shading, NO shine, NO gloss, NO highlight streak, NO shadow underneath (light and gloss are added later by the renderer).
+1 a 1920s gangster's dark navy double-breasted suit with thin white pinstripes: wide peaked lapels in a V over a white shirt and a bright red tie, a white pocket square, two rows of three dark buttons.
+2 a scrap dealer's olive-green work coat: a turned-down collar over a collarless striped shirt, a row of four big brown buttons, two big patch pockets, one brown leather patch near the bottom.
+3 a loud tan suit with a big brown checked pattern: wide lapels in a V over a mustard waistcoat, a white collar, a fat brown bow tie at the top centre.
+4 a dark-red waistcoat with four brass buttons over a white shirt with thin blue stripes, a white collar with a black string tie, a pocket-watch chain.
+BACKGROUND: perfectly flat solid magenta #FF00FF, nothing else; no shadow, no ground, no text, no watermark.
+```
+
+### parts_hair_4
+- Type: parts
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- hair parts, in this order: hair_slick_black, hair_bob_black, hair_parted_brown
+- Save as: `assets_src/v4/lib/raw/parts_hair_4.png`
+
+```
+2D flat cartoon hair, FRONT VIEW, square canvas 1024x1024, a 2x2 grid, one hairstyle centred in each used quarter with empty background around it. Keep the bottom-right corner of the canvas empty.
+In every used quarter there is a STAND-IN HEAD: a flat solid cyan #00FFFF circle with NO outline, no face, no shading, exactly the same size in all of them (about 45 % of a quarter's width).
+THE HAIR IS PAINT ON THE HEAD, like paint on a wooden doll: a flat colour area lying ON the cyan circle and never outside it. Where the hair reaches the circle's edge it stops exactly on the edge and follows its curve. Nothing hangs outside the circle at the sides; only a bun, a topknot or two or three small tufts on top may stick out. The hairline (where hair meets the face) is one clean bold shape; the lower half of the circle stays bare cyan for the face. Do NOT outline the circle itself.
+Draw ONLY hair (and any band or wrap named below): no hat, no face, no ears, no neck, no body.
+1 top left: slicked-back black hair combed straight back from the forehead, a sharp side part on the right, a few long comb lines.
+2 top right: a short black 1920s bob: a smooth cap of hair with a straight blunt fringe across the forehead, following the circle's edge down both sides to cheek level.
+3 bottom left: short neat brown hair with a centre parting, combed flat to both sides.
+Leave the bottom right quarter completely empty (background only).
+LINES AND COLOUR: bold black outline (about 4 % of the circle's width) along the hairline and around anything that sticks out; thinner lines for strands; completely flat colours: NO shading, NO shine, NO highlight (added later by the renderer).
+BACKGROUND: perfectly flat solid magenta #FF00FF, nothing else; no shadow, no text, no watermark.
+```
+
+### parts_hats_5
+- Type: parts
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- hat parts, in this order: hat_bowler_black, hat_cloche_plum, hat_kepi_navy
+- Save as: `assets_src/v4/lib/raw/parts_hats_5.png`
+
+```
+2D flat cartoon hats, FRONT VIEW, square canvas 1024x1024, a 2x2 grid, one hat centred in each used quarter with empty background around it. Keep the bottom-right corner of the canvas empty.
+In every used quarter there is a STAND-IN HEAD: a flat solid cyan #00FFFF circle with NO outline, no face, no shading, exactly the same size in all of them (about 40 % of a quarter's width).
+EACH HAT IS AN OBJECT SITTING ON TOP OF THE HEAD: it rests on the top of the circle and covers only its top quarter to third; the hat is solid (no cyan shows through it), wider than or as wide as the head, and drawn straight (not tilted). No hair, no face, nothing else on the head.
+1 top left: a black bowler hat: a round hard dome with a narrow curled brim all round and a thin dark-grey band.
+2 top right: a plum-purple 1920s cloche hat: a close bell shape pulled low over the top of the head, a narrow brim curving down at the sides, a darker ribbon band with a small flat bow on one side.
+3 bottom left: a navy French police kepi: a flat round top tilted slightly forward, straight sides, a short black visor at the front, a thin red band and a small silver badge.
+Leave the bottom right quarter completely empty (background only).
+LINES AND COLOUR: bold black outline (about 4 % of the circle's width); thinner lines for details; completely flat saturated colours: NO shading, NO shine, NO highlight (added later by the renderer).
+BACKGROUND: perfectly flat solid magenta #FF00FF, nothing else; no shadow, no text, no watermark.
+```
+
+### parts_hats_6
+- Type: parts
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- hat parts, in this order: hat_fedora_grey, hat_flatcap_grey
+- Save as: `assets_src/v4/lib/raw/parts_hats_6.png`
+
+```
+2D flat cartoon hats, FRONT VIEW, square canvas 1024x1024, a 2x2 grid, one hat centred in each used quarter with empty background around it. Keep the bottom-right corner of the canvas empty.
+In every used quarter there is a STAND-IN HEAD: a flat solid cyan #00FFFF circle with NO outline, no face, no shading, exactly the same size in all of them (about 40 % of a quarter's width).
+EACH HAT IS AN OBJECT SITTING ON TOP OF THE HEAD: it rests on the top of the circle and covers only its top quarter to third; the hat is solid (no cyan shows through it), wider than or as wide as the head, and drawn straight (not tilted). No hair, no face, nothing else on the head.
+1 top left: a dark grey fedora: a pinched crown with a centre crease, a wide brim turned down at the front, a thick black band.
+2 top right: a grey tweed flat cap: a low rounded cap lying flat on the head with a short stiff peak at the front and a small button on top.
+Leave the bottom left, bottom right quarters completely empty (background only).
+LINES AND COLOUR: bold black outline (about 4 % of the circle's width); thinner lines for details; completely flat saturated colours: NO shading, NO shine, NO highlight (added later by the renderer).
+BACKGROUND: perfectly flat solid magenta #FF00FF, nothing else; no shadow, no text, no watermark.
+```
+
 ### mst_farmer_red
 - Type: extra
 - Size: 1024x1024
@@ -1273,6 +1388,156 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 
 ```
 Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a black armoured SWAT van seen from the side, facing screen right, flat roof with a red and blue light bar, a bold white SWAT on its side, small barred windows, big black tyres, a front bull bar, no people
+```
+
+### prop_bill_long
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/lib/raw/prop_bill_long.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a ridiculously long white paper restaurant bill hanging straight down from its top edge, unrolled, rows and rows of grey lines and little price columns, curling at the bottom end
+```
+
+### prop_bill_tray
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/lib/raw/prop_bill_tray.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a small round silver serving tray seen from the front, slightly tilted, with a folded white restaurant bill on it
+```
+
+### prop_cigar
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/lib/raw/prop_cigar.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a fat brown cigar with a red-and-gold band, its tip glowing orange with a little grey ash
+```
+
+### prop_envelope
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/lib/raw/prop_envelope.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a fat bulging brown paper envelope, the corners of green banknotes peeking out of its flap
+```
+
+### prop_fish_crate
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/lib/raw/prop_fish_crate.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a wooden crate full of silver fish, one enormous grey fish sticking up out of the top with its tail hanging over the edge
+```
+
+### prop_key_brass
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/lib/raw/prop_key_brass.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a big old brass door key with a round ornate bow and a chunky toothed bit
+```
+
+### prop_letter
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/lib/raw/prop_letter.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. an official government letter on cream paper lying flat, seen from above: an ornate printed letterhead at the top with a small blue-white-red ribbon emblem, rows of grey typed lines, an empty space at the bottom right
+```
+
+### prop_letter_stamped
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/lib/raw/prop_letter_stamped.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. the same official letter on cream paper, now with a big round red ink stamp pressed into the empty space at the bottom right (second state of prop_letter: attach it)
+```
+
+### prop_limo
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/lib/raw/prop_limo.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a shiny black 1920s limousine seen exactly from the side, facing left: a long bonnet with a chrome radiator, round chrome headlamps, a tall square cabin with three windows, white-wall wheels, a running board along the side, a spare wheel at the back
+```
+
+### prop_newspaper
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/lib/raw/prop_newspaper.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. an open 1920s broadsheet newspaper front page seen flat from the front: a bold black masthead band across the top made of blocky shapes (no readable words), one big sepia photo of the Eiffel Tower standing tall in the middle, grey columns of tiny lines down both sides, off-white paper
+```
+
+### prop_newspaper_pile
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/lib/raw/prop_newspaper_pile.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a tall, slightly leaning stack of about twelve folded old newspapers, off-white and yellowed, grey lines on the folded edges, uneven corners
+```
+
+### prop_phone_candlestick
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/lib/raw/prop_phone_candlestick.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a black 1920s candlestick telephone: a tall slim upright stand with a flared mouthpiece on top and a round base, a cone-shaped earpiece hanging on a hook at the side on a cord
+```
+
+### prop_rubber_stamp
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/lib/raw/prop_rubber_stamp.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a wooden rubber stamp: a round dark-wood knob handle on top, a short neck, a square red rubber pad at the bottom
+```
+
+### prop_suitcase
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/lib/raw/prop_suitcase.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a closed brown leather suitcase standing upright, its handle at the top, two brass clasps, two darker leather straps
+```
+
+### prop_suitcase_cash
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/lib/raw/prop_suitcase_cash.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. the same brown leather suitcase seen from the front with its lid swung open upward, packed to the brim with stacks of green banknotes in paper bands (second state of prop_suitcase: attach it)
 ```
 
 ### tex_cracked_earth

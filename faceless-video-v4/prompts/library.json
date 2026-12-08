@@ -870,6 +870,126 @@
    "axis": "center",
    "noMirror": false,
    "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a black armoured SWAT van seen from the side, facing screen right, flat roof with a red and blue light bar, a bold white SWAT on its side, small barred windows, big black tyres, a front bull bar, no people"
+  },
+  {
+   "id": "prop_bill_long",
+   "bg": "magenta",
+   "lengthHD": 2.4,
+   "axis": "upright_top",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a ridiculously long white paper restaurant bill hanging straight down from its top edge, unrolled, rows and rows of grey lines and little price columns, curling at the bottom end"
+  },
+  {
+   "id": "prop_bill_tray",
+   "bg": "magenta",
+   "lengthHD": 0.5,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a small round silver serving tray seen from the front, slightly tilted, with a folded white restaurant bill on it"
+  },
+  {
+   "id": "prop_cigar",
+   "bg": "magenta",
+   "lengthHD": 0.25,
+   "axis": "diagonal",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a fat brown cigar with a red-and-gold band, its tip glowing orange with a little grey ash"
+  },
+  {
+   "id": "prop_envelope",
+   "bg": "magenta",
+   "lengthHD": 0.35,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a fat bulging brown paper envelope, the corners of green banknotes peeking out of its flap"
+  },
+  {
+   "id": "prop_fish_crate",
+   "bg": "magenta",
+   "lengthHD": 1.5,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a wooden crate full of silver fish, one enormous grey fish sticking up out of the top with its tail hanging over the edge"
+  },
+  {
+   "id": "prop_key_brass",
+   "bg": "magenta",
+   "lengthHD": 0.3,
+   "axis": "diagonal",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a big old brass door key with a round ornate bow and a chunky toothed bit"
+  },
+  {
+   "id": "prop_letter",
+   "bg": "magenta",
+   "lengthHD": 0.5,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. an official government letter on cream paper lying flat, seen from above: an ornate printed letterhead at the top with a small blue-white-red ribbon emblem, rows of grey typed lines, an empty space at the bottom right"
+  },
+  {
+   "id": "prop_letter_stamped",
+   "bg": "magenta",
+   "lengthHD": 0.5,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. the same official letter on cream paper, now with a big round red ink stamp pressed into the empty space at the bottom right (second state of prop_letter: attach it)"
+  },
+  {
+   "id": "prop_limo",
+   "bg": "magenta",
+   "lengthHD": 9.0,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a shiny black 1920s limousine seen exactly from the side, facing left: a long bonnet with a chrome radiator, round chrome headlamps, a tall square cabin with three windows, white-wall wheels, a running board along the side, a spare wheel at the back"
+  },
+  {
+   "id": "prop_newspaper",
+   "bg": "magenta",
+   "lengthHD": 1.3,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. an open 1920s broadsheet newspaper front page seen flat from the front: a bold black masthead band across the top made of blocky shapes (no readable words), one big sepia photo of the Eiffel Tower standing tall in the middle, grey columns of tiny lines down both sides, off-white paper"
+  },
+  {
+   "id": "prop_newspaper_pile",
+   "bg": "magenta",
+   "lengthHD": 0.9,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a tall, slightly leaning stack of about twelve folded old newspapers, off-white and yellowed, grey lines on the folded edges, uneven corners"
+  },
+  {
+   "id": "prop_phone_candlestick",
+   "bg": "magenta",
+   "lengthHD": 0.7,
+   "axis": "upright_top",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a black 1920s candlestick telephone: a tall slim upright stand with a flared mouthpiece on top and a round base, a cone-shaped earpiece hanging on a hook at the side on a cord"
+  },
+  {
+   "id": "prop_rubber_stamp",
+   "bg": "magenta",
+   "lengthHD": 0.35,
+   "axis": "upright_top",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a wooden rubber stamp: a round dark-wood knob handle on top, a short neck, a square red rubber pad at the bottom"
+  },
+  {
+   "id": "prop_suitcase",
+   "bg": "magenta",
+   "lengthHD": 1.1,
+   "axis": "upright_top",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a closed brown leather suitcase standing upright, its handle at the top, two brass clasps, two darker leather straps"
+  },
+  {
+   "id": "prop_suitcase_cash",
+   "bg": "magenta",
+   "lengthHD": 1.2,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. the same brown leather suitcase seen from the front with its lid swung open upward, packed to the brim with stacks of green banknotes in paper bands (second state of prop_suitcase: attach it)"
   }
  ],
  "textures": [
@@ -1208,6 +1328,100 @@
     {
      "id": "hat_swat_helmet",
      "text": "a black tactical helmet: a rounded dome with a short rim all round, a grey rail strip along the side, a clear visor flipped up on the front of the dome"
+    }
+   ]
+  },
+  {
+   "id": "parts_torsos_5",
+   "kind": "torso",
+   "items": [
+    {
+     "id": "suit_grey_vest",
+     "text": "a slick con man's grey three-piece suit painted on the can: two wide charcoal-grey lapels meeting in a V over a buttoned light-grey waistcoat, a white shirt collar and a dark red tie at the top centre, a white pocket square on the left chest, a thin gold watch chain across the waistcoat"
+    },
+    {
+     "id": "suit_brown_tweed",
+     "text": "a modest brown tweed work suit: narrow brown lapels in a V over a tan waistcoat with four small buttons, a white shirt collar, a short crooked green tie, small dark-brown speckles all over the brown cloth"
+    },
+    {
+     "id": "dress_plum_pearls",
+     "text": "a 1920s plum-purple drop-waist dress: a plain straight shape with a darker plum sash band low across the hips, a small round neckline at the top centre, a long string of white pearls painted in a loop down the chest"
+    },
+    {
+     "id": "police_tunic_navy",
+     "text": "a 1920s French policeman's dark navy tunic: a stiff red collar band at the top, two straight rows of round brass buttons down the front, a black belt with a brass buckle, a small silver badge on the left chest"
+    }
+   ]
+  },
+  {
+   "id": "parts_torsos_6",
+   "kind": "torso",
+   "items": [
+    {
+     "id": "suit_pinstripe_navy",
+     "text": "a 1920s gangster's dark navy double-breasted suit with thin white pinstripes: wide peaked lapels in a V over a white shirt and a bright red tie, a white pocket square, two rows of three dark buttons"
+    },
+    {
+     "id": "coat_work_olive",
+     "text": "a scrap dealer's olive-green work coat: a turned-down collar over a collarless striped shirt, a row of four big brown buttons, two big patch pockets, one brown leather patch near the bottom"
+    },
+    {
+     "id": "suit_check_tan",
+     "text": "a loud tan suit with a big brown checked pattern: wide lapels in a V over a mustard waistcoat, a white collar, a fat brown bow tie at the top centre"
+    },
+    {
+     "id": "waistcoat_red_stripes",
+     "text": "a dark-red waistcoat with four brass buttons over a white shirt with thin blue stripes, a white collar with a black string tie, a pocket-watch chain"
+    }
+   ]
+  },
+  {
+   "id": "parts_hair_4",
+   "kind": "hair",
+   "items": [
+    {
+     "id": "hair_slick_black",
+     "text": "slicked-back black hair combed straight back from the forehead, a sharp side part on the right, a few long comb lines"
+    },
+    {
+     "id": "hair_bob_black",
+     "text": "a short black 1920s bob: a smooth cap of hair with a straight blunt fringe across the forehead, following the circle's edge down both sides to cheek level"
+    },
+    {
+     "id": "hair_parted_brown",
+     "text": "short neat brown hair with a centre parting, combed flat to both sides"
+    }
+   ]
+  },
+  {
+   "id": "parts_hats_5",
+   "kind": "hat",
+   "items": [
+    {
+     "id": "hat_bowler_black",
+     "text": "a black bowler hat: a round hard dome with a narrow curled brim all round and a thin dark-grey band"
+    },
+    {
+     "id": "hat_cloche_plum",
+     "text": "a plum-purple 1920s cloche hat: a close bell shape pulled low over the top of the head, a narrow brim curving down at the sides, a darker ribbon band with a small flat bow on one side"
+    },
+    {
+     "id": "hat_kepi_navy",
+     "text": "a navy French police kepi: a flat round top tilted slightly forward, straight sides, a short black visor at the front, a thin red band and a small silver badge"
+    }
+   ]
+  },
+  {
+   "id": "parts_hats_6",
+   "kind": "hat",
+   "items": [
+    {
+     "id": "hat_fedora_grey",
+     "text": "a dark grey fedora: a pinched crown with a centre crease, a wide brim turned down at the front, a thick black band"
+    },
+    {
+     "id": "hat_flatcap_grey",
+     "text": "a grey tweed flat cap: a low rounded cap lying flat on the head with a short stiff peak at the front and a small button on top"
     }
    ]
   }
