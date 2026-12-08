@@ -26,6 +26,10 @@ Where the files live (git-ignored: the user's audio stays on disk; this catalog 
 | `intrigue/z_heist_noir_intrigue.wav` | intrigue | 18.5 s | synth: noir bass walk and soft keys | a con, a heist set-up, the explainer middle (low-pass for flashbacks) | billionaire_ran_his_own_heist |
 | `tension/z_heist_tension_drone.wav` | tension | 8.0 s | synth: low uneasy drone | a threat on the phone, waiting, dread | billionaire_ran_his_own_heist |
 | `triumph/z_heist_triumph_stab.wav` | triumph | 3.0 s | synth: one bright stab ending | the ironic last line | billionaire_ran_his_own_heist |
+| `intrigue/paris_noir_jazz.wav` | intrigue | 20.0 s | ElevenLabs SFX endpoint: 1920s noir jazz, muted trumpet, brushed snare, upright bass | Paris/con-man intrigue; loops | sold_eiffel_tower_twice |
+| `tension/paris_tension_strings.wav` | tension | 10.0 s | ElevenLabs SFX endpoint: low string tremolo, soft pizzicato pulse | suspense, a deal going wrong; loops | sold_eiffel_tower_twice |
+| `comedy/paris_musette_sneaky.wav` | comedy | 20.0 s | ElevenLabs SFX endpoint: sneaky French accordion musette waltz, pizzicato | sly comedy, a scam going well; loops | sold_eiffel_tower_twice |
+| `triumph/paris_brass_button.wav` | triumph | 4.0 s | ElevenLabs SFX endpoint: big-band brass hit, low dun-dun ending | closing sting | sold_eiffel_tower_twice |
 
 ## SFX
 
@@ -72,23 +76,23 @@ Where the files live (git-ignored: the user's audio stays on disk; this catalog 
 | `heist_car_pass` | 2.2 s | synth: a vehicle pulling away | billionaire_ran_his_own_heist |
 | `heist_cash_riffle` | 0.7 s | synth: a riffle through a stack of bills | billionaire_ran_his_own_heist |
 | `heist_clapper` | 0.3 s | synth: a film clapperboard snap | billionaire_ran_his_own_heist |
-| `heist_cloth` | 0.5 s | synth: a cloth rustle | billionaire_ran_his_own_heist |
+| `heist_cloth` | 0.8 s | ElevenLabs: a cloth rustle (replaces the synth) | billionaire_ran_his_own_heist |
 | `heist_hammer` | 0.9 s | synth: a hammer blow on wood | billionaire_ran_his_own_heist |
 | `heist_phone_ring` | 0.45 s | synth: one phone ring burst (repeat it) | billionaire_ran_his_own_heist |
 | `heist_pop` | 0.11 s | synth: a tiny pop, a key tap | billionaire_ran_his_own_heist |
 | `heist_walla_swell` | 2.1 s | synth: a crowd murmur swelling | billionaire_ran_his_own_heist |
 | `stamp_thunk` | 0.5 s | synth: a rubber stamp thumped on a letter (`scripts/v4/eiffel_audio.py`) | sold_eiffel_tower_twice |
-| `paper_slap` | 0.4 s | synth: a newspaper or letter laid flat on a table | sold_eiffel_tower_twice |
-| `paper_rustle` | 0.9 s | synth: a newspaper or letters crinkling | sold_eiffel_tower_twice |
-| `envelope_slip` | 0.5 s | synth: an envelope slid into a hand | sold_eiffel_tower_twice |
+| `paper_slap` | 0.8 s | ElevenLabs: a newspaper or letter laid flat on a table (replaces the synth) | sold_eiffel_tower_twice |
+| `paper_rustle` | 1.8 s | ElevenLabs: a newspaper or letters crinkling (replaces the synth) | sold_eiffel_tower_twice |
+| `envelope_slip` | 1.0 s | ElevenLabs: an envelope slid into a hand (replaces the synth) | sold_eiffel_tower_twice |
 | `key_lock` | 1.0 s | synth: a key, tumblers and a bolt sliding home (bolt lands at 0.6 s) | sold_eiffel_tower_twice |
 | `chandelier_tinkle` | 2.0 s | synth: crystal drops tinkling in a gust | sold_eiffel_tower_twice |
-| `suitcase_latch` | 0.6 s | synth: a lid dropped shut, two catches clicking | sold_eiffel_tower_twice |
+| `suitcase_latch` | 0.8 s | ElevenLabs: a lid dropped shut, two catches clicking (replaces the synth) | sold_eiffel_tower_twice |
 | `bill_unroll` | 1.4 s | synth: a long paper roll flapping open, the end landing on stone | sold_eiffel_tower_twice |
 | `rotary_dial` | 2.2 s | synth: a candlestick phone lifted, three digits dialled | sold_eiffel_tower_twice |
 | `door_burst` | 1.8 s | synth: double doors kicked in, splinters, bounce off the walls | sold_eiffel_tower_twice |
 | `ship_horn` | 3.2 s | synth: a deep two-note liner horn | sold_eiffel_tower_twice |
-| `cigar_puff` | 0.9 s | synth: a draw on a cigar, the ember crackling | sold_eiffel_tower_twice |
+| `cigar_puff` | 1.2 s | ElevenLabs: a draw on a cigar, the ember crackling (replaces the synth) | sold_eiffel_tower_twice |
 | `coin_palm` | 0.7 s | synth: a coin pinging into a palm | sold_eiffel_tower_twice |
 | `limo_pull_away` | 4.0 s | synth: an old car idling up and driving off, panning left | sold_eiffel_tower_twice |
 | `cafe_murmur` | 10.0 s | synth: café chatter, cutlery and cups (one-shot, covers a 9 s setup) | sold_eiffel_tower_twice |
@@ -97,3 +101,29 @@ Where the files live (git-ignored: the user's audio stays on disk; this catalog 
 | `amb_macro_tabletop_day` | 10.0 s | synth: a heavy curtained room, clock tick, far street (loop; auto-plays under `macro_tabletop`) | sold_eiffel_tower_twice |
 | `amb_fbi_office_day` | 10.0 s | synth: office: lamp buzz, clock, a typewriter in the next room (loop; auto-plays under `fbi_office`) | sold_eiffel_tower_twice |
 | `amb_harbour_ny_night` | 14.0 s | synth: night dock: water lap, idling liner, rope creak, bell buoy (loop; auto-plays under `harbour_ny`) | sold_eiffel_tower_twice |
+| `car_vintage_drive_off` | 6.0 s | ElevenLabs: 1920s car starts, revs and drives off over cobbles with an awooga horn | sold_eiffel_tower_twice |
+| `car_vintage_putter` | 5.0 s | ElevenLabs: 1920s car engine puttering (loop under a car ride) | sold_eiffel_tower_twice |
+| `ship_horn_steam` | 6.0 s | ElevenLabs: deep steamship horn with a harbour echo | sold_eiffel_tower_twice |
+| `amb_harbour_night_real` | 10.0 s | ElevenLabs: night harbour: water lap on a hull, engine rumble, ropes, gull (loop) | sold_eiffel_tower_twice |
+| `amb_paris_street_day_real` | 10.0 s | ElevenLabs: 1920s Paris street by day: cart, pigeons, chatter (loop) | sold_eiffel_tower_twice |
+| `amb_hotel_room_clock_real` | 10.0 s | ElevenLabs: quiet grand room, ticking clock (loop; very quiet, mix about -24 dB) | sold_eiffel_tower_twice |
+| `cash_register_kaching` | 3.5 s | ElevenLabs: paper receipt unrolling then a brass cash register ka-ching | sold_eiffel_tower_twice |
+| `rubber_stamp` | 0.8 s | ElevenLabs: wooden rubber stamp thunk on paper (quiet file, normalise) | sold_eiffel_tower_twice |
+| `key_turn_heavy_lock` | 1.8 s | ElevenLabs: skeleton key turning in a heavy lock | sold_eiffel_tower_twice |
+| `door_kick_splinter` | 1.5 s | ElevenLabs: door kicked in, splintering crash | sold_eiffel_tower_twice |
+| `police_whistle` | 1.5 s | ElevenLabs: one long police whistle blast | sold_eiffel_tower_twice |
+| `phone_candlestick_dial` | 3.0 s | ElevenLabs: 1920s candlestick phone dialled | sold_eiffel_tower_twice |
+| `iron_tower_groan` | 2.5 s | ElevenLabs: huge iron tower creak and groan | sold_eiffel_tower_twice |
+| `men_ooh_murmur` | 2.0 s | ElevenLabs: group of men low impressed 'ooh' | sold_eiffel_tower_twice |
+| `banknotes_counted` | 3.0 s | ElevenLabs: banknotes counted out by hand | sold_eiffel_tower_twice |
+| `brass_sting_ominous` | 2.5 s | ElevenLabs: low ominous brass stab | sold_eiffel_tower_twice |
+| `amb_cafe_night_real` | 10.0 s | ElevenLabs: Paris cafe at night, glasses, chatter (loop) | sold_eiffel_tower_twice |
+| `amb_quiet_room_clock_real` | 8.0 s | ElevenLabs: quiet curtained room, slow clock, far street (loop; very quiet) | sold_eiffel_tower_twice |
+| `amb_police_office_typewriter_real` | 8.0 s | ElevenLabs: police office, typewriter clacks, clock (loop) | sold_eiffel_tower_twice |
+| `hmph_female` | 1.0 s | ElevenLabs: a woman's dismissive 'hmph' | sold_eiffel_tower_twice |
+| `coin_saucer` | 1.0 s | ElevenLabs: a coin dropped on a café saucer | sold_eiffel_tower_twice |
+| `rust_flakes_cobble` | 1.5 s | ElevenLabs: rust flakes rattling down onto cobbles | sold_eiffel_tower_twice |
+| `banknotes_palm_slap` | 1.2 s | ElevenLabs: crisp banknotes slapped into a palm | sold_eiffel_tower_twice |
+| `bolt_tap_stone` | 0.8 s | ElevenLabs: a single iron bolt tapped and dropped on stone (quiet file, normalise) | sold_eiffel_tower_twice |
+| `wallet_open` | 0.9 s | ElevenLabs: a leather wallet opened | sold_eiffel_tower_twice |
+| `footsteps_run` | 2.0 s | ElevenLabs: quick running footsteps on wood | sold_eiffel_tower_twice |

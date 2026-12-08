@@ -22,6 +22,8 @@ const wallpaper = () =>
     for (let x = 0; x < 256; x += 64) for (let y = 16; y < 256; y += 48) g.fillRect(x + 8, y, 10, 14);
   });
 
+const WALL_DIM = 0.48;
+
 const rug = () =>
   canvasTexture(256, 512, (g) => {
     g.fillStyle = "#7a1a1e";
@@ -38,19 +40,21 @@ export const buildHotelSalon = (mats: Mats): Piece => {
   const wall = new THREE.MeshStandardMaterial({ map: wallpaper(), roughness: 0.95 });
   wall.map!.wrapS = wall.map!.wrapT = THREE.RepeatWrapping;
   wall.map!.repeat.set(5, 2);
+  wall.color.setRGB(WALL_DIM * 1.08, WALL_DIM * 0.95, WALL_DIM * 1.12); // paper dimmed hard: the shared fill and ambient would otherwise wash it flat
   const white = mats.flat("#efe9dc", { roughness: 0.7 });
+  const paint = mats.flat("#7a666a", { roughness: 0.7 }); // wainscot and ceiling, dimmed
   const gold = mats.flat("#c9a14a", { roughness: 0.4, metalness: 0.5 });
   const wood = mats.textured("tex_wood_planks", "#8a5a38");
 
   const shell = new THREE.Group();
   box(shell, mats.textured("tex_wood_planks", "#b07a4a"), x1 - x0, 0.1, z1 - z0, 0, -0.05, (z0 + z1) / 2, 1.0);
-  box(shell, white, x1 - x0, 0.1, z1 - z0, 0, h, (z0 + z1) / 2);
+  box(shell, paint, x1 - x0, 0.1, z1 - z0, 0, h, (z0 + z1) / 2);
   box(shell, wall, x1 - x0, h, 0.2, 0, h / 2, z0 - 0.1);
   for (const s of [-1, 1]) box(shell, wall, 0.2, h, z1 - z0, s * (x1 + 0.1) * (s < 0 ? -x0 / x1 : 1), h / 2, (z0 + z1) / 2);
   // panelling (wainscot) and crown moulding
-  for (const s of [-1, 1]) box(shell, white, 0.08, 1.1, z1 - z0, s * (x1 - 0.04), 0.55, (z0 + z1) / 2);
-  box(shell, white, x1 - x0, 1.1, 0.08, 0, 0.55, z0 + 0.04);
-  box(shell, white, x1 - x0, 0.2, 0.12, 0, h - 0.1, z0 + 0.06);
+  for (const s of [-1, 1]) box(shell, paint, 0.08, 1.1, z1 - z0, s * (x1 - 0.04), 0.55, (z0 + z1) / 2);
+  box(shell, paint, x1 - x0, 1.1, 0.08, 0, 0.55, z0 + 0.04);
+  box(shell, paint, x1 - x0, 0.2, 0.12, 0, h - 0.1, z0 + 0.06);
   const r = new THREE.Mesh(new THREE.PlaneGeometry(3, 6.2), new THREE.MeshStandardMaterial({ map: rug(), roughness: 1 }));
   r.rotation.x = -Math.PI / 2;
   r.position.set(SALON.tableX, 0.012, -1.5);
@@ -130,6 +134,17 @@ export const buildHotelSalon = (mats: Mats): Piece => {
   shadowed(table);
   root.add(table);
 
+  const haloMat = new THREE.MeshBasicMaterial({
+    map: canvasTexture(128, 128, (g) => {
+      const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+      gr.addColorStop(0, "rgba(255,207,143,0.95)");
+      gr.addColorStop(0.45, "rgba(255,190,110,0.32)");
+      gr.addColorStop(1, "rgba(255,180,100,0)");
+      g.fillStyle = gr;
+      g.fillRect(0, 0, 128, 128);
+    }),
+    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false,
+  });
   // chandeliers (y 3.4, z -2.6 and -0.6): brass ring, crystal drops, one warm light each
   const chands: { g: THREE.Group; light: THREE.PointLight; bulb: THREE.MeshBasicMaterial; ph: number }[] = [];
   for (const [i, cz] of [-2.6, -0.6].entries()) {
@@ -149,9 +164,14 @@ export const buildHotelSalon = (mats: Mats): Piece => {
       d.position.set(Math.cos(a) * 0.45, -0.12, Math.sin(a) * 0.45);
       g.add(d);
     }
-    const light = new THREE.PointLight("#ffd9a0", 0, 9, 1.5);
+    const light = new THREE.PointLight("#ffd9a0", 0, 6.5, 2);
     light.position.set(0, -0.1, 0);
     g.add(light);
+    // warm hotspot on the ceiling above the fixture
+    const spot = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 2.2), haloMat);
+    spot.rotation.x = Math.PI / 2;
+    spot.position.set(SALON.tableX, h - 0.07, cz);
+    root.add(spot);
     root.add(g);
     chands.push({ g, light, bulb, ph: i * 1.7 });
   }
@@ -185,11 +205,15 @@ export const buildHotelSalon = (mats: Mats): Piece => {
       b.position.set(s * 0.12, 0.08, 0.12);
       g.add(b);
     }
-    const l = new THREE.PointLight("#ffcf8f", 0, 5, 1.5);
-    l.position.set(0, 0.05, 0.3);
+    const l = new THREE.PointLight("#ffcf8f", 0, 2.8, 2);
+    l.position.set(0, 0.05, 0.4);
+    // soft additive halo on the wall behind the fixture
+    const halo = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 2.4), haloMat);
+    halo.position.set(0, 0.05, 0.03);
+    g.add(halo);
     g.add(l);
     root.add(g);
-    practicals.push({ light: l, base: 6 });
+    practicals.push({ light: l, base: 14 });
   };
   sconce(-1.0, z0 + 0.05, 0);
   sconce(1.8, z0 + 0.05, 0);
@@ -213,7 +237,7 @@ export const buildHotelSalon = (mats: Mats): Piece => {
     for (const p of practicals) p.light.intensity = p.base * (0.75 + 0.25 * Math.min(1, t));
     const gust = ctx.state.gust ?? 0;
     for (const ch of chands) {
-      ch.light.intensity = 18 * lamp;
+      ch.light.intensity = 32 * lamp;
       ch.bulb.color.setRGB(3, 2.4, 1.4).multiplyScalar(0.25 + 0.75 * lamp);
       ch.g.rotation.z = (0.015 + 0.09 * gust) * Math.sin(ctx.frame * 0.22 + ch.ph);
       ch.g.rotation.x = (0.01 + 0.06 * gust) * Math.sin(ctx.frame * 0.17 + ch.ph);

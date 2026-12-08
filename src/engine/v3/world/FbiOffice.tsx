@@ -114,7 +114,7 @@ export const buildFbiOffice = (mats: Mats): Piece => {
   }
   // cork board
   const cork = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.2), new THREE.MeshStandardMaterial({ map: corkBoard(), roughness: 0.95 }));
-  cork.position.set(FBI.board[0], FBI.board[1], BACK + 0.12);
+  cork.position.set(FBI.board[0], FBI.board[1], BACK + 0.125); // clear of the frame face at +0.12 (z-fight)
   shell.add(cork);
   box(shell, frame, 1.7, 1.3, 0.03, FBI.board[0], FBI.board[1], BACK + 0.105);
   shadowed(shell, false, true);
@@ -170,8 +170,6 @@ export const buildFbiOffice = (mats: Mats): Piece => {
 
   const update = (ctx: WorldCtx) => {
     phone.visible = !ctx.state.period; // 1920s: the modern desk phone goes
-    bulbMat.color.setRGB(3, 2.6, 1.6).multiplyScalar(1 + 0.03 * Math.sin(ctx.frame * 0.9));
-    lamp.intensity = 9 * (1 + 0.03 * Math.sin(ctx.frame * 0.9));
   };
   return { root, update };
 };
