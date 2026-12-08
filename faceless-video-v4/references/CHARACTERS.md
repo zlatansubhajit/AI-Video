@@ -208,6 +208,7 @@ phrase (about every 1-1.5 s for the speaker), never mid-word. Override single fe
 | wink | one arc, one dot | one raised | wide smile | |
 | calm_closed | closed lines | flat | smile | |
 | skeptical | sideways | one raised | dash | |
+| curious | wide dots | one high arc | small o | leans in 6: a puzzled question, not anger |
 | small_surprise | dots | raised | small o | |
 | shock | big white circles | high arcs | big O | |
 | scared | big, small pupils | worried | gritted teeth | sweat drop |

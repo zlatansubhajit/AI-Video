@@ -92,9 +92,9 @@ export const REPLICA = { camera: [1.4, 0, 6.2] as [number, number, number], tabl
 export const VAN = { benchX: 0.45, rearZ: -2.2 };
 
 /** tower base: near pier's front corner, far pier corner, bolt plate, rust, axis z, café kiosk and tables [x,z] */
-export const TOWER = { pier: [-2.4, 0, -1.2] as [number, number, number], pierR: [38.4, 0, -1.2] as [number, number, number], bolt: [-2.3, 1.3, -1.0] as [number, number, number], rust: [-3, 6, -3] as [number, number, number], axisZ: -22, kiosk: [7.5, 0, -0.5] as [number, number, number], cafeA: [5.6, 3.0] as [number, number], cafeB: [7.0, 1.6] as [number, number] };
+export const TOWER = { pier: [-2.4, 0, -1.2] as [number, number, number], pierR: [38.4, 0, -1.2] as [number, number, number], bolt: [-2.3, 1.3, -1.0] as [number, number, number], rust: [-3, 6, -3] as [number, number, number], axisZ: -22, kiosk: [7.5, 0, -0.5] as [number, number, number], cafeA: [5.6, 3.0] as [number, number], cafeB: [7.0, 1.6] as [number, number], cafeChairs: [[5.0, 3.0, 1], [6.2, 3.0, -1], [6.75, 1.15, 1]] as [number, number, number][] };
 /** hotel salon: room x -4.5..4.5, z -5..3; long table x 0.6, z -3.6..0.6; doors x 3.0 on the back wall */
-export const SALON = { x0: -4.5, x1: 4.5, z0: -5, z1: 3, h: 4.2, deskX: -2.2, deskZ: -3.55, deskSeatZ: -4.3, seatL: -0.45, seatR: 1.65, winL: -2.6, winR: 0.6, doorX: 3.0, tableX: 0.6, tableZ0: -3.6, tableZ1: 0.6, tableY: 0.76 };
+export const SALON = { x0: -4.5, x1: 4.5, z0: -5, z1: 3, h: 4.2, deskX: -2.2, deskZ: -3.35, deskSeatZ: -4.45, seatL: -0.45, seatR: 1.65, winL: -2.6, winR: 0.6, doorX: 3.0, tableX: 0.6, tableZ0: -3.6, tableZ1: 0.6, tableY: 0.76 };
 /** harbour: dock edge z, ship hull side z, lower deck rail */
 export const HARBOUR = { dockZ: -3.5, hullZ: -4.2, railY: 4.2, railAt: [0.4, 4.2, -4.6] as [number, number, number] };
 
@@ -152,7 +152,7 @@ export const ANCHORS: Record<string, [number, number, number]> = {
   cafe_table_a: [TOWER.cafeA[0], 0, TOWER.cafeA[1]],
   cafe_table_b: [TOWER.cafeB[0], 0, TOWER.cafeB[1]],
   /** hotel salon */
-  salon_desk: [SALON.deskX, 0, SALON.deskZ - 0.4], // his card stands inside the desk depth (see S02 LETTER1)
+  salon_desk: [SALON.deskX, 0, SALON.deskSeatZ], // behind the desk: the seated card (drawn 0.45 m toward the lens) stays behind its back edge
   salon_doors: [SALON.doorX, 0, -4.4],
   salon_head: [0.6, 0, -4.1],
   salon_seat_1: [SALON.seatL, 0, -2.8],

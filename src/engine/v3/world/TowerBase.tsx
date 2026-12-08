@@ -59,7 +59,8 @@ const awning = () =>
 
 export const buildTowerBase = (mats: Mats): Piece => {
   const root = new THREE.Group();
-  const iron = mats.flat("#5a3a2a", { roughness: 0.8, metalness: 0.2 });
+  // own copies: the night floodlight sets their emissive
+  const iron = mats.flat("#5a3a2a", { roughness: 0.8, metalness: 0.2 }).clone();
   const stone = mats.textured("tex_cobblestone", "#b8aa94");
 
   // pier of the near leg (front corner TOWER.pier), the bolt plate with giant rivets on its corner
@@ -99,17 +100,21 @@ export const buildTowerBase = (mats: Mats): Piece => {
   }
   geos.push(...lattice(V(c, 38, zc), V(c, 92, zc), 2 * half(38), 2 * half(92), 22, 0.32));
   root.add(merged(geos, iron));
-  const ironLight = mats.flat("#7a5038", { roughness: 0.7, metalness: 0.25 });
+  const ironLight = mats.flat("#7a5038", { roughness: 0.7, metalness: 0.25 }).clone();
   for (const [i, rotY] of [0, Math.PI / 2, Math.PI, -Math.PI / 2].entries()) {
     const face = new THREE.Group();
     face.position.set(c, 0, zc);
     face.rotation.y = rotY;
-    for (const [R, tube] of [[15.5, 0.55], [14.6, 0.22]]) {
-      const arch = shadowed(new THREE.Mesh(new THREE.TorusGeometry(R, tube, 6, 40, Math.PI), i % 2 ? iron : ironLight));
-      arch.position.set(0, 3.6, off(10));
-      arch.scale.y = 0.95;
-      face.add(arch);
+    // feet on the leg bases (pier tops, 18.6 m out), the crown leaning in 13 degrees to the first platform's edge
+    const pivot = new THREE.Group();
+    pivot.position.set(0, 3.2, 18.5);
+    pivot.rotation.x = -0.23;
+    for (const [R, tube] of [[18.6, 0.6], [17.7, 0.24]]) {
+      const arch = shadowed(new THREE.Mesh(new THREE.TorusGeometry(R, tube, 6, 48, Math.PI), i % 2 ? iron : ironLight));
+      arch.scale.y = 15 / 18.6;
+      pivot.add(arch);
     }
+    face.add(pivot);
     root.add(face);
   }
   // first platform: a square ring with a lighter gallery band; second: a solid deck; the top cabin, beacon and spire
@@ -153,45 +158,88 @@ export const buildTowerBase = (mats: Mats): Piece => {
     top.position.set(tx, 0.74, tz);
     cafe.add(top);
     rod(cafe, mats.flat("#2a2a2a"), [tx, 0, tz], [tx, 0.74, tz], 0.03);
-    for (const a of [0.6, 2.4, 4.4]) {
-      const cx = tx + Math.cos(a) * 0.75, cz = tz + Math.sin(a) * 0.75;
-      box(cafe, wood, 0.4, 0.04, 0.4, cx, 0.46, cz);
-      box(cafe, wood, 0.4, 0.45, 0.04, cx + Math.cos(a) * 0.19, 0.7, cz + Math.sin(a) * 0.19).rotation.y = -a;
-      for (const [lx, lz] of [[-0.17, -0.17], [0.17, -0.17], [-0.17, 0.17], [0.17, 0.17]]) rod(cafe, wood, [cx + lx, 0, cz + lz], [cx + lx, 0.46, cz + lz], 0.015, 4);
-    }
+  }
+  // bistro chairs right under the seated cast (TOWER.cafeChairs: x, z, facing), backs on the outer side and edge-on to
+  // the lens, so no chair back stands in front of anyone
+  for (const [cx0, cz, f] of TOWER.cafeChairs) {
+    const cx = cx0 - f * 0.1;
+    box(cafe, wood, 0.4, 0.04, 0.4, cx, 0.46, cz);
+    box(cafe, wood, 0.04, 0.45, 0.38, cx - f * 0.2, 0.7, cz);
+    for (const [lx, lz] of [[-0.17, -0.17], [0.17, -0.17], [-0.17, 0.17], [0.17, 0.17]]) rod(cafe, wood, [cx + lx, 0, cz + lz], [cx + lx, 0.46, cz + lz], 0.015, 4);
   }
   root.add(cafe);
 
-  // iron lamp posts along x = -6 and x = 9
+  // glow halos (additive sprites) around every practical: faint by day, strong at night
+  const haloTex = canvasTexture(128, 128, (g) => {
+    const r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    r.addColorStop(0, "rgba(255,220,160,1)");
+    r.addColorStop(0.25, "rgba(255,190,110,0.45)");
+    r.addColorStop(1, "rgba(255,170,90,0)");
+    g.fillStyle = r;
+    g.fillRect(0, 0, 128, 128);
+  });
+  const halos: { s: THREE.Sprite; day: number; night: number }[] = [];
+  const halo = (x: number, y: number, z: number, size: number) => {
+    const m = new THREE.SpriteMaterial({ map: haloTex, color: "#ffffff", transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false });
+    const sp = new THREE.Sprite(m);
+    sp.position.set(x, y, z);
+    sp.scale.setScalar(size);
+    root.add(sp);
+    halos.push({ s: sp, day: 0.15, night: 0.9 });
+  };
+
+  // lamp posts (x = -6 and 9, plus one in front of the café): glowing heads, warm light; the two by the action are
+  // spot lights pointing down that cast real shadows of the cast on the cobbles
   const lampMat = mats.flat("#26303a", { roughness: 0.55, metalness: 0.4 });
   const lampGlow = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 2, 1.2), toneMapped: false });
-  for (const [lx, lz] of [[-6, 1], [-6, -8], [9, 1], [9, -8]]) {
+  type Lamp = { light: THREE.Light; day: number; night: number };
+  const lamps: Lamp[] = [];
+  const spot = (x: number, y: number, z: number, tx: number, tz: number, day: number, night: number, angle = 0.95) => {
+    const l = new THREE.SpotLight("#ffc27a", day, 11, angle, 0.65, 1.4);
+    l.position.set(x, y, z);
+    l.target.position.set(tx, 0, tz);
+    l.castShadow = true;
+    l.shadow.mapSize.set(1024, 1024);
+    l.shadow.bias = -0.0006;
+    l.shadow.camera.near = 0.3;
+    root.add(l, l.target);
+    lamps.push({ light: l, day, night });
+  };
+  for (const [lx, lz] of [[-6, 1], [-6, -8], [9, 1], [9, -8], [8.6, 4.2]]) {
     rod(root, lampMat, [lx, 0, lz], [lx, 3.4, lz], 0.07, 8);
     box(root, lampMat, 0.3, 0.12, 0.3, lx, 0.06, lz);
     const g = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 8), lampGlow);
     g.position.set(lx, 3.6, lz);
     root.add(g);
-    // practical: a warm pool on the cobbles and on the cast near the lamp
-    if (lz > 0) {
+    halo(lx, 3.6, lz, 1.6);
+    if (lz < 0) continue;
+    if (lx === -6) {
       const pl = new THREE.PointLight("#ffc27a", 10, 9, 1.5);
       pl.position.set(lx, 3.3, lz);
       root.add(pl);
-    }
+      lamps.push({ light: pl, day: 10, night: 30 });
+    } else spot(lx, 3.45, lz, lx - 1.2, lz + (lz > 2 ? -0.8 : 1.2), 12, 55);
   }
-  // café practicals: a row of bulbs along the awning edge and the warm light they throw on the tables
+  // café practicals: bulbs along the awning edge, each with a halo, and a shadow-casting spot over the two tables
   const bulbMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 2.0, 1.1), toneMapped: false });
   for (let i = 0; i < 7; i++) {
     const b = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), bulbMat);
     b.position.set(kx - 1.6 + i * (3.2 / 6), 2.22 + 0.05 * Math.sin(i * 1.3), kz + 0.88);
     root.add(b);
+    halo(b.position.x, b.position.y, b.position.z + 0.02, 0.55);
   }
-  const cafeLight = new THREE.PointLight("#ffc98a", 12, 7, 1.5);
-  cafeLight.position.set(kx - 0.8, 2.1, kz + 1.6);
-  root.add(cafeLight);
+  spot(kx - 1.2, 2.3, kz + 1.0, 6.2, 2.4, 10, 45, 1.05);
+  const fill = new THREE.PointLight("#ffd29a", 0, 6, 1.5); // a warm front fill on the faces after dark
+  fill.position.set(6.4, 2.0, 4.6);
+  root.add(fill);
+  lamps.push({ light: fill, day: 0, night: 14 });
 
   // low-sun rays slanting through the tower lattice onto the plaza (additive cones, strongest near the ground)
+  const rays: THREE.Mesh[] = [];
   for (const [x0, z0, x1, z1, r] of [[c + 6, zc - 4, -1.5, 0.5, 2.6], [c + 2, zc, 3.5, -1.5, 2.0], [c + 10, zc - 6, 6.5, 2.5, 2.4], [c - 2, zc + 4, -4.5, -2.5, 1.6]]) {
-    root.add(lightShaft(V(x0, 45, z0 - 35), V(x1, 0, z1), r * 0.35, r, "#ffcf8a", 0.14, 32));
+    const m = lightShaft(V(x0, 45, z0 - 35), V(x1, 0, z1), r * 0.35, r, "#ffcf8a", 0.14, 32);
+    root.add(m);
+    rays.push(m);
   }
 
   // low golden sun beside the tower's right side
@@ -209,7 +257,15 @@ export const buildTowerBase = (mats: Mats): Piece => {
   ];
   for (const p of world) root.add(p.root);
   const update = (ctx: WorldCtx) => {
+    // night share from the blended preset glow (0 by day, 2.4 at night): lights rise, sun and rays go, the tower is floodlit
+    const n = Math.max(0, Math.min(1, ctx.glow / 2.4));
     sun.scale.setScalar(1 + 0.01 * Math.sin(ctx.frame * 0.05));
+    sun.visible = n < 0.5;
+    for (const r of rays) r.visible = n < 0.5;
+    for (const l of lamps) l.light.intensity = l.day + (l.night - l.day) * n;
+    for (const h of halos) (h.s.material as THREE.SpriteMaterial).opacity = (h.day + (h.night - h.day) * n) * (0.94 + 0.06 * Math.sin(ctx.frame * 0.3 + h.s.position.x));
+    iron.emissive.setRGB(0.55, 0.32, 0.1).multiplyScalar(0.55 * n);
+    ironLight.emissive.setRGB(0.6, 0.36, 0.12).multiplyScalar(0.55 * n);
     for (const p of world) p.update?.(ctx);
   };
   return { root, update };

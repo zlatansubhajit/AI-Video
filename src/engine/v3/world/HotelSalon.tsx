@@ -2,7 +2,7 @@
 // rug, a long table with six chairs, a writing desk under the left window, two chandeliers, drapes, a side table
 // with a candlestick phone, white double doors (state.doorsOpen 0..1 bursts them toward the lens) and the Paris
 // view with the tower in both windows. state.salonTime 0 morning .. 1 evening .. 2 night drives the window
-// colour, the cool shaft and the chandeliers; it eases over then.fade. Chandeliers sway and drapes billow on gusts.
+// colour, the cool shaft and the chandeliers; it eases over then.fade. Chandeliers sway on gusts; the drapes hang still.
 import * as THREE from "three";
 import { Mats, Piece, WorldCtx, box, canvasTexture, rod, shadowed } from "./materials";
 import { SALON } from "./anchors";
@@ -73,7 +73,7 @@ export const buildHotelSalon = (mats: Mats): Piece => {
   shadowed(shell, false, true);
   root.add(shell);
 
-  // drapes beside each window: hinged at the top so they billow on gusts
+  // drapes beside each window: hanging still
   const drapeMat = mats.flat("#7a1a2a", { roughness: 0.95, side: THREE.DoubleSide });
   const drapes: THREE.Mesh[] = [];
   for (const wx of [SALON.winL, SALON.winR]) for (const s of [-1, 1]) {
@@ -121,9 +121,9 @@ export const buildHotelSalon = (mats: Mats): Piece => {
   };
   for (const sx of [SALON.seatL, SALON.seatR]) for (const z of [-2.8, -1.5, -0.2]) chair(sx, z, sx < SALON.tableX ? 1 : -1, "x");
   // writing desk facing the room, its high-backed chair behind it (he sits behind the desk, facing the lens)
-  box(table, wood, 1.3, 0.06, 1.1, SALON.deskX, 0.76, SALON.deskZ, 1.0);
-  for (const sx of [-1, 1]) box(table, wood, 0.08, 0.72, 1.0, SALON.deskX + sx * 0.6, 0.36, SALON.deskZ);
-  box(table, wood, 1.12, 0.6, 0.04, SALON.deskX, 0.42, SALON.deskZ + 0.5); // modesty panel toward the room
+  box(table, wood, 1.3, 0.06, 1.0, SALON.deskX, 0.76, SALON.deskZ, 1.0);
+  for (const sx of [-1, 1]) box(table, wood, 0.08, 0.72, 0.9, SALON.deskX + sx * 0.6, 0.36, SALON.deskZ);
+  box(table, wood, 1.12, 0.6, 0.04, SALON.deskX, 0.42, SALON.deskZ + 0.46); // modesty panel toward the room
   chair(SALON.deskX, SALON.deskSeatZ, 1, "z", 0.85);
   box(table, wood, 0.45, 0.06, 0.45, 3.8, 0.72, -2.6, 1.0);
   rod(table, wood, [3.8, 0, -2.6], [3.8, 0.72, -2.6], 0.04);
@@ -223,10 +223,7 @@ export const buildHotelSalon = (mats: Mats): Piece => {
     shaft.visible = morning > 0.02;
     (shaft.material as THREE.Material).opacity = morning;
     (shaft.material as THREE.Material).transparent = true;
-    drapes.forEach((d, i) => {
-      d.rotation.x = (0.02 + 0.2 * gust) * Math.sin(ctx.frame * 0.12 + i);
-      d.rotation.z = 0.03 * gust * Math.sin(ctx.frame * 0.2 + i * 2);
-    });
+    // drapes stay still: billowing swung them through the window frames and sconces (user review)
     const open = smooth(ctx.state.doorsOpen ?? 0);
     leaves[0].rotation.y = open * 1.9; // left leaf swings toward +z (the lens)
     leaves[1].rotation.y = -open * 1.9;
