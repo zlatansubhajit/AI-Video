@@ -77,3 +77,23 @@ Where the files live (git-ignored: the user's audio stays on disk; this catalog 
 | `heist_phone_ring` | 0.45 s | synth: one phone ring burst (repeat it) | billionaire_ran_his_own_heist |
 | `heist_pop` | 0.11 s | synth: a tiny pop, a key tap | billionaire_ran_his_own_heist |
 | `heist_walla_swell` | 2.1 s | synth: a crowd murmur swelling | billionaire_ran_his_own_heist |
+| `stamp_thunk` | 0.5 s | synth: a rubber stamp thumped on a letter (`scripts/v4/eiffel_audio.py`) | sold_eiffel_tower_twice |
+| `paper_slap` | 0.4 s | synth: a newspaper or letter laid flat on a table | sold_eiffel_tower_twice |
+| `paper_rustle` | 0.9 s | synth: a newspaper or letters crinkling | sold_eiffel_tower_twice |
+| `envelope_slip` | 0.5 s | synth: an envelope slid into a hand | sold_eiffel_tower_twice |
+| `key_lock` | 1.0 s | synth: a key, tumblers and a bolt sliding home (bolt lands at 0.6 s) | sold_eiffel_tower_twice |
+| `chandelier_tinkle` | 2.0 s | synth: crystal drops tinkling in a gust | sold_eiffel_tower_twice |
+| `suitcase_latch` | 0.6 s | synth: a lid dropped shut, two catches clicking | sold_eiffel_tower_twice |
+| `bill_unroll` | 1.4 s | synth: a long paper roll flapping open, the end landing on stone | sold_eiffel_tower_twice |
+| `rotary_dial` | 2.2 s | synth: a candlestick phone lifted, three digits dialled | sold_eiffel_tower_twice |
+| `door_burst` | 1.8 s | synth: double doors kicked in, splinters, bounce off the walls | sold_eiffel_tower_twice |
+| `ship_horn` | 3.2 s | synth: a deep two-note liner horn | sold_eiffel_tower_twice |
+| `cigar_puff` | 0.9 s | synth: a draw on a cigar, the ember crackling | sold_eiffel_tower_twice |
+| `coin_palm` | 0.7 s | synth: a coin pinging into a palm | sold_eiffel_tower_twice |
+| `limo_pull_away` | 4.0 s | synth: an old car idling up and driving off, panning left | sold_eiffel_tower_twice |
+| `cafe_murmur` | 10.0 s | synth: café chatter, cutlery and cups (one-shot, covers a 9 s setup) | sold_eiffel_tower_twice |
+| `amb_tower_base_day` | 14.0 s | synth: Paris boulevard: breeze, far traffic, sparrows, a horn (loop; auto-plays under `tower_base`) | sold_eiffel_tower_twice |
+| `amb_hotel_salon_day` | 12.0 s | synth: a grand room: room tone, clock tick, muffled corridor (loop; auto-plays under `hotel_salon`) | sold_eiffel_tower_twice |
+| `amb_macro_tabletop_day` | 10.0 s | synth: a heavy curtained room, clock tick, far street (loop; auto-plays under `macro_tabletop`) | sold_eiffel_tower_twice |
+| `amb_fbi_office_day` | 10.0 s | synth: office: lamp buzz, clock, a typewriter in the next room (loop; auto-plays under `fbi_office`) | sold_eiffel_tower_twice |
+| `amb_harbour_ny_night` | 14.0 s | synth: night dock: water lap, idling liner, rope creak, bell buoy (loop; auto-plays under `harbour_ny`) | sold_eiffel_tower_twice |
