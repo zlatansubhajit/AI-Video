@@ -466,7 +466,8 @@ export class CutoutRig {
     // held prop
     if (f.prop && !pose.noArms) {
       const a = asset(this.set, f.prop);
-      const hold = pose.prop ?? { hand: "front" as const, angle: a.axis === "upright_top" ? -Math.PI / 2 : a.axis === "center" ? 0 : -1.05 };
+      const def = a.axis === "upright_top" ? -Math.PI / 2 : a.axis === "center" ? 0 : -1.05;
+      const hold = !pose.prop ? { hand: "front" as const, angle: def } : pose.prop.rel ? { ...pose.prop, angle: def + pose.prop.angle } : pose.prop;
       const [hx, hy] = hold.at ? [hold.at[0] * HD, hold.at[1] * HD] : hold.hand === "front" ? handFront : handBack;
       this.propSprite(f.prop, hx, hy, hold.angle, !!hold.behind, mirrored);
       // contact = a hand anywhere on the prop's shaft (a lute neck, a broom handle), not only at the grip point

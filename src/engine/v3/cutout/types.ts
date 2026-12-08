@@ -70,6 +70,8 @@ export type PropHold = {
   /** world angle of the prop axis in the rig plane, radians counter-clockwise from "forward" */
   angle: number;
   behind?: boolean;
+  /** `angle` is an offset from the asset's default hold angle (a propTilt key on an action with no prop pose) */
+  rel?: boolean;
   /** grip resting at this point (HD from the hip) instead of in the hand: an instrument on the lap */
   at?: [number, number];
 };

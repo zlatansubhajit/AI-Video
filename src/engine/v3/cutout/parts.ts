@@ -146,7 +146,8 @@ export const applyParts = (p: Pose, t: PartTracks, frame: number, geom: RigGeom)
   arm(t.handF, "front");
   arm(t.handB, "back");
   if (t.propHand.length || t.propTilt.length || t.propBehind.length) {
-    const base = p.prop ?? { hand: "front" as const, angle: -Math.PI / 2 };
+    // no prop pose: tilt from the asset's own default hold (Cutout2D), not a fixed -90 that turned papers sideways
+    const base = p.prop ?? { hand: "front" as const, angle: 0, rel: true };
     p.prop = {
       ...base,
       hand: stepAt(t.propHand, frame) ?? base.hand,

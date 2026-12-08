@@ -10,6 +10,7 @@ import { buildTrees } from "./Trees";
 import { buildClouds } from "./Clouds";
 import { buildBackdrop } from "./Backdrop";
 import { buildHills } from "./Hills";
+import { lightShaft } from "./Vfx";
 
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 
@@ -80,30 +81,60 @@ export const buildTowerBase = (mats: Mats): Piece => {
   pier.add(plate);
   root.add(pier);
 
-  // legs: near (left) and far right, both leaning toward the tower axis
-  const c = (px + TOWER.pierR[0] - 2) / 2;
-  const legTop = (x: number) => V(x + (c - x) * 0.55, 57, TOWER.axisZ + 4);
-  const left = V(px, 3.2, pz), right = V(TOWER.pierR[0] - 2, 3.2, pz);
-  const lm = merged(lattice(left, legTop(px), 3.4, 1.8, 24, 0.09), iron);
-  const rm = merged(lattice(right, legTop(right.x), 3.4, 1.8, 24, 0.09), iron);
-  root.add(lm, rm);
-  box(root, stone, 4, 3, 4, TOWER.pierR[0] - 2, 1.5, pz, 1.2);
-  // first platform and the arch under it, then the tapering shaft to the top
-  const deck = new THREE.Group();
-  box(deck, iron, 40, 2.2, 14, c, 57.5, TOWER.axisZ, 1.5);
-  const arch = new THREE.Mesh(new THREE.TorusGeometry(15, 0.9, 6, 32, Math.PI), iron);
-  arch.position.set(c, 44, pz - 2);
-  deck.add(shadowed(arch));
-  root.add(deck);
-  const shaft = merged(lattice(V(c, 58, TOWER.axisZ), V(c, 160, TOWER.axisZ), 12, 0.8, 60, 0.22), iron);
-  root.add(shaft);
-  for (const y of [117, 150]) box(root, iron, y > 140 ? 4 : 9, 1.4, y > 140 ? 4 : 9, c, y, TOWER.axisZ);
+  // the tower: four legs on a 40 m square, each curving in as the outline narrows (half-width ~ exp(-y/34)), piers
+  // under all four, decorative arches on every face under the first platform (y 19), the legs meeting at the second
+  // platform (y 38), then the lattice shaft to the top cabin (y 92) and the spire (y 104)
+  const S = TOWER.pierR[0] - 2 - px;
+  const c = px + S / 2, zc = pz - S / 2;
+  const half = (y: number) => (S / 2 + 1.9) * Math.exp(-(y - 3.2) / 34);
+  const lw = (y: number) => 3.8 - 1.8 * Math.min(1, y / 38);
+  const off = (y: number) => half(y) - lw(y) / 2;
+  const geos: THREE.BufferGeometry[] = [];
+  const LY = [3.2, 8, 13, 19, 25, 31, 38];
+  const CORNERS: [number, number][] = [[-1, 1], [1, 1], [-1, -1], [1, -1]];
+  for (const [sx, sz] of CORNERS) {
+    const at = (y: number) => V(c + sx * off(y), y, zc + sz * off(y));
+    for (let i = 0; i < LY.length - 1; i++) geos.push(...lattice(at(LY[i]), at(LY[i + 1]), lw(LY[i]), lw(LY[i + 1]), 3, 0.16));
+    if (sx > 0 || sz < 0) box(root, stone, 4, 3.2, 4, c + sx * S / 2, 1.6, zc + sz * S / 2, 1.2);
+  }
+  geos.push(...lattice(V(c, 38, zc), V(c, 92, zc), 2 * half(38), 2 * half(92), 22, 0.32));
+  root.add(merged(geos, iron));
+  const ironLight = mats.flat("#7a5038", { roughness: 0.7, metalness: 0.25 });
+  for (const [i, rotY] of [0, Math.PI / 2, Math.PI, -Math.PI / 2].entries()) {
+    const face = new THREE.Group();
+    face.position.set(c, 0, zc);
+    face.rotation.y = rotY;
+    for (const [R, tube] of [[15.5, 0.55], [14.6, 0.22]]) {
+      const arch = shadowed(new THREE.Mesh(new THREE.TorusGeometry(R, tube, 6, 40, Math.PI), i % 2 ? iron : ironLight));
+      arch.position.set(0, 3.6, off(10));
+      arch.scale.y = 0.95;
+      face.add(arch);
+    }
+    root.add(face);
+  }
+  // first platform: a square ring with a lighter gallery band; second: a solid deck; the top cabin, beacon and spire
+  const ring = (y: number, w: number, band: number, hgt: number, mat: THREE.Material) => {
+    for (const s of [-1, 1]) {
+      box(root, mat, w, hgt, band, c, y, zc + s * (w - band) / 2, 1.5);
+      box(root, mat, band, hgt, w - 2 * band, c + s * (w - band) / 2, y, zc, 1.5);
+    }
+  };
+  ring(19, 2 * half(19) + 3, 5, 2.4, iron);
+  ring(20.8, 2 * half(19) + 2.4, 0.5, 1.2, mats.flat("#d9a86a", { roughness: 0.6 }));
+  box(root, iron, 2 * half(38) + 2.5, 1.8, 2 * half(38) + 2.5, c, 38, zc, 1.5);
+  ring(39.4, 2 * half(38) + 2, 0.4, 1, mats.flat("#d9a86a", { roughness: 0.6 }));
+  box(root, iron, 4.6, 3, 4.6, c, 93, zc);
+  box(root, ironLight, 2.8, 2, 2.8, c, 95.5, zc);
+  rod(root, iron, [c, 96.5, zc], [c, 105, zc], 0.25, 6);
+  const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.9, 12, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 2, 1.2), toneMapped: false }));
+  beacon.position.set(c, 97.6, zc);
+  root.add(beacon);
 
   // rust patches 4-8 m up the near leg (TOWER.rust), on the leg's front face
   const rt = rust(3);
   for (const [dx, y, s] of [[0, 6, 3.2], [0.6, 4.6, 2.2], [-0.5, 7.6, 2.4]]) {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(s, s), new THREE.MeshBasicMaterial({ map: rt, transparent: true, depthWrite: false, toneMapped: false, opacity: 0.8 }));
-    m.position.set(TOWER.rust[0] + dx, y, TOWER.rust[2] + 1.4 + (y - 6) * 0.1);
+    m.position.set(c - off(y) + dx, y, zc + off(y) + lw(y) / 2 + 0.06); // on the near leg's front face
     root.add(m);
   }
 
@@ -140,6 +171,27 @@ export const buildTowerBase = (mats: Mats): Piece => {
     const g = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 8), lampGlow);
     g.position.set(lx, 3.6, lz);
     root.add(g);
+    // practical: a warm pool on the cobbles and on the cast near the lamp
+    if (lz > 0) {
+      const pl = new THREE.PointLight("#ffc27a", 10, 9, 1.5);
+      pl.position.set(lx, 3.3, lz);
+      root.add(pl);
+    }
+  }
+  // café practicals: a row of bulbs along the awning edge and the warm light they throw on the tables
+  const bulbMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 2.0, 1.1), toneMapped: false });
+  for (let i = 0; i < 7; i++) {
+    const b = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), bulbMat);
+    b.position.set(kx - 1.6 + i * (3.2 / 6), 2.22 + 0.05 * Math.sin(i * 1.3), kz + 0.88);
+    root.add(b);
+  }
+  const cafeLight = new THREE.PointLight("#ffc98a", 12, 7, 1.5);
+  cafeLight.position.set(kx - 0.8, 2.1, kz + 1.6);
+  root.add(cafeLight);
+
+  // low-sun rays slanting through the tower lattice onto the plaza (additive cones, strongest near the ground)
+  for (const [x0, z0, x1, z1, r] of [[c + 6, zc - 4, -1.5, 0.5, 2.6], [c + 2, zc, 3.5, -1.5, 2.0], [c + 10, zc - 6, 6.5, 2.5, 2.4], [c - 2, zc + 4, -4.5, -2.5, 1.6]]) {
+    root.add(lightShaft(V(x0, 45, z0 - 35), V(x1, 0, z1), r * 0.35, r, "#ffcf8a", 0.14, 32));
   }
 
   // low golden sun beside the tower's right side

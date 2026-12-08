@@ -111,14 +111,20 @@ export const buildHotelSalon = (mats: Mats): Piece => {
   box(table, wood, 1.3, 0.07, SALON.tableZ1 - SALON.tableZ0, SALON.tableX, SALON.tableY - 0.035, (SALON.tableZ0 + SALON.tableZ1) / 2, 1.0);
   for (const [lx, lz] of [[-0.55, -3.4], [0.55, -3.4], [-0.55, 0.4], [0.55, 0.4]]) box(table, wood, 0.1, SALON.tableY - 0.07, 0.1, SALON.tableX + lx, (SALON.tableY - 0.07) / 2, lz);
   const seat = mats.flat("#6a1a24", { roughness: 0.9 });
-  for (const sx of [-0.15 - 0.6, 1.35 + 0.6]) for (const z of [-2.8, -1.5, -0.2]) {
-    const f = sx < 0.6 ? 1 : -1;
-    box(table, seat, 0.45, 0.08, 0.5, sx - f * 0.1, 0.46, z);
-    box(table, wood, 0.06, 0.55, 0.5, sx - f * 0.33, 0.78, z);
-    for (const [lx, lz] of [[-0.2, -0.22], [0.2, -0.22], [-0.2, 0.22], [0.2, 0.22]]) rod(table, wood, [sx - f * 0.1 + lx, 0, z + lz], [sx - f * 0.1 + lx, 0.46, z + lz], 0.025, 4);
-  }
-  box(table, wood, 1.3, 0.06, 0.7, SALON.deskX, 0.76, SALON.deskZ + 0.1, 1.0);
-  for (const sx of [-1, 1]) box(table, wood, 0.08, 0.72, 0.6, SALON.deskX + sx * 0.6, 0.36, SALON.deskZ + 0.1);
+  // chairs right under the seated hips (anchors salon_seat_*), backs on the outer side
+  const chair = (x: number, z: number, f: number, along: "x" | "z", backH = 0.55) => {
+    const [cx, cz] = along === "x" ? [x - f * 0.12, z] : [x, z - f * 0.12];
+    box(table, seat, 0.45, 0.08, 0.5, cx, 0.46, cz);
+    if (along === "x") box(table, wood, 0.06, backH, 0.5, x - f * 0.36, 0.5 + backH / 2, z);
+    else box(table, seat, 0.5, backH, 0.07, x, 0.5 + backH / 2, z - f * 0.36);
+    for (const [lx, lz] of [[-0.2, -0.22], [0.2, -0.22], [-0.2, 0.22], [0.2, 0.22]]) rod(table, wood, [cx + lx, 0, cz + lz], [cx + lx, 0.46, cz + lz], 0.025, 4);
+  };
+  for (const sx of [SALON.seatL, SALON.seatR]) for (const z of [-2.8, -1.5, -0.2]) chair(sx, z, sx < SALON.tableX ? 1 : -1, "x");
+  // writing desk facing the room, its high-backed chair behind it (he sits behind the desk, facing the lens)
+  box(table, wood, 1.3, 0.06, 1.1, SALON.deskX, 0.76, SALON.deskZ, 1.0);
+  for (const sx of [-1, 1]) box(table, wood, 0.08, 0.72, 1.0, SALON.deskX + sx * 0.6, 0.36, SALON.deskZ);
+  box(table, wood, 1.12, 0.6, 0.04, SALON.deskX, 0.42, SALON.deskZ + 0.5); // modesty panel toward the room
+  chair(SALON.deskX, SALON.deskSeatZ, 1, "z", 0.85);
   box(table, wood, 0.45, 0.06, 0.45, 3.8, 0.72, -2.6, 1.0);
   rod(table, wood, [3.8, 0, -2.6], [3.8, 0.72, -2.6], 0.04);
   shadowed(table);
@@ -150,8 +156,49 @@ export const buildHotelSalon = (mats: Mats): Piece => {
     chands.push({ g, light, bulb, ph: i * 1.7 });
   }
 
+  // practicals: a green banker's lamp on the desk and brass wall sconces, always on (stronger after dusk)
+  const glowMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(3, 2.3, 1.3), toneMapped: false });
+  const practicals: { light: THREE.PointLight; base: number }[] = [];
+  const lamp = new THREE.Group();
+  lamp.position.set(SALON.deskX - 0.45, 0.79, SALON.deskZ - 0.25);
+  box(lamp, gold, 0.16, 0.03, 0.12, 0, 0.015, 0);
+  rod(lamp, gold, [0, 0, 0], [0, 0.32, 0], 0.012);
+  const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.12, 0.1, 16, 1, true, 0, Math.PI * 2), mats.flat("#1f6a3a", { roughness: 0.35, side: THREE.DoubleSide }));
+  shade.position.set(0, 0.34, 0);
+  lamp.add(shade);
+  const bulbL = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 6), glowMat);
+  bulbL.position.set(0, 0.31, 0);
+  lamp.add(bulbL);
+  const lampLight = new THREE.PointLight("#ffc988", 0, 3.5, 1.5);
+  lampLight.position.set(0, 0.25, 0.1);
+  lamp.add(lampLight);
+  root.add(lamp);
+  practicals.push({ light: lampLight, base: 9 });
+  const sconce = (x: number, z: number, rotY: number) => {
+    const g = new THREE.Group();
+    g.position.set(x, 2.35, z);
+    g.rotation.y = rotY;
+    box(g, gold, 0.16, 0.3, 0.03, 0, 0, 0);
+    for (const s of [-1, 1]) {
+      rod(g, gold, [0, -0.05, 0], [s * 0.12, 0.02, 0.12], 0.01, 4);
+      const b = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 6), glowMat);
+      b.position.set(s * 0.12, 0.08, 0.12);
+      g.add(b);
+    }
+    const l = new THREE.PointLight("#ffcf8f", 0, 5, 1.5);
+    l.position.set(0, 0.05, 0.3);
+    g.add(l);
+    root.add(g);
+    practicals.push({ light: l, base: 6 });
+  };
+  sconce(-1.0, z0 + 0.05, 0);
+  sconce(1.8, z0 + 0.05, 0);
+  sconce(-3.9, z0 + 0.05, 0);
+  sconce(x0 + 0.05, -1.2, Math.PI / 2);
+  sconce(x1 - 0.05, -1.2, -Math.PI / 2);
+
   // the cool morning shaft through the left window onto the desk
-  const shaft = lightShaft(new THREE.Vector3(SALON.winL, 3.0, z0 + 0.3), new THREE.Vector3(SALON.winL + 0.9, 0, z0 + 2.2), 0.55, 1.1, "#cfe0ff", 0.35, 4);
+  const shaft = lightShaft(new THREE.Vector3(SALON.winL, 3.0, z0 + 0.3), new THREE.Vector3(SALON.winL + 0.9, 0, z0 + 2.2), 0.55, 1.1, "#dfe8ff", 0.5, 4);
   root.add(shaft);
   const sun = new THREE.PointLight("#bcd4ff", 0, 6, 1.5);
   sun.position.set(SALON.winL, 2.4, z0 + 0.8);
@@ -162,7 +209,8 @@ export const buildHotelSalon = (mats: Mats): Piece => {
     const t = Math.max(0, Math.min(2, ctx.state.salonTime ?? 0));
     const c = t < 1 ? mix(day, eve, t) : mix(eve, night, t - 1);
     viewMat.color.setRGB(c[0], c[1], c[2]);
-    const lamp = smooth((t - 0.2) / 0.8);
+    const lamp = 0.35 + 0.65 * smooth((t - 0.2) / 0.8);
+    for (const p of practicals) p.light.intensity = p.base * (0.75 + 0.25 * Math.min(1, t));
     const gust = ctx.state.gust ?? 0;
     for (const ch of chands) {
       ch.light.intensity = 18 * lamp;
