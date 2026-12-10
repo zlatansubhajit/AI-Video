@@ -124,7 +124,21 @@ export type ObjectDef =
   /** a small flame standing on `at`: appears at `from` with a burst, flares at `bloom`, goes out at `out` */
   | { type: "flame"; at: Place; from?: Anchor; bloom?: Anchor; out?: Anchor; scale?: number; color?: "orange" | "blue" }
   /** drops falling `fall` metres from `at`, one every `every` frames from `from` */
-  | { type: "drip"; at: Place; from?: Anchor; every?: number; fall?: number; /** glowing drops of this colour (default: water) */ color?: string; /** stop after this many drops */ count?: number };
+  | { type: "drip"; at: Place; from?: Anchor; every?: number; fall?: number; /** glowing drops of this colour (default: water) */ color?: string; /** stop after this many drops */ count?: number }
+  /** desert: the home-made Bluetooth thumper. `openAt` swings the panels open (6 f, 8 % overshoot), `pressAt` sinks the red switch,
+   *  speakers and rings pulse at 140 BPM from `beatFrom`, `dim` = speakers dim from there; `to` slides it from `at` between `from` (default "+0") and `until` (default "end") */
+  | { type: "thumper"; at: Place; openAt?: Anchor; pressAt?: Anchor; beatFrom?: Anchor; dim?: Anchor; to?: Place; from?: Anchor; until?: Anchor }
+  /** desert: the worm cut-out spinning on its head (billboard, ghost trail, sand tornado). `from` starts the spin (default "+0"),
+   *  `freezeAt` stops it turned 90 degrees in-plane with a sparkle, `spinAgainAt` restarts it; `height` metres (default 7) */
+  | { type: "worm_spin"; at: Place; from?: Anchor; freezeAt?: Anchor; spinAgainAt?: Anchor; height?: number;
+      /** from `pretzelAt` to `pretzelUntil` the upright worm_pretzel art replaces the spin (pop-in, bob, chain sparkle) */ pretzelAt?: Anchor; pretzelUntil?: Anchor }
+  /** desert: the worm_rise cut-out (camera-facing). Standing risen unless `riseAt`: then it climbs out of the sand in `riseFrames` (12) with a dust
+   *  burst; `shake` = budget wobble amplitude after the rise (default 0.35, 1.0 while rising); `dropAt` drops the red cap + gold chain on its head
+   *  (`dropFrames`, 5), `capAt` swaps to the capped art; `height` metres (default 9) */
+  | { type: "worm_rise"; at: Place; height?: number; riseAt?: Anchor; riseFrames?: number; shake?: number; capAt?: Anchor; dropAt?: Anchor; dropFrames?: number; /** start height of the drop in worm heights (default 1.2) */ dropFrom?: number };
+
+/** desert world state with anchors (resolved to global frames in resolve.ts): ripples = anchor, bulge {from, to 0..1, dur, start?}, shadow {from, dur, x?} */
+export type DesertStateDef = { ripples?: Anchor; bulge?: { from: Anchor; to: number; dur?: number; start?: number }; shadow?: { from: Anchor; dur?: number; x?: [number, number] } };
 
 export type VfxDef = {
   kind: VfxKind;
@@ -189,7 +203,7 @@ export type ShotDef = {
   dof?: number;
   /** focus distance in metres (default: distance to the camera target) */
   focus?: number;
-  state?: Pick<WorldState, "fieldTilled" | "harvest" | "holesHidden" | "alarm" | "screens" | "steam" | "rain" | "soil" | "neighbor" | "gateOpen" | "police" | "shelvesEmpty" | "lampDim" | "tallyFrom" | "headlightAt" | "swatVan" | "cashGlowFrom" | "salonTime" | "doorsOpen" | "ship" | "shipDur" | "period" | "roomDay">;
+  state?: Pick<WorldState, "fieldTilled" | "harvest" | "holesHidden" | "alarm" | "screens" | "steam" | "rain" | "soil" | "neighbor" | "gateOpen" | "police" | "shelvesEmpty" | "lampDim" | "tallyFrom" | "headlightAt" | "swatVan" | "cashGlowFrom" | "salonTime" | "doorsOpen" | "ship" | "shipDur" | "period" | "roomDay"> & DesertStateDef;
   /** switch the light and/or world state part-way through the shot (alarm goes off, rain starts) */
   then?: { at: Anchor; light?: LightName3; state?: ShotDef["state"];
     /** frames the light and numeric state (gateOpen) take to change, starting at `at` (default 0 = a cut: alarm, lamp) */
@@ -211,9 +225,31 @@ export type ShotDef = {
   gusts?: Anchor[];
   /** impact shake on heavy hits only (fall, slam, explosion): damped, at most 8 frames, never handheld (CAMERA.md) */
   shake?: { at: Anchor; amp?: number; frames?: number }[];
+  /** a photoreal video plate in a letterbox (image y 180-1380 of 1080x1920); the 3D stage is not drawn.
+   *  `src` is relative to public/ without extension; `from` = frames into the plate; `scale` = push start -> end */
+  plate?: { src: string; from?: number; scale?: [number, number]; punch?: { at: Anchor; scale: number }; flash?: Anchor; topText?: { text: string; at: Anchor } };
+  /** black bars (360 px top and bottom) slide in at `in` and out at `out` over `frames` (default 8) */
+  letterbox?: { in?: Anchor; out?: Anchor; frames?: number; /** top-bar text that pops in at `at` (like the plate topText) */ text?: { text: string; at: Anchor } };
+  /** one white frame at this anchor */
+  flash?: Anchor;
+  /** from `at` to the shot end every clock is pinned to that frame, with a grey-out of `grey` (default 0.1) */
+  freeze?: { at: Anchor; grey?: number };
+  /** UI overlays (phone card, volume bar, REC, wireless icon, stamp) */
+  ui?: UiDef[];
 };
 
-export type Transition = { type: "dip_black" | "dip_white" | "flash" | "whip"; /** frames each side (flash: after the cut) */ frames?: number; dir?: 1 | -1 };
+/** x, y, w, h are fractions of the frame */
+export type UiDef =
+  | { kind: "phone_ui"; at: Anchor; until?: Anchor; title: string; y?: number }
+  | { kind: "volume_bar"; steps: { at: Anchor; pct: number }[]; until?: Anchor; y?: number }
+  | { kind: "rec_ui"; at: Anchor; until?: Anchor; x?: number; y?: number; w?: number; h?: number }
+  | { kind: "wireless_icon"; at: Anchor; until?: Anchor; x: number; y: number; size?: number }
+  | { kind: "stamp"; at: Anchor; text: string; until?: Anchor };
+
+export type Transition =
+  | { type: "dip_black" | "dip_white" | "flash" | "whip"; /** frames each side (flash: after the cut) */ frames?: number; dir?: 1 | -1 }
+  /** VHS look over the last `frames` (default 15) while the shot's own frames play backwards at 4x */
+  | { type: "rewind"; frames?: number; dir?: never };
 
 export type HoleDef = {
   id: string;

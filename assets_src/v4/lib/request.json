@@ -742,6 +742,24 @@
    "path": "assets_src/v4/lib/raw/parts_hats_6.png"
   },
   {
+   "id": "parts_torsos_7",
+   "type": "parts",
+   "kind": "torso",
+   "items": [
+    {
+     "id": "tunic_desert_scarf",
+     "text": "a sand-beige hooded desert tunic, the hood down and folded flat behind the collar, a tattered khaki scarf wrapped twice round the top with frayed edges (no loose tails), a dark brown belt with two small square pouches"
+    }
+   ],
+   "size": [
+    1536,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "2D flat cartoon costume pieces, FRONT VIEW, landscape canvas 1536x1024. One separate TORSOS in a row, evenly spaced, empty background around each, bottoms on one baseline. Keep the bottom-right corner of the canvas empty. Draw ONLY the torso: NO head, NO neck, NO arms, NO legs, NO hands.\nEACH TORSO is one plain straight-sided can, all the same size and shape, about 1.5 times as tall as it is wide, symmetrical: straight vertical sides, rounded shoulders, a rounded bottom, a shallow dip at the top centre where a head will sit. Keep the silhouette plain and straight: the code bends it into a tapered box, a pear, a flared cup or a barrel and makes the two sides uneven, so all the character is in the paint. SLEEVELESS: nothing sticks out past the outline: no sleeves, no cape, no loose cloth, no shoulder pads past the sides.\nCLOTHES ARE PAINT: the costume is painted onto the can as flat colour areas and bold simple patterns; no fabric folds, no wrinkles, no 3D armour plates.\nLINES AND COLOUR: bold black outline, the same weight on all of them (about 1.2 % of the canvas width); thinner lines for pattern edges; completely flat saturated colours: NO shading, NO shine, NO gloss, NO highlight streak, NO shadow underneath (light and gloss are added later by the renderer).\n1 a sand-beige hooded desert tunic, the hood down and folded flat behind the collar, a tattered khaki scarf wrapped twice round the top with frayed edges (no loose tails), a dark brown belt with two small square pouches.\nBACKGROUND: perfectly flat solid magenta #FF00FF, nothing else; no shadow, no ground, no text, no watermark.",
+   "path": "assets_src/v4/lib/raw/parts_torsos_7.png"
+  },
+  {
    "id": "mst_farmer_red",
    "type": "extra",
    "size": [
@@ -922,6 +940,19 @@
    "slot": "moustache",
    "widthFrac": 0.85,
    "path": "assets_src/v4/lib/raw/mst_short_black.png"
+  },
+  {
+   "id": "goggles_brass",
+   "type": "extra",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.\nSame art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.\nbig round brass aviator goggles with riveted rims and a thick dark leather strap running off both sides; the two round lenses are empty holes (background colour shows through) so drawn eyes show inside them",
+   "slot": "glasses",
+   "widthFrac": 1.9,
+   "path": "assets_src/v4/lib/raw/goggles_brass.png"
   },
   {
    "id": "prop_shovel",
@@ -1636,6 +1667,48 @@
    "axis": "center",
    "noMirror": false,
    "path": "assets_src/v4/lib/raw/prop_suitcase_cash.png"
+  },
+  {
+   "id": "prop_phone_hand",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a black smartphone held upright, seen from the back-front edge: thin black body, the whole screen a flat plain mid-grey rectangle (the engine draws the screen), rounded corners",
+   "lengthHD": 0.35,
+   "axis": "upright_top",
+   "noMirror": false,
+   "path": "assets_src/v4/lib/raw/prop_phone_hand.png"
+  },
+  {
+   "id": "prop_cap_red",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "green",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid green #00FF00 background, no shadow, no text, 1024x1024. red baseball cap, flat green #00FF00 background",
+   "lengthHD": 3.0,
+   "axis": "upright_top",
+   "noMirror": false,
+   "path": "assets_src/v4/lib/raw/prop_cap_red.png"
+  },
+  {
+   "id": "prop_chain_gold",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "green",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid green #00FF00 background, no shadow, no text, 1024x1024. gold cuban chain in a U loop, flat green #00FF00 background",
+   "lengthHD": 6.0,
+   "axis": "upright_top",
+   "noMirror": false,
+   "path": "assets_src/v4/lib/raw/prop_chain_gold.png"
   },
   {
    "id": "tex_cracked_earth",

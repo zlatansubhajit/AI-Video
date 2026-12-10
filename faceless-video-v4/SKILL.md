@@ -82,8 +82,11 @@ written brief and return a short report.
    for a new task.
 
 5. **Concurrency.** Two agents never write the same files. Only one agent at a time bundles `build/site` or
-   renders, because the GPU and the bundle are shared. Agents on disjoint files can run in parallel, for example
-   audio while a set is being fixed. Background agents report back by themselves, so never poll them.
+   renders, because the GPU and the bundle are shared. **Only one heavy agent runs at a time** (`fv-fixer`,
+   `fv-audio`, `fv-asset-gen`, `fv-image-judge`, or any Docker render, bundle or ingest, the orchestrator's own
+   included): parallel heavy agents crashed the user's machine. At most one lightweight agent (`fv-git`,
+   `fv-qa-reader`) may run beside it. Subagents are for saving tokens, not for parallelism: queue heavy items
+   one after another. Background agents report back by themselves, so never poll them.
 
 6. **STATE.md (between sessions).** At every STOP and after every revision round, update
    `src/episodes/<slug>/STATE.md` (from `templates/STATE.md`) and commit it with the phase's commit. Start a new

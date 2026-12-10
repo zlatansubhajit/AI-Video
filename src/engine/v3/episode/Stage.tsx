@@ -25,6 +25,7 @@ import { buildCoinRain, buildGlobe, buildGoldRock, buildMark, PathAt, trailDashe
 import { buildPlow } from "../world/Plow";
 import { buildDrip, buildFlame } from "../world/Flame";
 import { buildBomb } from "../world/Bomb";
+import { buildDesertObject, DESERT_TEXTURES } from "../world/DesertObjects";
 import { ANCHORS } from "../world/anchors";
 import { evalCamera, placeCamera } from "../camera/moves";
 import { ACTION_PROPS, AUTO_PROP, glanceAt, motionAt, overlayAt, ResolvedActor, ResolvedEpisode, ResolvedShot, shotAtFrame, trackAt, whipYawAt } from "./resolve";
@@ -48,6 +49,7 @@ export const episodeTextures = (ep: ResolvedEpisode, set: AssetSet): string[] =>
     for (const o of s.objects) if (o.def.type === "prop") ids.push(o.def.id);
     if (s.army) ids.push(...s.army.cards, ...(s.army.banners ? ["prop_banner"] : []));
     if (s.objects.some((o) => o.def.type === "lantern")) ids.push("prop_lantern");
+    if (s.objects.some((o) => o.def.type === "worm_spin" || o.def.type === "worm_rise")) ids.push(...DESERT_TEXTURES);
   }
   return ids.filter((id) => set.assets[id]);
 };
@@ -271,6 +273,8 @@ const buildStage = (ep: ResolvedEpisode, assets: V3Assets, atlas: CrowdAtlasData
         inner = buildDrip(() => ({ from: o.frame ?? shot.start, every: def.every ?? 12, fall: def.fall ?? 0.3, color: def.color, count: def.count }));
       } else if (def.type === "bomb") {
         inner = buildBomb(() => ({ from: o.frame, scale: def.scale }));
+      } else if (def.type === "thumper" || def.type === "worm_spin" || def.type === "worm_rise") {
+        inner = buildDesertObject(mats, o)!;
       } else {
         inner = { root: propCard(mats, "prop_lantern", undefined, 0, false) };
         thing = { billboard: true, lantern: new THREE.Vector3(o.at[0], o.at[1] + 0.22, o.at[2] + 0.12) };

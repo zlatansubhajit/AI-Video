@@ -49,7 +49,10 @@ def delivery(text):
 
 
 # eleven_multilingual_v2 has no audio tags: a style becomes livelier or calmer voice settings (stability, style)
-STYLE_SETTINGS = {"shouting": (0.2, 0.85), "panicked": (0.22, 0.8), "whispers": (0.55, 0.15), "sarcastic": (0.35, 0.65)}
+STYLE_SETTINGS = {"shouting": (0.2, 0.85), "panicked": (0.22, 0.8), "whispers": (0.55, 0.15), "sarcastic": (0.35, 0.65),
+                  "trailer": (0.70, 0.10), "robot": (0.90, 0.0)}
+# trailer = the narrator's slow, low film-trailer register; robot = a flat device announcement
+STYLE_SPEED = {"trailer": 0.85, "robot": 1.1}
 
 
 class ElevenLabs:
@@ -86,7 +89,7 @@ class ElevenLabs:
         body = {
             "text": prefix + text,
             "model_id": model,
-            "voice_settings": {"stability": stability, "similarity_boost": 0.75, "style": style, "use_speaker_boost": True, "speed": round(self.speed, 3)},
+            "voice_settings": {"stability": stability, "similarity_boost": 0.75, "style": style, "use_speaker_boost": True, "speed": round(min(1.2, max(0.7, self.speed * STYLE_SPEED.get(how, 1.0))), 3)},
         }
         r = self.requests.post(url, params={"output_format": "mp3_44100_128"}, json=body, headers={"xi-api-key": self.key}, timeout=300)
         if r.status_code != 200:

@@ -365,7 +365,35 @@ const tilledSoil = (seed: number) => {
   });
 };
 
+/** golden desert sand: ochre field, fine wind ripples (light crest over a shade line), soft darker patches, grain */
+const desertSand = (seed: number) => {
+  const r = rng(seed), S = 512;
+  return canvasTexture(S, S, (g) => {
+    const gr = g.createLinearGradient(0, 0, S, S);
+    gr.addColorStop(0, "#d9a35f"); gr.addColorStop(0.5, "#c8914f"); gr.addColorStop(1, "#d3994f");
+    g.fillStyle = gr; g.fillRect(0, 0, S, S);
+    for (let i = 0; i < 26; i++) blotch(g, U(r, 0, S), U(r, 0, S), U(r, 60, 150), U(r, 1, 2.4), pick(r, ["185,129,63", "226,176,110"]), 0.22);
+    const N = 22; // wavy parallel ripples; whole periods per tile so it tiles
+    for (let k = 0; k < N; k++) {
+      const y0 = (k + 0.5) * (S / N), ph = U(r, 0, TAU), amp = U(r, 3, 7);
+      for (const [dy, col, w] of [[0, "rgba(255,226,170,0.34)", 1.6], [2.4, "rgba(120,70,36,0.3)", 1.3]] as [number, string, number][]) {
+        g.beginPath();
+        for (let x = 0; x <= S; x += 8) {
+          const y = y0 + dy + Math.sin((x / S) * TAU * 3 + ph) * amp + Math.sin((x / S) * TAU * 7 + ph * 2) * 1.4;
+          if (x) g.lineTo(x, y); else g.moveTo(x, y);
+        }
+        g.strokeStyle = col; g.lineWidth = w; g.stroke();
+      }
+    }
+    for (let i = 0; i < 2600; i++) {
+      g.fillStyle = r() < 0.5 ? "rgba(255,232,180,0.16)" : "rgba(110,64,30,0.14)";
+      g.fillRect(U(r, 0, S), U(r, 0, S), 1.5, 1.5);
+    }
+  });
+};
+
 const PAINTERS: Record<string, () => THREE.Texture> = {
+  tex_desert_sand: () => desertSand(23),
   tex_wood_planks: () => planks(11, 9, ["#c99150", "#c08848", "#d29a58", "#bb8444", "#cc9454"], "#5a2a0e"),
   tex_barn_boards_red: () => planks(12, 10, ["#a63e31", "#9c382c", "#ae4536", "#a23b2e"], "#4a1610", true),
   tex_city_wall_stone: () => stone(13, 9, ["#c9b89f", "#bfae95", "#d1c1a8", "#b8a68c"], "#958670"),

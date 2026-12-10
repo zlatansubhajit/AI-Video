@@ -166,4 +166,6 @@ export const ANCHORS: Record<string, [number, number, number]> = {
   ship_rail: HARBOUR.railAt,
   dock_lamp: [2.6, 0, 0.6],
   fish_crate: [-0.4, 0, 2.0],
+  /** desert: where the thumper stands */
+  thumper_spot: [-0.9, 0, 0],
 };

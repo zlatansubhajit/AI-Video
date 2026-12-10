@@ -85,6 +85,12 @@ export type WorldState = {
   period?: boolean;
   /** macro_tabletop by day: curtains drawn, one window shaft */
   roomDay?: boolean;
+  /** desert (global frames; shots.ts writes anchor strings, resolve.ts turns them into numbers, so the world only sees numbers): sand ripple rings travel toward thumper_spot from this frame, with dust puffs */
+  ripples?: number | string;
+  /** desert: a dune hump at (2,0,-6) rises from `start` (default 0) to `to` (0..1) over `dur` frames from `from` */
+  bulge?: { from: number | string; to: number; dur?: number; start?: number };
+  /** desert: a huge soft shadow sweeps across the play area (x from -22 to 22 unless `x`) from `from` over `dur` */
+  shadow?: { from: number | string; dur?: number; x?: [number, number] };
 };
 
 export type WorldCtx = {

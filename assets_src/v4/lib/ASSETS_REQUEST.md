@@ -1,6 +1,6 @@
 # Asset request: shared v3 library
 
-121 required images. Reply **"assets placed"** when they are saved.
+126 required images. Reply **"assets placed"** when they are saved.
 
 ## Rules (read first)
 1. Generate the style master first, approve it, and attach `assets_src/v4/lib/raw/style_master.png` as the style/character reference to every other generation. Keep the same model, aspect ratio and seed if the tool has one.
@@ -60,6 +60,7 @@ docker compose run --rm remotion python3 scripts/v3/assets_request.py --check as
 - [ ] `assets_src/v4/lib/raw/parts_hair_4.png`
 - [ ] `assets_src/v4/lib/raw/parts_hats_5.png`
 - [ ] `assets_src/v4/lib/raw/parts_hats_6.png`
+- [ ] `assets_src/v4/lib/raw/parts_torsos_7.png`
 - [ ] `assets_src/v4/lib/raw/mst_farmer_red.png`
 - [ ] `assets_src/v4/lib/raw/mst_banker_grey.png`
 - [ ] `assets_src/v4/lib/raw/mst_baker_brown.png`
@@ -74,6 +75,7 @@ docker compose run --rm remotion python3 scripts/v3/assets_request.py --check as
 - [ ] `assets_src/v4/lib/raw/sack_mask_hand.png`
 - [ ] `assets_src/v4/lib/raw/ski_mask_black.png`
 - [ ] `assets_src/v4/lib/raw/mst_short_black.png`
+- [ ] `assets_src/v4/lib/raw/goggles_brass.png`
 - [ ] `assets_src/v4/lib/raw/prop_shovel.png`
 - [ ] `assets_src/v4/lib/raw/prop_pickaxe.png`
 - [ ] `assets_src/v4/lib/raw/prop_spoon.png`
@@ -125,6 +127,9 @@ docker compose run --rm remotion python3 scripts/v3/assets_request.py --check as
 - [ ] `assets_src/v4/lib/raw/prop_rubber_stamp.png`
 - [ ] `assets_src/v4/lib/raw/prop_suitcase.png`
 - [ ] `assets_src/v4/lib/raw/prop_suitcase_cash.png`
+- [ ] `assets_src/v4/lib/raw/prop_phone_hand.png`
+- [ ] `assets_src/v4/lib/raw/prop_cap_red.png`
+- [ ] `assets_src/v4/lib/raw/prop_chain_gold.png`
 - [ ] `assets_src/v4/lib/raw/tex_cracked_earth.png`
 - [ ] `assets_src/v4/lib/raw/tex_tilled_soil.png`
 - [ ] `assets_src/v4/lib/raw/tex_grass.png`
@@ -874,6 +879,22 @@ LINES AND COLOUR: bold black outline (about 4 % of the circle's width); thinner 
 BACKGROUND: perfectly flat solid magenta #FF00FF, nothing else; no shadow, no text, no watermark.
 ```
 
+### parts_torsos_7
+- Type: parts
+- Size: 1536x1024
+- Background: magenta #FF00FF
+- torso parts, in this order: tunic_desert_scarf
+- Save as: `assets_src/v4/lib/raw/parts_torsos_7.png`
+
+```
+2D flat cartoon costume pieces, FRONT VIEW, landscape canvas 1536x1024. One separate TORSOS in a row, evenly spaced, empty background around each, bottoms on one baseline. Keep the bottom-right corner of the canvas empty. Draw ONLY the torso: NO head, NO neck, NO arms, NO legs, NO hands.
+EACH TORSO is one plain straight-sided can, all the same size and shape, about 1.5 times as tall as it is wide, symmetrical: straight vertical sides, rounded shoulders, a rounded bottom, a shallow dip at the top centre where a head will sit. Keep the silhouette plain and straight: the code bends it into a tapered box, a pear, a flared cup or a barrel and makes the two sides uneven, so all the character is in the paint. SLEEVELESS: nothing sticks out past the outline: no sleeves, no cape, no loose cloth, no shoulder pads past the sides.
+CLOTHES ARE PAINT: the costume is painted onto the can as flat colour areas and bold simple patterns; no fabric folds, no wrinkles, no 3D armour plates.
+LINES AND COLOUR: bold black outline, the same weight on all of them (about 1.2 % of the canvas width); thinner lines for pattern edges; completely flat saturated colours: NO shading, NO shine, NO gloss, NO highlight streak, NO shadow underneath (light and gloss are added later by the renderer).
+1 a sand-beige hooded desert tunic, the hood down and folded flat behind the collar, a tattered khaki scarf wrapped twice round the top with frayed edges (no loose tails), a dark brown belt with two small square pouches.
+BACKGROUND: perfectly flat solid magenta #FF00FF, nothing else; no shadow, no ground, no text, no watermark.
+```
+
 ### mst_farmer_red
 - Type: extra
 - Size: 1024x1024
@@ -1028,6 +1049,18 @@ a plain black knitted ski mask (balaclava) covering the whole head, one slim wid
 Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
 Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
 a short neat near-black moustache, slightly arched, ends trimmed short and rounded (not curled)
+```
+
+### goggles_brass
+- Type: extra
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/lib/raw/goggles_brass.png`
+
+```
+Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
+Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
+big round brass aviator goggles with riveted rims and a thick dark leather strap running off both sides; the two round lenses are empty holes (background colour shows through) so drawn eyes show inside them
 ```
 
 ### prop_shovel
@@ -1538,6 +1571,36 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 
 ```
 Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. the same brown leather suitcase seen from the front with its lid swung open upward, packed to the brim with stacks of green banknotes in paper bands (second state of prop_suitcase: attach it)
+```
+
+### prop_phone_hand
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/lib/raw/prop_phone_hand.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a black smartphone held upright, seen from the back-front edge: thin black body, the whole screen a flat plain mid-grey rectangle (the engine draws the screen), rounded corners
+```
+
+### prop_cap_red
+- Type: prop
+- Size: 1024x1024
+- Background: green #00FF00
+- Save as: `assets_src/v4/lib/raw/prop_cap_red.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid green #00FF00 background, no shadow, no text, 1024x1024. red baseball cap, flat green #00FF00 background
+```
+
+### prop_chain_gold
+- Type: prop
+- Size: 1024x1024
+- Background: green #00FF00
+- Save as: `assets_src/v4/lib/raw/prop_chain_gold.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid green #00FF00 background, no shadow, no text, 1024x1024. gold cuban chain in a U loop, flat green #00FF00 background
 ```
 
 ### tex_cracked_earth

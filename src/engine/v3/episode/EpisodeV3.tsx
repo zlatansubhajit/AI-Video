@@ -7,6 +7,10 @@ import { CrowdAtlasData, loadCrowdAtlas } from "../cutout/CrowdAtlas";
 import { Captions } from "../overlays/Captions";
 import { Callouts } from "../overlays/Callouts";
 import { Cctv } from "../overlays/Cctv";
+import { Bars, BarText, Plate } from "../overlays/Plate";
+import { UiLayer } from "../overlays/Ui";
+import { VhsOverlay, VhsWrap } from "../overlays/Vhs";
+import { barsAt, clockFrame, makeFx } from "./fx";
 import { crowdNeeded, episodeTextures, Stage } from "./Stage";
 import { overlayAt, resolveEpisode, shotAtFrame } from "./resolve";
 import { useV3Assets } from "./useAssets";
@@ -42,12 +46,17 @@ export const EpisodeV3: React.FC<{ def: EpisodeV3Def }> = ({ def }) => {
   const tier = tierForWidth(width);
   const shot = shotAtFrame(ep, frame);
   const veil = overlayAt(ep, frame);
+  const fxOf = useMemo(() => makeFx(def), [def]);
+  const fx = fxOf(shot);
+  const clock = clockFrame(frame, shot, fx);
+  const rewinding = !!fx.rewind && frame >= fx.rewind.start;
   const audio = def.audio === undefined ? `${def.slug}_mix.mp3` : def.audio;
   const k = width / 1080;
 
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      {assets && atlas !== undefined ? (
+      <VhsWrap frame={frame} on={rewinding}>
+      {assets && atlas !== undefined && !fx.plate ? (
         <ThreeCanvas
           width={width}
           height={height}
@@ -55,13 +64,21 @@ export const EpisodeV3: React.FC<{ def: EpisodeV3Def }> = ({ def }) => {
           gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
           camera={{ fov: 40, near: 0.1, far: 900 }}
         >
-          <Stage ep={ep} assets={assets} atlas={atlas} frame={frame} tier={tier} />
+          <Stage ep={ep} assets={assets} atlas={atlas} frame={clock} tier={tier} />
         </ThreeCanvas>
       ) : null}
       {shot.def.vignette ? (
         <AbsoluteFill style={{ background: `radial-gradient(ellipse 75% 60% at 50% 42%, rgba(0,0,0,0) 45%, rgba(12,6,20,${shot.def.vignette}) 100%)` }} />
       ) : null}
       {shot.def.cctv ? <Cctv frame={frame} /> : null}
+      {fx.freezeAt !== undefined && frame >= fx.freezeAt ? <AbsoluteFill style={{ backdropFilter: `grayscale(${fx.grey})`, background: `rgba(60,40,90,${fx.grey * 0.3})` }} /> : null}
+      {fx.plate ? <Plate plate={fx.plate} start={shot.start} end={shot.end} /> : null}
+      {fx.letterbox && !fx.plate ? <Bars cover={barsAt(fx.letterbox, frame)} /> : null}
+      {fx.letterbox?.text && !fx.plate ? <BarText text={fx.letterbox.text.text} at={fx.letterbox.text.at} frame={frame} /> : null}
+      {fx.flash === frame ? <AbsoluteFill style={{ background: "#fff" }} /> : null}
+      </VhsWrap>
+      {rewinding ? <VhsOverlay frame={frame} /> : null}
+      {fx.ui.length ? <UiLayer items={fx.ui} /> : null}
       {veil.alpha > 0 ? <AbsoluteFill style={{ background: veil.color, opacity: veil.alpha }} /> : null}
       {assets && def.captions !== false ? <Captions words={def.words} /> : null}
       {assets ? <Callouts list={shot.callouts} /> : null}

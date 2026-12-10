@@ -10905,6 +10905,143 @@
     "headc": "gangster__headc",
     "hat": "gangster__hat"
    }
+  },
+  "goggles_brass": {
+   "file": "goggles_brass.png",
+   "w": 512,
+   "h": 216,
+   "kind": "extra",
+   "slot": "glasses",
+   "widthFrac": 1.9,
+   "anchor": {
+    "x": 255.6,
+    "y": 107.25
+   },
+   "holes": [
+    [
+     152.8,
+     107.3
+    ],
+    [
+     358.4,
+     107.2
+    ]
+   ]
+  },
+  "prop_phone_hand": {
+   "file": "prop_phone_hand.png",
+   "w": 296,
+   "h": 512,
+   "kind": "prop",
+   "axis": "upright_top",
+   "grip": {
+    "x": 147.5,
+    "y": 35.2
+   },
+   "axisDeg": -90.0,
+   "lengthPx": 480.0,
+   "lengthHD": 0.35,
+   "noMirror": false
+  },
+  "prop_cap_red": {
+   "file": "prop_cap_red.png",
+   "w": 512,
+   "h": 373,
+   "kind": "prop",
+   "axis": "upright_top",
+   "grip": {
+    "x": 255.5,
+    "y": 28.7
+   },
+   "axisDeg": -90.0,
+   "lengthPx": 342.0,
+   "lengthHD": 3.0,
+   "noMirror": false
+  },
+  "prop_chain_gold": {
+   "file": "prop_chain_gold.png",
+   "w": 512,
+   "h": 502,
+   "kind": "prop",
+   "axis": "upright_top",
+   "grip": {
+    "x": 255.5,
+    "y": 33.8
+   },
+   "axisDeg": -90.0,
+   "lengthPx": 471.0,
+   "lengthHD": 6.0,
+   "noMirror": false
+  },
+  "desert_backdrop": {
+   "file": "desert_backdrop.png",
+   "w": 4096,
+   "h": 1024,
+   "kind": "texture",
+   "tile": false
+  },
+  "desert_wanderer__torso": {
+   "file": "desert_wanderer__torso.png",
+   "w": 430,
+   "h": 544,
+   "kind": "part",
+   "r": 258.3,
+   "x": 0.0025,
+   "y": 1.8055
+  },
+  "desert_wanderer__head": {
+   "file": "desert_wanderer__head.png",
+   "w": 518,
+   "h": 497,
+   "kind": "part",
+   "r": 258.3,
+   "x": 0.0025,
+   "y": 0.0005,
+   "top": -0.96
+  },
+  "desert_wanderer": {
+   "file": "desert_wanderer.png",
+   "w": 558,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "none",
+   "head": {
+    "cx": 279.0,
+    "cy": 269.2,
+    "r": 258.3
+   },
+   "shoulders": {
+    "y": 693.7,
+    "left": 81.4,
+    "right": 475.3
+   },
+   "hipY": 973.0,
+   "face": {
+    "eyesY": -0.096,
+    "browsY": -0.365,
+    "mouthY": 0.365,
+    "featureScale": 1.0
+   },
+   "extras": [
+    "goggles_brass"
+   ],
+   "legHD": 1.048,
+   "outlineRatio": 0.0256,
+   "composed": {
+    "torso": "tunic_desert_scarf",
+    "torsoShape": "can",
+    "head": {
+     "h": 0.96,
+     "seed": 64
+    },
+    "torsoW": 0.82,
+    "torsoH": 0.85
+   },
+   "parts": {
+    "torso": "desert_wanderer__torso",
+    "head": "desert_wanderer__head"
+   }
   }
  },
  "refSize": {

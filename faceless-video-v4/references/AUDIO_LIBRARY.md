@@ -127,3 +127,32 @@ Where the files live (git-ignored: the user's audio stays on disk; this catalog 
 | `bolt_tap_stone` | 0.8 s | ElevenLabs: a single iron bolt tapped and dropped on stone (quiet file, normalise) | sold_eiffel_tower_twice |
 | `wallet_open` | 0.9 s | ElevenLabs: a leather wallet opened | sold_eiffel_tower_twice |
 | `footsteps_run` | 2.0 s | ElevenLabs: quick running footsteps on wood | sold_eiffel_tower_twice |
+| `dune_phonk_140_intro` (music/comedy) | 20.0 s | ElevenLabs SFX endpoint: drift phonk 140 BPM, distorted 808, cowbell lead (clips; low-pass it for a muffled intro) | dune_worm_bluetooth |
+| `dune_phonk_140_drop` (music/drama) | 20.0 s | ElevenLabs SFX endpoint: heavy drift phonk drop 140 BPM, 808 slides, cowbell, claps; loops | dune_worm_bluetooth |
+| `dune_tension_drone` (music/tension) | 16.0 s | ElevenLabs SFX endpoint: dark desert tension drone bed (quiet file) | dune_worm_bluetooth |
+| `braam_open` | 4.0 s | ElevenLabs: huge cinematic low brass braam hit with decaying tail | dune_worm_bluetooth |
+| `braam_swell` | 3.5 s | ElevenLabs: low brass swell into a short braam | dune_worm_bluetooth |
+| `braam_low_tail` | 12.0 s | ElevenLabs: very low sustained braam/sub drone tail (loop; flows into braam_open) | dune_worm_bluetooth |
+| `sand_hiss` | 3.5 s | ElevenLabs: sand hissing off giant scales | dune_worm_bluetooth |
+| `worm_growl` | 2.5 s | ElevenLabs: deep guttural giant-creature growl | dune_worm_bluetooth |
+| `worm_roar` | 4.5 s | ElevenLabs: gigantic monster roar | dune_worm_bluetooth |
+| `sand_explosion` | 3.0 s | ElevenLabs: sand explosion burst and fall | dune_worm_bluetooth |
+| `riser` | 4.0 s | ElevenLabs: cinematic tension riser | dune_worm_bluetooth |
+| `rumble_rising` | 5.0 s | ElevenLabs: ground rumble rising in intensity | dune_worm_bluetooth |
+| `rumble_deep` | 10.0 s | ElevenLabs: steady deep earth rumble (loop) | dune_worm_bluetooth |
+| `heartbeat_loop` | 4.0 s | ElevenLabs: slow heavy heartbeat pairs (loop) | dune_worm_bluetooth |
+| `chime_connect` | 1.5 s | ElevenLabs: generic two-note rising device-connected chime | dune_worm_bluetooth |
+| `vhs_rewind` | 1.2 s | ElevenLabs: VHS tape rewind squeal | dune_worm_bluetooth |
+| `wind_desert` | 6.0 s | ElevenLabs: desert wind bed (loop; quiet file) | dune_worm_bluetooth |
+| `metal_scrape` | 3.0 s | ElevenLabs: heavy metal dragged over sand and gravel (loop) | dune_worm_bluetooth |
+| `metal_thud_sand` | 1.5 s | ElevenLabs: heavy metal slammed into sand | dune_worm_bluetooth |
+| `switch_click` | 0.8 s | ElevenLabs: chunky plastic switch click | dune_worm_bluetooth |
+| `panel_clacks` | 1.2 s | ElevenLabs: two metal panels snapping open | dune_worm_bluetooth |
+| `hand_slap` | 0.6 s | ElevenLabs: hand slap on hard plastic (quiet file, normalise) | dune_worm_bluetooth |
+| `volume_beep` | 0.5 s | ElevenLabs: digital volume-up beep | dune_worm_bluetooth |
+| `vine_boom` | 2.0 s | ElevenLabs: vine-boom style low bass hit | dune_worm_bluetooth |
+| `tape_stop` | 1.5 s | ElevenLabs: tape-stop pitch drop | dune_worm_bluetooth |
+| `chain_jingle` | 1.2 s | ElevenLabs: heavy gold chain jingle | dune_worm_bluetooth |
+| `shutter` | 0.6 s | ElevenLabs: phone camera shutter | dune_worm_bluetooth |
+| `whoosh_a` | 1.0 s | ElevenLabs: punchy fast whoosh | dune_worm_bluetooth |
+| `whoosh_b` | 1.0 s | ElevenLabs: gritty sand-air whoosh | dune_worm_bluetooth |

@@ -51,5 +51,6 @@
  {"id":"police_b","torso":"police_tunic_navy","torsoShape":"taper","torsoSeed":36,"hair":"hair_short","hat":"hat_kepi_navy","head":{"h":1.03,"seed":88},"torsoW":0.85,"torsoH":0.85,"legs":0.4},
  {"id":"police_c","torso":"police_tunic_navy","torsoShape":"pear","torsoSeed":48,"hair":"hair_short","hat":"hat_kepi_navy","head":{"h":0.95,"seed":61},"torsoW":0.95,"torsoH":0.85,"legs":0.36},
  {"id":"police_sgt","torso":"police_tunic_navy","torsoShape":"barrel","torsoSeed":57,"hair":"hair_old_grey","hat":"hat_kepi_navy","head":{"h":0.94,"seed":76},"torsoW":1.05,"torsoH":0.77,"legs":0.33,"build":"stout","extras":["mst_short_black"]},
- {"id":"gangster","torso":"suit_pinstripe_navy","torsoShape":"barrel","torsoSeed":81,"hair":"hair_short","hat":"hat_fedora_grey","head":{"h":0.92,"seed":44},"torsoW":1.05,"torsoH":0.78,"legs":0.34,"build":"stout"}
+ {"id":"gangster","torso":"suit_pinstripe_navy","torsoShape":"barrel","torsoSeed":81,"hair":"hair_short","hat":"hat_fedora_grey","head":{"h":0.92,"seed":44},"torsoW":1.05,"torsoH":0.78,"legs":0.34,"build":"stout"},
+ {"id":"desert_wanderer","torso":"tunic_desert_scarf","torsoShape":"can","torsoSeed":5,"head":{"h":0.96,"seed":64},"torsoW":0.82,"torsoH":0.85,"legs":0.36,"extras":["goggles_brass"]}
 ]

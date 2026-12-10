@@ -262,6 +262,13 @@
    "slot": "moustache",
    "widthFrac": 0.85,
    "text": "Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.\na short neat near-black moustache, slightly arched, ends trimmed short and rounded (not curled)"
+  },
+  {
+   "id": "goggles_brass",
+   "bg": "magenta",
+   "slot": "glasses",
+   "widthFrac": 1.9,
+   "text": "Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.\nbig round brass aviator goggles with riveted rims and a thick dark leather strap running off both sides; the two round lenses are empty holes (background colour shows through) so drawn eyes show inside them"
   }
  ],
  "sheets": [
@@ -990,6 +997,30 @@
    "axis": "center",
    "noMirror": false,
    "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. the same brown leather suitcase seen from the front with its lid swung open upward, packed to the brim with stacks of green banknotes in paper bands (second state of prop_suitcase: attach it)"
+  },
+  {
+   "id": "prop_phone_hand",
+   "bg": "magenta",
+   "lengthHD": 0.35,
+   "axis": "upright_top",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a black smartphone held upright, seen from the back-front edge: thin black body, the whole screen a flat plain mid-grey rectangle (the engine draws the screen), rounded corners"
+  },
+  {
+   "id": "prop_cap_red",
+   "bg": "green",
+   "lengthHD": 3.0,
+   "axis": "upright_top",
+   "noMirror": false,
+   "text": "red baseball cap, flat green #00FF00 background"
+  },
+  {
+   "id": "prop_chain_gold",
+   "bg": "green",
+   "lengthHD": 6.0,
+   "axis": "upright_top",
+   "noMirror": false,
+   "text": "gold cuban chain in a U loop, flat green #00FF00 background"
   }
  ],
  "textures": [
@@ -1422,6 +1453,16 @@
     {
      "id": "hat_flatcap_grey",
      "text": "a grey tweed flat cap: a low rounded cap lying flat on the head with a short stiff peak at the front and a small button on top"
+    }
+   ]
+  },
+  {
+   "id": "parts_torsos_7",
+   "kind": "torso",
+   "items": [
+    {
+     "id": "tunic_desert_scarf",
+     "text": "a sand-beige hooded desert tunic, the hood down and folded flat behind the collar, a tattered khaki scarf wrapped twice round the top with frayed edges (no loose tails), a dark brown belt with two small square pouches"
     }
    ]
   }

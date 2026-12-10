@@ -3,6 +3,7 @@
 //   V3WorldTest (Gate B): 0 farm wide, 1 porch, 2 town square, 3 night farm, 4 dug-field aerial, 5 village street,
 //     6 bank lobby under a chandelier, 7 Mars hab under the 30 cd key, 8 FBI office by the desk lamp (interior card light), 9 army on the plain in golden light (lit crowds),
 //     10 low sun in frame (sun rays), 11 FBI office toward the window (moonlight shaft).
+//     18 desert golden wide (thumper open, worm spin), 19 desert thumper closed, 20 desert ripples + dune hump + sweeping shadow.
 import React from "react";
 import { EpisodeV3 } from "../episode/EpisodeV3";
 import { scatterHoles } from "../world/holes";
@@ -177,6 +178,35 @@ const WORLD = base(
       state: { police: true, swatVan: [0, 100] },
       camera: { pos: [0, 1.7, -27], target: [0, 1.8, -12], fov: 40 },
       cast: [{ id: "banker", at: [0.3, 0, -14.5], facing: 1, expr: "neutral" }],
+    },
+    // 18-20: desert. 18 golden wide, thumper open and beating, worm spinning; 19 thumper closed; 20 ripples, hump, sweeping shadow
+    {
+      id: "DESERT",
+      location: "desert",
+      light: "golden",
+      camera: { pos: [0, 2.2, 9], target: [0, 1, -1], fov: 40 },
+      cast: [{ id: "farmer", at: [1.3, 0, 0.8], facing: -1, expr: "shock" }],
+      objects: [
+        { type: "thumper", at: "thumper_spot", openAt: "+0", beatFrom: "+0", pressAt: "+0" },
+        { type: "worm_spin", at: [1.5, 0, -4], from: "+0" },
+      ],
+    },
+    {
+      id: "DESERT_CLOSED",
+      location: "desert",
+      light: "golden_drama",
+      camera: { pos: [0, 2.2, 9], target: [0, 1, -1], fov: 40 },
+      cast: [{ id: "farmer", at: [1.3, 0, 0.8], facing: -1, expr: "neutral" }],
+      objects: [{ type: "thumper", at: "thumper_spot" }],
+    },
+    {
+      id: "DESERT_FX",
+      location: "desert",
+      light: "golden",
+      state: { ripples: "+0", bulge: { from: "+0", to: 0.8, dur: 1 }, shadow: { from: "+0", dur: 30 } },
+      camera: { pos: [0, 2.2, 9], target: [0, 1, -1], fov: 40 },
+      cast: [{ id: "farmer", at: [1.3, 0, 0.8], facing: -1, expr: "shock" }],
+      objects: [{ type: "thumper", at: "thumper_spot", openAt: "+0", beatFrom: "+0" }],
     },
   ],
   { holes: dug },

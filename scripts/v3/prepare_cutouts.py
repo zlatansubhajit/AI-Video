@@ -187,7 +187,7 @@ if __name__ == "__main__" and os.environ.get("SELFCHECK"):
 
 
 def prop(name, entry, rgba, out_path):
-    img, *_ = im.trim_resize(rgba, 512)
+    img, *_ = im.trim_resize(rgba, entry.get("longSide", 512))  # hero cut-outs that fill the frame set a bigger longSide
     h, w = img.shape[:2]
     x0, y0, x1, y1 = im.bbox(img[..., 3])
     bw, bh = x1 - x0, y1 - y0

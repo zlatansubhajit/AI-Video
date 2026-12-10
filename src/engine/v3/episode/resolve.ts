@@ -68,7 +68,7 @@ export type ResolvedActor = {
   parts: PartTracks;
 };
 
-export type ResolvedObject = { def: ObjectDef; at: V3; frame?: number; /** prop: hidden from this frame */ gone?: number; /** static prop: shown from this frame */ appear?: number; /** flame: bloom and out frames; prop: move end */ bloom?: number; out?: number; /** prop: path from `at` to `to` */ path?: V3[] };
+export type ResolvedObject = { def: ObjectDef; at: V3; frame?: number; /** prop: hidden from this frame */ gone?: number; /** static prop: shown from this frame */ appear?: number; /** flame: bloom and out frames; prop: move end */ bloom?: number; out?: number; /** prop: path from `at` to `to` */ path?: V3[]; /** thumper, worm_spin: anchor fields as global frames; `to` as a point */ fr?: Record<string, number>; to?: V3 };
 
 export type ResolvedShot = {
   def: ShotDef;
@@ -89,6 +89,22 @@ export type ResolvedShot = {
   /** frames of the wind gust peaks */
   gusts: number[];
   shakes: { frame: number; amp: number; frames: number }[];
+};
+
+/** desert state anchors (ripples, bulge, shadow) become global frames, in the shot state and in then.state */
+const desertState = (st: ShotDef["state"], span: TimelineShot, at: (a: Anchor, span: TimelineShot, where: string) => number, where: string): ShotDef["state"] => {
+  if (!st || (st.ripples === undefined && !st.bulge && !st.shadow)) return st;
+  const { ripples, bulge, shadow, ...rest } = st;
+  const out: Record<string, unknown> = { ...rest };
+  if (ripples !== undefined) out.ripples = at(ripples, span, where);
+  if (bulge) out.bulge = { from: at(bulge.from, span, where), to: bulge.to, dur: bulge.dur ?? 60, start: bulge.start };
+  if (shadow) out.shadow = { from: at(shadow.from, span, where), dur: shadow.dur ?? 45, x: shadow.x };
+  return out as ShotDef["state"];
+};
+const withDesertState = (shot: ShotDef, span: TimelineShot, at: (a: Anchor, span: TimelineShot, where: string) => number, where: string): ShotDef => {
+  const st = desertState(shot.state, span, at, where);
+  const th = shot.then && desertState(shot.then.state, span, at, where);
+  return st === shot.state && th === shot.then?.state ? shot : { ...shot, state: st, then: shot.then && { ...shot.then, state: th } };
 };
 
 export type ResolvedEpisode = { def: EpisodeV3Def; total: number; shots: ResolvedShot[]; holes: Hole[] };
@@ -374,6 +390,16 @@ export const resolveEpisode = (def: EpisodeV3Def): ResolvedEpisode => {
         r.frame = at(o.from ?? "+0", span, where);
         if (o.until) r.out = at(o.until, span, where);
       }
+      if (o.type === "thumper" || o.type === "worm_spin" || o.type === "worm_rise") {
+        const fr: Record<string, number> = {};
+        for (const k of ["openAt", "pressAt", "beatFrom", "dim", "freezeAt", "spinAgainAt", "pretzelAt", "pretzelUntil", "riseAt", "capAt", "dropAt"] as const) { const a = (o as Record<string, unknown>)[k]; if (typeof a === "string") fr[k] = at(a, span, where); }
+        fr.from = at((o as { from?: Anchor }).from ?? "+0", span, where);
+        if (o.type === "thumper") {
+          fr.until = at(o.until ?? "end", span, where);
+          if (o.to) r.to = placeOf(o.to, holes, 0, where);
+        }
+        r.fr = fr;
+      }
       if (o.type === "flame") {
         if (o.bloom) r.bloom = at(o.bloom, span, where);
         if (o.out) r.out = at(o.out, span, where);
@@ -389,7 +415,7 @@ export const resolveEpisode = (def: EpisodeV3Def): ResolvedEpisode => {
       area: A.area, spacing: A.spacing ?? [0.85, 1.2], from: span.start, march: A.march ?? 0,
       turnAt: A.turnAt ? at(A.turnAt, span, where) : undefined, flee: A.flee ?? 0, cards: [A.card ?? "soldier"].flat(), banners: A.banners ?? 0,
     };
-    return { def: shot, id: span.id, start: span.start, end: span.end, moves, actors, objects, vfx, signHits, crowd: buildCrowd(shot, holes, span, at, where), army, callouts, thenAt, gusts, shakes };
+    return { def: withDesertState(shot, span, at, where), id: span.id, start: span.start, end: span.end, moves, actors, objects, vfx, signHits, crowd: buildCrowd(shot, holes, span, at, where), army, callouts, thenAt, gusts, shakes };
   });
   return { def, total: def.timeline.total_frames, shots, holes };
 };
@@ -400,7 +426,7 @@ const TRANSITION_FRAMES = { dip_black: 7, dip_white: 6, flash: 5, whip: 6 } as c
 export const overlayAt = (ep: ResolvedEpisode, frame: number): { color: string; alpha: number } => {
   for (const s of ep.shots) {
     const t = s.def.out;
-    if (!t || t.type === "whip") continue;
+    if (!t || t.type === "whip" || t.type === "rewind") continue;
     const n = t.frames ?? TRANSITION_FRAMES[t.type];
     const d = frame - s.end;
     if (t.type === "flash") {
