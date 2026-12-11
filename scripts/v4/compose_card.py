@@ -311,6 +311,16 @@ def turn_hue(rgba, deg):
     return out
 
 
+def ink_edge(rgba, w=INK_W * 1.5):
+    """paint a dark outline just inside the silhouette, so generated parts with thin or faint edges (white
+    kurtas) match the head's ink weight; anti-aliased, size unchanged"""
+    d = ndimage.distance_transform_edt(rgba[..., 3] > 128)
+    a = np.clip(w + 0.5 - d, 0, 1)[..., None] * (d > 0)[..., None]
+    out = rgba.copy()
+    out[..., :3] = out[..., :3] * (1 - a) + np.array([28, 22, 34], np.float32) * a
+    return out
+
+
 def build_one(rc, parts, meta):
     """-> layers {name: (rgba, x, y)} in card px (torso, head = face + painted hair, hat), head (cx, cy, r),
     head top (card px), lowest brim or hairline in head radii below the centre (or None)"""
@@ -325,6 +335,7 @@ def build_one(rc, parts, meta):
     x0, _, x1, _ = im.bbox(t[..., 3], 128)
     sx = 2 * R * rc.get("torsoW", 1.0) / (x1 - x0)
     t = scaled(t, sx, sx * rc.get("torsoH", 1.0))
+    t = ink_edge(t)
     x0, _, x1, _ = im.bbox(t[..., 3], 128)
     mid = (x0 + x1) // 2
     notch = np.nonzero(t[:, mid, 3] > 128)[0][0]                    # bottom of the neckline dip

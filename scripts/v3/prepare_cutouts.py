@@ -15,6 +15,7 @@ import sys
 
 import numpy as np
 from PIL import Image
+from scipy import ndimage
 
 import imaging as im
 from common import PROMPTS, ROOT, check_slug, die, library, read_json, rel, write_json
@@ -215,6 +216,10 @@ def texture(name, entry, rgba, out_path, raw_path):
             # a backdrop's corners are half sky, half ground, so the corner key can miss the magenta sky: drop it by chroma
             mag = np.minimum(keyed[..., 0], keyed[..., 2]).astype(float) - keyed[..., 1]
             keyed[..., 3] = keyed[..., 3] * np.clip((150.0 - mag) / 60.0, 0.0, 1.0)
+            # despill that new skyline rim too (key_alpha only despilled the corner-keyed edge)
+            rim = ndimage.binary_dilation(keyed[..., 3] < 128, iterations=3) & (keyed[..., 3] > 0)
+            for c in (0, 2):
+                keyed[..., c] = np.where(rim, np.minimum(keyed[..., c], keyed[..., 1] + 40), keyed[..., c])
             keyed = im.resize_rgba(keyed, (4096, 1024))
         im.save_rgba(keyed, out_path)
         return {"file": os.path.basename(out_path), "w": keyed.shape[1], "h": keyed.shape[0], "kind": "texture", "tile": False}, None
