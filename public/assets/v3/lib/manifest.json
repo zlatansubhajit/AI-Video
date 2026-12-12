@@ -2888,7 +2888,7 @@
    },
    "extras": [],
    "legHD": 1.21,
-   "outlineRatio": 0.0281,
+   "outlineRatio": 0.0275,
    "composed": {
     "torso": "coat_modern_grey",
     "torsoShape": "can",
@@ -9825,7 +9825,7 @@
    },
    "extras": [],
    "legHD": 1.482,
-   "outlineRatio": 0.0256,
+   "outlineRatio": 0.0288,
    "composed": {
     "torso": "coat_work_olive",
     "torsoShape": "can",
@@ -10234,7 +10234,7 @@
    },
    "extras": [],
    "legHD": 1.357,
-   "outlineRatio": 0.0256,
+   "outlineRatio": 0.03,
    "composed": {
     "torso": "coat_work_olive",
     "torsoShape": "cup",
@@ -10309,7 +10309,7 @@
    },
    "extras": [],
    "legHD": 1.354,
-   "outlineRatio": 0.0175,
+   "outlineRatio": 0.0156,
    "composed": {
     "torso": "suit_check_tan",
     "torsoShape": "can",
@@ -10886,7 +10886,7 @@
    },
    "extras": [],
    "legHD": 1.231,
-   "outlineRatio": 0.0294,
+   "outlineRatio": 0.0288,
    "composed": {
     "torso": "suit_pinstripe_navy",
     "torsoShape": "barrel",
@@ -11041,6 +11041,840 @@
    "parts": {
     "torso": "desert_wanderer__torso",
     "head": "desert_wanderer__head"
+   }
+  },
+  "prop_chai_cup": {
+   "file": "prop_chai_cup.png",
+   "w": 438,
+   "h": 512,
+   "kind": "prop",
+   "axis": "upright_top",
+   "grip": {
+    "x": 219.0,
+    "y": 35.2
+   },
+   "axisDeg": -90.0,
+   "lengthPx": 481.0,
+   "lengthHD": 0.42,
+   "noMirror": false
+  },
+  "prop_glasses": {
+   "file": "prop_glasses.png",
+   "w": 512,
+   "h": 248,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 255.5,
+    "y": 123.5
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 481.0,
+   "lengthHD": 0.35,
+   "noMirror": false
+  },
+  "prop_lauki": {
+   "file": "prop_lauki.png",
+   "w": 512,
+   "h": 509,
+   "kind": "prop",
+   "axis": "diagonal",
+   "grip": {
+    "x": 73.7,
+    "y": 436.6
+   },
+   "axisDeg": 44.82,
+   "lengthPx": 678.1,
+   "lengthHD": 1.0,
+   "noMirror": false
+  },
+  "prop_notebook": {
+   "file": "prop_notebook.png",
+   "w": 407,
+   "h": 512,
+   "kind": "prop",
+   "axis": "upright_top",
+   "grip": {
+    "x": 204.0,
+    "y": 35.2
+   },
+   "axisDeg": -90.0,
+   "lengthPx": 481.0,
+   "lengthHD": 0.4,
+   "noMirror": false
+  },
+  "prop_register": {
+   "file": "prop_register.png",
+   "w": 425,
+   "h": 512,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 212.5,
+    "y": 256.5
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 481.0,
+   "lengthHD": 1.0,
+   "noMirror": false
+  },
+  "phulera_backdrop": {
+   "file": "phulera_backdrop.png",
+   "w": 4096,
+   "h": 1024,
+   "kind": "texture",
+   "tile": false
+  },
+  "office_clerk_sky__torso": {
+   "file": "office_clerk_sky__torso.png",
+   "w": 367,
+   "h": 510,
+   "kind": "part",
+   "r": 231.4,
+   "x": -0.0025,
+   "y": 1.8635
+  },
+  "office_clerk_sky__head": {
+   "file": "office_clerk_sky__head.png",
+   "w": 517,
+   "h": 532,
+   "kind": "part",
+   "r": 231.4,
+   "x": 0.0025,
+   "y": -0.174,
+   "top": -0.97
+  },
+  "office_clerk_sky__headc": {
+   "file": "office_clerk_sky__headc.png",
+   "w": 463,
+   "h": 450,
+   "kind": "part",
+   "r": 231.4,
+   "x": 0.005,
+   "y": 0.0035,
+   "top": -0.97
+  },
+  "office_clerk_sky": {
+   "file": "office_clerk_sky.png",
+   "w": 553,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "hair",
+   "head": {
+    "cx": 276.5,
+    "cy": 322.5,
+    "r": 231.4
+   },
+   "shoulders": {
+    "y": 711.5,
+    "left": 106.4,
+    "right": 433.8
+   },
+   "hipY": 976.9,
+   "face": {
+    "eyesY": -0.039,
+    "browsY": -0.31,
+    "mouthY": 0.427,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.124,
+   "outlineRatio": 0.0262,
+   "composed": {
+    "torso": "shirt_sky_pocket",
+    "torsoShape": "taper",
+    "hair": "hair_side_part_black",
+    "head": {
+     "h": 0.97,
+     "seed": 83
+    },
+    "torsoW": 0.78,
+    "torsoH": 0.71
+   },
+   "parts": {
+    "torso": "office_clerk_sky__torso",
+    "head": "office_clerk_sky__head",
+    "headc": "office_clerk_sky__headc"
+   }
+  },
+  "village_elder__torso": {
+   "file": "village_elder__torso.png",
+   "w": 430,
+   "h": 546,
+   "kind": "part",
+   "r": 210.5,
+   "x": 0.0075,
+   "y": 2.0375
+  },
+  "village_elder__head": {
+   "file": "village_elder__head.png",
+   "w": 449,
+   "h": 493,
+   "kind": "part",
+   "r": 210.5,
+   "x": 0.0675,
+   "y": -0.215,
+   "top": -0.95
+  },
+  "village_elder__headc": {
+   "file": "village_elder__headc.png",
+   "w": 422,
+   "h": 401,
+   "kind": "part",
+   "r": 210.5,
+   "x": 0.0025,
+   "y": 0.0025,
+   "top": -0.95
+  },
+  "village_elder": {
+   "file": "village_elder.png",
+   "w": 482,
+   "h": 1024,
+   "kind": "bust",
+   "build": "stout",
+   "headwear": "hair",
+   "head": {
+    "cx": 227.3,
+    "cy": 308.4,
+    "r": 210.5
+   },
+   "shoulders": {
+    "y": 689.4,
+    "left": 25.3,
+    "right": 429.4
+   },
+   "hipY": 978.2,
+   "face": {
+    "eyesY": -0.095,
+    "browsY": -0.361,
+    "mouthY": 0.361,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.077,
+   "outlineRatio": 0.0275,
+   "composed": {
+    "torso": "kurta_white_gamchha",
+    "torsoShape": "barrel",
+    "hair": "hair_old_grey",
+    "head": {
+     "h": 0.95,
+     "seed": 87
+    },
+    "torsoW": 1.0,
+    "torsoH": 0.69
+   },
+   "parts": {
+    "torso": "village_elder__torso",
+    "head": "village_elder__head",
+    "headc": "village_elder__headc"
+   }
+  },
+  "young_man_maroon__torso": {
+   "file": "young_man_maroon__torso.png",
+   "w": 410,
+   "h": 555,
+   "kind": "part",
+   "r": 245.4,
+   "x": 0.005,
+   "y": 1.864
+  },
+  "young_man_maroon__head": {
+   "file": "young_man_maroon__head.png",
+   "w": 513,
+   "h": 496,
+   "kind": "part",
+   "r": 245.4,
+   "x": 0.0,
+   "y": -0.026,
+   "top": -0.9432
+  },
+  "young_man_maroon__headc": {
+   "file": "young_man_maroon__headc.png",
+   "w": 492,
+   "h": 480,
+   "kind": "part",
+   "r": 245.4,
+   "x": 0.0025,
+   "y": 0.0065,
+   "top": -0.9432
+  },
+  "young_man_maroon": {
+   "file": "young_man_maroon.png",
+   "w": 551,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "hair",
+   "head": {
+    "cx": 276.1,
+    "cy": 273.9,
+    "r": 245.4
+   },
+   "shoulders": {
+    "y": 689.3,
+    "left": 92.0,
+    "right": 461.4
+   },
+   "hipY": 975.8,
+   "face": {
+    "eyesY": 0.198,
+    "browsY": -0.077,
+    "mouthY": 0.668,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.086,
+   "outlineRatio": 0.0288,
+   "composed": {
+    "torso": "tshirt_maroon",
+    "torsoShape": "can",
+    "hair": "hair_short",
+    "head": {
+     "h": 0.98,
+     "seed": 91
+    },
+    "torsoW": 0.82,
+    "torsoH": 0.74
+   },
+   "parts": {
+    "torso": "young_man_maroon__torso",
+    "head": "young_man_maroon__head",
+    "headc": "young_man_maroon__headc"
+   }
+  },
+  "village_politician__torso": {
+   "file": "village_politician__torso.png",
+   "w": 429,
+   "h": 612,
+   "kind": "part",
+   "r": 201.3,
+   "x": 0.0,
+   "y": 2.257
+  },
+  "village_politician__head": {
+   "file": "village_politician__head.png",
+   "w": 422,
+   "h": 427,
+   "kind": "part",
+   "r": 201.3,
+   "x": 0.0025,
+   "y": -0.113,
+   "top": -0.94
+  },
+  "village_politician__headc": {
+   "file": "village_politician__headc.png",
+   "w": 403,
+   "h": 379,
+   "kind": "part",
+   "r": 201.3,
+   "x": 0.0,
+   "y": 0.0045,
+   "top": -0.94
+  },
+  "village_politician": {
+   "file": "village_politician.png",
+   "w": 457,
+   "h": 1024,
+   "kind": "bust",
+   "build": "stout",
+   "headwear": "hair",
+   "head": {
+    "cx": 227.5,
+    "cy": 251.2,
+    "r": 201.3
+   },
+   "shoulders": {
+    "y": 646.8,
+    "left": 57.4,
+    "right": 415.7
+   },
+   "hipY": 977.4,
+   "face": {
+    "eyesY": -0.094,
+    "browsY": -0.357,
+    "mouthY": 0.357,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.134,
+   "outlineRatio": 0.0256,
+   "composed": {
+    "torso": "kurta_nehru_jacket",
+    "torsoShape": "pear",
+    "hair": "hair_slick_black",
+    "head": {
+     "h": 0.94,
+     "seed": 95
+    },
+    "torsoW": 1.05,
+    "torsoH": 0.77
+   },
+   "parts": {
+    "torso": "village_politician__torso",
+    "head": "village_politician__head",
+    "headc": "village_politician__headc"
+   }
+  },
+  "sidekick_check__torso": {
+   "file": "sidekick_check__torso.png",
+   "w": 336,
+   "h": 444,
+   "kind": "part",
+   "r": 235.8,
+   "x": 0.0075,
+   "y": 1.6025
+  },
+  "sidekick_check__head": {
+   "file": "sidekick_check__head.png",
+   "w": 611,
+   "h": 626,
+   "kind": "part",
+   "r": 235.8,
+   "x": -0.005,
+   "y": -0.3225,
+   "top": -1.0
+  },
+  "sidekick_check__headc": {
+   "file": "sidekick_check__headc.png",
+   "w": 463,
+   "h": 473,
+   "kind": "part",
+   "r": 235.8,
+   "x": -0.0175,
+   "y": 0.0025,
+   "top": -1.0
+  },
+  "sidekick_check": {
+   "file": "sidekick_check.png",
+   "w": 645,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "hair",
+   "head": {
+    "cx": 324.3,
+    "cy": 408.0,
+    "r": 235.8
+   },
+   "shoulders": {
+    "y": 770.1,
+    "left": 162.7,
+    "right": 479.9
+   },
+   "hipY": 980.8,
+   "face": {
+    "eyesY": 0.219,
+    "browsY": -0.061,
+    "mouthY": 0.699,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.051,
+   "outlineRatio": 0.0275,
+   "composed": {
+    "torso": "shirt_check_green",
+    "torsoShape": "taper",
+    "hair": "hair_puffy_black",
+    "head": {
+     "h": 1.0,
+     "seed": 99
+    },
+    "torsoW": 0.7,
+    "torsoH": 0.86
+   },
+   "parts": {
+    "torso": "sidekick_check__torso",
+    "head": "sidekick_check__head",
+    "headc": "sidekick_check__headc"
+   }
+  },
+  "villager_topi__torso": {
+   "file": "villager_topi__torso.png",
+   "w": 389,
+   "h": 511,
+   "kind": "part",
+   "r": 226.4,
+   "x": 0.005,
+   "y": 1.8539
+  },
+  "villager_topi__head": {
+   "file": "villager_topi__head.png",
+   "w": 473,
+   "h": 451,
+   "kind": "part",
+   "r": 226.4,
+   "x": 0.0,
+   "y": -0.0436,
+   "top": -0.9599
+  },
+  "villager_topi__headc": {
+   "file": "villager_topi__headc.png",
+   "w": 454,
+   "h": 432,
+   "kind": "part",
+   "r": 226.4,
+   "x": 0.0025,
+   "y": -0.0036,
+   "top": -0.9599
+  },
+  "villager_topi__hat": {
+   "file": "villager_topi__hat.png",
+   "w": 441,
+   "h": 255,
+   "kind": "part",
+   "r": 226.4,
+   "x": 0.005,
+   "y": 0.1188
+  },
+  "villager_topi": {
+   "file": "villager_topi.png",
+   "w": 489,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "low_hat",
+   "head": {
+    "cx": 244.5,
+    "cy": 333.6,
+    "r": 226.4
+   },
+   "shoulders": {
+    "y": 715.4,
+    "left": 70.2,
+    "right": 418.8
+   },
+   "hipY": 977.2,
+   "face": {
+    "eyesY": 0.186,
+    "browsY": -0.083,
+    "mouthY": 0.618,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.081,
+   "outlineRatio": 0.0275,
+   "composed": {
+    "torso": "kurta_white_gamchha",
+    "torsoShape": "can",
+    "hair": "hair_short",
+    "hat": "hat_gandhi_topi",
+    "head": {
+     "h": 0.96,
+     "seed": 103
+    },
+    "torsoW": 0.85,
+    "torsoH": 0.7
+   },
+   "parts": {
+    "torso": "villager_topi__torso",
+    "head": "villager_topi__head",
+    "headc": "villager_topi__headc",
+    "hat": "villager_topi__hat"
+   }
+  },
+  "villager_pagdi__torso": {
+   "file": "villager_pagdi__torso.png",
+   "w": 430,
+   "h": 530,
+   "kind": "part",
+   "r": 229.1,
+   "x": 0.0025,
+   "y": 1.7475
+  },
+  "villager_pagdi__head": {
+   "file": "villager_pagdi__head.png",
+   "w": 478,
+   "h": 455,
+   "kind": "part",
+   "r": 229.1,
+   "x": 0.0025,
+   "y": -0.0375,
+   "top": -0.95
+  },
+  "villager_pagdi__headc": {
+   "file": "villager_pagdi__headc.png",
+   "w": 459,
+   "h": 436,
+   "kind": "part",
+   "r": 229.1,
+   "x": 0.0025,
+   "y": 0.0025,
+   "top": -0.95
+  },
+  "villager_pagdi__hat": {
+   "file": "villager_pagdi__hat.png",
+   "w": 568,
+   "h": 418,
+   "kind": "part",
+   "r": 229.1,
+   "x": 0.01,
+   "y": 0.4325
+  },
+  "villager_pagdi": {
+   "file": "villager_pagdi.png",
+   "w": 599,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "low_hat",
+   "head": {
+    "cx": 297.8,
+    "cy": 343.6,
+    "r": 229.1
+   },
+   "shoulders": {
+    "y": 723.8,
+    "left": 88.2,
+    "right": 506.2
+   },
+   "hipY": 978.0,
+   "face": {
+    "eyesY": 0.184,
+    "browsY": -0.082,
+    "mouthY": 0.612,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.015,
+   "outlineRatio": 0.0206,
+   "composed": {
+    "torso": "shirt_check_green",
+    "torsoShape": "barrel",
+    "hair": "hair_short",
+    "hat": "hat_pagdi_saffron",
+    "head": {
+     "h": 0.95,
+     "seed": 107
+    },
+    "torsoW": 0.92,
+    "torsoH": 0.82
+   },
+   "parts": {
+    "torso": "villager_pagdi__torso",
+    "head": "villager_pagdi__head",
+    "headc": "villager_pagdi__headc",
+    "hat": "villager_pagdi__hat"
+   }
+  },
+  "villager_jacket_old__torso": {
+   "file": "villager_jacket_old__torso.png",
+   "w": 384,
+   "h": 526,
+   "kind": "part",
+   "r": 214.8,
+   "x": 0.005,
+   "y": 1.986
+  },
+  "villager_jacket_old__head": {
+   "file": "villager_jacket_old__head.png",
+   "w": 459,
+   "h": 513,
+   "kind": "part",
+   "r": 214.8,
+   "x": 0.0675,
+   "y": -0.219,
+   "top": -0.97
+  },
+  "villager_jacket_old__headc": {
+   "file": "villager_jacket_old__headc.png",
+   "w": 431,
+   "h": 418,
+   "kind": "part",
+   "r": 214.8,
+   "x": 0.0025,
+   "y": 0.0035,
+   "top": -0.97
+  },
+  "villager_jacket_old": {
+   "file": "villager_jacket_old.png",
+   "w": 492,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "hair",
+   "head": {
+    "cx": 232.0,
+    "cy": 321.0,
+    "r": 214.8
+   },
+   "shoulders": {
+    "y": 700.6,
+    "left": 62.3,
+    "right": 395.3
+   },
+   "hipY": 979.1,
+   "face": {
+    "eyesY": -0.097,
+    "browsY": -0.369,
+    "mouthY": 0.369,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.094,
+   "outlineRatio": 0.0262,
+   "composed": {
+    "torso": "kurta_nehru_jacket",
+    "torsoShape": "cup",
+    "hair": "hair_old_grey",
+    "head": {
+     "h": 0.97,
+     "seed": 111
+    },
+    "torsoW": 0.88,
+    "torsoH": 0.74
+   },
+   "parts": {
+    "torso": "villager_jacket_old__torso",
+    "head": "villager_jacket_old__head",
+    "headc": "villager_jacket_old__headc"
+   }
+  },
+  "villager_tshirt__torso": {
+   "file": "villager_tshirt__torso.png",
+   "w": 367,
+   "h": 499,
+   "kind": "part",
+   "r": 236.0,
+   "x": 0.0025,
+   "y": 1.7942
+  },
+  "villager_tshirt__head": {
+   "file": "villager_tshirt__head.png",
+   "w": 527,
+   "h": 552,
+   "kind": "part",
+   "r": 236.0,
+   "x": 0.0025,
+   "y": -0.1733,
+   "top": -0.9885
+  },
+  "villager_tshirt__headc": {
+   "file": "villager_tshirt__headc.png",
+   "w": 473,
+   "h": 468,
+   "kind": "part",
+   "r": 236.0,
+   "x": 0.0025,
+   "y": 0.0042,
+   "top": -0.9885
+  },
+  "villager_tshirt": {
+   "file": "villager_tshirt.png",
+   "w": 564,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "hair",
+   "head": {
+    "cx": 282.0,
+    "cy": 335.9,
+    "r": 236.0
+   },
+   "shoulders": {
+    "y": 723.2,
+    "left": 122.7,
+    "right": 450.7
+   },
+   "hipY": 977.4,
+   "face": {
+    "eyesY": -0.039,
+    "browsY": -0.316,
+    "mouthY": 0.436,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.092,
+   "outlineRatio": 0.0256,
+   "composed": {
+    "torso": "tshirt_maroon",
+    "torsoShape": "taper",
+    "hair": "hair_side_part_black",
+    "head": {
+     "h": 0.99,
+     "seed": 115
+    },
+    "torsoW": 0.76,
+    "torsoH": 0.75
+   },
+   "parts": {
+    "torso": "villager_tshirt__torso",
+    "head": "villager_tshirt__head",
+    "headc": "villager_tshirt__headc"
+   }
+  },
+  "village_rival__torso": {
+   "file": "village_rival__torso.png",
+   "w": 478,
+   "h": 612,
+   "kind": "part",
+   "r": 223.2,
+   "x": 0.005,
+   "y": 1.977
+  },
+  "village_rival__head": {
+   "file": "village_rival__head.png",
+   "w": 478,
+   "h": 458,
+   "kind": "part",
+   "r": 223.2,
+   "x": 0.005,
+   "y": -0.073,
+   "top": -0.94
+  },
+  "village_rival__headc": {
+   "file": "village_rival__headc.png",
+   "w": 446,
+   "h": 421,
+   "kind": "part",
+   "r": 223.2,
+   "x": 0.0,
+   "y": 0.0045,
+   "top": -0.94
+  },
+  "village_rival": {
+   "file": "village_rival.png",
+   "w": 509,
+   "h": 1024,
+   "kind": "bust",
+   "build": "stout",
+   "headwear": "hair",
+   "head": {
+    "cx": 254.5,
+    "cy": 261.9,
+    "r": 223.2
+   },
+   "shoulders": {
+    "y": 667.3,
+    "left": 53.6,
+    "right": 471.0
+   },
+   "hipY": 976.0,
+   "face": {
+    "eyesY": -0.094,
+    "browsY": -0.357,
+    "mouthY": 0.357,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.034,
+   "outlineRatio": 0.0406,
+   "composed": {
+    "torso": "sweater_argyle",
+    "torsoShape": "pear",
+    "hair": "hair_thin_beard",
+    "head": {
+     "h": 0.94,
+     "seed": 95
+    },
+    "torsoW": 1.05,
+    "torsoH": 0.77
+   },
+   "parts": {
+    "torso": "village_rival__torso",
+    "head": "village_rival__head",
+    "headc": "village_rival__headc"
    }
   }
  },

@@ -52,5 +52,15 @@
  {"id":"police_c","torso":"police_tunic_navy","torsoShape":"pear","torsoSeed":48,"hair":"hair_short","hat":"hat_kepi_navy","head":{"h":0.95,"seed":61},"torsoW":0.95,"torsoH":0.85,"legs":0.36},
  {"id":"police_sgt","torso":"police_tunic_navy","torsoShape":"barrel","torsoSeed":57,"hair":"hair_old_grey","hat":"hat_kepi_navy","head":{"h":0.94,"seed":76},"torsoW":1.05,"torsoH":0.77,"legs":0.33,"build":"stout","extras":["mst_short_black"]},
  {"id":"gangster","torso":"suit_pinstripe_navy","torsoShape":"barrel","torsoSeed":81,"hair":"hair_short","hat":"hat_fedora_grey","head":{"h":0.92,"seed":44},"torsoW":1.05,"torsoH":0.78,"legs":0.34,"build":"stout"},
- {"id":"desert_wanderer","torso":"tunic_desert_scarf","torsoShape":"can","torsoSeed":5,"head":{"h":0.96,"seed":64},"torsoW":0.82,"torsoH":0.85,"legs":0.36,"extras":["goggles_brass"]}
+ {"id":"desert_wanderer","torso":"tunic_desert_scarf","torsoShape":"can","torsoSeed":5,"head":{"h":0.96,"seed":64},"torsoW":0.82,"torsoH":0.85,"legs":0.36,"extras":["goggles_brass"]},
+ {"id":"office_clerk_sky","torso":"shirt_sky_pocket","torsoShape":"taper","torsoSeed":81,"hair":"hair_side_part_black","head":{"h":0.97,"seed":83},"torsoW":0.78,"torsoH":0.71,"legs":0.37},
+ {"id":"village_elder","torso":"kurta_white_gamchha","torsoShape":"barrel","torsoSeed":85,"hair":"hair_old_grey","head":{"h":0.95,"seed":87},"torsoW":1.0,"torsoH":0.69,"legs":0.34,"build":"stout"},
+ {"id":"young_man_maroon","torso":"tshirt_maroon","torsoShape":"can","torsoSeed":89,"hair":"hair_short","head":{"h":0.98,"seed":91},"torsoW":0.82,"torsoH":0.74,"legs":0.36},
+ {"id":"village_politician","torso":"kurta_nehru_jacket","torsoShape":"pear","torsoSeed":93,"hair":"hair_slick_black","head":{"h":0.94,"seed":95},"torsoW":1.05,"torsoH":0.77,"legs":0.33,"build":"stout"},
+ {"id":"sidekick_check","torso":"shirt_check_green","torsoShape":"taper","torsoSeed":97,"hair":"hair_puffy_black","head":{"h":1.0,"seed":99},"torsoW":0.7,"torsoH":0.86,"legs":0.38},
+ {"id":"villager_topi","torso":"kurta_white_gamchha","torsoShape":"can","torsoSeed":101,"hair":"hair_short","hat":"hat_gandhi_topi","head":{"h":0.96,"seed":103},"torsoW":0.85,"torsoH":0.7,"torsoHue":30,"legs":0.36},
+ {"id":"villager_pagdi","torso":"shirt_check_green","torsoShape":"barrel","torsoSeed":105,"hair":"hair_short","hat":"hat_pagdi_saffron","head":{"h":0.95,"seed":107},"torsoW":0.92,"torsoH":0.82,"torsoHue":150,"legs":0.35},
+ {"id":"villager_jacket_old","torso":"kurta_nehru_jacket","torsoShape":"cup","torsoSeed":109,"hair":"hair_old_grey","head":{"h":0.97,"seed":111},"torsoW":0.88,"torsoH":0.74,"torsoHue":-40,"legs":0.35},
+ {"id":"villager_tshirt","torso":"tshirt_maroon","torsoShape":"taper","torsoSeed":113,"hair":"hair_side_part_black","head":{"h":0.99,"seed":115},"torsoW":0.76,"torsoH":0.75,"torsoHue":200,"legs":0.37},
+ {"id":"village_rival","torso":"sweater_argyle","torsoShape":"pear","torsoSeed":93,"hair":"hair_thin_beard","head":{"h":0.94,"seed":95},"torsoW":1.05,"torsoH":0.77,"legs":0.33,"build":"stout"}
 ]

@@ -82,7 +82,7 @@ set it only for a deliberately short character.
 | boater_gent, redcoat_townsman, flatcap_man, blacksmith, oldman_bald | teal jacket and boater; red jacket; flat cap; leather apron; bald with side tufts |
 | kid_ginger, girl_pigtails | kids |
 
-Extras (drawn on top): `mst_*` moustaches, `glasses_round`, `beard_white`, `sack_mask_head`, `sack_mask_hand`.
+Extras (drawn on top): `mst_*` moustaches, `glasses_round`, `beard_white`, `sack_mask_head`, `sack_mask_hand`. A short solid beard that joins the sideburns is painted with the hair (`hair_thin_beard`), open round the mouth, so the drawn mouth stays visible. Code-drawn parts (`torso_sweater_argyle`, `hair_thin_beard`) have no part sheet: they live only in `assets_src/v4/lib/parts/`.
 The full list with prompts is `prompts/library.json`.
 
 ## Cast (`cast.ts`)

@@ -1,6 +1,6 @@
 # Asset request: shared v3 library
 
-126 required images. Reply **"assets placed"** when they are saved.
+135 required images. Reply **"assets placed"** when they are saved.
 
 ## Rules (read first)
 1. Generate the style master first, approve it, and attach `assets_src/v4/lib/raw/style_master.png` as the style/character reference to every other generation. Keep the same model, aspect ratio and seed if the tool has one.
@@ -61,6 +61,10 @@ docker compose run --rm remotion python3 scripts/v3/assets_request.py --check as
 - [ ] `assets_src/v4/lib/raw/parts_hats_5.png`
 - [ ] `assets_src/v4/lib/raw/parts_hats_6.png`
 - [ ] `assets_src/v4/lib/raw/parts_torsos_7.png`
+- [ ] `assets_src/v4/lib/raw/parts_torsos_8.png`
+- [ ] `assets_src/v4/lib/raw/parts_torsos_9.png`
+- [ ] `assets_src/v4/lib/raw/parts_hair_5.png`
+- [ ] `assets_src/v4/lib/raw/parts_hats_7.png`
 - [ ] `assets_src/v4/lib/raw/mst_farmer_red.png`
 - [ ] `assets_src/v4/lib/raw/mst_banker_grey.png`
 - [ ] `assets_src/v4/lib/raw/mst_baker_brown.png`
@@ -130,6 +134,11 @@ docker compose run --rm remotion python3 scripts/v3/assets_request.py --check as
 - [ ] `assets_src/v4/lib/raw/prop_phone_hand.png`
 - [ ] `assets_src/v4/lib/raw/prop_cap_red.png`
 - [ ] `assets_src/v4/lib/raw/prop_chain_gold.png`
+- [ ] `assets_src/v4/lib/raw/prop_chai_cup.png`
+- [ ] `assets_src/v4/lib/raw/prop_glasses.png`
+- [ ] `assets_src/v4/lib/raw/prop_lauki.png`
+- [ ] `assets_src/v4/lib/raw/prop_notebook.png`
+- [ ] `assets_src/v4/lib/raw/prop_register.png`
 - [ ] `assets_src/v4/lib/raw/tex_cracked_earth.png`
 - [ ] `assets_src/v4/lib/raw/tex_tilled_soil.png`
 - [ ] `assets_src/v4/lib/raw/tex_grass.png`
@@ -895,6 +904,78 @@ LINES AND COLOUR: bold black outline, the same weight on all of them (about 1.2 
 BACKGROUND: perfectly flat solid magenta #FF00FF, nothing else; no shadow, no ground, no text, no watermark.
 ```
 
+### parts_torsos_8
+- Type: parts
+- Size: 1536x1024
+- Background: magenta #FF00FF
+- torso parts, in this order: kurta_white_gamchha, shirt_sky_pocket, tshirt_maroon, kurta_nehru_jacket
+- Save as: `assets_src/v4/lib/raw/parts_torsos_8.png`
+
+```
+2D flat cartoon costume pieces, FRONT VIEW, landscape canvas 1536x1024. Four separate TORSOS in a row, evenly spaced, empty background around each, bottoms on one baseline. Keep the bottom-right corner of the canvas empty. Draw ONLY the torso: NO head, NO neck, NO arms, NO legs, NO hands.
+EACH TORSO is one plain straight-sided can, all the same size and shape, about 1.5 times as tall as it is wide, symmetrical: straight vertical sides, rounded shoulders, a rounded bottom, a shallow dip at the top centre where a head will sit. Keep the silhouette plain and straight: the code bends it into a tapered box, a pear, a flared cup or a barrel and makes the two sides uneven, so all the character is in the paint. SLEEVELESS: nothing sticks out past the outline: no sleeves, no cape, no loose cloth, no shoulder pads past the sides.
+CLOTHES ARE PAINT: the costume is painted onto the can as flat colour areas and bold simple patterns; no fabric folds, no wrinkles, no 3D armour plates.
+LINES AND COLOUR: bold black outline, the same weight on all of them (about 1.2 % of the canvas width); thinner lines for pattern edges; completely flat saturated colours: NO shading, NO shine, NO gloss, NO highlight streak, NO shadow underneath (light and gloss are added later by the renderer).
+1 a plain white kurta: a short buttoned placket down the top centre with three small white buttons, a red-and-white checked gamchha towel lying over the left shoulder and hanging down the chest as a flat painted band.
+2 a plain light sky-blue half-sleeve office shirt seen as a sleeveless can: a pointed white-edged collar at the top, a row of small white buttons down the centre, one chest pocket on the left with a blue pen clipped in it.
+3 a plain maroon round-neck t-shirt: a darker maroon ribbed neck band at the top, one thin white horizontal stripe across the chest, nothing else.
+4 a cream kurta under a sleeveless saffron-brown Nehru jacket: the jacket covers both sides with a short stand-up collar, five round gold buttons down the centre, a white pen in the left chest pocket, the cream kurta showing in a narrow strip down the middle and below the jacket hem.
+BACKGROUND: perfectly flat solid magenta #FF00FF, nothing else; no shadow, no ground, no text, no watermark.
+```
+
+### parts_torsos_9
+- Type: parts
+- Size: 1536x1024
+- Background: magenta #FF00FF
+- torso parts, in this order: shirt_check_green
+- Save as: `assets_src/v4/lib/raw/parts_torsos_9.png`
+
+```
+2D flat cartoon costume pieces, FRONT VIEW, landscape canvas 1536x1024. One separate TORSOS in a row, evenly spaced, empty background around each, bottoms on one baseline. Keep the bottom-right corner of the canvas empty. Draw ONLY the torso: NO head, NO neck, NO arms, NO legs, NO hands.
+EACH TORSO is one plain straight-sided can, all the same size and shape, about 1.5 times as tall as it is wide, symmetrical: straight vertical sides, rounded shoulders, a rounded bottom, a shallow dip at the top centre where a head will sit. Keep the silhouette plain and straight: the code bends it into a tapered box, a pear, a flared cup or a barrel and makes the two sides uneven, so all the character is in the paint. SLEEVELESS: nothing sticks out past the outline: no sleeves, no cape, no loose cloth, no shoulder pads past the sides.
+CLOTHES ARE PAINT: the costume is painted onto the can as flat colour areas and bold simple patterns; no fabric folds, no wrinkles, no 3D armour plates.
+LINES AND COLOUR: bold black outline, the same weight on all of them (about 1.2 % of the canvas width); thinner lines for pattern edges; completely flat saturated colours: NO shading, NO shine, NO gloss, NO highlight streak, NO shadow underneath (light and gloss are added later by the renderer).
+1 a green and white checked shirt: a small pointed collar, a row of small buttons down the centre, the checks drawn as a bold simple grid of thin dark green lines on light green.
+BACKGROUND: perfectly flat solid magenta #FF00FF, nothing else; no shadow, no ground, no text, no watermark.
+```
+
+### parts_hair_5
+- Type: parts
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- hair parts, in this order: hair_side_part_black, hair_puffy_black
+- Save as: `assets_src/v4/lib/raw/parts_hair_5.png`
+
+```
+2D flat cartoon hair, FRONT VIEW, square canvas 1024x1024, a 2x2 grid, one hairstyle centred in each used quarter with empty background around it. Keep the bottom-right corner of the canvas empty.
+In every used quarter there is a STAND-IN HEAD: a flat solid cyan #00FFFF circle with NO outline, no face, no shading, exactly the same size in all of them (about 45 % of a quarter's width).
+THE HAIR IS PAINT ON THE HEAD, like paint on a wooden doll: a flat colour area lying ON the cyan circle and never outside it. Where the hair reaches the circle's edge it stops exactly on the edge and follows its curve. Nothing hangs outside the circle at the sides; only a bun, a topknot or two or three small tufts on top may stick out. The hairline (where hair meets the face) is one clean bold shape; the lower half of the circle stays bare cyan for the face. Do NOT outline the circle itself.
+Draw ONLY hair (and any band or wrap named below): no hat, no face, no ears, no neck, no body.
+1 top left: short neat black hair with a clean side parting on the left, combed flat, a straight hairline across the forehead.
+2 top right: thick puffy black hair, a rounded volume on top with three short tufts sticking up, a slightly messy fringe.
+Leave the bottom left, bottom right quarters completely empty (background only).
+LINES AND COLOUR: bold black outline (about 4 % of the circle's width) along the hairline and around anything that sticks out; thinner lines for strands; completely flat colours: NO shading, NO shine, NO highlight (added later by the renderer).
+BACKGROUND: perfectly flat solid magenta #FF00FF, nothing else; no shadow, no text, no watermark.
+```
+
+### parts_hats_7
+- Type: parts
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- hat parts, in this order: hat_gandhi_topi, hat_pagdi_saffron
+- Save as: `assets_src/v4/lib/raw/parts_hats_7.png`
+
+```
+2D flat cartoon hats, FRONT VIEW, square canvas 1024x1024, a 2x2 grid, one hat centred in each used quarter with empty background around it. Keep the bottom-right corner of the canvas empty.
+In every used quarter there is a STAND-IN HEAD: a flat solid cyan #00FFFF circle with NO outline, no face, no shading, exactly the same size in all of them (about 40 % of a quarter's width).
+EACH HAT IS AN OBJECT SITTING ON TOP OF THE HEAD: it rests on the top of the circle and covers only its top quarter to third; the hat is solid (no cyan shows through it), wider than or as wide as the head, and drawn straight (not tilted). No hair, no face, nothing else on the head.
+1 top left: a white Gandhi cap: a soft folded boat-shaped cotton cap, flat on top with a crease along the middle, sitting low and straight across the head.
+2 top right: a saffron-orange village turban (pagdi): wrapped cloth in four broad layered bands with one tucked end at the front, sitting low on the head.
+Leave the bottom left, bottom right quarters completely empty (background only).
+LINES AND COLOUR: bold black outline (about 4 % of the circle's width); thinner lines for details; completely flat saturated colours: NO shading, NO shine, NO highlight (added later by the renderer).
+BACKGROUND: perfectly flat solid magenta #FF00FF, nothing else; no shadow, no text, no watermark.
+```
+
 ### mst_farmer_red
 - Type: extra
 - Size: 1024x1024
@@ -1601,6 +1682,56 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 
 ```
 Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid green #00FF00 background, no shadow, no text, 1024x1024. gold cuban chain in a U loop, flat green #00FF00 background
+```
+
+### prop_chai_cup
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/lib/raw/prop_chai_cup.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a small white paper cup of hot milky chai, light brown tea filling it to near the brim, a thin red band printed round the cup; no steam (the engine adds it)
+```
+
+### prop_glasses
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/lib/raw/prop_glasses.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a pair of round thin-rimmed black reading glasses held by one arm, folded open, seen from the front
+```
+
+### prop_lauki
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/lib/raw/prop_lauki.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. one shiny fresh green bottle gourd (lauki): long, smooth and pale green with faint lighter streaks, a slightly fat bottom end and a short brown stem at the top
+```
+
+### prop_notebook
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/lib/raw/prop_notebook.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a small spiral pocket notepad held upright, open, cream ruled pages with a few scribbled blue lines, a blue ballpoint pen clipped to the spiral
+```
+
+### prop_register
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/lib/raw/prop_register.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a huge dusty government register seen from the front, closed: thick, cloth-bound in faded red with a cracked spine, yellowed page edges, a white paper label on the cover with ruled lines, grey dust on the top edge
 ```
 
 ### tex_cracked_earth
