@@ -6,7 +6,7 @@
 //   streetlight (2.0,0,0.9) · across the road (+Z): wheat and mustard fields, two houses, a peepal at (4.5,0,10).
 // Background motion, all pure functions of ctx.frame and ctx.state.gust: tree sway, solar panel swing, bunting, clouds, grass.
 import * as THREE from "three";
-import { Mats, Piece, WorldCtx, box, boxGeo, canvasTexture, instances, merged, rng, rod, rodGeo, shadowed } from "./materials";
+import { Mats, Piece, WorldCtx, box, boxGeo, canvasTexture, instances, merged, rng, rod, rodGeo, shadowed, sway } from "./materials";
 import { PHULERA as P } from "./anchors";
 import { buildClouds } from "./Clouds";
 import { buildBackdrop } from "./Backdrop";
@@ -67,7 +67,7 @@ const wrapStroke = (S: number, x: number, y: number, len: number, fn: (x: number
 const fieldTex = (seed: number, flower: boolean) =>
   canvasTexture(512, 512, (g) => {
     const S = 512, r = rng(seed);
-    g.fillStyle = flower ? "#8ea23a" : "#aaa43c";
+    g.fillStyle = flower ? "#8ea23a" : "#b9a437";
     g.fillRect(0, 0, S, S);
     for (let i = 0; i < 16; i++) { // soft broad blotches
       const x = r() * S, y = r() * S, rad = 70 + r() * 120;
@@ -80,9 +80,10 @@ const fieldTex = (seed: number, flower: boolean) =>
         g.fillRect(xx - rad, yy - rad, rad * 2, rad * 2);
       });
     }
-    for (let k = 0; k < 16; k++) { // crop rows
-      g.fillStyle = "rgba(60,80,30,0.16)";
-      g.fillRect(0, k * 32 + 10, S, 7);
+    for (let k = 0; k < 16; k++) { // crop rows: a dark furrow and a light ridge of ripe stalks
+      g.fillStyle = flower ? "rgba(60,80,30,0.16)" : "rgba(70,70,20,0.3)";
+      g.fillRect(0, k * 32 + 10, S, 8);
+      if (!flower) { g.fillStyle = "rgba(244,220,120,0.28)"; g.fillRect(0, k * 32 + 22, S, 8); }
     }
     const cols = flower ? ["#7e963a", "#98ab40", "#6f8a34"] : ["#c8b64a", "#8f9a38", "#d8c25c", "#b0a640"];
     g.lineCap = "round";
@@ -111,6 +112,42 @@ const fieldTex = (seed: number, flower: boolean) =>
       }
     }
   });
+
+/** a clump of ripe wheat for crossed cards, pale golds only (instance colours tint it): stems, ears with awns */
+const wheatTex = () =>
+  canvasTexture(128, 256, (g) => {
+    const r = rng(41);
+    g.lineCap = "round";
+    for (let i = 0; i < 9; i++) {
+      const x0 = 14 + (i / 8) * 100 + (r() - 0.5) * 8, lean = (r() - 0.5) * 22, top = 40 + r() * 34, x1 = x0 + lean;
+      g.strokeStyle = i % 2 ? "#d9d3a0" : "#c4c58a";
+      g.lineWidth = 3.2;
+      g.beginPath(); g.moveTo(x0, 256); g.quadraticCurveTo(x0 + lean * 0.2, 150, x1, top + 36); g.stroke();
+      // the ear: a row of grains down the stem top, two awns
+      for (let k = 0; k < 7; k++) {
+        const y = top + k * 7, w = 7 - Math.abs(k - 2.5) * 0.7;
+        g.fillStyle = ["#fff4bc", "#f0dd86", "#e6cf72"][k % 3];
+        g.beginPath(); g.ellipse(x1 - 3.4, y + 3, w * 0.55, 5.2, -0.35, 0, TAU); g.fill();
+        g.beginPath(); g.ellipse(x1 + 3.4, y + 6, w * 0.55, 5.2, 0.35, 0, TAU); g.fill();
+      }
+      g.strokeStyle = "#f4e6a0"; g.lineWidth = 1.2;
+      for (const s of [-1, 1]) { g.beginPath(); g.moveTo(x1, top + 4); g.lineTo(x1 + s * 9, top - 28 - r() * 6); g.stroke(); }
+    }
+  });
+
+/** an uneven low-poly blob for the far treeline: an icosahedron with seeded radial jitter, so no two outlines are the same smooth dome */
+const jaggedBlob = (seed: number) => {
+  const g = new THREE.IcosahedronGeometry(1, 2);
+  const p = g.attributes.position as THREE.BufferAttribute, v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i);
+    const h = Math.sin(v.x * 12.9898 + v.y * 78.233 + v.z * 37.719 + seed * 4.1) * 43758.5453;
+    v.multiplyScalar(0.84 + 0.32 * (h - Math.floor(h)));
+    p.setXYZ(i, v.x, v.y, v.z);
+  }
+  g.computeVertexNormals();
+  return g;
+};
 
 /** green oil paint, flaking a little (frames, door), 128 px = 1 m */
 const greenPaint = () =>
@@ -297,7 +334,7 @@ const tufts = (mat: THREE.Material, pts: [number, number][], r: R, scale: [numbe
   return m;
 };
 
-type TreeOpts = { h: number; r0: number; lean: [number, number]; tips: number; spread: number; blobs: number; cards: number; kind: "neem" | "peepal"; tint: string[]; blobTint: string[]; cardSize: number; seed: number };
+type TreeOpts = { h: number; r0: number; lean: [number, number]; tips: number; spread: number; blobs: number; cards: number; kind: "neem" | "peepal"; tint: string[]; blobTint: string[]; cardSize: number; seed: number; /** cards darker low and inside, lit on top (no blobs behind them) */ shade?: boolean };
 
 /** a tree pivoting at its foot; the crown group pivots at the fork, so the crown flutters on its own */
 const buildTree = (mats: Mats, o: TreeOpts) => {
@@ -315,7 +352,7 @@ const buildTree = (mats: Mats, o: TreeOpts) => {
   const crown = new THREE.Group();
   crown.position.set(lx, fy, lz);
   const cardList: { p: [number, number, number]; r: [number, number, number]; s: [number, number, number] }[] = [];
-  const cardTint: string[] = [];
+  const cardTint: (string | THREE.Color)[] = [];
   const blobList: { p: [number, number, number]; s: [number, number, number] }[][] = o.blobTint.map(() => []);
   const cgeos: THREE.BufferGeometry[] = [];
   for (let i = 0; i < o.tips; i++) {
@@ -329,7 +366,12 @@ const buildTree = (mats: Mats, o: TreeOpts) => {
         const d = V(r() * 2 - 1, r() * 1.4 - 0.5, r() * 2 - 1).normalize().multiplyScalar(rad * (0.4 + 0.6 * r()));
         const ls = o.cardSize * (0.8 + 0.7 * r());
         cardList.push({ p: [c.x + d.x, c.y + d.y, c.z + d.z], r: [r() * TAU, r() * TAU, r() * TAU], s: [ls, ls, ls] });
-        cardTint.push(o.tint[k % o.tint.length]);
+        if (o.shade) {
+          // light on top and on the outside of each cluster, shade below and inside
+          const hy = Math.min(1, Math.max(0, (c.y + d.y + 0.4) / (o.h - fy + 0.8))), out = Math.min(1, Math.hypot(c.x + d.x, c.z + d.z) / o.spread);
+          const col = new THREE.Color(o.tint[k % o.tint.length]).multiplyScalar(0.52 + 0.5 * hy + 0.22 * out);
+          cardTint.push(col.lerp(new THREE.Color("#e4e87a"), 0.28 * hy * hy * (0.4 + 0.6 * out)));
+        } else cardTint.push(o.tint[k % o.tint.length]);
       }
     }
   }
@@ -430,7 +472,33 @@ export const buildPhulera = (mats: Mats): Piece => {
   root.add(tufts(tuftMat, verge, r, [0.9, 1.6], ["#8fa64a", "#a3b455", "#7f9a42", "#b6b45c"]));
   root.add(tufts(tuftMat, scatter(r, 240, -45, 45, 6.6, 8.2, (x, z) => !(x > -3 && x < 1 && z < 7.5) || true), r, [1.4, 2.4], ["#c0b04e", "#a3a548", "#d1bd5c"]));
   const near = (x: number, z: number) => !((z < 0 && Math.abs(x) < 10) || (z > 1.2 && z < 4.1) || (z > 0.2 && z < 1.2 && x > -3));
-  root.add(tufts(tuftMat, scatter(r, 1700, -45, 45, 7.8, 46, near).concat(scatter(r, 500, -45, 45, -46, -13, near), scatter(r, 450, 10, 45, -13, 0, () => true), scatter(r, 450, -45, -10, -13, 0, () => true)).filter(([x, z]) => inField(x, z) && Math.hypot(x - 8, z - 16) > 3 && Math.hypot(x + 7, z - 13) > 3 && Math.hypot(x - 4.5, z - 10) > 1.5), r, [2.3, 3.4], ["#ffffb4", "#f6ffa0", "#fff0a0", "#ffe890"]));
+  root.add(tufts(tuftMat, scatter(r, 1700, -45, 45, 7.8, 46, near).concat(scatter(r, 500, -45, 45, -46, -13, near), scatter(r, 450, 10, 45, -13, 0, () => true), scatter(r, 450, -45, -10, -13, 0, () => true)).filter(([x, z]) => inField(x, z) && !(z > 6.6 && z < 26) && Math.hypot(x - 8, z - 16) > 3 && Math.hypot(x + 7, z - 13) > 3 && Math.hypot(x - 4.5, z - 10) > 1.5), r, [2.3, 3.4], ["#ffffb4", "#f6ffa0", "#fff0a0", "#ffe890"]));
+  // ripe wheat from the road verge outward: dense jittered rows of crossed stalk cards, tallest at the near edge, thinning with distance;
+  // the mustard patches (flowers in the field texture) stay open
+  const wheatGeo = new THREE.PlaneGeometry(0.5, 1);
+  wheatGeo.translate(0, 0.5, 0);
+  const wheatMat = new THREE.MeshStandardMaterial({ map: wheatTex(), alphaTest: 0.5, alphaToCoverage: true, side: THREE.DoubleSide, roughness: 0.95 });
+  sway(wheatMat);
+  const mustardAt = (x: number, z: number) => (Math.round(x / 26) * 7 + Math.floor((z - 6.5) / 22) * 13 + 100) % 3 === 0;
+  const wheatAt: { p: [number, number, number]; r: [number, number, number]; s: [number, number, number] }[] = [];
+  const wheatCol: string[] = [];
+  const rows = (z0: number, z1: number, dz: number, x0: number, x1: number, dx: number, h: [number, number]) => {
+    for (let z = z0; z < z1; z += dz) for (let x = x0; x < x1; x += dx) {
+      const px = x + (r() - 0.5) * dx * 0.9, pz = z + (r() - 0.5) * dz * 0.7;
+      if (mustardAt(px, pz) || Math.hypot(px - 8, pz - 16) < 3.2 || Math.hypot(px + 7, pz - 13) < 3.2 || Math.hypot(px - 4.5, pz - 10) < 1.6) continue;
+      const hh = h[0] + r() * (h[1] - h[0]), a = r() * Math.PI;
+      for (const d of [0, Math.PI / 2]) wheatAt.push({ p: [px, 0, pz], r: [0, a + d, 0], s: [hh * 0.8, hh, hh * 0.8] });
+      const col = ["#e6b83e", "#d8a836", "#c8b040", "#bcb840", "#dcbc4a"][(wheatCol.length >> 1) % 5];
+      wheatCol.push(col, col);
+    }
+  };
+  rows(6.9, 13, 0.34, -32, 32, 0.3, [1.0, 1.3]);
+  rows(13, 22, 0.55, -40, 40, 0.5, [0.9, 1.15]);
+  rows(22, 44, 1.0, -48, 48, 0.9, [0.8, 1.0]);
+  const wheat3d = instances(wheatGeo, wheatMat, wheatAt, false);
+  wheatCol.forEach((c, i) => wheat3d.setColorAt(i, new THREE.Color(c)));
+  if (wheat3d.instanceColor) wheat3d.instanceColor.needsUpdate = true;
+  root.add(wheat3d);
   const pebGeo = new THREE.IcosahedronGeometry(1, 0);
   const pebList = scatter(r, 320, -20, 20, -5.2, 7.5, keepYard).map(([x, z]) => {
     const s = 0.025 + r() * 0.055;
@@ -575,7 +643,7 @@ export const buildPhulera = (mats: Mats): Piece => {
   root.add(tankG);
 
   // ---- neem and peepal
-  const neem = buildTree(mats, { h: 6, r0: 0.2, lean: [0.35, 0.1], tips: 11, spread: 2.6, blobs: 5, cards: 11, kind: "neem", tint: ["#7aa23c", "#93b84a", "#668f35", "#a3bb55"], blobTint: ["#4f7a2e", "#5b8634"], cardSize: 0.95, seed: 7 });
+  const neem = buildTree(mats, { h: 6, r0: 0.2, lean: [0.35, 0.1], tips: 11, spread: 2.6, blobs: 0, cards: 30, kind: "neem", tint: ["#7aa23c", "#93b84a", "#668f35", "#a3bb55"], blobTint: ["#4f7a2e", "#5b8634"], cardSize: 1.2, seed: 7, shade: true });
   neem.root.position.set(...P.neem);
   const peepal = buildTree(mats, { h: 8.5, r0: 0.32, lean: [0.2, 0], tips: 10, spread: 3.8, blobs: 12, cards: 14, kind: "peepal", tint: ["#6a9a38", "#7fae44", "#5a8a32"], blobTint: ["#4a7a2c", "#58862f", "#3f6f28"], cardSize: 1.3, seed: 19 });
   peepal.root.position.set(...P.peepal);
@@ -667,17 +735,26 @@ export const buildPhulera = (mats: Mats): Piece => {
   root.add(house(P.houses[0][0], P.houses[0][2], 5.2, 4.2, 2.8, "#e0bf8c", false), house(P.houses[1][0], P.houses[1][2], 4.6, 4, 2.6, "#d8b48a", true));
 
   // ---- horizon rig: low treeline ring (the scene fog blends it), clouds, the painted village backdrop all round
-  const ringList: Parameters<typeof instances>[2] = [];
-  const ringCol: string[] = [];
-  for (let i = 0; i < 130; i++) {
-    const a = r() * TAU, d = 100 + r() * 60, s = 3 + r() * 4;
-    ringList.push({ p: [Math.cos(a) * d, s * 0.25, Math.sin(a) * d], s: [s, s * (0.55 + r() * 0.3), s] });
-    ringCol.push(["#76904a", "#6a8442", "#869a52", "#5f7a3c"][i % 4]);
+  // clumps of 3-6 ragged blobs at different heights, a few tall thin trees and gaps between clumps: a broken skyline
+  const ringBlobs: { p: [number, number, number]; s: [number, number, number]; r: [number, number, number] }[][] = [[], [], []];
+  const ringCols: string[][] = [[], [], []];
+  for (let i = 0; i < 52; i++) {
+    const a = r() * TAU, d = 100 + r() * 60, n = 3 + Math.floor(r() * 4);
+    for (let k = 0; k < n; k++) {
+      const off = (k - n / 2) * (3 + r() * 4) + (r() - 0.5) * 3, tall = r() < 0.22;
+      const s = tall ? 1.8 + r() * 1.4 : 2.2 + r() * 4.2, y = tall ? s * (1.5 + r() * 0.8) : s * (0.45 + r() * 0.9);
+      const cx = Math.cos(a) * d - Math.sin(a) * off, cz = Math.sin(a) * d + Math.cos(a) * off, v = (i * 7 + k) % 3;
+      ringBlobs[v].push({ p: [cx, y * 0.45, cz], s: [s, y, s], r: [r() * 0.4, r() * TAU, r() * 0.4] });
+      ringCols[v].push(["#76904a", "#6a8442", "#869a52", "#5f7a3c", "#8ea05a"][(i + k * 2) % 5]);
+    }
   }
-  const ring = instances(new THREE.IcosahedronGeometry(1, 1), mats.flat("#76904a", { roughness: 1 }), ringList, false);
-  ringCol.forEach((c, i) => ring.setColorAt(i, new THREE.Color(c)));
-  if (ring.instanceColor) ring.instanceColor.needsUpdate = true;
-  root.add(ring);
+  const ringMat = mats.flat("#76904a", { roughness: 1, flatShading: true });
+  ringBlobs.forEach((list, v) => {
+    const ring = instances(jaggedBlob(v + 3), ringMat, list, false);
+    ringCols[v].forEach((c, i) => ring.setColorAt(i, new THREE.Color(c)));
+    if (ring.instanceColor) ring.instanceColor.needsUpdate = true;
+    root.add(ring);
+  });
   const clouds = buildClouds(), backdrop = buildBackdrop(mats, "phulera_backdrop", 230, 44);
   root.add(clouds.root, backdrop.root);
 

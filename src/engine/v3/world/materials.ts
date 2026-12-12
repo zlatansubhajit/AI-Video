@@ -13,7 +13,7 @@ export type Piece = { root: THREE.Object3D; update?: (ctx: WorldCtx) => void };
 export const WIND = { value: new THREE.Vector2() };
 
 /** bend a card's top with the wind (after instancing, so neighbours sway together and gusts all lean one way) */
-const sway = (m: THREE.Material) => {
+export const sway = (m: THREE.Material) => {
   m.onBeforeCompile = (sh) => {
     sh.uniforms.uWind = WIND;
     sh.vertexShader = sh.vertexShader
