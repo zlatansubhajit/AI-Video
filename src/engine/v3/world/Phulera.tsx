@@ -403,19 +403,23 @@ const buildChair = (mats: Mats, x: number, z: number, yaw: number) => {
   const g = new THREE.Group();
   box(g, red, 0.5, 0.04, 0.46, 0, 0.45, -0.07); // seat 0.47 high, front edge 0.16 ahead of the sitter
   box(g, red, 0.5, 0.06, 0.04, 0, 0.43, 0.15);
+  // seen from behind, the back and armrests would cut through the flat card sitting there: they hide (update below)
+  const rear = new THREE.Group();
+  rear.name = "rear";
+  g.add(rear);
   const back = new THREE.Group();
   back.position.set(0, 0.5, -0.31);
   back.rotation.x = -0.13;
   box(back, red, 0.46, 0.5, 0.035, 0, 0.25, 0);
   box(back, red, 0.5, 0.05, 0.05, 0, 0.5, 0);
   for (const sx of [-0.12, 0, 0.12]) box(back, slot, 0.035, 0.3, 0.012, sx, 0.26, 0.02);
-  g.add(back);
+  rear.add(back);
   for (const s of [-1, 1]) {
-    box(g, red, 0.05, 0.04, 0.42, s * 0.265, 0.67, -0.08);
-    box(g, red, 0.04, 0.2, 0.04, s * 0.265, 0.565, 0.06);
+    box(rear, red, 0.05, 0.04, 0.42, s * 0.265, 0.67, -0.08);
+    box(rear, red, 0.04, 0.2, 0.04, s * 0.265, 0.565, 0.06);
     rod(g, red, [s * 0.22, 0.44, 0.12], [s * 0.26, 0, 0.2], 0.022, 6);
     rod(g, red, [s * 0.22, 0.44, -0.26], [s * 0.26, 0, -0.34], 0.022, 6);
-    rod(g, red, [s * 0.265, 0.67, -0.28], [s * 0.24, 0.5, -0.3], 0.02, 5);
+    rod(rear, red, [s * 0.265, 0.67, -0.28], [s * 0.24, 0.5, -0.3], 0.02, 5);
   }
   g.position.set(x, 0, z);
   g.rotation.y = yaw;
@@ -485,6 +489,7 @@ export const buildPhulera = (mats: Mats): Piece => {
   const rows = (z0: number, z1: number, dz: number, x0: number, x1: number, dx: number, h: [number, number]) => {
     for (let z = z0; z < z1; z += dz) for (let x = x0; x < x1; x += dx) {
       const px = x + (r() - 0.5) * dx * 0.9, pz = z + (r() - 0.5) * dz * 0.7;
+      if (pz < 8.2 && Math.abs(px - 0.5) < 4.5) continue; // the road cameras stand here
       if (mustardAt(px, pz) || Math.hypot(px - 8, pz - 16) < 3.2 || Math.hypot(px + 7, pz - 13) < 3.2 || Math.hypot(px - 4.5, pz - 10) < 1.6) continue;
       const hh = h[0] + r() * (h[1] - h[0]), a = r() * Math.PI;
       for (const d of [0, Math.PI / 2]) wheatAt.push({ p: [px, 0, pz], r: [0, a + d, 0], s: [hh * 0.8, hh, hh * 0.8] });
@@ -602,9 +607,8 @@ export const buildPhulera = (mats: Mats): Piece => {
   box(table, wood, tw - 0.1, 0.07, 0.03, tx, 0.67, tz - td / 2 + 0.06, 1.2);
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(table, wood, 0.055, 0.7, 0.055, tx + sx * (tw / 2 - 0.06), 0.35, tz + sz * (td / 2 - 0.06), 1.2);
   root.add(table);
-  root.add(buildChair(mats, ...(([x, , z]) => [x, z] as [number, number])(P.chairSachiv), 0));
-  root.add(buildChair(mats, ...(([x, , z]) => [x, z] as [number, number])(P.chairPradhan), 0.55));
-  root.add(buildChair(mats, ...(([x, , z]) => [x, z] as [number, number])(P.chairVikas), -0.55));
+  const chairs = ([[P.chairSachiv, 0], [P.chairPradhan, 0.55], [P.chairVikas, -0.55]] as const).map(([p, yaw]) => buildChair(mats, p[0], p[2], yaw));
+  root.add(...chairs);
 
   // ---- water tank on a four-leg concrete stand (tank_top y 11)
   const [wx, , wz] = P.tank, L = 1.4;
@@ -762,6 +766,11 @@ export const buildPhulera = (mats: Mats): Piece => {
     const g = ctx.state.gust ?? 0, f = ctx.frame;
     neem.update(ctx);
     peepal.update(ctx);
+    const cam = ctx.camera.position;
+    for (const c of chairs) {
+      const front = (cam.x - c.position.x) * Math.sin(c.rotation.y) + (cam.z - c.position.z) * Math.cos(c.rotation.y);
+      c.getObjectByName("rear")!.visible = front > 0;
+    }
     hinge.rotation.z = -0.9 + 0.035 * Math.sin(f / 21) + 0.02 * Math.sin(f / 8.3) + 0.3 * g * Math.sin(f / 3.7) - 0.12 * g;
     bunting.rotation.x = 0.03 * Math.sin(f / 26) + 0.05 * g * Math.sin(f / 5);
     clouds.update?.(ctx);

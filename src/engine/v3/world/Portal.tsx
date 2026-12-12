@@ -37,7 +37,7 @@ export const portalRadius = (f: number, openAt: number | undefined, closeAt: num
 };
 
 /** light level of a portal: a small floor (the pinpoint) that grows with the radius */
-const LIGHT_BASE = 1.5, LIGHT_GROW = 3.2;
+const LIGHT_BASE = 1.5, LIGHT_GROW = 1.2;
 
 export const buildPortal = (def: PortalDef, fr: Record<string, number>, shotEnd: number): Piece => {
   const R = def.r, color = new THREE.Color(def.color ?? "#4dff7a");
