@@ -16,7 +16,7 @@ from common import (ENGINE, PACE_WPS, ROOT, die, episode_dir, library, norm_word
                     tokenize, write_json)
 
 LOCATIONS = ["tower_base", "hotel_salon", "harbour_ny", "farm", "porch", "macro_ground", "town_square", "macro_tabletop", "mars_surface", "hab_interior", "mission_control", "bank_lobby", "fbi_office", "mailroom", "plane_cabin", "cockpit", "bank_lobby_b", "cliff_top", "city_wall", "city_plain", "dark_alley", "village_street", "casino_booth", "casino_doors", "vault", "vault_replica",
-"getaway_van", "desert"]
+"getaway_van", "desert", "phulera"]
 DIRECTION_FIELDS = {
     "acting": "each action verb -> whose hand does it on which prop, with wind-up and recoil; the face chain",
     "sightlines": "who looks at whom or what (facing, look, head.turn); 'lens' only for a deliberate wink",

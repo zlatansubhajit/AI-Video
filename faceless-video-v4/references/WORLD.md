@@ -21,6 +21,7 @@ lights, **no ink outlines**.
 | mailroom | mailroom | [0.9,1.3,1.3] → [0.6,1.1,-1.4], 32 (`mail_table`) | [-0.4,1.8,5] → [0,1.4,-2], 40 | slot CU: `mailSlot(city)` + [0.1,0.45,1.3] |
 | plane_cabin | plane_cabin | [0.12,1.35,-4.4] → [0,1.2,-7], 30 (aisle) | [0.3,1.7,0.2] → [0,1.1,-6], 38 | window seat `cabin_seat` |
 | cliff_top | cliff_top | [-0.35,1.15,2.8] → [-0.55,0.95,0.3], 32 (seat_left) | [1.4,4.6,12.5] → [-0.6,0.4,-2.2], 44 | |
+| phulera | phulera | [0.9,0.55,5.6] → [0,1.2,1.4], 36 (low hero) | [0,1.3,7.8] → [0,1.25,2.4], 38 | yard [0.5,1.4,2.4] → [-0.1,0.9,-1.8], 36; tank hook [1.5,1.2,7] → [4.5,11.5,-9], 44; reverse [-0.35,1.75,-4.7] → [0.15,0.95,0], 42 |
 
 **Farm layout** (metres; a default camera looks toward -Z, +X is screen right): sign (0,0,0) facing +Z; cottage
 (7.5,0,-9.5) with porch reaching z=-4; front fence at z=-0.3 from x=3.4 to 12 (gap 6.5-7.6); windmill
@@ -48,6 +49,7 @@ picnic cloth at `cloth` (0,0,0.3); seat boulders behind `seat_left` (-0.55,0,0.3
 (hip height for `sit_rock`); `princess_rock` (-1.5,0,-1.3); plinths `CLIFF.plinths` (top y 0.96); bare `outcrop`
 (-2.6,0,-4.5); a crooked tree sways. A backdrop named `<location>_backdrop` in the episode assets loads for any
 location.
+**Phulera** (north Indian panchayat yard, golden afternoon; `PHULERA` in anchors.ts): dirt road along x at z 0.5..4.5 (`road_mark` (0,0,1.4)), packed yard z -5.5..0.5; table `phulera_table` (0,0.75,-1.4) with red plastic chairs `chair_sachiv` (0,0,-2.0), `chair_pradhan` (-0.8,0,-1.3), `chair_vikas` (0.8,0,-1.5) (seated actors at floor level); office front wall z -5.5 (x -5..5, 3.6 m) with a veranda slab (bottom y 2.62) on columns x +-3.2, a painted board, hand pump (-2.8,0,-0.6), neem (-4.8,0,-2.5), broken solar `streetlight` (2.0,0,0.9); water tank on a four-leg stand at (4.5,0,-9), `tank_top` (4.5,11,-9); across the road (+Z) wheat and mustard fields, boundary at z 6.8, houses (-7,0,13) and (8,0,16), peepal (4.5,0,10). Trees, the solar panel and bunting move on the frame and `state.gust`.
 **Cockpit:** `cockpit` location; captain's seat at `COCKPIT.seat` (seated actor facing 1), instrument panel and a
 wraparound windscreen over the moving ocean; hero [-1.5,1.4,2.9] -> [0.15,1.05,-0.45], 36.
 

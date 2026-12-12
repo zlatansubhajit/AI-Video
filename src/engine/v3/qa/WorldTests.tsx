@@ -3,6 +3,7 @@
 //   V3WorldTest (Gate B): 0 farm wide, 1 porch, 2 town square, 3 night farm, 4 dug-field aerial, 5 village street,
 //     6 bank lobby under a chandelier, 7 Mars hab under the 30 cd key, 8 FBI office by the desk lamp (interior card light), 9 army on the plain in golden light (lit crowds),
 //     10 low sun in frame (sun rays), 11 FBI office toward the window (moonlight shaft).
+//     21-26 phulera (A hook, B yard, C low hero, D reverse, E wide, F = E golden_drama).
 //     18 desert golden wide (thumper open, worm spin), 19 desert thumper closed, 20 desert ripples + dune hump + sweeping shadow.
 import React from "react";
 import { EpisodeV3 } from "../episode/EpisodeV3";
@@ -15,7 +16,7 @@ const base = (slug: string, shots: ShotDef[], extra: Partial<EpisodeV3Def> = {})
   timeline: { total_frames: shots.length, shots: shots.map((s, i) => ({ id: s.id, start: i, end: i + 1, firstWord: 0, lastWord: 0 })) },
   words: [],
   env: [],
-  cast: { farmer: { card: "farmer" }, baker: { card: "baker" }, banker: { card: "banker" }, neighbor: { card: "neighbor_redcap" } },
+  cast: { farmer: { card: "farmer" }, baker: { card: "baker" }, banker: { card: "banker" }, neighbor: { card: "neighbor_redcap" }, sachiv: { card: "sachiv" }, pradhan: { card: "pradhan" }, vikas: { card: "vikas" } },
   shots,
   audio: null,
   captions: false,
@@ -208,8 +209,67 @@ const WORLD = base(
       cast: [{ id: "farmer", at: [1.3, 0, 0.8], facing: -1, expr: "shock" }],
       objects: [{ type: "thumper", at: "thumper_spot", openAt: "+0", beatFrom: "+0" }],
     },
+    // 21-26: phulera panchayat yard (golden): A hook at the tank, B yard with the three seated, C low hero, D reverse from the veranda, E payoff wide, F = E in golden_drama
+    {
+      id: "PH_A",
+      location: "phulera",
+      light: "golden",
+      camera: { pos: [1.5,1.2,7], target: [4.5,11.5,-9], fov: 44 },
+      cast: [],
+    },
+    {
+      id: "PH_B",
+      location: "phulera",
+      light: "golden",
+      camera: { pos: [0.5,1.4,2.4], target: [-0.1,0.9,-1.8], fov: 36 },
+      cast: [
+        { id: "sachiv", at: "chair_sachiv", facing: 1, expr: "neutral", action: "sit_rock" },
+        { id: "pradhan", at: "chair_pradhan", facing: 1, expr: "smug", action: "sit_rock" },
+        { id: "vikas", at: "chair_vikas", facing: -1, expr: "neutral", action: "sit_rock" },
+      ],
+    },
+    {
+      id: "PH_C",
+      location: "phulera",
+      light: "golden",
+      camera: { pos: [0.9,0.55,5.6], target: [0,1.2,1.4], fov: 36 },
+      cast: [
+        { id: "sachiv", at: "chair_sachiv", facing: 1, expr: "neutral", action: "sit_rock" },
+        { id: "pradhan", at: "chair_pradhan", facing: 1, expr: "smug", action: "sit_rock" },
+        { id: "vikas", at: "chair_vikas", facing: -1, expr: "neutral", action: "sit_rock" },
+      ],
+    },
+    {
+      id: "PH_D",
+      location: "phulera",
+      light: "golden",
+      camera: { pos: [-0.35,1.75,-4.7], target: [0.15,0.95,0], fov: 42 },
+      cast: [],
+    },
+    {
+      id: "PH_E",
+      location: "phulera",
+      light: "golden",
+      camera: { pos: [0,1.3,7.8], target: [0,1.25,2.4], fov: 38 },
+      cast: [
+        { id: "sachiv", at: "chair_sachiv", facing: 1, expr: "neutral", action: "sit_rock" },
+        { id: "pradhan", at: "chair_pradhan", facing: 1, expr: "smug", action: "sit_rock" },
+        { id: "vikas", at: "chair_vikas", facing: -1, expr: "neutral", action: "sit_rock" },
+      ],
+    },
+    {
+      id: "PH_F",
+      location: "phulera",
+      light: "golden_drama",
+      camera: { pos: [0,1.3,7.8], target: [0,1.25,2.4], fov: 38 },
+      cast: [
+        { id: "sachiv", at: "chair_sachiv", facing: 1, expr: "neutral", action: "sit_rock" },
+        { id: "pradhan", at: "chair_pradhan", facing: 1, expr: "smug", action: "sit_rock" },
+        { id: "vikas", at: "chair_vikas", facing: -1, expr: "neutral", action: "sit_rock" },
+      ],
+    },
   ],
-  { holes: dug },
+  { holes: dug, slug: "doom_lands_in_phulera" }, // phulera frames 21-26 load that episode's backdrop
 );
 
 // V3CamTest: camera motion against the reference (LOOK_TARGETS "Camera"); measure the render with

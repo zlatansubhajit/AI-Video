@@ -98,6 +98,26 @@ export const SALON = { x0: -4.5, x1: 4.5, z0: -5, z1: 3, h: 4.2, deskX: -2.2, de
 /** harbour: dock edge z, ship hull side z, lower deck rail */
 export const HARBOUR = { dockZ: -3.5, hullZ: -4.2, railY: 4.2, railAt: [0.4, 4.2, -4.6] as [number, number, number] };
 
+/** phulera panchayat yard (doom_lands_in_phulera): road z 0.5..4.5, yard z -5.5..0.5, office front wall z -5.5 (x -5..5),
+ *  table and three red plastic chairs (seated actors stand at the chair points at floor level), tank stand, neem, pump, streetlight */
+export const PHULERA = {
+  roadMark: [0, 0, 1.4] as [number, number, number],
+  table: [0, 0.75, -1.4] as [number, number, number],
+  tableSize: [0.95, 0.6] as [number, number],
+  chairSachiv: [0, 0, -2.0] as [number, number, number],
+  chairPradhan: [-0.8, 0, -1.3] as [number, number, number],
+  chairVikas: [0.8, 0, -1.5] as [number, number, number],
+  seatY: 0.47,
+  officeZ: -5.5,
+  tank: [4.5, 0, -9] as [number, number, number],
+  tankTop: [4.5, 11, -9] as [number, number, number],
+  neem: [-4.8, 0, -2.5] as [number, number, number],
+  pump: [-2.8, 0, -0.6] as [number, number, number],
+  streetlight: [2.0, 0, 0.9] as [number, number, number],
+  peepal: [4.5, 0, 10] as [number, number, number],
+  houses: [[-7, 0, 13], [8, 0, 16]] as [number, number, number][],
+};
+
 export const ANCHORS: Record<string, [number, number, number]> = {
   sign: [0, 0, 0],
   porch_chair: [PORCH_AT.x + CHAIR.x, DECK_Y, PORCH_AT.z + CHAIR.z],
@@ -168,4 +188,12 @@ export const ANCHORS: Record<string, [number, number, number]> = {
   fish_crate: [-0.4, 0, 2.0],
   /** desert: where the thumper stands */
   thumper_spot: [-0.9, 0, 0],
+  /** phulera */
+  road_mark: PHULERA.roadMark,
+  phulera_table: PHULERA.table,
+  chair_sachiv: PHULERA.chairSachiv,
+  chair_pradhan: PHULERA.chairPradhan,
+  chair_vikas: PHULERA.chairVikas,
+  streetlight: PHULERA.streetlight,
+  tank_top: PHULERA.tankTop,
 };
