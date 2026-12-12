@@ -85,11 +85,98 @@ const Wireless: React.FC<{ u: Extract<FxUi, { kind: "wireless_icon" }>; f: numbe
 };
 
 const Stamp: React.FC<{ u: Extract<FxUi, { kind: "stamp" }>; f: number }> = ({ u, f }) => {
-  const jx = (hash(f * 3) - 0.5) * 14, jy = (hash(f * 5 + 1) - 0.5) * 8;
+  const n = f - u.at;
+  const slam = u.slam ? 1 + 0.6 * Math.pow(1 - clamp01(n / 4), 2) : 1;
+  const jx = u.slam || u.color ? 0 : (hash(f * 3) - 0.5) * 14, jy = u.slam || u.color ? 0 : (hash(f * 5 + 1) - 0.5) * 8;
   const st: React.CSSProperties = { fontFamily: FONT, fontWeight: 700, fontSize: 84, whiteSpace: "nowrap", textTransform: "uppercase", letterSpacing: 2 };
+  const lines = u.text.split("\n");
+  if (u.color) {
+    // rubber stamp: coloured text in a thick rounded border on no background, a thin white outline, uneven (seeded) ink
+    return (
+      <div style={{ position: "absolute", left: 0, right: 0, top: (u.y ?? 0.2) * 1920, display: "flex", justifyContent: "center", transform: `translateY(-50%) rotate(${u.tilt ?? 0}deg) scale(${slam})`, opacity: n < 1 ? 0.6 : 1 }}>
+        <svg width="0" height="0" style={{ position: "absolute" }}>
+          <filter id="stampInk" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.035 0.05" numOctaves="3" seed="11" result="wob" />
+            <feDisplacementMap in="SourceGraphic" in2="wob" scale="7" result="rough" />
+            <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="4" result="grain" />
+            <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.2 0 0 0 -0.75" result="mask" />
+            <feComposite in="rough" in2="mask" operator="in" />
+          </filter>
+        </svg>
+        <div style={{ filter: "url(#stampInk)" }}>
+          <div style={{ border: `16px solid ${u.color}`, borderRadius: 34, padding: "22px 44px", boxShadow: "0 0 0 4px #fff, inset 0 0 0 4px #fff", textAlign: "center" }}>
+            {lines.map((l, i) => (
+              <div key={i} style={{ ...st, fontSize: 104, lineHeight: 1.08, color: u.color, WebkitTextStroke: "9px #fff", paintOrder: "stroke fill" }}>{l}</div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
   return (
-    <div style={{ position: "absolute", left: 0, right: 0, top: 0.2 * 1920, display: "flex", justifyContent: "center", transform: `translate(${jx}px, ${jy}px)` }}>
-      <span style={{ ...st, color: "#fff", WebkitTextStroke: "12px #111", paintOrder: "stroke fill", textShadow: "-5px 0 #ff2a9a, 5px 0 #2af0ff" }}>{u.text}</span>
+    <div style={{ position: "absolute", left: 0, right: 0, top: (u.y ?? 0.2) * 1920, display: "flex", justifyContent: "center", transform: `translate(${jx}px, ${jy}px) rotate(${u.tilt ?? 0}deg) scale(${slam})` }}>
+      <span style={{ ...st, color: "#fff", WebkitTextStroke: "12px #111", paintOrder: "stroke fill", textShadow: "-5px 0 #ff2a9a, 5px 0 #2af0ff", textAlign: "center" }}>{lines.map((l, i) => <div key={i}>{l}</div>)}</span>
+    </div>
+  );
+};
+
+/** the crying face emoji as SVG (the render images carry no emoji font) */
+const Cry: React.FC<{ size: number }> = ({ size }) => (
+  <svg width={size} height={size} viewBox="0 0 64 64" style={{ verticalAlign: "-0.14em", margin: "0 0.08em" }}>
+    <circle cx="32" cy="32" r="29" fill="#ffd43b" stroke="#a86b00" strokeWidth="3" />
+    <path d="M14 22 Q20 17 27 21" stroke="#5a3a00" strokeWidth="3.5" fill="none" strokeLinecap="round" />
+    <path d="M50 22 Q44 17 37 21" stroke="#5a3a00" strokeWidth="3.5" fill="none" strokeLinecap="round" />
+    <path d="M15 29 Q21 24 27 29" stroke="#5a3a00" strokeWidth="4" fill="none" strokeLinecap="round" />
+    <path d="M49 29 Q43 24 37 29" stroke="#5a3a00" strokeWidth="4" fill="none" strokeLinecap="round" />
+    <path d="M13 31 Q8 44 14 52 Q21 48 19 36 Z" fill="#59c2ff" stroke="#1d7fc2" strokeWidth="2" />
+    <path d="M51 31 Q56 44 50 52 Q43 48 45 36 Z" fill="#59c2ff" stroke="#1d7fc2" strokeWidth="2" />
+    <path d="M20 48 Q32 36 44 48 Q32 42 20 48 Z" fill="#5a3a00" stroke="#5a3a00" strokeWidth="3" strokeLinejoin="round" />
+  </svg>
+);
+
+const slideE = (x: number) => 1 - Math.pow(1 - clamp01(x), 3);
+
+const Banner: React.FC<{ u: Extract<FxUi, { kind: "banner" }>; f: number }> = ({ u, f }) => {
+  const inK = slideE((f - u.at) / 6), outK = slideE((u.until - 6 - f) / 6);
+  const k = Math.min(inK, outK);
+  const parts = u.text.split("😭");
+  return (
+    <div style={{ position: "absolute", left: 40, right: 40, top: 0.07 * 1920, transform: `translateY(${-(1 - k) * 420}px)`, padding: "22px 30px", boxSizing: "border-box", borderRadius: 28, background: "rgba(24,12,40,0.9)", border: "4px solid #fff", boxShadow: "0 8px 28px rgba(0,0,0,0.4)", textAlign: "center", fontFamily: FONT, fontWeight: 700, fontSize: 50, lineHeight: 1.18, color: "#fff", maxHeight: 2 * 50 * 1.18 + 44, overflow: "hidden" }}>
+      {parts.map((p, i) => <React.Fragment key={i}>{p}{i < parts.length - 1 ? <Cry size={54} /> : null}</React.Fragment>)}
+    </div>
+  );
+};
+
+const Cross: React.FC<{ s: number }> = ({ s }) => (
+  <svg width={s} height={s} viewBox="0 0 40 40" style={{ flex: "none" }}>
+    <path d="M7 7 L33 33 M33 7 L7 33" stroke="#fff" strokeWidth="13" strokeLinecap="round" />
+    <path d="M7 7 L33 33 M33 7 L7 33" stroke="#e0201c" strokeWidth="8" strokeLinecap="round" />
+  </svg>
+);
+
+const Checklist: React.FC<{ u: Extract<FxUi, { kind: "checklist" }>; f: number }> = ({ u, f }) => {
+  const left = u.x * 1080, fade = clamp01((u.until - f) / 8), pop = popBack((f - u.at) / 4);
+  return (
+    <div style={{ position: "absolute", left, top: u.y * 1920, width: Math.min(500, 1080 - left - 28), boxSizing: "border-box", padding: "22px 26px", borderRadius: 26, background: "#fff", border: "5px solid #1b1b1f", boxShadow: "0 10px 30px rgba(0,0,0,0.35)", opacity: fade, transform: `scale(${pop})`, transformOrigin: "0 0" }}>
+      {u.rows.filter((r) => f >= r.at).map((r, i) => {
+        const k = popBack((f - r.at) / 4);
+        return (
+          <div key={i} style={{ display: "flex", alignItems: "center", gap: 16, height: 66, opacity: clamp01((f - r.at + 1) / 3), transform: `scale(${k})`, transformOrigin: "0 50%" }}>
+            <Cross s={44} />
+            <span style={{ fontFamily: FONT, fontWeight: 700, fontSize: 42, color: "#1b1b1f", whiteSpace: "nowrap" }}>{r.text}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+const Subtitle: React.FC<{ u: Extract<FxUi, { kind: "subtitle" }>; f: number }> = ({ u, f }) => {
+  const a = Math.min(clamp01((f - u.at) / 6), clamp01((u.until - f) / 6));
+  const size = u.text.length > 56 ? 52 : 60;
+  return (
+    <div style={{ position: "absolute", left: 70, right: 70, top: u.y * 1920, opacity: a, textAlign: "center", fontFamily: FONT, fontWeight: 700, fontSize: size, lineHeight: 1.16, color: "#fff", WebkitTextStroke: "11px #14101c", paintOrder: "stroke fill", textShadow: "0 4px 12px rgba(0,0,0,0.5)", maxHeight: size * 1.16 * 3 + 4, overflow: "hidden" }}>
+      {u.text}
     </div>
   );
 };
@@ -110,6 +197,9 @@ export const UiLayer: React.FC<{ items: FxUi[] }> = ({ items }) => {
             case "rec_ui": return <Rec key={i} u={u} f={f} />;
             case "wireless_icon": return <Wireless key={i} u={u} f={f} />;
             case "stamp": return <Stamp key={i} u={u} f={f} />;
+            case "banner": return <Banner key={i} u={u} f={f} />;
+            case "checklist": return <Checklist key={i} u={u} f={f} />;
+            case "subtitle": return <Subtitle key={i} u={u} f={f} />;
           }
         })}
       </div>

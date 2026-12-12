@@ -531,15 +531,25 @@ export const withCarry = (walk: Pose, t: number, seed: number, geom: RigGeom): P
 };
 
 /** blend joint angles for a short transition between two actions */
-export const blendPose = (a: Pose, b: Pose, u: number): Pose => {
+/** hip height in HD at which the lowest foot of these legs touches the ground (the rig's standing hip) */
+export const groundHip = (leg: Pose["leg"], seg: number) => Math.max(...[leg.back, leg.front].map((a) => seg * Math.cos(a[0]) + seg * Math.cos(a[0] - a[1])));
+
+/** `legSeg` (the rig's leg segment, HD) lets a seated <-> standing change ease the hip height linearly over the blend, never below the ground */
+export const blendPose = (a: Pose, b: Pose, u: number, legSeg?: number): Pose => {
   const k = smooth(u);
   const L = (x: number, y: number) => x + wrap(y - x) * k;
   const pair = (x: [number, number], y: [number, number]): [number, number] => [L(x[0], y[0]), L(x[1], y[1])];
+  const leg = { back: pair(a.leg.back, b.leg.back), front: pair(a.leg.front, b.leg.front) };
+  const sitting = (a.seatHip === null) !== (b.seatHip === null);
+  const seatHip = legSeg !== undefined && sitting
+    ? Math.max(lerp(a.seatHip ?? groundHip(a.leg, legSeg), b.seatHip ?? groundHip(b.leg, legSeg), u), groundHip(leg, legSeg))
+    : b.seatHip;
   return {
     ...b,
+    seatHip,
     rootDx: lerp(a.rootDx, b.rootDx, k), rootDy: lerp(a.rootDy, b.rootDy, k), lean: lerp(a.lean, b.lean, k), bob: lerp(a.bob, b.bob, k),
     arm: { back: pair(a.arm.back, b.arm.back), front: pair(a.arm.front, b.arm.front) },
-    leg: { back: pair(a.leg.back, b.leg.back), front: pair(a.leg.front, b.leg.front) },
+    leg,
     headTilt: lerp(a.headTilt, b.headTilt, k),
     squash: lerp(a.squash ?? 0, b.squash ?? 0, k),
     hipX: lerp(a.hipX ?? 0.16, b.hipX ?? 0.16, k),

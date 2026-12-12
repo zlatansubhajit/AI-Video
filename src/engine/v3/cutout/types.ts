@@ -27,6 +27,8 @@ export type CharacterDef = {
   hat?: string | null;
   /** the torso art carries lettering ("SWAT" on a vest): it is never drawn mirrored when the rig faces left */
   torsoNoMirror?: boolean;
+  /** arms and legs: width multiplier and fill colour (the black ink outline stays); "gauntlet" draws each hand as a small steel fist */
+  limbs?: { width: number; color: string; hand?: "gauntlet" };
 };
 
 export type ActionName =
@@ -155,6 +157,8 @@ export type AssetRec = {
   anchor?: { x: number; y: number };
   /** centres of the two see-through eye holes (glasses slot), image px left to right: the eyes are spaced to them */
   holes?: [number, number][];
+  /** a mask's mouth slot (image px; w = its width): the drawn mouth is moved into it */
+  mouthHole?: { x: number; y: number; w: number };
   // prop
   axis?: "diagonal" | "upright_top" | "center";
   grip?: { x: number; y: number };

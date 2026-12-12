@@ -7,7 +7,10 @@ export type FxUi =
   | { kind: "volume_bar"; at: number; steps: { at: number; pct: number }[]; until: number; y: number }
   | { kind: "rec_ui"; at: number; until: number; x: number; y: number; w: number; h: number }
   | { kind: "wireless_icon"; at: number; until: number; x: number; y: number; size: number }
-  | { kind: "stamp"; at: number; until: number; text: string };
+  | { kind: "banner"; at: number; until: number; text: string }
+  | { kind: "checklist"; at: number; until: number; x: number; y: number; rows: { at: number; text: string }[] }
+  | { kind: "subtitle"; at: number; until: number; text: string; y: number }
+  | { kind: "stamp"; at: number; until: number; text: string; color?: string; tilt?: number; slam?: boolean; y?: number };
 
 export type ShotFx = {
   plate?: { src: string; from: number; scale: [number, number]; punchAt?: number; punchScale: number; flash?: number; topText?: { text: string; at: number } };
@@ -15,6 +18,8 @@ export type ShotFx = {
   flash?: number;
   freezeAt?: number;
   grey: number;
+  /** the vignette fades in from `at` over `fade` frames (absent: it covers the whole shot) */
+  vignetteFrom?: { at: number; fade: number };
   ui: FxUi[];
   rewind?: { start: number; frames: number };
 };
@@ -32,6 +37,7 @@ export const makeFx = (def: EpisodeV3Def) => {
       flash: d.flash ? A(d.flash) : undefined,
       freezeAt: d.freeze ? A(d.freeze.at) : undefined,
       grey: d.freeze?.grey ?? 0.1,
+      vignetteFrom: d.vignetteFrom && { at: A(d.vignetteFrom.at), fade: d.vignetteFrom.fade ?? 12 },
       ui: (d.ui ?? []).map((u): FxUi => {
         const until = "until" in u && u.until ? A(u.until) : shot.end;
         switch (u.kind) {
@@ -39,7 +45,10 @@ export const makeFx = (def: EpisodeV3Def) => {
           case "volume_bar": const steps = u.steps.map((s) => ({ at: A(s.at), pct: s.pct })); return { kind: u.kind, at: steps[0].at, steps, until, y: u.y ?? 0.36 };
           case "rec_ui": return { kind: u.kind, at: A(u.at), until, x: u.x ?? 0.08, y: u.y ?? 0.22, w: u.w ?? 0.84, h: u.h ?? 0.5 };
           case "wireless_icon": return { kind: u.kind, at: A(u.at), until, x: u.x, y: u.y, size: u.size ?? 220 };
-          case "stamp": return { kind: u.kind, at: A(u.at), until, text: u.text };
+          case "banner": return { kind: u.kind, at: A(u.at), until, text: u.text };
+          case "checklist": return { kind: u.kind, at: A(u.at), until, x: u.x, y: u.y, rows: u.rows.map((r) => ({ at: A(r.at), text: r.text })) };
+          case "subtitle": return { kind: u.kind, at: A(u.at), until, text: u.text, y: u.y ?? 0.72 };
+          case "stamp": return { kind: u.kind, at: A(u.at), until, text: u.text, color: u.color, tilt: u.tilt, slam: u.slam, y: u.y };
         }
       }),
       rewind: d.out?.type === "rewind" ? { start: shot.end - (d.out.frames ?? 15), frames: d.out.frames ?? 15 } : undefined,

@@ -43,6 +43,8 @@ export type ActorSegment = {
   from: number;
   action: ActionName;
   params: PoseParams;
+  /** frames the change from the previous segment blends over (default 4) */
+  blend?: number;
 };
 
 export type Motion = { from: number; to: number; a: V3; b: V3; stride: "walk" | "sneak" | null };
@@ -59,6 +61,8 @@ export type ResolvedActor = {
   look: [number, number][];
   prop: [number, string | null][];
   mask: [number, boolean][];
+  /** extras drawn on the head (undefined = the cast's own) */
+  extras: [number, string[] | undefined][];
   hatOff: [number, boolean][];
   carry: [number, boolean][];
   visible: [number, boolean][];
@@ -184,7 +188,7 @@ const resolveActor = (def: EpisodeV3Def, actor: ActorDef, span: TimelineShot, at
   const out: ResolvedActor = {
     def: actor, id: actor.id, character,
     start: placeOf(actor.at, holes, first, where),
-    segments: [], motions: [], expr: [], facing: [], look: [], prop: [], mask: [], hatOff: [], carry: [], visible: [],
+    segments: [], motions: [], expr: [], facing: [], look: [], prop: [], mask: [], extras: [], hatOff: [], carry: [], visible: [],
     flap: null,
     parts: emptyParts(),
     seed: actor.seed ?? [...actor.id].reduce((s, c) => (s * 31 + c.charCodeAt(0)) % 9973, 7) + index,
@@ -212,7 +216,7 @@ const resolveActor = (def: EpisodeV3Def, actor: ActorDef, span: TimelineShot, at
     if (k.to !== undefined && !next && !isStride(action) && k.until === undefined) next = "walk";
     if (next || initial) {
       action = next ?? action;
-      out.segments.push({ from: frame, action, params: params(k.params, frame) });
+      out.segments.push({ from: frame, action, params: params(k.params, frame), blend: k.blend });
     } else if (k.params) {
       const last = out.segments[out.segments.length - 1];
       last.params = { ...last.params, ...params(k.params, last.from) };
@@ -239,6 +243,7 @@ const resolveActor = (def: EpisodeV3Def, actor: ActorDef, span: TimelineShot, at
     if (k.look !== undefined || initial) out.look.push([frame, k.look ?? 0]);
     if (k.prop !== undefined || initial) out.prop.push([frame, k.prop === undefined ? (actor.lantern ? "prop_lantern" : AUTO_PROP) : k.prop]);
     if (k.mask !== undefined || initial) out.mask.push([frame, k.mask ?? !!character.mask]);
+    if (k.extras !== undefined || initial) out.extras.push([frame, k.extras]);
     if (k.hatOff !== undefined || initial) out.hatOff.push([frame, k.hatOff ?? false]);
     if (k.carry !== undefined || initial) out.carry.push([frame, !!k.carry]);
     if (k.visible !== undefined || initial) out.visible.push([frame, k.visible ?? true]);
@@ -377,7 +382,7 @@ export const resolveEpisode = (def: EpisodeV3Def): ResolvedEpisode => {
       const anchor =
         o.type === "gold_rock" ? o.peelAt : o.type === "coin_rain" ? o.from ?? "+0" : o.type === "plow" ? o.breakAt
         : o.type === "flame" ? o.from : o.type === "drip" ? o.from ?? "+0" : o.type === "bomb" ? o.from : undefined;
-      const r: ResolvedObject = { def: o, at: placeOf(o.at, holes, o.type === "plow" ? o.facing ?? 1 : 0, where), frame: anchor ? at(anchor, span, where) : undefined };
+      const r: ResolvedObject = { def: o, at: o.type === "beam" ? [0, 0, 0] : placeOf(o.at, holes, o.type === "plow" ? o.facing ?? 1 : 0, where), frame: anchor ? at(anchor, span, where) : undefined };
       if (o.type === "prop" && o.to) {
         r.path = [r.at, ...(o.via ?? []).map((v) => placeOf(v, holes, 0, where)), placeOf(o.to, holes, 0, where)];
         r.frame = at(o.from ?? "+0", span, where);
@@ -398,6 +403,11 @@ export const resolveEpisode = (def: EpisodeV3Def): ResolvedEpisode => {
           fr.until = at(o.until ?? "end", span, where);
           if (o.to) r.to = placeOf(o.to, holes, 0, where);
         }
+        r.fr = fr;
+      }
+      if (o.type === "portal" || o.type === "beam") {
+        const fr: Record<string, number> = {};
+        for (const k of ["openAt", "closeAt", "glowFrom", "chargeFrom", "from", "until", "turnAt"] as const) { const a = (o as Record<string, unknown>)[k]; if (typeof a === "string") fr[k] = at(a, span, where); }
         r.fr = fr;
       }
       if (o.type === "flame") {

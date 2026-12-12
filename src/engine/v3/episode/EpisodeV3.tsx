@@ -68,7 +68,7 @@ export const EpisodeV3: React.FC<{ def: EpisodeV3Def }> = ({ def }) => {
         </ThreeCanvas>
       ) : null}
       {shot.def.vignette ? (
-        <AbsoluteFill style={{ background: `radial-gradient(ellipse 75% 60% at 50% 42%, rgba(0,0,0,0) 45%, rgba(12,6,20,${shot.def.vignette}) 100%)` }} />
+        <AbsoluteFill style={{ background: `radial-gradient(ellipse 75% 60% at 50% 42%, rgba(0,0,0,0) 45%, rgba(12,6,20,${shot.def.vignette * (fx.vignetteFrom ? Math.min(1, Math.max(0, (frame - fx.vignetteFrom.at) / fx.vignetteFrom.fade)) : 1)}) 100%)` }} />
       ) : null}
       {shot.def.cctv ? <Cctv frame={frame} /> : null}
       {fx.freezeAt !== undefined && frame >= fx.freezeAt ? <AbsoluteFill style={{ backdropFilter: `grayscale(${fx.grey})`, background: `rgba(60,40,90,${fx.grey * 0.3})` }} /> : null}

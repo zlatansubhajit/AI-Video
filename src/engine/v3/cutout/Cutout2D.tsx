@@ -26,6 +26,42 @@ const JOLT = new Set(["shock", "scared", "small_surprise", "angry_yell", "yell_h
 const BUILD_SCALE: Record<Build, number> = { adult: 1, stout: 1, kid: 0.8 };
 const PLANE = new THREE.PlaneGeometry(1, 1);
 
+/** the steel fist of a gauntlet hand: canvas art drawn once, wrist at the bottom (a darker cuff), knuckle plates on top */
+let fistTex: THREE.CanvasTexture | null = null;
+const fistTexture = () => {
+  if (!fistTex) {
+    const c = document.createElement("canvas");
+    c.width = 128;
+    c.height = 160;
+    const g = c.getContext("2d")!;
+    g.lineJoin = "round";
+    g.lineCap = "round";
+    const rr = (x: number, y: number, w: number, h: number, r: number) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
+    // cuff
+    rr(24, 114, 80, 42, 10);
+    g.fillStyle = "#4a5260"; g.fill(); g.lineWidth = 6; g.strokeStyle = "#121212"; g.stroke();
+    g.fillStyle = "#c3ccd8";
+    for (const x of [40, 88]) { g.beginPath(); g.arc(x, 135, 4.5, 0, 6.3); g.fill(); }
+    // fist block
+    rr(12, 30, 104, 92, 28);
+    const grad = g.createLinearGradient(12, 30, 116, 122);
+    grad.addColorStop(0, "#c9d2de"); grad.addColorStop(0.55, "#a2aebd"); grad.addColorStop(1, "#7f8b9b");
+    g.fillStyle = grad; g.fill(); g.lineWidth = 6; g.strokeStyle = "#121212"; g.stroke();
+    // knuckle plates: three finger dividers over a plate line, a thumb bump
+    g.lineWidth = 5;
+    for (const x of [42, 64, 86]) { g.beginPath(); g.moveTo(x, 36); g.lineTo(x, 72); g.stroke(); }
+    g.beginPath(); g.moveTo(20, 74); g.lineTo(108, 74); g.stroke();
+    g.beginPath(); g.ellipse(26, 98, 12, 16, 0.3, 0, 6.3); g.stroke();
+    g.fillStyle = "rgba(255,255,255,0.55)";
+    rr(24, 40, 10, 24, 5); g.fill();
+    fistTex = new THREE.CanvasTexture(c);
+    fistTex.colorSpace = THREE.SRGBColorSpace;
+  }
+  return fistTex;
+};
+/** ink outline each side of a painted limb, head diameters */
+const LIMB_OUTLINE = 0.017;
+
 export type RigFrame = {
   position: THREE.Vector3;
   /** -1 = faces screen left (mirrored), 1 = screen right, 0 = straight at the camera */
@@ -40,6 +76,8 @@ export type RigFrame = {
   prop?: string | null;
   /** brightness multiplier, e.g. warm lantern light at night */
   boost?: [number, number, number] | null;
+  /** extras drawn on the head this frame (default: the cast's own) */
+  extras?: string[];
   /** eye direction, -1 screen left .. 1 screen right */
   look: number;
   /** the eyes ahead of the head turn (faceDx units, screen terms): they arrive EYE_LEAD frames before the face */
@@ -107,12 +145,17 @@ export class CutoutRig {
   private hatHome = new THREE.Vector3();
   private ink: CardMaterial;
   private limbs: Record<"backArm" | "frontArm" | "backLeg" | "frontLeg", Limb>;
+  /** CharacterDef.limbs: the coloured fill on top of the ink limbs, its width multiplier and the steel fists */
+  private fill: Record<"backArm" | "frontArm" | "backLeg" | "frontLeg", Limb> | null = null;
+  private lw = 1;
+  private fists: { back: THREE.Mesh; front: THREE.Mesh } | null = null;
   private blob: THREE.Mesh;
   private blobMat: THREE.MeshBasicMaterial;
   private sprites = new Map<string, Sprite>();
   private used = new Set<Sprite>();
   private extras: string[];
   private hand: [number, number] = [0, 0];
+  private handB: [number, number] = [0, 0];
   /** QA: metres between the drawn prop's grip and the nearest hand (null: no prop this frame) */
   propGap: number | null = null;
 
@@ -142,6 +185,27 @@ export class CutoutRig {
     this.limbs.backLeg.mesh.renderOrder = 1;
     this.limbs.frontLeg.mesh.renderOrder = 2;
     this.limbs.frontArm.mesh.renderOrder = 12;
+    if (def.limbs) {
+      this.lw = def.limbs.width;
+      const mat = cardMaterial(white());
+      mat.color.set(def.limbs.color);
+      mat.side = THREE.DoubleSide;
+      this.fill = { backArm: new Limb(mat, null), backLeg: new Limb(mat, null), frontLeg: new Limb(mat, null), frontArm: new Limb(mat, null) };
+      this.fill.backLeg.mesh.renderOrder = 1.5;
+      this.fill.frontLeg.mesh.renderOrder = 2.5;
+      this.body.add(this.fill.backLeg.mesh, this.fill.frontLeg.mesh);
+      this.upper.add(this.fill.backArm.mesh, this.fill.frontArm.mesh);
+      if (def.limbs.hand === "gauntlet") {
+        const fist = () => {
+          const m = new THREE.Mesh(PLANE, cardMaterial(fistTexture()));
+          m.renderOrder = 13;
+          m.frustumCulled = false;
+          this.upper.add(m);
+          return m;
+        };
+        this.fists = { back: fist(), front: fist() };
+      }
+    }
 
     this.blobMat = new THREE.MeshBasicMaterial({ map: blobTexture(), color: "#000000", transparent: true, depthWrite: false, opacity: 0.35 });
     this.blob = new THREE.Mesh(PLANE, this.blobMat);
@@ -157,6 +221,15 @@ export class CutoutRig {
     this.turn.add(this.mirror, this.blob);
     this.turn.scale.setScalar(this.scale);
     this.root.add(this.turn);
+  }
+
+  /** an ink limb, plus its coloured fill when the character has `limbs` (the ink then grows to an outline) */
+  private setLimb(name: "backArm" | "frontArm" | "backLeg" | "frontLeg", ax: number, ay: number, bx: number, by: number, cx: number, cy: number, thick: number, endR: number, z: number, round = 1, fist = false) {
+    const fill = this.fill?.[name];
+    if (!fill) return this.limbs[name].set(ax, ay, bx, by, cx, cy, thick, endR, z, round);
+    const o = 2 * LIMB_OUTLINE * HD;
+    this.limbs[name].set(ax, ay, bx, by, cx, cy, thick * this.lw + o, fist ? 0 : endR * this.lw + o / 2, z, round);
+    fill.set(ax, ay, bx, by, cx, cy, thick * this.lw, fist ? 0 : endR * this.lw, z + 0.0008, round);
   }
 
   /** a v3/v4.1 card: head, hat and torso in one image; the head never turns, only the face sprites on it */
@@ -313,6 +386,7 @@ export class CutoutRig {
   update(f: RigFrame) {
     const { pose } = f;
     const geom = this.geom;
+    const extras = f.extras ?? this.extras;
     const mirrored = f.facing === -1;
     // cylindrical billboard: turn about world Y towards the camera
     const cam = f.camera.position;
@@ -353,38 +427,57 @@ export class CutoutRig {
 
     // a deep bend (over 50 degrees: seated, kneeling, crouching) gets a real knee; a walk stays a rubber-hose arc
     const kneeRound = (bend: number) => 1 - 0.8 * Math.min(1, Math.max(0, (Math.abs(bend) - 0.87) / 0.7));
-    const leg = (limb: Limb, x: number, a: [number, number], z: number) => {
+    const leg = (limb: "backLeg" | "frontLeg", x: number, a: [number, number], z: number) => {
       const kx = x + L * Math.sin(a[0]), ky = -L * Math.cos(a[0]);
       const ex = kx + L * Math.sin(a[0] - a[1]), ey = ky - L * Math.cos(a[0] - a[1]);
-      limb.set(x * HD, pose.bob * HD * 0.3, kx * HD, ky * HD, ex * HD, ey * HD, 0.052 * HD, 0.042 * HD, z, kneeRound(a[1]));
+      this.setLimb(limb, x * HD, pose.bob * HD * 0.3, kx * HD, ky * HD, ex * HD, ey * HD, 0.052 * HD, 0.042 * HD, z, kneeRound(a[1]));
     };
     if (pose.seatLegs && pose.seatHip !== null) {
       // seated like the reference: the thighs come out level from the front of the body, a corner at the knee, the
       // shins straight down to small feet flat on the floor (the shin reaches the floor whatever the leg length)
       const fx = geom.shoulderX * 0.85, floor = -(hipH + pose.rootDy) + 0.04;
-      const seat = (limb: Limb, x: number, y: number, out: number, z: number) =>
-        limb.set(x * HD, y * HD, (x + out) * HD, (y - 0.02) * HD, (x + out + 0.04) * HD, floor * HD, 0.052 * HD, 0.048 * HD, z, 0.18);
-      seat(this.limbs.backLeg, fx - 0.16, 0.07, 0.38, Z.backLimb);
-      seat(this.limbs.frontLeg, fx, 0.04, 0.5, Z.frontLeg);
+      const seat = (limb: "backLeg" | "frontLeg", x: number, y: number, out: number, z: number) =>
+        this.setLimb(limb, x * HD, y * HD, (x + out) * HD, (y - 0.02) * HD, (x + out + 0.04) * HD, floor * HD, 0.052 * HD, 0.048 * HD, z, 0.18);
+      seat("backLeg", fx - 0.16, 0.07, 0.38, Z.backLimb);
+      seat("frontLeg", fx, 0.04, 0.5, Z.frontLeg);
     } else {
-      leg(this.limbs.backLeg, -hipX, pose.leg.back, Z.backLimb);
-      leg(this.limbs.frontLeg, hipX, pose.leg.front, Z.frontLeg);
+      leg("backLeg", -hipX, pose.leg.back, Z.backLimb);
+      leg("frontLeg", hipX, pose.leg.front, Z.frontLeg);
     }
     this.limbs.backLeg.mesh.visible = !pose.noBackLeg;
+    if (this.fill) this.fill.backLeg.mesh.visible = !pose.noBackLeg;
 
     const A = geom.armSeg;
-    const arm = (limb: Limb, x: number, a: [number, number], z: number): [number, number] => {
+    const arm = (name: "backArm" | "frontArm", x: number, a: [number, number], z: number): [number, number] => {
       const sy = geom.shoulderY;
       const ex = x + A * Math.sin(a[0]), ey = sy - A * Math.cos(a[0]);
       const [hx, hy] = handPos(x, sy, a, A);
-      limb.set(x * HD, sy * HD, ex * HD, ey * HD, hx * HD, hy * HD, 0.047 * HD, 0.064 * HD, z);
+      this.setLimb(name, x * HD, sy * HD, ex * HD, ey * HD, hx * HD, hy * HD, 0.047 * HD, 0.064 * HD, z, 1, !!this.fists);
+      if (this.fists) {
+        // the steel fist sits past the wrist, turned along the forearm
+        const m = name === "backArm" ? this.fists.back : this.fists.front;
+        const dx = hx - ex, dy = hy - ey, l = Math.hypot(dx, dy) || 1;
+        const w = 0.32 * HD, hh = w * 1.25;
+        m.position.set((hx + (dx / l) * 0.1) * HD, (hy + (dy / l) * 0.1) * HD, z + 0.0016);
+        m.rotation.z = -Math.atan2(dx, dy);
+        m.scale.set(w, hh, 1);
+        m.renderOrder = (name === "backArm" ? this.limbs.backArm.mesh.renderOrder : 12) + 1;
+        m.visible = !pose.noArms;
+      }
       return [hx * HD, hy * HD];
     };
-    const handBack = arm(this.limbs.backArm, -geom.shoulderX, pose.arm.back, pose.backArmFront ? Z.frontArm - 0.001 : Z.backLimb);
     this.limbs.backArm.mesh.renderOrder = pose.backArmFront ? 11 : 0;
-    const handFront = arm(this.limbs.frontArm, geom.shoulderX, pose.arm.front, Z.frontArm);
+    const handBack = arm("backArm", -geom.shoulderX, pose.arm.back, pose.backArmFront ? Z.frontArm - 0.001 : Z.backLimb);
+    const handFront = arm("frontArm", geom.shoulderX, pose.arm.front, Z.frontArm);
     this.limbs.backArm.mesh.visible = this.limbs.frontArm.mesh.visible = !pose.noArms;
+    if (this.fill) {
+      this.fill.backArm.mesh.visible = this.fill.frontArm.mesh.visible = !pose.noArms;
+      this.fill.backArm.mesh.renderOrder = this.limbs.backArm.mesh.renderOrder + 0.5;
+      this.fill.frontArm.mesh.renderOrder = this.limbs.frontArm.mesh.renderOrder + 0.5;
+    }
+    if (this.fists) this.fists.back.renderOrder = this.limbs.backArm.mesh.renderOrder + 1;
     this.hand = handFront;
+    this.handB = handBack;
     this.propGap = null;
 
     for (const s of this.sprites.values()) s.mesh.visible = false;
@@ -409,7 +502,7 @@ export class CutoutRig {
       const turn = Math.min(1, Math.abs(shift) / 0.2);
       const far = (side: -1 | 1) => (side * shift < 0 ? 1 - 0.28 * turn : 1);
       // a mask or glasses with eye holes sets the eye spacing; otherwise the expression's own (times eyeSpread)
-      const holed = this.extras.map((id) => this.set.assets[id]).find((x) => x?.holes?.length === 2 && x.widthFrac);
+      const holed = extras.map((id) => this.set.assets[id]).find((x) => x?.holes?.length === 2 && x.widthFrac);
       const spread = holed
         ? (Math.abs(holed.holes![1][0] - holed.holes![0][0]) / 2) * (holed.widthFrac! / holed.w)
         : fs.eyeSpread * (this.def.eyeSpread ?? 1) * (1 - 0.18 * turn);
@@ -419,8 +512,12 @@ export class CutoutRig {
       this.feature("eyeR", fs.eyeR, shift + spread + eyesX, eyeY, fs.mirrorEyeR, sc, Z.face, far(1));
       this.feature("browL", fs.browL, shift - spread, browY, false, sc, Z.face, far(-1));
       this.feature("browR", fs.browR, shift + spread, browY, fs.mirrorBrowR, sc, Z.face, far(1));
-      this.feature("mouth", fs.mouth, shift, mouthY, false, sc);
-      for (const id of this.extras) {
+      // a mask with a mouth slot: the drawn mouth moves into the slot (the mask is drawn over the face)
+      const mh = holed?.mouthHole;
+      const per = holed ? holed.widthFrac! / holed.w : 0;
+      const a0 = holed?.anchor ?? { x: (holed?.w ?? 0) / 2, y: (holed?.h ?? 0) / 2 };
+      this.feature("mouth", fs.mouth, mh ? shift + (mh.x - a0.x) * per : shift, mh ? eyeY - (mh.y - a0.y) * per : mouthY, false, sc);
+      for (const id of extras) {
         const x = this.set.assets[id];
         if (!x) continue;
         if (x.slot === "glasses") this.extraSprite(id, shift, eyeY, Z.extra);
@@ -517,10 +614,11 @@ export class CutoutRig {
     }
   }
 
-  /** world position of the front hand (after update): lantern light, handed-over items */
-  handWorld(out = new THREE.Vector3()) {
+  /** world position of a hand (after update; the front one by default): lantern light, handed-over items, a charged fist */
+  handWorld(out = new THREE.Vector3(), which: "front" | "back" = "front") {
     this.root.updateMatrixWorld(true);
-    return this.upper.localToWorld(out.set(this.hand[0], this.hand[1], 0.05));
+    const h = which === "back" ? this.handB : this.hand;
+    return this.upper.localToWorld(out.set(h[0], h[1], 0.05));
   }
 
   /** QA probe points (after update): head centre, bare head top, card top (hat, plume) and chest, world space */

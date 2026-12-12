@@ -25,6 +25,8 @@ import { buildCoinRain, buildGlobe, buildGoldRock, buildMark, PathAt, trailDashe
 import { buildPlow } from "../world/Plow";
 import { buildDrip, buildFlame } from "../world/Flame";
 import { buildBomb } from "../world/Bomb";
+import { buildPortal } from "../world/Portal";
+import { buildBeam } from "../world/Beam";
 import { buildDesertObject, DESERT_TEXTURES } from "../world/DesertObjects";
 import { ANCHORS } from "../world/anchors";
 import { evalCamera, placeCamera } from "../camera/moves";
@@ -46,6 +48,7 @@ export const episodeTextures = (ep: ResolvedEpisode, set: AssetSet): string[] =>
     ids.push(`${s.def.location}_backdrop`); // a new location's painted panorama (kept only if the asset exists)
     ids.push(...(SET_MODELS[setOf(s.def.location)] ?? []), ...(SET_CARDS[setOf(s.def.location)] ?? []));
     for (const a of s.actors) for (const [, p] of a.prop) if (p && p !== AUTO_PROP) ids.push(p);
+    for (const a of s.actors) for (const [, e] of a.extras) if (e) ids.push(...e);
     for (const o of s.objects) if (o.def.type === "prop") ids.push(o.def.id);
     if (s.army) ids.push(...s.army.cards, ...(s.army.banners ? ["prop_banner"] : []));
     if (s.objects.some((o) => o.def.type === "lantern")) ids.push("prop_lantern");
@@ -81,7 +84,8 @@ const actorState = (a: ResolvedActor, frame: number, rig: CutoutRig): ActorState
     return carrying && stride ? withCarry(p, local, a.seed, rig.geom) : p;
   };
   let p = pose(i, frame);
-  if (i > 0 && t < 4 && seg.action !== "unmask") p = blendPose(pose(i - 1, seg.from - 1), p, (t + 1) / 5);
+  const blend = seg.blend ?? 4;
+  if (i > 0 && t < blend && seg.action !== "unmask") p = blendPose(pose(i - 1, seg.from - 1), p, (t + 1) / (blend + 1), rig.geom.legSeg);
   applyParts(p, a.parts, frame, rig.geom);
   const face = faceAt(a.expr, frame, a.seed, a.flap?.[frame] ?? 0);
   applyFaceParts(face, a.parts, frame, BLINK);
@@ -99,6 +103,7 @@ const actorState = (a: ResolvedActor, frame: number, rig: CutoutRig): ActorState
       pose: p,
       face,
       masked: trackAt(a.mask, frame),
+      extras: trackAt(a.extras, frame),
       hatOff: hatOffAt(a.hatOff, frame),
       prop,
       look: look + (glance.target - look) * glance.k,
@@ -214,6 +219,8 @@ const buildStage = (ep: ResolvedEpisode, assets: V3Assets, atlas: CrowdAtlasData
     return a;
   };
 
+  /** world position of each actor's hands this frame (beams start there); set by the actor loop */
+  const hands = new Map<string, { front: THREE.Vector3; back: THREE.Vector3 }>();
   const things = new Map<string, ShotThing[]>();
   const objects = (shot: ResolvedShot) => {
     let list = things.get(shot.id);
@@ -273,6 +280,10 @@ const buildStage = (ep: ResolvedEpisode, assets: V3Assets, atlas: CrowdAtlasData
         inner = buildDrip(() => ({ from: o.frame ?? shot.start, every: def.every ?? 12, fall: def.fall ?? 0.3, color: def.color, count: def.count }));
       } else if (def.type === "bomb") {
         inner = buildBomb(() => ({ from: o.frame, scale: def.scale }));
+      } else if (def.type === "portal") {
+        inner = buildPortal(def, o.fr!, shot.end);
+      } else if (def.type === "beam") {
+        inner = buildBeam(def, o.fr!, () => (hands.get(def.actor) ? hands.get(def.actor)![def.hand ?? "front"] : null));
       } else if (def.type === "thumper" || def.type === "worm_spin" || def.type === "worm_rise") {
         inner = buildDesertObject(mats, o)!;
       } else {
@@ -287,7 +298,7 @@ const buildStage = (ep: ResolvedEpisode, assets: V3Assets, atlas: CrowdAtlasData
     return list;
   };
 
-  return { world, light, lantern, vfx, current, sets, location, rig, rigs, crowd, crowds, army, armies, objects, things };
+  return { world, light, lantern, vfx, current, sets, location, rig, rigs, crowd, crowds, army, armies, objects, things, hands };
 };
 
 export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: CrowdAtlasData | null; frame: number; tier: Tier }> = ({ ep, assets, atlas, frame, tier }) => {
@@ -369,6 +380,7 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
   for (const r of stage.rigs.values()) r.root.visible = false;
   let lanternAt: THREE.Vector3 | null = null;
   let chairRock: number | undefined;
+  const beamActors = new Set(shot.objects.flatMap((o) => (o.def.type === "beam" ? [o.def.actor] : [])));
   const qaActors: { id: string; speaking: boolean; fg: boolean; pts: ReturnType<CutoutRig["qaPoints"]>; gap: number | null }[] = [];
   for (const a of shot.actors) {
     const rig = stage.rig(a);
@@ -376,7 +388,14 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
     if (!rig.root.visible) continue;
     const s = actorState(a, frame, rig);
     // lantern light reaches the card through the card shader's point-light loop (cardshade.ts), not a flat boost
-    rig.update({ ...s.rig, camera: cam, blob: preset.blob, renderHeight: height, boost: null });
+    // an actor in flight (moved by `to` high above the ground) casts no contact blob
+    rig.update({ ...s.rig, camera: cam, blob: s.pos.y > 0.3 ? 0 : preset.blob, renderHeight: height, boost: null });
+    if (beamActors.has(a.id)) {
+      const h = stage.hands.get(a.id) ?? { front: new THREE.Vector3(), back: new THREE.Vector3() };
+      rig.handWorld(h.front, "front");
+      rig.handWorld(h.back, "back");
+      stage.hands.set(a.id, h);
+    }
     if (QA) qaActors.push({ id: a.id, speaking: (a.flap?.[frame] ?? 0) > 0, fg: !!a.def.fg, pts: rig.qaPoints(), gap: rig.propGap });
     if (a.def.lantern) lanternAt = rig.handWorld().add(new THREE.Vector3(0, -0.16, 0.12));
     const chair = ANCHORS.porch_chair;
@@ -396,7 +415,9 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
     const e = d < -6 ? 0 : d < 0 ? 1 - (d / -6) ** 2 : Math.exp(-d / 18);
     gust = Math.max(gust, e);
   }
-  WIND.value.set(frame / fps, gust);
+  // a looping video (frame `total` = frame 0): the ambient clocks ping-pong; actors, camera, vfx and gusts keep the real frame
+  const ambient = ep.def.loop ? Math.min(frame, ep.total - frame) : frame;
+  WIND.value.set(ambient / fps, gust);
   // numeric world state (gateOpen) eases over then.fade like the light, so a gate swings instead of cutting
   const kState = switched?.fade ? Math.min(1, (frame - shot.thenAt!) / switched.fade) : 1;
   const thenState: Record<string, unknown> = { ...switched?.state };
@@ -410,7 +431,7 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
   for (const p of stage.sets.values()) p.root.visible = false;
   const loc = stage.location(def.location);
   loc.root.visible = true;
-  loc.update?.(ctx);
+  loc.update?.(ambient === frame ? ctx : { ...ctx, frame: ambient });
   if (QA) {
     // telemetry for scripts/v3/qa_stills.mjs: every visible actor's framing and line of sight, a camera inside
     // the set, held-prop contact; raycasts only against the set, never against the cutouts

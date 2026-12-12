@@ -54,6 +54,10 @@ export type ActorChange = {
   propHand?: "front" | "back";
   propTilt?: number;
   propBehind?: boolean;
+  /** swaps the extras drawn on the head from here on (e.g. the glasses come off); preloaded like the cast's own */
+  extras?: string[];
+  /** frames an `action` change takes to blend (default 4); a seated <-> standing change eases the hip height over them too */
+  blend?: number;
   /** frames the part moves take to arrive (default: hands 8, head and lean 6) */
   ease?: number;
   /** gesture = anticipation + overshoot (default for hands), smooth = in-out (default for head and lean), snap */
@@ -93,6 +97,13 @@ export type CameraMove = DistributiveOmit<ResolvedMove, "from"> & {
 };
 
 export type ObjectDef =
+  /** a green swirling portal (opaque dark-green disc inside a glowing ring, so an actor behind its plane is hidden): radius 0 at `openAt`,
+   *  grows in 8 f, snaps shut over 4 f from `closeAt`. `pitch` tips the face down (deg), `yaw` turns it about Y (default faces +Z).
+   *  `glowFrom` without `openAt`: only a pinpoint glow ramping 0 -> 1 from there to the end of the shot (an `openAt: "+0"` portal at radius 0 looks the same) */
+  | { type: "portal"; at: Place; r: number; openAt?: Anchor; closeAt?: Anchor; glowFrom?: Anchor; pitch?: number; yaw?: number; color?: string }
+  /** a growing glow ball on an actor's hand from `chargeFrom`; from `from` to `until` a soft additive beam from the hand along `dir`
+   *  (world vector), swinging to `toDir` over `turnFrames` from `turnAt`; fades over the last 3 f */
+  | { type: "beam"; actor: string; hand?: "front" | "back"; chargeFrom?: Anchor; from: Anchor; until: Anchor; dir: V3; toDir?: V3; turnAt?: Anchor; turnFrames?: number; color?: string; length?: number; r?: number }
   | { type: "gold_rock"; at: Place; scale?: number; peelAt?: Anchor }
   | { type: "coin_rain"; at: Place; from?: Anchor; count?: number; height?: number; /** pile radius, metres */ spread?: number }
   | { type: "plow"; at: Place; facing?: -1 | 1; /** follows this actor */ with?: string; breakAt?: Anchor; bounce?: boolean }
@@ -221,6 +232,8 @@ export type ShotDef = {
   cctv?: boolean;
   /** darkened frame edges, 0..1 (a dramatic close-up) */
   vignette?: number;
+  /** the vignette fades in from this anchor over `fade` frames (default 12) instead of covering the whole shot */
+  vignetteFrom?: { at: Anchor; fade?: number };
   /** wind gusts peaking at these anchors (MOTION.md: keyed to beats, never random) */
   gusts?: Anchor[];
   /** impact shake on heavy hits only (fall, slam, explosion): damped, at most 8 frames, never handheld (CAMERA.md) */
@@ -244,7 +257,14 @@ export type UiDef =
   | { kind: "volume_bar"; steps: { at: Anchor; pct: number }[]; until?: Anchor; y?: number }
   | { kind: "rec_ui"; at: Anchor; until?: Anchor; x?: number; y?: number; w?: number; h?: number }
   | { kind: "wireless_icon"; at: Anchor; until?: Anchor; x: number; y: number; size?: number }
-  | { kind: "stamp"; at: Anchor; text: string; until?: Anchor };
+  /** top strip (inside the Shorts safe area): slides in from the top over 6 f, out over the 6 f before `until`; 😭 is drawn as SVG */
+  | { kind: "banner"; at: Anchor; until?: Anchor; text: string }
+  /** white card with its top-left at x, y; each row pops in at its anchor with a red cross */
+  | { kind: "checklist"; at: Anchor; until?: Anchor; x: number; y: number; rows: { at: Anchor; text: string }[] }
+  /** lower-third line: white bold text with a dark outline, at most 3 lines */
+  | { kind: "subtitle"; at: Anchor; until?: Anchor; text: string; y?: number }
+  /** `color` makes it a rubber stamp (coloured border and text, uneven ink); `tilt` degrees, `slam` = scale 1.6 -> 1 in 4 f with no jitter, `y` = centre as a frame fraction; "\n" breaks lines */
+  | { kind: "stamp"; at: Anchor; text: string; until?: Anchor; color?: string; tilt?: number; slam?: boolean; y?: number };
 
 export type Transition =
   | { type: "dip_black" | "dip_white" | "flash" | "whip"; /** frames each side (flash: after the cut) */ frames?: number; dir?: 1 | -1 }
@@ -284,4 +304,6 @@ export type EpisodeV3Def = {
   /** mix file under public/audio (default "<slug>_mix.mp3"); null = silent */
   audio?: string | null;
   captions?: boolean;
+  /** the video loops (frame `total` = frame 0): the ambient clocks (wind, set motion, clouds) ping-pong on min(frame, total - frame) */
+  loop?: boolean;
 };
