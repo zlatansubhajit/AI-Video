@@ -21,6 +21,8 @@ export type CharacterDef = {
   maskShowsFace?: boolean;
   /** extra uniform scale on top of the build */
   scale?: number;
+  /** moustache size multiplier (a wide one hides the eyes on a wide-eyed face) */
+  mstScale?: number;
   /** eye (and brow) spacing multiplier, e.g. to keep the eyes in the holes of a wide mask */
   eyeSpread?: number;
   /** composed cards: swap the hat for another hat part (e.g. "v42_soldier__hat"), or null for bare-headed */

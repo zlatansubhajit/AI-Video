@@ -522,7 +522,7 @@ export class CutoutRig {
         if (!x) continue;
         if (x.slot === "glasses") this.extraSprite(id, shift, eyeY, Z.extra);
         else if (x.slot === "beard") this.extraSprite(id, shift * 0.5, -0.95 + dy, Z.extra);
-        else this.extraSprite(id, shift, -(face.mouthY - 0.17) + dy, Z.extra);
+        else this.extraSprite(id, shift, -(face.mouthY - 0.17) + dy, Z.extra, (x.widthFrac ?? 1) * (this.def.mstScale ?? 1));
       }
       this.emotes(fs);
     }
