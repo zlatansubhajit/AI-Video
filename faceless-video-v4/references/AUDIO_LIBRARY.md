@@ -30,6 +30,10 @@ Where the files live (git-ignored: the user's audio stays on disk; this catalog 
 | `tension/paris_tension_strings.wav` | tension | 10.0 s | ElevenLabs SFX endpoint: low string tremolo, soft pizzicato pulse | suspense, a deal going wrong; loops | sold_eiffel_tower_twice |
 | `comedy/paris_musette_sneaky.wav` | comedy | 20.0 s | ElevenLabs SFX endpoint: sneaky French accordion musette waltz, pizzicato | sly comedy, a scam going well; loops | sold_eiffel_tower_twice |
 | `triumph/paris_brass_button.wav` | triumph | 4.0 s | ElevenLabs SFX endpoint: big-band brass hit, low dun-dun ending | closing sting | sold_eiffel_tower_twice |
+| `drama/emperor_brass_choir.wav` | drama | 20.0 s | ElevenLabs SFX endpoint: evil-emperor low brass, choir pads, big drums; hard start | a villain arrives, a conquest | doom_lands_in_phulera |
+| `comedy/village_harmonium_tabla.wav` | comedy | 20.0 s | ElevenLabs SFX endpoint: cheeky Indian village comedy, harmonium, tabla, bansuri, sitar; loops | Indian stories, village comedy | doom_lands_in_phulera |
+| `tension/dhol_showdown.wav` | tension | 16.0 s | ElevenLabs SFX endpoint: dhol-driven comic showdown | a mock-heroic entrance, an argument | doom_lands_in_phulera |
+| `tension/rise_to_loop.wav` | tension | 10.0 s | ElevenLabs SFX endpoint: rising tension (peak near 6.5 s) | a loop join, a build | doom_lands_in_phulera |
 
 ## SFX
 
@@ -156,3 +160,31 @@ Where the files live (git-ignored: the user's audio stays on disk; this catalog 
 | `shutter` | 0.6 s | ElevenLabs: phone camera shutter | dune_worm_bluetooth |
 | `whoosh_a` | 1.0 s | ElevenLabs: punchy fast whoosh | dune_worm_bluetooth |
 | `whoosh_b` | 1.0 s | ElevenLabs: gritty sand-air whoosh | dune_worm_bluetooth |
+| `sub_drop` | 1.6 s | Mixkit 2303 (Mixkit free licence: no Content ID): deep electronic bass drop | doom_lands_in_phulera |
+| `thunder_a` | 2.2 s | Mixkit 1300 (Mixkit free licence: no Content ID): close thunder crack with rumble | doom_lands_in_phulera |
+| `thunder_b` | 2.0 s | Mixkit 1279 (Mixkit free licence: no Content ID): fast dry thunder impact | doom_lands_in_phulera |
+| `record_scratch` | 1.2 s | Freesound 683321 (CC0): DJ record scratch | doom_lands_in_phulera |
+| `rooster_far` | 2.0 s | Mixkit 1761 (Mixkit free licence: no Content ID): a cock crow (low it for distance) | doom_lands_in_phulera |
+| `tea_slurp` | 1.1 s | Mixkit 3207 (Mixkit free licence: no Content ID): a soft cheeky slurp | doom_lands_in_phulera |
+| `ground_slam` | 2.2 s | Mixkit 1703 (Mixkit free licence: no Content ID): explosion with falling rock debris (hero landing) | doom_lands_in_phulera |
+| `gauntlet_zap_a` | 0.6 s | Mixkit 2595 (Mixkit free licence: no Content ID): short electric zap | doom_lands_in_phulera |
+| `gauntlet_zap_b` | 0.6 s | Mixkit 2597 (Mixkit free licence: no Content ID): short static zap | doom_lands_in_phulera |
+| `book_slam` | 1.1 s | Freesound 836521 (CC0): a heavy book dropped on a table | doom_lands_in_phulera |
+| `buzzer_wrong` | 0.7 s | Mixkit 950 (Mixkit free licence: no Content ID): game-show wrong-answer buzz | doom_lands_in_phulera |
+| `chair_scrape` | 0.9 s | Freesound 161225 (CC0): plastic chair dragged on stone | doom_lands_in_phulera |
+| `sandal_steps` | 3.0 s | Mixkit 540 (Mixkit free licence: no Content ID): footsteps on dry ground (loop it) | doom_lands_in_phulera |
+| `bansuri_riff` | 2.0 s | Mixkit 2312 (Mixkit free licence: no Content ID): short bright Indian flute phrase | doom_lands_in_phulera |
+| `cartoon_boop` | 0.8 s | Mixkit 2894 (Mixkit free licence: no Content ID): cartoon boing hit | doom_lands_in_phulera |
+| `dhol_stomp` | 0.9 s | Freesound 536872 (CC0): one dholak bass hit | doom_lands_in_phulera |
+| `pen_scribble` | 3.3 s | Freesound 347150 (CC0): pen writing on paper (quiet) | doom_lands_in_phulera |
+| `men_arguing` | 5.0 s | Mixkit 458 (Mixkit free licence: no Content ID): angry male crowd, no clear words | doom_lands_in_phulera |
+| `charge_whine` | 0.9 s | Mixkit 1679 (Mixkit free licence: no Content ID): sci-fi weapon charging up | doom_lands_in_phulera |
+| `blast_zap` | 1.0 s | Mixkit 1681 (Mixkit free licence: no Content ID): laser weapon shot | doom_lands_in_phulera |
+| `balloon_deflate` | 1.2 s | Mixkit 3052 (Mixkit free licence: no Content ID): balloon deflating raspberry | doom_lands_in_phulera |
+| `portal_open` | 2.0 s | Mixkit 2345 (Mixkit free licence: no Content ID): magic whoosh, a portal opening | doom_lands_in_phulera |
+| `yoink` | 0.7 s | Mixkit 2888 (Mixkit free licence: no Content ID): cartoon slide, a snatch | doom_lands_in_phulera |
+| `portal_shut` | 0.7 s | Mixkit 2608 (Mixkit free licence: no Content ID): short vacuum suck, a portal closing | doom_lands_in_phulera |
+| `chai_ahh` | 2.3 s | Mixkit 2832 (Mixkit free licence: no Content ID): slurp then a satisfied "ahh" | doom_lands_in_phulera |
+| `portal_hum` | - | ElevenLabs: swirling portal hum (loop) | doom_lands_in_phulera |
+| `glasses_off` | - | ElevenLabs: glasses taken off, a tiny click | doom_lands_in_phulera |
+| `amb_village_loop` | 18.1 s | ElevenLabs: Indian village afternoon: sparrows, goat bell, light wind (seamless loop; mix about -26 dB) | doom_lands_in_phulera |
