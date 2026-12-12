@@ -314,7 +314,8 @@ def turn_hue(rgba, deg):
 def ink_edge(rgba, w=INK_W * 1.5):
     """paint a dark outline just inside the silhouette, so generated parts with thin or faint edges (white
     kurtas) match the head's ink weight; anti-aliased, size unchanged"""
-    d = ndimage.distance_transform_edt(rgba[..., 3] > 128)
+    # holes filled: a pinhole in the art is not part of the silhouette (it grew a black blob)
+    d = ndimage.distance_transform_edt(ndimage.binary_fill_holes(rgba[..., 3] > 128))
     a = np.clip(w + 0.5 - d, 0, 1)[..., None] * (d > 0)[..., None]
     out = rgba.copy()
     out[..., :3] = out[..., :3] * (1 - a) + np.array([28, 22, 34], np.float32) * a
@@ -463,6 +464,10 @@ def selfcheck():
     assert l[0] < 1 < l[-1] and r[0] < 1 < r[-1] and not np.allclose(l, r)         # pear on both sides, not mirrored
     lay = head_layer(40, 40, f0, lambda t: 4.0 + 0 * t, 100, ss=2)
     assert abs((lay[..., 3] / 255).sum() - np.pi * 1600) < 60                     # the drawn area is the ellipse
+    t = np.full((80, 80, 4), 255, np.float32)
+    t[:5, :, 3] = t[40, 40, 3] = 0                                                # empty above the silhouette, and a pinhole
+    e = ink_edge(t, 6)
+    assert e[5, 40, 0] < 40 and (e[30:50, 30:50, 0] == 255).all()                  # ink on the edge, none round the hole
     print("compose_card: ok")
 
 
