@@ -40,7 +40,7 @@ world between beats). The video ends on the reveal, so it loops back to the hook
 
 - No title card at frame 0 and no end card. "Guess the movie" goes in the pinned comment (PUBLISH.md).
 - The cover is a payoff frame.
-- Never name the film in the title or tags.
+- Never name the film in the title or tags, unless the video itself names it (a parody; SKILL.md phase 10).
 
 ## Checks
 

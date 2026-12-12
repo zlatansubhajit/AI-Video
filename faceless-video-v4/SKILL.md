@@ -521,21 +521,34 @@ until the user approves the draft. The orchestrator is Opus (Orchestrator 7).
    - Push only when the user asks.
 4. Tell the user: the branch name, the final's path and checks, and the base-branch SHAs.
 
-## Phase 10: YouTube title, description and hashtags
+## Phase 10: YouTube title, description and tags
 
-1. Write `src/episodes/<slug>/PUBLISH.md` from `templates/PUBLISH.md`, using STORY.md, the narration and the
-   `## Thumbnail` section of the asset request (fill in its Thumbnail steps):
-   - **Titles:** three, recommended one first. Under 60 characters, no hashtags. Lead with the hook's most shocking
-     concrete action (what the character did, not the topic), then a hint of why, with one or two emoji.
-     Write it as a curiosity gap: tell what happened, never the payoff.
-   - **Description:** 2-3 short sentences (setup, absurd action, payoff), then the fact or number the video
-     teaches, then 3-5 hashtags with `#shorts` first.
-   - **Tags field:** 10-15 comma-separated, from broad topic to the exact phrases people search.
-   - **Pinned comment:** one question that invites a one-word answer; for a film or book adaptation, "Guess the
-     movie?" (never in the video: no title card at frame 0, no end card; the cover is a payoff frame).
-2. Never name a film, show, book or real person the story resembles in the title, tags or hashtags; borrowing
-   another work's name for search traffic reads as misleading.
-3. Show the copy. On approval, commit `publish: <slug> copy`.
+1. **Research first** (WebSearch, plus YouTube's own search suggestions). Never write the copy from memory.
+   - List the video's seeds: the characters, places, quoted lines, objects and format that are really in it.
+   - WebSearch what is in the news about them now, for the audience's country: releases, seasons, matches, festivals, memes
+     ("<subject> release date <month year>", "<subject> viral meme <month year>"). Note each date: a trend with a date
+     gives an upload deadline.
+   - `COUNTRY=IN bash scripts/v4/yt_suggest.sh "<seed>" "<seed> funny" "<seed> in <place>" ...` (20-30 seeds) prints
+     the phrases people type into YouTube. These are the keyword source; an empty result means nobody searches it.
+   - Keep a phrase only if the video delivers it. Searched but not delivered ("trailer", "full movie", a season the video
+     is not from) is misleading metadata, and YouTube can remove a video for it.
+2. Write `src/episodes/<slug>/PUBLISH.md` from `templates/PUBLISH.md`, in the audience's language (Hinglish for India
+   stories):
+   - **Titles:** three, recommended one first. Under 60 characters, no hashtags. The strongest trending keyword sits in the
+     first 30 characters (the Shorts feed cuts the rest), then the video's most absurd concrete action or its most quoted
+     line, then one or two emoji. A curiosity gap: tell what happened, never the payoff.
+   - **Description:** the first line repeats the main keywords inside a natural sentence (YouTube shows it in search), one
+     line that teases without giving the payoff, one question that starts an argument in the comments, then 3-5 hashtags, the most
+     searched first (YouTube shows up to three) and `#Shorts` last. A parody or fan video says so in one line.
+   - **Tags:** 15-25, **one tag per line** in a code block (no commas, no `#`), under 500 characters in all: exact suggestion
+     phrases first, then the format.
+   - **Pinned comment:** one question with a one-word answer, tied to the trend where there is one; for a film or book
+     adaptation, "Guess the movie?" (never in the video: no title card at frame 0, no end card).
+   - **Why these words:** a short table (trend, evidence, where it is used), the phrases left out and why, the sources and the date
+     checked. Trends go stale: redo step 1 if the upload slips by more than a week.
+3. **Names.** A film, show, character or person may be named only when the video itself names or shows it (a parody). A story
+   that only resembles or retells one never names it; borrowing its name for search traffic is misleading.
+4. Send the user the PUBLISH.md file. On approval, commit `publish: <slug> copy`.
 
 ## When something goes wrong
 

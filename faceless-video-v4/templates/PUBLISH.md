@@ -1,27 +1,57 @@
 # Publish: <title>
 
-## YouTube Shorts
+Final file: `out/<slug>_final.mp4`. **Upload before <date>** (<the trend it rides>; leave out when there is none).
 
-**Title** (first one recommended; under 60 characters, no hashtags):
-1. <the hook's most shocking concrete action> + <a hint of why> + one or two emoji
-2. <"How to" or curiosity-gap version>
-3. <character + situation + absurd result>
+## Title
 
-**Description:**
+Use the first one. The others are for a retitle if views stall after 24-48 hours.
+
 ```
-<2-3 sentences: the setup, the absurd action, the payoff. Present tense, contractions, one or two emoji.>
-
-<one line with the fact or number the video teaches, if any>
-
-#shorts #<topic> #<topic> #<format> #<format>
+<trending keyword> + <the most absurd concrete action or quoted line> + one or two emoji
 ```
-
-**Tags field** (comma-separated, 10-15, broad to specific):
 ```
-<topic>, <topic variant>, <key fact or term>, <format: animated story, cartoon>, <search phrase people type>
+<second version>
+```
+```
+<third version>
 ```
 
-**Pinned comment:** <a question that invites a one-word answer ("Guess the movie?" for an adaptation), or the fact as a one-liner>
+## Description
+
+```
+<one natural sentence with the main keywords: who, where, the absurd action>
+<one teasing line, no payoff>
+
+<a question that starts an argument in the comments> 👇
+
+<parody or fan-made line, only when the video names someone else's character>
+
+#<most searched> #<second> #<third> #<fourth> #Shorts
+```
+
+## Tags
+
+```
+<exact search phrase>
+<exact search phrase>
+<one tag per line, 15-25 tags, under 500 characters in all>
+```
+
+## Pinned comment
+
+```
+<a question with a one-word answer, tied to the trend>
+```
+
+## Why these words (checked <YYYY-MM-DD>)
+
+| Trend | Evidence | Used in |
+|---|---|---|
+| <trend> | <date, number or YouTube search suggestion> | <title, description, tags> |
+
+Left out on purpose: <searched phrases this video does not deliver>.
+
+Sources: <links>
 
 ## Thumbnail
 
