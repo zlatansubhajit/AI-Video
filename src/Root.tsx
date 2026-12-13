@@ -1,6 +1,7 @@
 import React from "react";
 import { Composition } from "remotion";
 import { V3PoseTest } from "./engine/v3/qa/PoseTest";
+import { TALK_FRAMES, V3TalkTest } from "./engine/v3/qa/TalkTest";
 import { V3CamTest, V3StyleTest, V3WorldTest } from "./engine/v3/qa/WorldTests";
 import { V3CrowdAtlasBake, crowdBakeMetadata } from "./engine/v3/cutout/CrowdAtlasBake";
 import { EpisodeV3 } from "./engine/v3/episode/EpisodeV3";
@@ -14,6 +15,7 @@ export const Root: React.FC = () => {
       <Composition id="V3WorldTest" component={V3WorldTest} durationInFrames={27} fps={30} width={1080} height={1920} />
       <Composition id="V3CamTest" component={V3CamTest} durationInFrames={600} fps={30} width={1080} height={1920} />
       <Composition id="V3PoseTest" component={V3PoseTest} durationInFrames={90} fps={30} width={1080} height={1920} />
+      <Composition id="V3TalkTest" component={V3TalkTest} durationInFrames={TALK_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="V3CrowdAtlasBake" component={V3CrowdAtlasBake} durationInFrames={1} fps={30} width={2048} height={3456} calculateMetadata={crowdBakeMetadata} />
       {/* v3 episodes (src/engine/v3/episode/registry.ts): final and draft */}
       {V3_EPISODES.map((def) => (
