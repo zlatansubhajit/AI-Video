@@ -1,8 +1,8 @@
 # Audio library
 
-Reusable music and SFX made by the user for earlier videos. **Check this list before writing a cue sheet**: reuse
-what fits, re-time it, and ask the user only for sounds nothing here covers. At the end of every video, add its new
-cue files here (SKILL.md phase 9).
+Reusable music and SFX from earlier videos. **Check this list before writing a cue sheet**: reuse
+what fits, re-time it, and make only the sounds nothing here covers (`fv-audio`). At the very end of every video,
+`fv-promote` adds its new files here (SKILL.md phase 11).
 
 Where the files live (git-ignored: the user's audio stays on disk; this catalog is tracked):
 

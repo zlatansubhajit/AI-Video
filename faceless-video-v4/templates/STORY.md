@@ -6,6 +6,11 @@ Pivot: <the "You see," line, or "omitted (reason)">
 ## Logline
 <one sentence: who, the trick or problem, the ironic outcome>
 
+## Research (checked <YYYY-MM-DD>)
+- Trending keywords: <phrase: evidence>
+- Existing videos: <title, views, angle; the angle this story takes instead>
+- Sources: <title, URL>
+
 ## Beats
 <!-- follow references/SCRIPT_FORMULA.md -->
 1. Hook (paradox):

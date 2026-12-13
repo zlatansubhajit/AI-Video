@@ -11,9 +11,9 @@ v4 adds the motion system: setups instead of fast cuts, a
 blur and scene lighting (`references/MOTION.md`). The worked v4 example is `src/episodes/two_cups_both_poisoned/`.
 
 One video = one git branch, one folder `src/episodes/<slug>/`, one line in the v3 registry. The engine
-(`src/engine/v3/`) is shared; an episode is mostly data. You work through eleven phases (0-10) in order and
-stop for the user where a phase says STOP: end your turn there and wait. The main session orchestrates and
-subagents execute (next section).
+(`src/engine/v3/`) is shared; an episode is mostly data. You work through twelve phases (0-11) in order and
+stop for the user where a phase says STOP: end your turn there and wait. The main session builds, tests and
+decides; subagents do the independent side work (next section).
 
 All paths below are from the repo root. The tracked folder `faceless-video-v4/` is the source of truth: edit
 `config.json` there (not in an installed copy under `.agents/`), and note that the scripts read `prompts/` and
@@ -39,84 +39,79 @@ Read the reference file for a topic before you do that part of the work (in `fac
 ## Orchestrator, subagents and state (token budget; follow in every phase)
 
 A video is long work, and every turn re-sends the whole conversation. Two tools keep that cheap, and you use
-both: **STATE.md** hands the work from one session to the next, and **subagents** do the bulk work inside a
-session, so the logs, files and images it reads never enter the main conversation. The main session is the
-**orchestrator**: it plans, judges, decides and talks to the user. Cheaper subagents execute. They work from a
-written brief and return a short report.
+both: **STATE.md** hands the work from one session to the next, and **subagents** do independent work whose
+intermediate output nobody needs to see. The main session is the **orchestrator**: it plans, writes all the code,
+runs every test, judges and talks to the user.
 
-1. **Subagents** (project agents in `.claude/agents/`, launched with `Agent` and `subagent_type`). Pick the
-   cheapest one that can do the job:
+1. **Subagents** (project agents in `.claude/agents/`, launched with `Agent` and `subagent_type`):
 
    | Agent | Model | Use it for |
    |---|---|---|
-   | `fv-git` | Haiku | status, switch, worktree, add the named files, commit with the given message, cherry-pick, merge, push (only when the brief says so). Returns SHAs. |
-   | `fv-runner` | Haiku | runs the given Docker commands: bundle, draft or final render, `qa_stills.mjs`, `camspeed.py`, `look_metrics.py`, ffprobe and loudness checks, `build_timeline.py` and the like. Logs go to `scratch/`. It never edits a file and never opens an image. Returns exit codes, summary lines and output paths. |
-   | `fv-qa-reader` | Haiku | reads `qa_report.json`, `camspeed.py`, `look_metrics.py`, `script_build.py` or `story_lint.py` output and returns only the FAIL/WARN lines and the misses against their bands. |
-   | `fv-image-judge` | Sonnet | looks at QA sheets, stills and before/after pairs against the rules you quote, and returns one line per problem. Screenshots never enter the orchestrator. |
-   | `fv-fixer` | Sonnet | one scoped build or fix item: a `shots.ts` setup, a set piece, an engine fix, a light or look change. It edits, verifies with numbers and stills of the frames it changed, and commits. Returns the values it changed, before→after numbers, still paths and the SHA. |
-   | `fv-audio` | Sonnet | the sound: cue plan, ElevenLabs generation (`gen_cues.mjs --plan`), `cue_mix.py --plan`, `AUDIO_CUES.md`, library promotion. |
-   | `fv-asset-gen` | Sonnet | image generation with the `ai-studio-images` skill from an `ASSETS_REQUEST.md`. Returns the saved paths and the entries that failed. |
+   | `fv-story` | Opus | phase 1: researches the idea on the web and YouTube, writes STORY.md, returns the narration with its sources |
+   | `fv-asset-gen` | Sonnet | phase 3: generates the images of an `ASSETS_REQUEST.md` and saves them. It judges nothing and stops at a sign-in problem |
+   | `fv-audio` | Sonnet | phase 6 and sound notes in phase 8: SFX and ambience with the `earshot` skill, music with ElevenLabs, the mix, `AUDIO_CUES.md` |
+   | `fv-publish` | Sonnet | phase 10: researches trending keywords, writes PUBLISH.md, returns title, description and tags |
+   | `fv-promote` | Sonnet | phase 11, last: moves the reusable art, recipes and audio into the shared library |
+   | `fv-git` | Haiku | git chores: status, switch, worktree, commit named files, cherry-pick, merge, push (only when the brief says so) |
 
    If `.claude/agents/` is missing, use `general-purpose` with `model` set as in the table.
 
-2. **What stays with the orchestrator.** Planning and judging: the story, the script, the shot list, the fix
-   plan, reading a subagent's numbers and looking at one small comparison image. Quick reads, greps and one-line
-   edits also stay here, because a subagent starts cold and has to re-read what you already know. Delegate
-   anything that would pour logs, large files or several images into the conversation, or that needs more than
-   about five tool calls.
+2. **What stays in the main session.**
+   - **All code:** sets, characters, lights, camera, animation, engine fixes and `shots.ts`. A failure there is fixed
+     where it is seen.
+   - **All tests and renders:** type checks, bundles, stills, sweeps, `camspeed.py`, `look_metrics.py`, lints, loudness
+     checks, and looking at sheets and stills. Never hand a test to a subagent: its report hides what the output
+     shows. A long test phase gets a **new session** instead (rule 7).
+   - The script, the shot list, every judgement and every question to the user.
 
 3. **Briefs.** A subagent knows nothing of this conversation, so every brief stands alone:
    - repo path, branch and the Docker rule;
    - the goal in the user's words;
    - what you already found (the cause, with `file:line`);
    - the files it may touch and the ones it must not;
-   - measurable targets (a mean-luma box before→after, a frame-to-frame diff, LUFS, an NDC limit);
-   - how to verify, and the frames to check;
-   - the commit message and its Co-Authored-By line;
-   - "reply in under N words with …".
+   - the commit message and its Co-Authored-By line, when the agent commits.
 
-   Targets are numbers, never adjectives. "Dim the walls a tiny bit" became "wall-box mean luma −20 to −25 %
-   against the before still", and only then did the change show.
+   Do not ask for another reply format: every agent has a fixed one, and it always ends with **Obstacles**. Read that
+   part first. Anything but "none" is handled or told to the user, never dropped.
 
 4. **Follow-ups go back to the same agent** (`SendMessage` to its id): it keeps its context. A new agent is only
    for a new task.
 
-5. **Concurrency.** Two agents never write the same files. Only one agent at a time bundles `build/site` or
-   renders, because the GPU and the bundle are shared. **Only one heavy agent runs at a time** (`fv-fixer`,
-   `fv-audio`, `fv-asset-gen`, `fv-image-judge`, or any Docker render, bundle or ingest, the orchestrator's own
-   included): parallel heavy agents crashed the user's machine. At most one lightweight agent (`fv-git`,
-   `fv-qa-reader`) may run beside it. Subagents are for saving tokens, not for parallelism: queue heavy items
-   one after another. Background agents report back by themselves, so never poll them.
+5. **Concurrency.** Two agents never write the same files. **Only one heavy job runs at a time** (`fv-audio`,
+   `fv-asset-gen`, `fv-promote`, or any Docker render, bundle or ingest of your own): parallel heavy jobs crashed the
+   user's machine. At most one light agent (`fv-git`, `fv-story`, `fv-publish`) may run beside it. Background agents
+   report back by themselves, so never poll them.
 
 6. **STATE.md (between sessions).** At every STOP and after every revision round, update
    `src/episodes/<slug>/STATE.md` (from `templates/STATE.md`) and commit it with the phase's commit. Start a new
    session at the boundaries in the table below, or when a session grows long (then `/compact`). End the turn
    with the thing to approve, plus "after approving, start a new session with `/faceless-video-v4 resume <slug>`
-   on <model>". Subagents absorb the bulk, so one orchestrator session can carry several phases.
+   on <model>".
    **Resume.** Called as `resume <slug>`: `git switch video/<slug>`, read `STATE.md`, then read only the phase
    section it names and the reference files that section's table row requires. Trust STATE.md's decisions; never
    re-read earlier phases' references or re-ask approved choices.
 
 7. **Orchestrator model per session** (tell the user in the STOP line; they switch it in the app):
 
-   | Session | Orchestrator | Executors |
+   | Session | Orchestrator | Subagents |
    |---|---|---|
-   | 0 preflight | Sonnet, medium | `fv-git` |
-   | 1 story, 2 script and shot list (new session after each approval) | Opus, high | none: creative work stays in the orchestrator |
-   | 3 asset request + 4 ingest | Sonnet, medium | `fv-asset-gen`, `fv-runner`, `fv-image-judge` |
-   | 5 voice | Sonnet, medium | `fv-runner` |
-   | 6 build + 7 QA + 8 revision rounds | Opus, high | `fv-fixer` (one setup or engine piece each), `fv-audio`, `fv-runner`, `fv-qa-reader`, `fv-image-judge`, `fv-git` |
-   | 9 handoff + 10 publish copy | Sonnet, medium | `fv-runner` (final render), `fv-git` (base branch, push) |
+   | 0 preflight + 1 story | Opus, high | `fv-git`, `fv-story` |
+   | 2 script and shot list | Opus, high | none |
+   | 3 asset request + 4 ingest | Sonnet, medium | `fv-asset-gen` |
+   | 5 voice | Sonnet, medium | none |
+   | 6 build | Opus, high | `fv-audio`, `fv-git` |
+   | 7 QA: **always a new session** | Opus, high (it also fixes what it finds) | `fv-git` |
+   | 8 revision rounds | Opus, high | `fv-audio` (sound notes), `fv-git` |
+   | 9 final render + 10 publish + 11 promotion | Sonnet, medium | `fv-publish`, `fv-promote`, `fv-git` |
 
-8. **Quiet commands.** Never let a long log into the conversation, whether yours or a subagent's. Pipe Docker,
+8. **Quiet commands, visible failures.** Never let a long log into the conversation. Pipe Docker,
    Remotion and Python output to its tail: `... 2>&1 | Select-Object -Last 20` (PowerShell) or
    `... 2>&1 | tail -20` (Bash). For anything longer, write it to `scratch/<step>.log` and search it for
-   `error|FAIL|WARN`. Add `--log=error` to `remotion render` and `remotion bundle`, and `-v error` to ffmpeg.
+   `error|FAIL|WARN`. Show every FAIL and error line in full, never only a count. Add `--log=error` to `remotion render` and `remotion bundle`, and `-v error` to ffmpeg.
 
 9. **Numbers before images.** Every image costs about 1-2k tokens. Read the JSON or text report first
    (`qa_report.json`, `camspeed.py`, `look_metrics.py`, `script_build.py`, `story_lint.py`), and open an image only
-   to judge a FAIL/WARN or a check that has no number. To check a subagent's visual fix, the orchestrator opens one
-   small side-by-side (`ffmpeg ... -filter_complex "[0]scale=240:-1[a];[1]scale=240:-1[b];[a][b]hstack"`), never
+   to judge a FAIL/WARN or a check that has no number. To check a visual fix, open one small side-by-side (`ffmpeg ... -filter_complex "[0]scale=240:-1[a];[1]scale=240:-1[b];[a][b]hstack"`), never
    the full stills. A sheet or still the user approves, they open themselves: give the path, do not view it on
    their behalf.
 
@@ -180,15 +175,16 @@ written brief and return a short report.
 
 ## Phase 1: story (STOP)
 
-1. The input can be one line or a detailed story. Write `src/episodes/<slug>/STORY.md` from
-   `templates/STORY.md`, following `references/SCRIPT_FORMULA.md`.
-2. Narration: 200-280 words (55-75 s at about 3.7 words/s) in the SCRIPT_FORMULA.md structure: hook on the
-   strongest act with the reason hidden, a mocker and a calm hero, escalation in threes, "You see," at 60-85 % with
-   an everyday analogy, the payoff landing on the mocker and looping to the hook. Comma-joined sentences of about
-   8-16 words, 0-1 names, no dates, film dialogue paraphrased.
+1. Launch `fv-story`. The brief: the idea in the user's words (one line or a full script), the audience country and
+   language, and the output path `src/episodes/<slug>/STORY.md`. It researches the facts, the existing Shorts and the
+   trending keywords, then writes the story to `references/SCRIPT_FORMULA.md`. A script the user wrote is used as written.
+2. Read its Obstacles and Important info. Check the narration against SCRIPT_FORMULA.md: 200-280 words (55-75 s), the hook
+   on the strongest act with the reason hidden, a mocker and a calm hero, escalation in threes, "You see," at 60-85 %
+   with an everyday analogy, the payoff landing on the mocker and looping to the hook. Send changes back to the same agent.
 3. `docker compose run --rm remotion python3 scripts/v3/story_lint.py src/episodes/<slug>/STORY.md`. Fix every
    FAIL; judge each WARN (a hook that shares words with the last line is giving the twist away).
-4. Show the narration, the duration estimate, the characters and the locations. If `engine` in `config.json` is
+4. Show the narration, the duration estimate, the characters and the locations, the trending keywords with their evidence,
+   the sources, and every research obstacle. If `engine` in `config.json` is
    empty, also ask which voice engine to use (table in `references/AUDIO_VOICE.md`).
    **STOP.** Iterate until approved. Store the engine choice in `config.json`. Commit `story: <slug> approved`.
 
@@ -255,12 +251,10 @@ written brief and return a short report.
    story's twist. The hero stays calm (bored, smug) against the chaos. It is optional and `--check` ignores it.
 3. If it says nothing new is needed, say so, still give the thumbnail prompt, and go to phase 5.
 4. Tell the user where the file is, and to attach `assets_src/v4/lib/raw/style_master.png` as the style
-   reference to every generation. **STOP.** (You can generate them when the user asks, always in a subagent
-   (Orchestrator 1: `fv-asset-gen`): `Agent` with model `sonnet`, told to use the `ai-studio-images` skill on
-   `assets_src/v4/<slug>/ASSETS_REQUEST.md`, save each file under its `Save as:` path, and return only the saved
-   paths and any entry that failed. Characters at 2:3 1K with a library card as a second, shape reference; props
-   1:1; a second state of a prop with the first state attached. Do not view the results yourself; phase 4's QA
-   does that.)
+   reference to every generation. **STOP.** When the user asks you to generate them, launch `fv-asset-gen`. The brief:
+   the request file, `style_master.png` attached to every generation, characters at 2:3 1K with a library card as a second,
+   shape reference, props at 1:1, and a prop's second state with its first state attached. It only generates and saves;
+   the art is judged in phase 4. If it stopped at a sign-in problem, ask the user to sign in, then continue the same agent.
 5. When they say the assets are placed:
    `docker compose run --rm remotion python3 scripts/v3/assets_request.py --slug <slug> --check`.
    If files are missing, list them and **STOP** again.
@@ -273,14 +267,13 @@ written brief and return a short report.
    docker compose run --rm remotion python3 scripts/v3/qa_sheet.py --manifest public/assets/v3/lib/manifest.json --manifest public/assets/v3/<slug>/manifest.json --out scratch/qa_<slug>.png
    ```
 
-2. Judge the sheet in a subagent (`Agent`, model `sonnet`): give it `scratch/qa_<slug>.png`, the card and prop
-   rules from `references/CHARACTERS.md` ("Modular characters"; bust cards sleeveless, no cuffs or side capes) and ask for one line per
-   asset that fails or looks wrong, with the reason. If a card fails, say which one and why, and give a corrected
+2. Open `scratch/qa_<slug>.png` once and judge every asset against the card and prop rules in
+   `references/CHARACTERS.md` ("Modular characters"; bust cards sleeveless, no cuffs or side capes). If a card fails, say which one and why, and give a corrected
    prompt. **STOP** until it is replaced. Small measurement errors can be fixed in
    `assets_src/v4/<slug>/overrides.json` instead (see `references/CHARACTERS.md`).
 3. Give the user the QA sheet's path. **STOP** for approval. Commit `assets: <slug> ingested`.
 4. Before requesting anything new, check the library (`prompts/library.json`, `assets_src/v4/lib/recipes.json`):
-   reuse its props, textures, part sheets and recipes. New assets are promoted at the end (phase 9 step 2).
+   reuse its props, textures, part sheets and recipes. New assets are promoted at the very end (phase 11).
 
 ## Phase 5: voice and timeline (STOP for a listen)
 
@@ -327,16 +320,11 @@ Never ship it, and say so when you use it.
 3. New locations: build set pieces in `src/engine/v3/world/` with the set-builder recipe in
    `references/WORLD.md`. New actions or props likewise, and every item of the script's `## Engine needs`. Commit engine files on their own as
    `v4-engine: <piece>`.
-4. Sound (`fv-audio`). Real recordings, never synth stand-ins in a draft for the user:
-   - reuse `references/AUDIO_LIBRARY.md` first;
-   - generate what is missing with ElevenLabs (`node scripts/v4/gen_cues.mjs --plan <list.json> --out
-     public/audio/cues/<slug>`). Music comes from the same sound-generation endpoint: clips of at most 22 s, music-only
-     instrumental prompts, `prompt_influence` about 0.85, looped and crossfaded by the mixer. The Music API needs a
-     paid plan.
-   - mix with `scripts/v4/cue_mix.py --slug <slug> --cues public/audio/cues/<slug> --plan <cue_plan.json>`. Keep copies
-     of the list, the plan and `AUDIO_CUES.md` in the episode folder. Once a cue set exists, never run `build_audio.py`
-     again: it would overwrite the mix with synths.
-   - `build_audio.py` is only for a timing stand-in before the cue set exists.
+4. Sound: launch `fv-audio`. The brief: the slug, the cue list (what plays where, with its word), the `## Music arc` and
+   the commit message. It reuses `references/AUDIO_LIBRARY.md`, makes the SFX and ambience with the `earshot` skill and the
+   music with ElevenLabs, and mixes with `cue_mix.py --plan`. Tell the user which sounds it lists under Obstacles and
+   "Check by ear". Once a cue set exists, never run `build_audio.py` again: it would overwrite the mix with synths.
+   Before that it is only a timing stand-in, never in a draft for the user.
 
    Then:
 
@@ -346,12 +334,13 @@ Never ship it, and say so when you use it.
    docker compose run --rm remotion npx remotion bundle src/index.ts --out-dir=./build/site --log=error
    ```
 
-## Phase 7: QA
+5. Commit `build: <slug>`, update STATE.md, and end the turn: phase 7 runs in a new session (Orchestrator 7).
+
+## Phase 7: QA (new session)
 
 Order matters for cost (Orchestrator 9): numbers first, stills before the draft, images only where a number or a
-check with no number sends you. Fix every step's misses before moving on, so the draft renders once. `fv-runner`
-renders, `fv-qa-reader` returns the FAIL/WARN lines, `fv-image-judge` looks at the flagged frames, the
-orchestrator decides the fixes and `fv-fixer` applies them.
+check with no number sends you. Fix every step's misses before moving on, so the draft renders once. Run every check
+yourself, in this session, and fix what it finds here: no subagent renders, reads a report or judges a frame.
 
 **Sampling rule.**
 - Never check every frame or every 5th frame.
@@ -453,11 +442,10 @@ orchestrator decides the fixes and `fv-fixer` applies them.
 
 ## Phase 8: draft review and revision (loop; STOP each round)
 
-The user watches the draft, and you turn their notes into a fix plan that subagents carry out. This phase loops
+The user watches the draft, and you turn their notes into a fix plan and carry it out. This phase loops
 until the user approves the draft. The orchestrator is Opus (Orchestrator 7).
 
-1. **Draft.** `fv-runner` rebuilds the bundle and renders `out/<slug>_draft.mp4`, then checks the frame count and
-   loudness. Update STATE.md, commit, and **STOP**. Give the path and ask the user to watch and listen, and to send
+1. **Draft.** Rebuild the bundle, render `out/<slug>_draft.mp4`, then check the frame count and loudness. Update STATE.md, commit, and **STOP**. Give the path and ask the user to watch and listen, and to send
    notes with times (screenshots welcome).
 2. **Investigate every note before planning.** Find the cause; a symptom is not enough.
    - Map each time to its setup and frames: `public/audio/<slug>_timeline.json` and `_words.json`.
@@ -475,84 +463,57 @@ until the user approves the draft. The orchestrator is Opus (Orchestrator 7).
 3. **Fix plan.** Write `scratch/<slug>_review<N>_plan.md`. For each note it gives:
    - the finding (the cause, with `file:line`);
    - the fix, and which files it may touch;
-   - a measurable target and how it is verified (the frames, the number);
-   - the agent that does it (`fv-fixer`, `fv-audio`, …) and the commit message.
+   - a measurable target and how it is verified (the frames, the number). Targets are numbers, never adjectives: "dim
+     the walls a tiny bit" became "wall-box mean luma −20 to −25 % against the before still", and only then did it show;
+   - the commit message. Sound items go to `fv-audio`; everything else is yours.
 
    Ask the user before you start only when a fix changes an approved decision (story, narration, voice, cast,
    an approved look) or costs money (generation credits for a large set). Otherwise go straight on.
-4. **Execute one item per subagent** (Orchestrator 3-5). Items that share files or the bundle run one after
-   another; disjoint ones may run in parallel. When an agent reports:
-   - check its numbers;
-   - check one small before/after side-by-side for a visual fix;
-   - check the commit exists.
-
-   If the result is too subtle, overshoots or breaks a look rule (olive darks, burnt whites), send that same
-   agent back with measured targets. Engine fixes are committed as `v4-engine: …` so phase 9 can move them to the
-   base branch.
+4. **Fix one item at a time.** Render the before still, edit, render the after still, and check the number and one small
+   side-by-side. If the result is too subtle, overshoots or breaks a look rule (olive darks, burnt whites), correct it
+   before the next item. Engine fixes are committed as `v4-engine: …` so phase 11 can move them to the base branch.
 5. **Check only what changed.** Look at stills of the changed frames and `qa_stills.mjs` on those frames. Skip
    the full phase-7 QA, unless a change to shared engine code (Stage, lights, the camera) can affect other
-   setups. Then run the 0.5 s sweep on those setups only. Sound cannot be checked by a subagent, so it is checked
+   setups. Then run the 0.5 s sweep on those setups only. You cannot hear the sound, so it is checked
    by numbers: duration, not silent, not clipped, LUFS and peak. The user is the ear.
-6. **Round end.** `fv-runner` rebuilds the bundle and renders the draft. Add a `## Draft review round <N>` section
+6. **Round end.** Rebuild the bundle and render the draft. Add a `## Draft review round <N>` section
    to STATE.md: what changed, the commits, and what was not verified. Commit it. **STOP** and ask the user to check
    the draft. On new notes, go to step 2. On approval, go to phase 9.
 
-## Phase 9: final render and handoff
+## Phase 9: final render
 
-0. `fv-runner` renders the final (the commands from `templates/RENDER.md`, in the background) and verifies it: 1080x1920, the
-   frame count, about -14 LUFS, true peak at most -1 dBTP. Run `look_metrics.py` on it.
+0. Render the final (the commands from `templates/RENDER.md`, in the background) and verify it: 1080x1920, the frame count, about -14 LUFS, true peak at most -1 dBTP. Run `look_metrics.py` on it.
 1. Write `src/episodes/<slug>/RENDER.md` from `templates/RENDER.md` with the real slug, id and frame count
    (`total_frames` in `public/audio/<slug>_timeline.json`). Commit `render: <slug> ready`.
-2. **Promote this video's reusable assets to the library** (always, so the library keeps growing and later videos
-   generate less): every prop and texture that is not strictly one-off, every part sheet and every character recipe.
-   - Props, textures, extras: `docker compose run --rm remotion python3 scripts/v3/prepare_cutouts.py --slug <slug> --promote <id>`
-     (moves the cut-out, the raw art and the definition).
-   - Part sheets: copy `assets_src/v4/<slug>/raw/parts_<kind>_N.png` to `assets_src/v4/lib/raw/` under the next free
-     library sheet id and add the sheet (same item order) to `prompts/library.json` `partSheets`.
-   - Recipes: move them to `assets_src/v4/lib/recipes.json` under generic ids (`strategist`, not `general`), point
-     `cast.ts` at the new ids, and empty the video's `recipes.json` / `parts.json`.
-   - Then `compose_card.py make --lib`, `bake_crowd.py` and `assets_request.py --lib`. Commit with the `v4-engine:` work
-     so it reaches `<BASE_BRANCH>`.
-   - Audio: copy every new music and SFX file made for this video (by the user or `fv-audio`) into the audio library (music to
-     `public/audio/music/<mood>/<descriptive_name>.wav`, SFX to `public/audio/sfx/<name>.wav`; give a sound the name
-     of the built-in synth sound it replaces where one matches) and add a row per file to
-     `references/AUDIO_LIBRARY.md` (the files stay git-ignored; the catalog is committed).
-3. **Base branch** (`fv-git`). Engine, library, script and skill changes go to `<BASE_BRANCH>`; episode files never
+2. Tell the user the final's path and checks, then go to phase 10.
+
+## Phase 10: YouTube title, description and tags
+
+1. Launch `fv-publish`. The brief: the paths of STORY.md and SCRIPT.md, what the video really shows and quotes, whether it
+   names or parodies someone's character, the audience country and language, any credit a sound's licence asks for, and the
+   output path `src/episodes/<slug>/PUBLISH.md`. It researches the trending keywords first; the rules for titles, description
+   and tags live in the agent.
+2. Check the result: every keyword is something the video delivers, no title gives the payoff away, no film or person is named
+   that the video does not name, the tags are one per line and under 500 characters. Send changes back to the same agent.
+3. Show the titles, description and tags, and send the user the PUBLISH.md file with the upload deadline and any research
+   obstacle. **STOP.** On approval, commit `publish: <slug> copy`. If the upload slips by more than a week, run the research
+   again: trends go stale.
+
+## Phase 11: library and base branch (last)
+
+Only after the final render and the publish copy are approved.
+
+1. **Promote.** Launch `fv-promote` with the slug and the Co-Authored-By line. It moves every reusable prop, texture, part
+   sheet, recipe, music and SFX file into the library, updates `prompts/library.json` and `references/AUDIO_LIBRARY.md`, and
+   makes one `v4-engine:` commit and one `build:` commit. Check that the `v4-engine:` commit holds no episode file
+   (`git show --stat <sha>`), and read its "Left in the episode" list. No other phase or agent promotes anything.
+2. **Base branch** (`fv-git`). Engine, library, script and skill changes go to `<BASE_BRANCH>`; episode files never
    do. Work in a worktree, so the video checkout keeps its branch: `git worktree add ../<repo>-base <BASE_BRANCH>`.
    - Cherry-pick the pure `v4-engine:` commits.
    - When a commit mixes episode files with shared ones, check out only the shared paths from the video branch
      (`git checkout video/<slug> -- <paths>`) and commit them as one `v4-engine:` commit.
    - Push only when the user asks.
-4. Tell the user: the branch name, the final's path and checks, and the base-branch SHAs.
-
-## Phase 10: YouTube title, description and tags
-
-1. **Research first** (WebSearch, plus YouTube's own search suggestions). Never write the copy from memory.
-   - List the video's seeds: the characters, places, quoted lines, objects and format that are really in it.
-   - WebSearch what is in the news about them now, for the audience's country: releases, seasons, matches, festivals, memes
-     ("<subject> release date <month year>", "<subject> viral meme <month year>"). Note each date: a trend with a date
-     gives an upload deadline.
-   - `COUNTRY=IN bash scripts/v4/yt_suggest.sh "<seed>" "<seed> funny" "<seed> in <place>" ...` (20-30 seeds) prints
-     the phrases people type into YouTube. These are the keyword source; an empty result means nobody searches it.
-   - Keep a phrase only if the video delivers it. Searched but not delivered ("trailer", "full movie", a season the video
-     is not from) is misleading metadata, and YouTube can remove a video for it.
-2. Write `src/episodes/<slug>/PUBLISH.md` from `templates/PUBLISH.md`, in the audience's language (Hinglish for India
-   stories):
-   - **Titles:** three, recommended one first. Under 60 characters, no hashtags. The strongest trending keyword sits in the
-     first 30 characters (the Shorts feed cuts the rest), then the video's most absurd concrete action or its most quoted
-     line, then one or two emoji. A curiosity gap: tell what happened, never the payoff.
-   - **Description:** the first line repeats the main keywords inside a natural sentence (YouTube shows it in search), one
-     line that teases without giving the payoff, one question that starts an argument in the comments, then 3-5 hashtags, the most
-     searched first (YouTube shows up to three) and `#Shorts` last. A parody or fan video says so in one line.
-   - **Tags:** 15-25, **one tag per line** in a code block (no commas, no `#`), under 500 characters in all: exact suggestion
-     phrases first, then the format.
-   - **Pinned comment:** one question with a one-word answer, tied to the trend where there is one; for a film or book
-     adaptation, "Guess the movie?" (never in the video: no title card at frame 0, no end card).
-   - **Why these words:** a short table (trend, evidence, where it is used), the phrases left out and why, the sources and the date
-     checked. Trends go stale: redo step 1 if the upload slips by more than a week.
-3. **Names.** A film, show, character or person may be named only when the video itself names or shows it (a parody). A story
-   that only resembles or retells one never names it; borrowing its name for search traffic is misleading.
-4. Send the user the PUBLISH.md file. On approval, commit `publish: <slug> copy`.
+3. Tell the user: the branch name, what the library gained, and the base-branch SHAs.
 
 ## When something goes wrong
 

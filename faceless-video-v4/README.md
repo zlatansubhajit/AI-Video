@@ -9,9 +9,10 @@ are in `references/MOTION.md`.
 
 Ask your coding agent: "Use faceless-video-v4 to make a video about <story>." It works through the phases in
 `SKILL.md` and stops for your approval of the story, the script, the art, the voice, the QA stills and each draft
-review round. The main session plans and judges (Opus for story, script, build and revision); cheaper subagents in
-`.claude/agents/` (`fv-git`, `fv-runner`, `fv-qa-reader` on Haiku; `fv-fixer`, `fv-audio`, `fv-image-judge`,
-`fv-asset-gen` on Sonnet) do the work. See SKILL.md "Orchestrator, subagents and state".
+review round. The main session plans, builds, tests and judges (Opus for story, script, build, QA and revision).
+Subagents in `.claude/agents/` do the independent side work: `fv-story` and `fv-publish` (web research, story, publish
+copy), `fv-asset-gen` (images), `fv-audio` (sound), `fv-promote` (shared library) and `fv-git`. See SKILL.md
+"Orchestrator, subagents and state".
 
 ## One-time setup
 

@@ -1,0 +1,221 @@
+{
+ "entries": [
+  {
+   "id": "parts_torsos_1",
+   "type": "parts",
+   "kind": "torso",
+   "items": [
+    {
+     "id": "kurta_white_gamchha",
+     "text": "a plain white kurta: a short buttoned placket down the top centre with three small white buttons, a red-and-white checked gamchha towel lying over the left shoulder and hanging down the chest as a flat painted band"
+    },
+    {
+     "id": "shirt_sky_pocket",
+     "text": "a plain light sky-blue half-sleeve office shirt seen as a sleeveless can: a pointed white-edged collar at the top, a row of small white buttons down the centre, one chest pocket on the left with a blue pen clipped in it"
+    },
+    {
+     "id": "tshirt_maroon",
+     "text": "a plain maroon round-neck t-shirt: a darker maroon ribbed neck band at the top, one thin white horizontal stripe across the chest, nothing else"
+    },
+    {
+     "id": "kurta_nehru_jacket",
+     "text": "a cream kurta under a sleeveless saffron-brown Nehru jacket: the jacket covers both sides with a short stand-up collar, five round gold buttons down the centre, a white pen in the left chest pocket, the cream kurta showing in a narrow strip down the middle and below the jacket hem"
+    }
+   ],
+   "size": [
+    1536,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "2D flat cartoon costume pieces, FRONT VIEW, landscape canvas 1536x1024. Four separate TORSOS in a row, evenly spaced, empty background around each, bottoms on one baseline. Keep the bottom-right corner of the canvas empty. Draw ONLY the torso: NO head, NO neck, NO arms, NO legs, NO hands.\nEACH TORSO is one plain straight-sided can, all the same size and shape, about 1.5 times as tall as it is wide, symmetrical: straight vertical sides, rounded shoulders, a rounded bottom, a shallow dip at the top centre where a head will sit. Keep the silhouette plain and straight: the code bends it into a tapered box, a pear, a flared cup or a barrel and makes the two sides uneven, so all the character is in the paint. SLEEVELESS: nothing sticks out past the outline: no sleeves, no cape, no loose cloth, no shoulder pads past the sides.\nCLOTHES ARE PAINT: the costume is painted onto the can as flat colour areas and bold simple patterns; no fabric folds, no wrinkles, no 3D armour plates.\nLINES AND COLOUR: bold black outline, the same weight on all of them (about 1.2 % of the canvas width); thinner lines for pattern edges; completely flat saturated colours: NO shading, NO shine, NO gloss, NO highlight streak, NO shadow underneath (light and gloss are added later by the renderer).\n1 a plain white kurta: a short buttoned placket down the top centre with three small white buttons, a red-and-white checked gamchha towel lying over the left shoulder and hanging down the chest as a flat painted band.\n2 a plain light sky-blue half-sleeve office shirt seen as a sleeveless can: a pointed white-edged collar at the top, a row of small white buttons down the centre, one chest pocket on the left with a blue pen clipped in it.\n3 a plain maroon round-neck t-shirt: a darker maroon ribbed neck band at the top, one thin white horizontal stripe across the chest, nothing else.\n4 a cream kurta under a sleeveless saffron-brown Nehru jacket: the jacket covers both sides with a short stand-up collar, five round gold buttons down the centre, a white pen in the left chest pocket, the cream kurta showing in a narrow strip down the middle and below the jacket hem.\nBACKGROUND: perfectly flat solid magenta #FF00FF, nothing else; no shadow, no ground, no text, no watermark.",
+   "path": "assets_src/v4/doom_lands_in_phulera/raw/parts_torsos_1.png"
+  },
+  {
+   "id": "parts_torsos_2",
+   "type": "parts",
+   "kind": "torso",
+   "items": [
+    {
+     "id": "shirt_check_green",
+     "text": "a green and white checked shirt: a small pointed collar, a row of small buttons down the centre, the checks drawn as a bold simple grid of thin dark green lines on light green"
+    }
+   ],
+   "size": [
+    1536,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "2D flat cartoon costume pieces, FRONT VIEW, landscape canvas 1536x1024. One separate TORSOS in a row, evenly spaced, empty background around each, bottoms on one baseline. Keep the bottom-right corner of the canvas empty. Draw ONLY the torso: NO head, NO neck, NO arms, NO legs, NO hands.\nEACH TORSO is one plain straight-sided can, all the same size and shape, about 1.5 times as tall as it is wide, symmetrical: straight vertical sides, rounded shoulders, a rounded bottom, a shallow dip at the top centre where a head will sit. Keep the silhouette plain and straight: the code bends it into a tapered box, a pear, a flared cup or a barrel and makes the two sides uneven, so all the character is in the paint. SLEEVELESS: nothing sticks out past the outline: no sleeves, no cape, no loose cloth, no shoulder pads past the sides.\nCLOTHES ARE PAINT: the costume is painted onto the can as flat colour areas and bold simple patterns; no fabric folds, no wrinkles, no 3D armour plates.\nLINES AND COLOUR: bold black outline, the same weight on all of them (about 1.2 % of the canvas width); thinner lines for pattern edges; completely flat saturated colours: NO shading, NO shine, NO gloss, NO highlight streak, NO shadow underneath (light and gloss are added later by the renderer).\n1 a green and white checked shirt: a small pointed collar, a row of small buttons down the centre, the checks drawn as a bold simple grid of thin dark green lines on light green.\nBACKGROUND: perfectly flat solid magenta #FF00FF, nothing else; no shadow, no ground, no text, no watermark.",
+   "path": "assets_src/v4/doom_lands_in_phulera/raw/parts_torsos_2.png"
+  },
+  {
+   "id": "parts_hair_1",
+   "type": "parts",
+   "kind": "hair",
+   "items": [
+    {
+     "id": "hair_side_part_black",
+     "text": "short neat black hair with a clean side parting on the left, combed flat, a straight hairline across the forehead"
+    },
+    {
+     "id": "hair_puffy_black",
+     "text": "thick puffy black hair, a rounded volume on top with three short tufts sticking up, a slightly messy fringe"
+    }
+   ],
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "2D flat cartoon hair, FRONT VIEW, square canvas 1024x1024, a 2x2 grid, one hairstyle centred in each used quarter with empty background around it. Keep the bottom-right corner of the canvas empty.\nIn every used quarter there is a STAND-IN HEAD: a flat solid cyan #00FFFF circle with NO outline, no face, no shading, exactly the same size in all of them (about 45 % of a quarter's width).\nTHE HAIR IS PAINT ON THE HEAD, like paint on a wooden doll: a flat colour area lying ON the cyan circle and never outside it. Where the hair reaches the circle's edge it stops exactly on the edge and follows its curve. Nothing hangs outside the circle at the sides; only a bun, a topknot or two or three small tufts on top may stick out. The hairline (where hair meets the face) is one clean bold shape; the lower half of the circle stays bare cyan for the face. Do NOT outline the circle itself.\nDraw ONLY hair (and any band or wrap named below): no hat, no face, no ears, no neck, no body.\n1 top left: short neat black hair with a clean side parting on the left, combed flat, a straight hairline across the forehead.\n2 top right: thick puffy black hair, a rounded volume on top with three short tufts sticking up, a slightly messy fringe.\nLeave the bottom left, bottom right quarters completely empty (background only).\nLINES AND COLOUR: bold black outline (about 4 % of the circle's width) along the hairline and around anything that sticks out; thinner lines for strands; completely flat colours: NO shading, NO shine, NO highlight (added later by the renderer).\nBACKGROUND: perfectly flat solid magenta #FF00FF, nothing else; no shadow, no text, no watermark.",
+   "path": "assets_src/v4/doom_lands_in_phulera/raw/parts_hair_1.png"
+  },
+  {
+   "id": "parts_hats_1",
+   "type": "parts",
+   "kind": "hat",
+   "items": [
+    {
+     "id": "hat_gandhi_topi",
+     "text": "a white Gandhi cap: a soft folded boat-shaped cotton cap, flat on top with a crease along the middle, sitting low and straight across the head"
+    },
+    {
+     "id": "hat_pagdi_saffron",
+     "text": "a saffron-orange village turban (pagdi): wrapped cloth in four broad layered bands with one tucked end at the front, sitting low on the head"
+    }
+   ],
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "2D flat cartoon hats, FRONT VIEW, square canvas 1024x1024, a 2x2 grid, one hat centred in each used quarter with empty background around it. Keep the bottom-right corner of the canvas empty.\nIn every used quarter there is a STAND-IN HEAD: a flat solid cyan #00FFFF circle with NO outline, no face, no shading, exactly the same size in all of them (about 40 % of a quarter's width).\nEACH HAT IS AN OBJECT SITTING ON TOP OF THE HEAD: it rests on the top of the circle and covers only its top quarter to third; the hat is solid (no cyan shows through it), wider than or as wide as the head, and drawn straight (not tilted). No hair, no face, nothing else on the head.\n1 top left: a white Gandhi cap: a soft folded boat-shaped cotton cap, flat on top with a crease along the middle, sitting low and straight across the head.\n2 top right: a saffron-orange village turban (pagdi): wrapped cloth in four broad layered bands with one tucked end at the front, sitting low on the head.\nLeave the bottom left, bottom right quarters completely empty (background only).\nLINES AND COLOUR: bold black outline (about 4 % of the circle's width); thinner lines for details; completely flat saturated colours: NO shading, NO shine, NO highlight (added later by the renderer).\nBACKGROUND: perfectly flat solid magenta #FF00FF, nothing else; no shadow, no text, no watermark.",
+   "path": "assets_src/v4/doom_lands_in_phulera/raw/parts_hats_1.png"
+  },
+  {
+   "id": "doom",
+   "type": "character",
+   "size": [
+    1024,
+    1536
+   ],
+   "bg": "magenta",
+   "prompt": "2D flat cartoon stick-figure character, FRONT VIEW, centred, portrait canvas 1024x1536. Draw ONLY the head and the torso: NO arms, NO legs, NO hands, NO feet (they are added later as thin separate lines).\nHEAD: a round plain white circle with a bold black outline. The face must be COMPLETELY BLANK: no eyes, no eyebrows, no mouth, no nose, no moustache, no glasses (they are added later). A hat, helmet or hair sits snugly on the head.\nTORSO: ONE simple rounded can shape, like a small painted tin can: straight or slightly bulging sides, rounded shoulders and a rounded bottom at the hips. SLEEVELESS: nothing sticks out at the sides, no sleeves, no cape, no loose cloth, no layered garments hanging past the can's outline.\nHEAD ON TORSO: the head sits DIRECTLY ON TOP of the can and overlaps its top edge, pressed onto it like a snowman's head: NO neck, NO gap, no background visible anywhere between the head and the torso.\nPROPORTIONS: the head is about as wide as the torso, and the torso is about 1.2 times as tall as the head.\nCLOTHES ARE PAINT: the costume is painted onto the can as flat colour areas and simple bold patterns (bands, stripes, zigzags, dots, a painted collar, a painted belt, buttons, a crest), all following the can's surface. No fabric folds, no wrinkles, no 3D armour plates.\nLINES AND COLOUR: bold clean black outline about 4 % of the head width; thinner lines for pattern edges; flat saturated colours with one soft shade down the right side of the can. Do NOT draw any shine, gloss or white highlight (it is added later).\nTop of the head (or hat) about 8 % from the top of the canvas, the figure centred.\na richly detailed armoured tyrant bust, far more detailed than the flat stick cast: a deep green hood pulled up and sitting low over the top third of a plain white bare head (no face, the mask is a separate extra), a deep green tunic with a high collar, polished steel shoulder and chest plates with rivets, engraved trim and painted metal highlights, a wide brown leather belt with a round steel buckle; no sleeves, no cape, no arms\nBACKGROUND: perfectly flat solid magenta #FF00FF with nothing else; no shadow, no ground, no text, no watermark.",
+   "headwear": "low_hat",
+   "build": "adult",
+   "extras": [],
+   "path": "assets_src/v4/doom_lands_in_phulera/raw/doom.png"
+  },
+  {
+   "id": "mask_doom",
+   "type": "extra",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.\na full-face polished steel mask, riveted at the temples and cheeks, a straight brow ridge; two narrow horizontal eye slots and a short horizontal mouth slot are empty holes (background colour shows through) so the drawn eyes and mouth show inside them",
+   "slot": "glasses",
+   "widthFrac": 2.6,
+   "path": "assets_src/v4/doom_lands_in_phulera/raw/mask_doom.png"
+  },
+  {
+   "id": "prop_lauki",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. one shiny fresh green bottle gourd (lauki): long, smooth and pale green with faint lighter streaks, a slightly fat bottom end and a short brown stem at the top",
+   "lengthHD": 1.0,
+   "axis": "diagonal",
+   "noMirror": false,
+   "path": "assets_src/v4/doom_lands_in_phulera/raw/prop_lauki.png"
+  },
+  {
+   "id": "prop_register",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a huge dusty government register seen from the front, closed: thick, cloth-bound in faded red with a cracked spine, yellowed page edges, a white paper label on the cover with ruled lines, grey dust on the top edge",
+   "lengthHD": 1.0,
+   "axis": "center",
+   "noMirror": false,
+   "path": "assets_src/v4/doom_lands_in_phulera/raw/prop_register.png"
+  },
+  {
+   "id": "prop_chai_cup",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a small white paper cup of hot milky chai, light brown tea filling it to near the brim, a thin red band printed round the cup; no steam (the engine adds it)",
+   "lengthHD": 0.42,
+   "axis": "upright_top",
+   "noMirror": false,
+   "path": "assets_src/v4/doom_lands_in_phulera/raw/prop_chai_cup.png"
+  },
+  {
+   "id": "prop_notebook",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a small spiral pocket notepad held upright, open, cream ruled pages with a few scribbled blue lines, a blue ballpoint pen clipped to the spiral",
+   "lengthHD": 0.4,
+   "axis": "upright_top",
+   "noMirror": false,
+   "path": "assets_src/v4/doom_lands_in_phulera/raw/prop_notebook.png"
+  },
+  {
+   "id": "prop_glasses",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a pair of round thin-rimmed black reading glasses held by one arm, folded open, seen from the front",
+   "lengthHD": 0.35,
+   "axis": "center",
+   "noMirror": false,
+   "path": "assets_src/v4/doom_lands_in_phulera/raw/prop_glasses.png"
+  },
+  {
+   "id": "phulera_concept",
+   "type": "concept",
+   "size": [
+    2048,
+    1152
+   ],
+   "bg": null,
+   "prompt": "Bright stylised 3D cartoon environment concept art for a vertical short, soft-shaded like a modern animated film with clean simple textures and NO black outlines on the environment, saturated colours, soft shadows, a wide establishing view of a small north Indian village panchayat office yard at golden afternoon: a single-storey pale yellow plastered office with green door and window frames and a painted board, red plastic chairs and a wooden table in front, a white water tank on a tall four-leg concrete stand behind, a neem tree, a hand pump, a dusty dirt road with wheel ruts in front, a broken solar streetlight leaning at the roadside, flat wheat fields beyond, eye level 1.5 m, plus three small inset views: a close detail, a top-down layout sketch with labelled zones (no other text), and the same place at none. 16:9, 2048x1152.",
+   "path": "assets_src/v4/doom_lands_in_phulera/raw/phulera_concept.png"
+  },
+  {
+   "id": "phulera_backdrop",
+   "type": "backdrop",
+   "optional": true,
+   "size": [
+    4096,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Seamless horizontal panorama strip of distant flat wheat and mustard fields to a low horizon, a far line of trees and one distant brick-kiln chimney, under a warm golden sky as seen from 200-500 m away, soft painterly stylised 3D look, the sky area above the horizon completely flat magenta #FF00FF (it will be removed), the bottom edge fading into flat grass colour, 4096x1024, left and right edges must tile.",
+   "path": "assets_src/v4/doom_lands_in_phulera/raw/phulera_backdrop.png"
+  }
+ ],
+ "reuse": [
+  "glasses_round",
+  "mst_banker_grey",
+  "mst_short_black"
+ ]
+}
