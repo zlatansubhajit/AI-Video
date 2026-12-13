@@ -165,6 +165,24 @@ def parse_beats(where, body, n_words, cast):
     return out
 
 
+def talk_warnings(shot, secs_per_word):
+    """a spoken line acts with the eyes and brows; its mouth is the engine's lip sync (CHARACTERS.md "Faces")"""
+    def word(anchor):
+        m = re.match(r"w(\d+)", anchor)
+        return int(m.group(1)) if m else None
+
+    for s in shot["speaks"]:
+        who, (a, b) = s["id"], s["words"]
+        where = f"Shot {shot['id']}"
+        rows = {p: [word(x["at"]) for x in shot["beats"] if x["track"] == f"{who}.{p}"] for p in ("eyes", "brows", "mouth")}
+        faces = [word(at) for line in shot["cast"] if line.split()[0].rstrip(":,") == who for at in re.findall(r"[a-z_]+@([\w+-]+)", line)]
+        if any(w is not None and a <= w <= b for w in rows["mouth"]):
+            warn(where, f"{who}.mouth row inside the spoken words w{a}-w{b}: speech moves the mouth by itself, key eyes or brows")
+        d = sum(secs_per_word[a:b + 1])
+        if d > 1.5 and not any(w is not None and a < w <= b for w in rows["eyes"] + rows["brows"] + faces):
+            warn(where, f"{who} speaks for {d:.1f} s (w{a}-w{b}) with one look: change the eyes or brows on the key word")
+
+
 def parse_callouts(where, text, n_words):
     if empty(text):
         return []
@@ -503,6 +521,7 @@ def build(slug):
         a, b = s["words"]
         d = sum(secs_per_word[a:b + 1])
         lengths.append(d)
+        talk_warnings(s, secs_per_word)
         if d * 30 < MIN_FRAMES:
             warn(f"Shot {s['id']}", f"about {d * 30:.0f} frames: under {MIN_FRAMES}, build_timeline would merge it")
         else:
