@@ -27,13 +27,13 @@ const shots: ShotDef[] = [
     id: "TALK_2",
     location: "farm",
     light: "day",
-    camera: { pos: [X, 1.6, 2.8], target: [X, 1.6, 0], fov: 36 },
+    camera: { pos: [X - 0.3, 1.6, 2.8], target: [X - 0.3, 1.6, 0], fov: 44 },
     cast: [
       {
-        id: "speaker2", at: [X + 0.2, 0, 0], facing: -1, expr: "scheming", speaks: [[4, 19]],
+        id: "speaker2", at: [X, 0, 0], facing: -1, expr: "scheming", speaks: [[4, 19]],
         keys: [{ at: "w8", expr: "determined" }, { at: "w13", expr: "shock" }, { at: "w17", expr: "yell_happy" }],
       },
-      { id: "listener", at: [X - 0.45, 0, -0.5], facing: 1, expr: "neutral", keys: [{ at: "w13", expr: "small_surprise" }] },
+      { id: "listener", at: [X - 0.65, 0, -0.4], facing: 1, expr: "neutral", keys: [{ at: "w13", expr: "small_surprise" }] },
     ],
   },
 ];

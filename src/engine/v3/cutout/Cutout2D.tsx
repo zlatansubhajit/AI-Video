@@ -349,14 +349,16 @@ export class CutoutRig {
     s.mesh.scale.set(a.w * per * sx * (mirror ? -1 : 1), a.h * per, 1);
   }
 
-  /** the speaking mouth, drawn in code: the upper lip stays, the jaw drops (a mask's mouth slot keeps it centred) */
-  private talkMouth(m: MouthShape, x: number, y: number, sc: number, slot: boolean) {
-    const { id, tex } = mouthTexture(m);
+  /** the speaking mouth, drawn in code: the upper lip stays, the jaw drops. In a mask's mouth slot (width in head radii) it is a band that fills the slot */
+  private talkMouth(m: MouthShape, x: number, y: number, sc: number, slotW?: number) {
+    const { id, tex } = mouthTexture(m, !!slotW);
     if (!this.bank.has(id)) this.bank.set(id, tex);
     const r = HD / 2;
     const s = this.sprite("mouth:talk", id, this.head, 6);
-    s.mesh.position.set(x * r, (y - (slot ? 0 : 0.3 * m.h * sc)) * r, Z.face);
-    s.mesh.scale.set(MOUTH_W * r * sc, MOUTH_H * r * sc, 1);
+    s.mesh.position.set(x * r, (y - (slotW ? 0 : 0.3 * m.h * sc)) * r, Z.face);
+    // shortcut: the slot art is 104 x 15 px (the doom mask), mouthHole stores no height, upgrade: store the slot height at ingest for a taller slot; the rim covers the margin
+    if (slotW) s.mesh.scale.set(slotW * 1.1 * r, ((slotW * 15) / 104) * 1.6 * r, 1);
+    else s.mesh.scale.set(MOUTH_W * r * sc, MOUTH_H * r * sc, 1);
   }
 
   private extraSprite(id: string, x: number, y: number, z: number, widthR?: number, rot = 0, parent: THREE.Object3D = this.head) {
@@ -531,7 +533,7 @@ export class CutoutRig {
       const per = holed ? holed.widthFrac! / holed.w : 0;
       const a0 = holed?.anchor ?? { x: (holed?.w ?? 0) / 2, y: (holed?.h ?? 0) / 2 };
       const mx = mh ? shift + (mh.x - a0.x) * per : shift, my = mh ? eyeY - (mh.y - a0.y) * per : mouthY;
-      if (fs.talk) this.talkMouth(fs.talk, mx, my, sc, !!mh);
+      if (fs.talk) this.talkMouth(fs.talk, mx, my, sc, mh && mh.w * per);
       else this.feature("mouth", fs.mouth, mx, my, false, sc);
       for (const id of extras) {
         const x = this.set.assets[id];
