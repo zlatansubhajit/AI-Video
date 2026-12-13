@@ -8,7 +8,7 @@ import { useThree } from "@react-three/fiber";
 import { useV3Assets, V3Assets } from "../episode/useAssets";
 import { CutoutRig, characterTextures, featureTextures } from "../cutout/Cutout2D";
 import { poseFor } from "../cutout/poses";
-import { faceAt, ExprName } from "../cutout/face";
+import { blinkFace, faceAt, ExprName } from "../cutout/face";
 import { applyCardLight, LIGHTS3, type LightName3 } from "../world/lights";
 import type { ActionName, CharacterDef } from "../cutout/types";
 
@@ -79,12 +79,15 @@ const Scene: React.FC<{ assets: V3Assets; cells: Cell[]; cols: number; light: Li
     const seed = i + 1;
     const pose = poseFor(c.action, frame, seed, rig.geom, c.action === "megaphone_yell" ? { pumps: [4] } : {}, frame * 0.06);
     if (c.tilt) pose.headTilt += (c.tilt * Math.PI) / 180;
+    const steps = [{ frame: 0, expr: c.expr }];
+    const face = faceAt(steps, frame, seed);
+    blinkFace(face, steps, [], frame, seed);
     rig.update({
       position: new THREE.Vector3(x - 0.15, y, 0),
       facing: c.facing ?? 1,
       camera: { position: new THREE.Vector3(x - 0.15, y, 100) } as THREE.Camera,
       pose,
-      face: faceAt([{ frame: 0, expr: c.expr }], frame, seed),
+      face,
       masked: !!c.mask,
       prop: c.prop,
       look: 0,

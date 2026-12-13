@@ -1,7 +1,9 @@
-// Faces: expression timeline (instant swaps), blinks, mouth flap for in-story speech, emotes.
+// Faces: expression timeline (instant swaps) owning eyes, brows, body and a mood; blinks (blinkFace, applied last, eyes only);
+// the speaking mouth comes from the letters (visemes.ts) and is set by the Stage. Emotes.
 // Everything is derived from the global frame, so a face is the same on every render.
 import data from "./expressions.json";
 import { hash } from "./poses";
+import type { MouthShape } from "./visemes";
 
 export type ExprName = keyof typeof data.expressions;
 export type ExprStep = { frame: number; expr: ExprName };
@@ -28,13 +30,15 @@ export type FaceState = {
   tint: [string, number] | null;
   /** body lean the expression adds, radians (+ = forward), eased over 6 frames from the previous expression's */
   lean: number;
+  /** the shape of the mouth while its character speaks (null: draw the expression's resting `mouth`); set by the Stage */
+  talk: MouthShape | null;
 };
 
 type Row = { eyeL: string; eyeR: string | null; browL: string; browR: string | null; mouth: string; emote: string | null };
 const TABLE = data.expressions as unknown as Record<string, Row>;
 const NO_FLIP = new Set<string>(data.noFlipEyes);
 const CLOSED = new Set<string>(data.closedEyes);
-const FLAP = data.flap as Record<string, string[]>;
+const SNAP = new Set<string>(data.snap);
 const LIFT = data.browLift as Record<string, number>;
 const SHAKE = new Set<string>(data.shake);
 const TINT = data.tint as unknown as Record<string, [string, number]>;
@@ -57,42 +61,27 @@ const blinks = (seed: number, upTo: number): number[] => {
   return list;
 };
 
-const blinkEye = (seed: number, frame: number): string | null => {
+/** the blink frame a spontaneous blink shows now (null: none), unless it started within 10 frames after an expression change */
+const blinkEye = (seed: number, frame: number, changes: number[]): string | null => {
   const list = blinks(seed, frame);
   for (let i = list.length - 1; i >= 0; i--) {
     const d = frame - list[i];
     if (d < 0) continue;
-    return d < data.blink.length ? data.blink[d] : null;
+    if (d >= BLINK.length || changes.some((c) => list[i] - c >= 0 && list[i] - c < 10)) return null;
+    return BLINK[d];
   }
   return null;
 };
 
-export const faceAt = (steps: ExprStep[], frame: number, seed: number, flap = 0): FaceState => {
+export const faceAt = (steps: ExprStep[], frame: number, seed: number): FaceState => {
   let i = 0;
   while (i + 1 < steps.length && steps[i + 1].frame <= frame) i++;
   const cur = steps[i] ?? { frame: 0, expr: "neutral" as ExprName };
   const row = TABLE[cur.expr] ?? TABLE.neutral;
-  let eyeL = row.eyeL;
-  let eyeR = row.eyeR ?? row.eyeL;
-  let mirrorEyeR = row.eyeR === null && !NO_FLIP.has(row.eyeL);
+  const eyeL = row.eyeL;
+  const eyeR = row.eyeR ?? row.eyeL;
+  const mirrorEyeR = row.eyeR === null && !NO_FLIP.has(row.eyeL);
 
-  const next = steps[i + 1];
-  const forced = !!next && next.frame - frame === 1 && next.expr !== cur.expr && !CLOSED.has((TABLE[next.expr] ?? TABLE.neutral).eyeL);
-  if (!CLOSED.has(row.eyeL)) {
-    const blink = forced ? "eye_half" : blinkEye(seed, frame);
-    if (blink) {
-      eyeL = blink;
-      eyeR = blink;
-      mirrorEyeR = true;
-    }
-  }
-
-  let mouth = row.mouth;
-  if (flap > 0) {
-    const pair = FLAP[cur.expr] ?? FLAP.default;
-    // visemes: 3 = a loud peak, the wide "o" shape when the expression has one
-    mouth = flap === 3 ? pair[2] ?? pair[0] : pair[flap >= 2 ? 0 : 1];
-  }
   return {
     expr: cur.expr,
     eyeL,
@@ -101,7 +90,8 @@ export const faceAt = (steps: ExprStep[], frame: number, seed: number, flap = 0)
     browL: row.browL,
     browR: row.browR ?? row.browL,
     mirrorBrowR: row.browR === null,
-    mouth,
+    mouth: row.mouth,
+    talk: null,
     emote: row.emote,
     emoteT: frame - cur.frame,
     eyeSpread: /shock|scared/.test(row.eyeL) ? 0.36 : 0.32,
@@ -117,25 +107,26 @@ export const faceAt = (steps: ExprStep[], frame: number, seed: number, flap = 0)
   };
 };
 
-/** Per-frame flap track of spoken lines: 0 = silent, 1 = mouth closed, 2 = open, 3 = wide open. Open when the
- *  voice is above 35 % of the line's peak, wide above 75 %; every shape is held at least 3 frames. */
-export const flapTrack = (env: number[], ranges: [number, number][], total: number): Uint8Array => {
-  const out = new Uint8Array(total);
-  for (const [a, b] of ranges) {
-    const lo = Math.max(0, a), hi = Math.min(total, b);
-    let peak = 0;
-    for (let f = lo; f < hi; f++) peak = Math.max(peak, env[f] ?? 0);
-    let state = 1, held = 3;
-    for (let f = lo; f < hi; f++) {
-      const e = env[f] ?? 0;
-      const want = e > 0.75 * peak ? 3 : e > 0.35 * peak ? 2 : 1;
-      if (want !== state && held >= 3) {
-        state = want;
-        held = 0;
-      }
-      held++;
-      out[f] = state;
-    }
+type Change = { frame: number; from: string; to: string };
+const changesOf = (steps: ExprStep[]): Change[] => steps.flatMap((st, j) => (j > 0 && st.expr !== steps[j - 1].expr ? [{ frame: st.frame, from: steps[j - 1].expr, to: st.expr }] : []));
+
+/** Blinks, applied last (after the part overrides) and writing only the eyes. In priority order: an expression change
+ *  hidden behind a blink (not for snap changes, closed eyes, or changes under 8 frames apart), keyed blinks, spontaneous ones. */
+export const blinkFace = (f: FaceState, steps: ExprStep[], keyed: number[], frame: number, seed: number) => {
+  const put = (eye: string) => { f.eyeL = f.eyeR = eye; f.mirrorEyeR = true; };
+  const changes = changesOf(steps);
+  for (let k = 0; k < changes.length; k++) {
+    const c = changes[k], d = frame - c.frame;
+    if (d < -2 || d > 1) continue;
+    if (SNAP.has(c.to) || CLOSED.has((TABLE[c.to] ?? TABLE.neutral).eyeL) || CLOSED.has((TABLE[c.from] ?? TABLE.neutral).eyeL)) continue;
+    if ((k > 0 && c.frame - changes[k - 1].frame < 8) || (k + 1 < changes.length && changes[k + 1].frame - c.frame < 8)) continue;
+    return put(d === -2 || d === 1 ? BLINK[0] : BLINK[1]);
   }
-  return out;
+  if (CLOSED.has(f.eyeL)) return;
+  for (const b of keyed) {
+    const d = frame - b;
+    if (d >= 0 && d < BLINK.length) return put(BLINK[d]);
+  }
+  const eye = blinkEye(seed, frame, changes.map((c) => c.frame));
+  if (eye) put(eye);
 };

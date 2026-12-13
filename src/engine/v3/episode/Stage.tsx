@@ -10,7 +10,8 @@ import { CutoutRig, characterTextures, featureTextures, RigFrame } from "../cuto
 import { CrowdAtlasData, CrowdField } from "../cutout/CrowdAtlas";
 import { ArmyField } from "../cutout/Army";
 import { blendPose, poseFor, speedOf, withCarry } from "../cutout/poses";
-import { BLINK, faceAt } from "../cutout/face";
+import { blinkFace, faceAt } from "../cutout/face";
+import { moodMouth } from "../cutout/visemes";
 import { applyFaceParts, applyParts, eyeLeadAt } from "../cutout/parts";
 import { HD, AssetSet, Pose } from "../cutout/types";
 import { cardDepthMaterial } from "../cutout/materials";
@@ -87,8 +88,11 @@ const actorState = (a: ResolvedActor, frame: number, rig: CutoutRig): ActorState
   const blend = seg.blend ?? 4;
   if (i > 0 && t < blend && seg.action !== "unmask") p = blendPose(pose(i - 1, seg.from - 1), p, (t + 1) / (blend + 1), rig.geom.legSeg);
   applyParts(p, a.parts, frame, rig.geom);
-  const face = faceAt(a.expr, frame, a.seed, a.flap?.[frame] ?? 0);
-  applyFaceParts(face, a.parts, frame, BLINK);
+  const face = faceAt(a.expr, frame, a.seed);
+  applyFaceParts(face, a.parts, frame);
+  const talk = a.talk?.[frame];
+  if (talk) face.talk = moodMouth(talk, face.expr);
+  blinkFace(face, a.expr, a.parts.blink, frame, a.seed);
 
   const authored = trackAt(a.prop, frame);
   const prop = authored === AUTO_PROP ? (carrying ? "prop_shovel" : ACTION_PROPS[seg.action] ?? null) : authored;
@@ -396,7 +400,7 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
       rig.handWorld(h.back, "back");
       stage.hands.set(a.id, h);
     }
-    if (QA) qaActors.push({ id: a.id, speaking: (a.flap?.[frame] ?? 0) > 0, fg: !!a.def.fg, pts: rig.qaPoints(), gap: rig.propGap });
+    if (QA) qaActors.push({ id: a.id, speaking: a.spoken.some(([lo, hi]) => frame >= lo && frame < hi), fg: !!a.def.fg, pts: rig.qaPoints(), gap: rig.propGap });
     if (a.def.lantern) lanternAt = rig.handWorld().add(new THREE.Vector3(0, -0.16, 0.12));
     const chair = ANCHORS.porch_chair;
     if (s.pose.seatHip !== null && Math.hypot(s.pos.x - chair[0], s.pos.z - chair[2]) < 0.6) chairRock = s.pose.rock * (s.rig.facing || 1);

@@ -11,6 +11,8 @@ import { handPos, poseFor } from "./poses";
 import type { FaceState } from "./face";
 import { HD, AssetRec, AssetSet, Build, CharacterDef, Pose, RigGeom } from "./types";
 import expressions from "./expressions.json";
+import { MOUTH_H, MOUTH_W, mouthTexture } from "./mouth";
+import type { MouthShape } from "./visemes";
 
 const Z = { backLimb: 0, frontLeg: 0.002, card: 0.004, face: 0.006, extra: 0.008, prop: 0.01, propBehind: -0.001, frontArm: 0.012, emote: 0.014 };
 const K: Record<string, number> = { eyes: 0.24, brows: 0.36, mouths: 0.5, emotes: 0.45 };
@@ -22,7 +24,7 @@ export const MIN_HD: Record<Build, number> = { adult: 3.3, stout: 3.1, kid: 0 };
 /** expressions that start with a jolt (a stretch that rings out over 12 frames) */
 /** metres a seated rig is drawn toward the lens (more than a seat is deep at a 45 degree view) */
 const SEAT_BIAS = 0.45;
-const JOLT = new Set(["shock", "scared", "small_surprise", "angry_yell", "yell_happy"]);
+const JOLT = new Set<string>(expressions.snap);
 const BUILD_SCALE: Record<Build, number> = { adult: 1, stout: 1, kid: 0.8 };
 const PLANE = new THREE.PlaneGeometry(1, 1);
 
@@ -323,8 +325,10 @@ export class CutoutRig {
     if (s.mesh.parent !== parent) parent.add(s.mesh);
     const t = this.texture(id);
     if (s.mat.map !== t) {
+      // swapping one map for another needs no recompile (the speaking mouth swaps every frame)
+      const same = !!s.mat.map && s.mat.map.colorSpace === t.colorSpace;
       s.mat.map = t;
-      s.mat.needsUpdate = true;
+      if (!same) s.mat.needsUpdate = true;
     }
     s.mesh.visible = true;
     s.mesh.rotation.set(0, 0, 0);
@@ -343,6 +347,16 @@ export class CutoutRig {
     const s = this.sprite(slot + ":" + id, id, this.head, z === Z.emote ? 14 : 6);
     s.mesh.position.set(x * r, y * r, z);
     s.mesh.scale.set(a.w * per * sx * (mirror ? -1 : 1), a.h * per, 1);
+  }
+
+  /** the speaking mouth, drawn in code: the upper lip stays, the jaw drops (a mask's mouth slot keeps it centred) */
+  private talkMouth(m: MouthShape, x: number, y: number, sc: number, slot: boolean) {
+    const { id, tex } = mouthTexture(m);
+    if (!this.bank.has(id)) this.bank.set(id, tex);
+    const r = HD / 2;
+    const s = this.sprite("mouth:talk", id, this.head, 6);
+    s.mesh.position.set(x * r, (y - (slot ? 0 : 0.3 * m.h * sc)) * r, Z.face);
+    s.mesh.scale.set(MOUTH_W * r * sc, MOUTH_H * r * sc, 1);
   }
 
   private extraSprite(id: string, x: number, y: number, z: number, widthR?: number, rot = 0, parent: THREE.Object3D = this.head) {
@@ -516,7 +530,9 @@ export class CutoutRig {
       const mh = holed?.mouthHole;
       const per = holed ? holed.widthFrac! / holed.w : 0;
       const a0 = holed?.anchor ?? { x: (holed?.w ?? 0) / 2, y: (holed?.h ?? 0) / 2 };
-      this.feature("mouth", fs.mouth, mh ? shift + (mh.x - a0.x) * per : shift, mh ? eyeY - (mh.y - a0.y) * per : mouthY, false, sc);
+      const mx = mh ? shift + (mh.x - a0.x) * per : shift, my = mh ? eyeY - (mh.y - a0.y) * per : mouthY;
+      if (fs.talk) this.talkMouth(fs.talk, mx, my, sc, !!mh);
+      else this.feature("mouth", fs.mouth, mx, my, false, sc);
       for (const id of extras) {
         const x = this.set.assets[id];
         if (!x) continue;

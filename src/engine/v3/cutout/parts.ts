@@ -157,8 +157,8 @@ export const applyParts = (p: Pose, t: PartTracks, frame: number, geom: RigGeom)
   }
 };
 
-/** apply feature overrides ("id" or "left/right") and keyed blinks to a face (in place) */
-export const applyFaceParts = (f: FaceState, t: PartTracks, frame: number, blinkFrames: readonly string[]) => {
+/** apply feature overrides ("id" or "left/right") to a face (in place); blinks come after, from blinkFace */
+export const applyFaceParts = (f: FaceState, t: PartTracks, frame: number) => {
   const pair = (v: string) => { const [a, b] = v.split("/"); return [a, b ?? a, b === undefined] as const; };
   const eyes = stepAt(t.eyes, frame);
   if (eyes) { const [l, r, mirror] = pair(eyes); f.eyeL = l; f.eyeR = r; f.mirrorEyeR = mirror; }
@@ -166,8 +166,4 @@ export const applyFaceParts = (f: FaceState, t: PartTracks, frame: number, blink
   if (brows) { const [l, r, mirror] = pair(brows); f.browL = l; f.browR = r; f.mirrorBrowR = mirror; }
   const mouth = stepAt(t.mouth, frame);
   if (mouth) f.mouth = mouth;
-  for (const b of t.blink) {
-    const d = frame - b;
-    if (d >= 0 && d < blinkFrames.length) { f.eyeL = f.eyeR = blinkFrames[d]; f.mirrorEyeR = true; }
-  }
 };

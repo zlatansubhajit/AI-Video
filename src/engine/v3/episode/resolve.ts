@@ -3,8 +3,8 @@ import { FPS } from "./fps";
 import { HD } from "../cutout/types";
 import type { ActionName, CharacterDef, PoseParams } from "../cutout/types";
 import type { ExprName, ExprStep } from "../cutout/face";
-import { emptyParts, PartStyle, PartTracks } from "../cutout/parts";
-import { flapTrack } from "../cutout/face";
+import { emptyParts, PartKey, PartStyle, PartTracks } from "../cutout/parts";
+import { REST, talkTrack, type MouthShape } from "../cutout/visemes";
 import { ACTION_EVENTS, speedOf } from "../cutout/poses";
 import type { Hole } from "../world/holes";
 import { ANCHORS } from "../world/anchors";
@@ -66,7 +66,10 @@ export type ResolvedActor = {
   hatOff: [number, boolean][];
   carry: [number, boolean][];
   visible: [number, boolean][];
-  flap: Uint8Array | null;
+  /** lip-sync mouth per global frame (null = not speaking; REST around the lines) */
+  talk: (MouthShape | null)[] | null;
+  /** frame ranges of the spoken lines */
+  spoken: [number, number][];
   seed: number;
   /** layered part keys (head, lean, hands, face overrides) */
   parts: PartTracks;
@@ -189,7 +192,7 @@ const resolveActor = (def: EpisodeV3Def, actor: ActorDef, span: TimelineShot, at
     def: actor, id: actor.id, character,
     start: placeOf(actor.at, holes, first, where),
     segments: [], motions: [], expr: [], facing: [], look: [], prop: [], mask: [], extras: [], hatOff: [], carry: [], visible: [],
-    flap: null,
+    talk: null, spoken: [],
     parts: emptyParts(),
     seed: actor.seed ?? [...actor.id].reduce((s, c) => (s * 31 + c.charCodeAt(0)) % 9973, 7) + index,
   };
@@ -260,6 +263,13 @@ const resolveActor = (def: EpisodeV3Def, actor: ActorDef, span: TimelineShot, at
     num(P.turn, k.head?.turn);
     if (k.handF !== undefined) P.handF.push({ frame, value: k.handF, ease: ease(8), style: style("gesture") });
     if (k.handB !== undefined) P.handB.push({ frame, value: k.handB, ease: ease(8), style: style("gesture") });
+    // a new expression drops the earlier feature overrides it did not set again
+    if (k.expr && !initial) {
+      const clear = (list: PartKey<string | null>[], v: string | null | undefined) => {
+        if (v === undefined && list.length && list[list.length - 1].value !== null) list.push({ frame, value: null, ease: 0, style: "snap" });
+      };
+      clear(P.eyes, k.eyes); clear(P.brows, k.brows); clear(P.mouth, k.mouth);
+    }
     if (k.eyes !== undefined) P.eyes.push({ frame, value: k.eyes, ease: 0, style: "snap" });
     if (k.brows !== undefined) P.brows.push({ frame, value: k.brows, ease: 0, style: "snap" });
     if (k.mouth !== undefined) P.mouth.push({ frame, value: k.mouth, ease: 0, style: "snap" });
@@ -270,12 +280,22 @@ const resolveActor = (def: EpisodeV3Def, actor: ActorDef, span: TimelineShot, at
   });
   out.segments.sort((a, b) => a.from - b.from);
   if (actor.speaks?.length) {
-    const ranges = actor.speaks.map(([a, b]): [number, number] => {
-      const wa = def.words.find((w, i) => (w.idx ?? i) === a), wb = def.words.find((w, i) => (w.idx ?? i) === b);
-      if (!wa || !wb) throw new Error(`${where}: speaks words ${a}-${b} not found`);
-      return [Math.round(wa.start_s * FPS), Math.round(wb.end_s * FPS)];
+    const total = def.timeline.total_frames;
+    const wordAt = (idx: number) => def.words.findIndex((w, n) => (w.idx ?? n) === idx);
+    const lines = actor.speaks.map(([a, b]) => {
+      const ia = wordAt(a), ib = wordAt(b);
+      if (ia < 0 || ib < 0) throw new Error(`${where}: speaks words ${a}-${b} not found`);
+      return [ia, ib] as [number, number];
     });
-    out.flap = flapTrack(def.env, ranges, def.timeline.total_frames);
+    out.spoken = lines.map(([a, b]): [number, number] => [Math.round(def.words[a].start_s * FPS), Math.round(def.words[b].end_s * FPS)]);
+    const talk = talkTrack(def.words, def.env, lines, total, FPS);
+    // around a line the mouth rests shut: 3 frames before, and after until the next key that sets expr or mouth
+    const stop = keys.filter((k) => k.expr || k.mouth !== undefined).map((k) => k.frame);
+    for (const [lo, hi] of out.spoken) {
+      const until = Math.min(span.end, stop.find((f) => f >= hi) ?? span.end, total);
+      for (let f = Math.max(span.start, lo - 3); f < until; f++) if (!talk[f]) talk[f] = REST;
+    }
+    out.talk = talk;
   }
   return out;
 };

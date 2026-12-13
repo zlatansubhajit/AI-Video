@@ -128,6 +128,26 @@ def add_lidded_eyes(feat_dir, manifest):
         manifest["assets"][name] = {"file": f"features/{name}.png", "w": W, "h": H, "cx": W / 2, "cy": H / 2, "kind": "feature", "sheet": "eyes"}
 
 
+def pad_closed_line(feat_dir, manifest):
+    """A blink goes eye_half -> eye_closed_line: put the line 0.03 * oh below the eye_half lid (0.15 * oh below the centre),
+    so the lid only ever moves down. Pads the top of the sprite; its image centre stays the middle of the (taller) image."""
+    path = os.path.join(feat_dir, "eye_closed_line.png")
+    dot = np.array(Image.open(os.path.join(feat_dir, "eye_dot.png")))
+    ys = np.where(dot[..., 3] > 20)[0]
+    oh = ys.max() - ys.min() + 1
+    img = Image.open(path).convert("RGBA")
+    a = np.array(img)[..., 3].astype(float)
+    h = a.shape[0]
+    yc = (a.sum(1) * np.arange(h)).sum() / a.sum()  # centre row of the line's ink
+    pt = int(np.ceil(2 * (0.18 * oh - (yc - h / 2))))
+    if pt <= 0:
+        return
+    out = Image.new("RGBA", (img.width, h + pt), (0, 0, 0, 0))
+    out.paste(img, (0, pt))
+    out.save(path)
+    manifest["assets"]["eye_closed_line"].update({"h": h + pt, "cy": (h + pt) / 2})
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--in", dest="src", default="assets_src/v4/lib/raw")
@@ -169,6 +189,7 @@ def main():
         print(f"OK      {sheet['id']}: {len(items)} sprites")
     add_code_features(feat_dir, manifest)
     add_lidded_eyes(feat_dir, manifest)
+    pad_closed_line(feat_dir, manifest)
     write_json(os.path.join(out, "manifest.json"), manifest)
     sys.exit(1 if failed else 0)
 

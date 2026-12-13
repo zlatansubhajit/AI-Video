@@ -44,9 +44,10 @@ export type ActorChange = {
   handF?: HandTarget | null;
   /** far hand, same targets */
   handB?: HandTarget | null;
-  /** face feature overrides on top of expr: a feature id, or "left/right"; null clears */
+  /** face feature overrides on top of expr: a feature id, or "left/right"; null clears; a later key that sets expr alone clears them */
   eyes?: string | null;
   brows?: string | null;
+  /** a resting mouth override on top of expr; while the character speaks, the lip sync draws instead (and a key setting expr clears it) */
   mouth?: string | null;
   /** a blink starting at this key */
   blink?: boolean;
@@ -73,7 +74,7 @@ export type ActorDef = ActorChange & {
   at: Place;
   /** later changes, each at an anchor */
   keys?: ActorKey[];
-  /** narration word ranges this character speaks aloud (mouth flap) */
+  /** narration word ranges (idx) this character speaks aloud: while they run, lip sync from the letters owns the mouth (in the mood of `expr`) and the expression's own mouth is not drawn; the mouth rests shut around them until the next key that sets expr or mouth */
   speaks?: [number, number][];
   /** carries a lantern: warm light at the hand, character lit by it */
   lantern?: boolean;
@@ -282,7 +283,15 @@ export type HoleDef = {
   hideFrom?: Anchor;
 };
 
-export type WordRec = { word: string; start_s: number; end_s: number; idx?: number };
+export type WordRec = {
+  word: string;
+  start_s: number;
+  end_s: number;
+  idx?: number;
+  /** from align_words.py: the lowercase alphanumeric characters of the word and the start second of each letter */
+  letters?: string;
+  letter_s?: number[];
+};
 
 export type TimelineShot = { id: string; start: number; end: number; firstWord: number; lastWord: number };
 
@@ -296,7 +305,7 @@ export type EpisodeV3Def = {
   priceText?: string;
   timeline: Timeline;
   words: WordRec[];
-  /** voice loudness per frame, 0..1 (drives mouth flaps) */
+  /** voice loudness per frame, 0..1 (lip sync loudness: how far each shape opens) */
   env: number[];
   cast: Record<string, CharacterDef>;
   shots: ShotDef[];

@@ -1,11 +1,20 @@
 {
   "noFlipEyes": ["eye_side", "eye_sly", "eye_scared", "eye_spiral", "eye_star", "eye_x"],
   "closedEyes": ["eye_closed_line", "eye_happy_arc", "eye_sad_arc", "eye_squeeze"],
-  "blink": ["eye_half", "eye_closed_line", "eye_half"],
-  "flap": {
-    "angry_yell": ["mouth_yell", "mouth_gritted_small"],
-    "yell_happy": ["mouth_laugh", "mouth_dash"],
-    "default": ["mouth_talk_a", "mouth_dash", "mouth_talk_o"]
+  "blink": ["eye_half", "eye_closed_line", "eye_closed_line", "eye_half"],
+  "snap": ["shock", "scared", "small_surprise", "angry_yell", "yell_happy"],
+  "moods": {
+    "flat": { "curve": 0, "skew": 0, "w": 1, "h": 1, "teeth": 0 },
+    "smile": { "curve": 0.09, "skew": 0, "w": 1.08, "h": 1, "teeth": 0 },
+    "smirk": { "curve": 0.04, "skew": 0.06, "w": 1, "h": 0.95, "teeth": 0 },
+    "frown": { "curve": -0.07, "skew": 0, "w": 0.95, "h": 0.9, "teeth": 0 },
+    "snarl": { "curve": -0.06, "skew": 0, "w": 1.15, "h": 1.2, "teeth": 0.35 },
+    "gasp": { "curve": 0, "skew": 0, "w": 0.92, "h": 1.15, "teeth": 0 }
+  },
+  "mood": {
+    "neutral": "flat", "smug": "smirk", "determined": "frown", "grin_teeth": "smile", "happy_closed": "smile", "wink": "smile", "calm_closed": "flat",
+    "skeptical": "smirk", "curious": "flat", "small_surprise": "gasp", "shock": "gasp", "scared": "gasp", "angry_yell": "snarl", "sad_cry": "frown",
+    "tired": "frown", "effort": "snarl", "yell_happy": "smile", "scheming": "smirk", "dizzy": "frown", "ko": "frown"
   },
   "browLift": { "shock": 0.12, "scared": 0.07, "small_surprise": 0.05, "yell_happy": 0.06 },
   "shake": ["scared", "angry_yell", "effort"],

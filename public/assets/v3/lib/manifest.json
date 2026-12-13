@@ -293,9 +293,9 @@
   "eye_closed_line": {
    "file": "features/eye_closed_line.png",
    "w": 150,
-   "h": 31,
+   "h": 73,
    "cx": 75.0,
-   "cy": 15.5,
+   "cy": 36.5,
    "kind": "feature",
    "sheet": "eyes"
   },
