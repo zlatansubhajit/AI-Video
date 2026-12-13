@@ -119,7 +119,7 @@ export const CAST: Record<string, CharacterDef> = {
 | `prop` | library prop id, or `null` for none |
 | `mask` | `false` removes the head mask |
 | `keys` | changes at anchors (any of the fields above) |
-| `speaks` | `[[wA, wB]]` word ranges this character says aloud (mouth flap) |
+| `speaks` | `[[wA, wB]]` word ranges this character says aloud: the engine lip-syncs them (see Faces) |
 | `lantern` / `lit` | carries a light / is lit by one (night) |
 | `fx` | `false` stops this actor's automatic particles |
 | `seed` | changes idle motion and blink timing |
@@ -147,7 +147,7 @@ its anchor after `ease` frames (so write the anchor of the moment the move lands
 | `handF` / `handB` | a gesture name, `[x, y]` HD from the hip (x forward, y up), `[gesture, dx, dy]`, or `null` (back to the action's arm) | 8 f, gesture |
 | `head` | `{ tilt: deg (+ back), nod: -1..1 (+ down), turn: -1..1 (face slides toward screen right) }` | 6 f, smooth |
 | `lean` | degrees forward, on top of the action | 6 f, smooth |
-| `eyes` / `brows` / `mouth` | a feature id, or `"left/right"` (`brows: "brow_flat/brow_raised"` = one brow up); `null` clears | instant |
+| `eyes` / `brows` / `mouth` | a feature id, or `"left/right"` (`brows: "brow_flat/brow_raised"` = one brow up); the next `expr` clears it, so does `null`. `mouth` is for silent moments only: while the character speaks, speech wins | instant |
 | `blink` | `true`: one blink starting at the key | |
 | `prop` + `propHand` / `propTilt` / `propBehind` | which hand holds it, tilt in degrees (+ tips forward, eased), drawn behind the body | instant / 6 f |
 | `ease`, `style` | frames to arrive; `gesture` (2-3 f anticipation, ease-out, 1-2 f overshoot, settle), `smooth`, `snap` | |
@@ -195,8 +195,33 @@ eyes.
 
 ## Faces
 
-Expressions swap instantly. Land them 0-2 frames before the stressed word (`at: "w13-2"`); change them on every
-phrase (about every 1-1.5 s for the speaker), never mid-word. Override single features with part keys. Blinks and breathing are automatic. The narrator is off screen: only `speaks` flaps a mouth.
+The eyes and the mouth are two separate channels (LOOK_TARGETS.md "Faces").
+
+- **The expression owns the eyes, brows, emote and body**, plus the resting mouth of a silent character. Land it 0-2
+  frames before the key word (`at: "w13-2"`), never mid-word, and hold it for the phrase: one to three changes in a
+  spoken line, each on the word that turns the feeling ("explode", "dead"), not on every word.
+- **Speech owns the mouth.** Inside `speaks` the engine draws the mouth from the letters of the words
+  (`cutout/visemes.ts`, `cutout/mouth.ts`): shut on m/b/p, pucker, O, wide open, clenched, lip bite. Never key
+  `mouth` to fake talking. Changing `expr` in the middle of a line is safe: the mouth goes on talking.
+- **The mood colours the spoken mouth** (`moods` and `mood` in expressions.json): flat, smile, smirk, frown, snarl
+  (wide, teeth, corners down), gasp. A new expression needs a row in `mood`.
+- After a line the speaker keeps a closed mouth until the next `expr` or `mouth` key, so key the face that follows.
+- **Blinks** are automatic, four frames, and never touch the mouth. A calm change hides behind a blink (brows and
+  eyes swap while the lids are shut); the expressions in `snap` (shock, scared, small_surprise, angry_yell,
+  yell_happy) hit on their frame without one.
+- Silent characters act with the same two channels: keep `eyes`/`brows` and change only `mouth` (a smirk, a
+  swallow), or the other way round, instead of swapping the whole `expr`.
+- A feature sprite is drawn for the **screen-left** eye (its nose side is the right edge); the engine mirrors it for
+  the other one. A sprite drawn the other way turns anger into sorrow.
+- The narrator is off screen: only `speaks` moves a mouth to words.
+
+```ts
+// "A bomb that doesn't even explode? Get out of my tent." Two changes; the mouth needs no key at all.
+{ id: "captain", expr: "smug", speaks: [[40, 50]], keys: [
+  { at: "w45-1", expr: "shock" },        // "explode?": eyes snap wide
+  { at: "w46-1", expr: "angry_yell" },   // "Get out": brows slam down
+] }
+```
 
 | expr | eyes | brows | mouth | emote |
 |---|---|---|---|---|

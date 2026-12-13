@@ -57,7 +57,7 @@ outline, faint on the white face (`cutout/materials.ts`, strength per light pres
 | use 3D capsule or "pill" people | 2D cutout rigs |
 | put a flat disc hat on top of a head | cards whose hats sit low over the top 25-40 % of the head |
 | reuse 4-5 colour swaps for a crowd | at least 10 different outfits in a crowd shot |
-| hold one face through a whole line | swap expressions on stressed words; blink |
+| hold one face through a whole line, or swap the whole face to make it talk | eyes and brows change on the key word; the mouth follows the letters by itself |
 | draw ink outlines on the world, flat untextured packs | textured soft-shaded materials |
 | fake holes with flat dark discs that pop in | `DigHoles`: rims that grow while someone digs and persist |
 | rotate a model about the wrong origin | rotate a group placed at the hub or joint |

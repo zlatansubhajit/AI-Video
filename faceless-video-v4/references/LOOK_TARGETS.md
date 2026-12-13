@@ -30,6 +30,8 @@ Script length is checked by `scripts/v3/story_lint.py`; hard cuts by `scripts/v3
 | Eased moves | 2.8 per 10 s (measured, 1.8-3.7) | 2-4 |
 | Hold drift | median 0.36 thumbnail px/f, acting included (measured) | 0.2-0.5 |
 | Hard cuts | 0, 1 and 8 in the measured three | at most 6 |
+| Mouth of a speaker | a new shape about every 1.6 frames; shut on every m/b/p (measured by eye) | at least 10 shapes per second |
+| Eyes and brows of a speaker | 0-2 changes per line, on the key word | 1-3 per line over 1.5 s |
 | Script | 200-280 words, about 3.7 words/s, 55-75 s | lint fails outside 180-300 |
 
 ## Baseline (2026-12-04, before the upgrade)
@@ -77,6 +79,22 @@ ARC 8 + push 0.0025 0.08 / 0.09 (moving 0 %); ARC 20 + 0.004 0.10 / 0.15; ARC 25
 ARC 30 + 0.005 0.13 / 0.19 (44 %). Orbit alone cannot reach the reference 0.36 without swimming: the rest comes
 from acting and foreground parallax, which the test has none of. Default chosen: ARC about 5 degrees per second
 of setup + HOLD_PUSH 0.004 (MOTION.md).
+
+## Faces (measured 2026-12-13)
+
+Every frame of the five spoken lines in the three downloaded Shorts (the files have no sound, so the words are timed
+by the burned-in captions):
+
+- **Mouth:** about 30 shapes in 50 frames (hand count), in-betweens included: shut, pucker, O, half open, wide open with upper
+  teeth and tongue, clenched, lip bite. Ours held a shape 4 frames on average (longest 20) and was shut on 7 of 23
+  m/b/p sounds, because it followed the loudness.
+- **Eyes and brows** hold for a whole phrase: the cellmate keeps one lidded look for 3.7 s of talking; the captain
+  changes twice ("explode?" wide, "Get out" angry); the soldier once ("dead").
+- **Blinks** are 3-4 frames; the mouth goes on talking. The calm changes in these lines happen behind one; shock and the angry outburst snap.
+- The mood shapes the spoken mouth: anger is wide and clenched, smugness is lopsided.
+- Listeners hold one face and blink.
+
+Check: `V3TalkTest` (`src/engine/v3/qa/TalkTest.tsx`) and `src/engine/v3/cutout/visemes.check.ts`.
 
 ## After the grade fit (round 4, golden stills of two_cups: frames 20, 160, 420, 700, 1700)
 

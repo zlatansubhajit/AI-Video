@@ -200,7 +200,8 @@ written brief and return a short report.
    for word, with no gaps. Every setup has Look, Location (with Light), Imitates, Camera (move names from
    `references/CAMERA.md`), Cast with actions and word-anchored expressions, World, Motion, VFX, SFX, Callouts, and
    a `#### Beats` table (MOTION.md): one row per event on one track (CAM, LIGHT, ENV, VFX, SFX, OUT, and
-   `<id>.body|head|eyes|brows|mouth|hand_f|hand_b|legs|prop`), in time order. Every setup has a CAM row and the
+   `<id>.body|head|eyes|brows|mouth|hand_f|hand_b|legs|prop`), in time order. A spoken line plans its eyes and brows
+   (1-3 changes, on the key words) and never its mouth: the engine lip-syncs it (CHARACTERS.md "Faces"). Every setup has a CAM row and the
    base drift; every plot action has a VFX row; the listener's reaction has its own row.
    Direction is written out, not left to the build (required; `script_build.py` warns when a line is missing):
    - `Acting:` every action verb in the narration is done by a character's hand on the prop (wind-up -> action
@@ -406,6 +407,9 @@ orchestrator decides the fixes and `fv-fixer` applies them.
    ```powershell
    docker compose run --rm remotion ffmpeg -v error -y -ss <start s> -t <len s> -i out/<slug>_draft.mp4 -vf "fps=8,scale=200:-1,tile=10x3" -frames:v 1 scratch/strip.jpg
    ```
+
+   Faces: strip one spoken line at full rate (`fps=30`, cropped to the head, `tile=10x5`). The mouth changes shape almost
+   every frame and shuts on m/b/p, the eyes hold and change on the key word, and blinks leave the mouth alone.
 
    `qa_stills.mjs` reads engine telemetry (`window.__qa`) and fails on: a visible actor's full top (hat, plume)
    above NDC 0.94 or bare head above 0.90, a head outside x +-0.85, an actor's head or chest hidden behind the set

@@ -76,8 +76,10 @@ they act, and every action lands on a word.
   lids, blink), brows, mouth, front hand, back hand, legs, held prop. A beat moves one or two parts, not all.
 - **Listeners react.** A second character reacts 6-10 frames after the main beat (a glance, a brow, a lean).
 - **Smug** = half-lidded eyes, one brow raised, closed side smile; it holds, with one slow blink.
-- **Expressions change on every phrase** (about every 1-1.5 s for the speaker), never mid-word. A shot over 2 s
-  where something happens chains 2-3 faces (squint -> eyes snap wide -> jaw drops), not one held face.
+- **Eyes act, the mouth talks.** In a spoken line the eyes and brows change one to three times, each on the key word
+  of its phrase (about every 1-1.5 s), never mid-word, and hold in between; the engine moves the mouth from the
+  letters (CHARACTERS.md "Faces"). A shot over 2 s where something happens chains 2-3 faces (squint -> eyes snap
+  wide -> jaw drops), not one held face.
 - **Act the verb (locked hand-prop contact).** Every action verb in the narration (slapped, swaps, sips,
   sweeps, opens gate, pulls reins) is done by a character's hand visibly contacting its prop: wind-up ->
   action -> recoil. A prop never moves by itself while its owner is in the story, and never floats near a

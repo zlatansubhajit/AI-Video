@@ -46,6 +46,8 @@ Beats    "#### Beats" table under each shot: one row per event on one track, in 
          Tracks: CAM, ENV (wind, clouds, particles), LIGHT, VFX, SFX, OUT (transition into the next shot),
          and per character <id>.body | .head | .eyes | .brows | .mouth | .hand_f | .hand_b | .legs | .prop
          (hand_f = the hand nearer the camera). A beat moves one or two parts; listeners react 6-10 frames later.
+         A spoken line (Speaks) gets 1-3 .eyes or .brows rows, each on the word that turns the feeling, and never a
+         .mouth row: the engine lip-syncs it.
 -->
 
 ## Cast
