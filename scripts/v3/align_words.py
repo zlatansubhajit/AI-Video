@@ -36,7 +36,9 @@ def from_characters(tokens, chars):
         if i < 0 or i - pos > 40:
             out.append(None)
             continue
-        out.append((stream[i][1], stream[i + len(w) - 1][2]))
+        span = stream[i:i + len(w)]
+        # (start, end, letters, start second of each letter)
+        out.append((span[0][1], span[-1][2], text[i:i + len(w)], [round(c[1], 3) for c in span]))
         pos = i + len(w)
     return out
 
@@ -117,6 +119,9 @@ def main():
         times = from_characters(tokens, align["characters"])
     else:
         times = from_whisper(tokens, wav, args.model)
+    # letter times exist only for words matched in the engine's characters
+    letters = {i: t[2:] for i, t in enumerate(times) if t is not None and len(t) == 4}
+    times = [t[:2] if t is not None else None for t in times]
     missing = sum(t is None for t in times)
     if missing:
         print(f"interpolating {missing} word(s)")
@@ -124,6 +129,8 @@ def main():
 
     words = [{"idx": i, "word": t, "start_s": round(s, 3), "end_s": round(e, 3), "duration_s": round(e - s, 3)}
              for i, (t, (s, e)) in enumerate(zip(tokens, times))]
+    for i, (lt, ls) in letters.items():
+        words[i]["letters"], words[i]["letter_s"] = lt, ls
     write_json(audio_path(args.slug, "words.json"), words)
 
     hop = SR // FPS
