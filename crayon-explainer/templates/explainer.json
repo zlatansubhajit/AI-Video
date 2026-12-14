@@ -1,0 +1,15 @@
+{
+  "prefix": "my_video",
+  "story": "STORY.md",
+  "narrator": "expr-voice-4-m",
+  "speed": 1.3,
+  "cast": {
+    "Lenny": ["lenny", "expr-voice-2-m"],
+    "Mia": ["mia", "expr-voice-2-f"]
+  },
+  "sfx": [],
+  "shotSounds": {},
+  "music": {
+    "1": [[0, "hook", 0]]
+  }
+}
