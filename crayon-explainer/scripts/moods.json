@@ -1,0 +1,18 @@
+{
+  "low": ["Dark Walk",24],
+  "street": ["Carefree",0],
+  "fishy": ["Sneaky Snitch",0],
+  "nonsense": ["Scheming Weasel slower",0.4],
+  "hook": ["Hidden Agenda",0.4],
+  "explain": ["Investigations",0],
+  "joins": ["Marty Gots a Plan",0],
+  "hype": ["Fluffing a Duck",0.45],
+  "old": ["Merry Go Slower",0],
+  "smooth": ["Deadly Roulette",0],
+  "confident": ["Local Forecast - Elevator",0],
+  "sums": ["Thinking Music",0],
+  "tension": ["Rising Tide",0],
+  "dread": ["Dark Walk",24],
+  "fall": ["Oppressive Gloom",0],
+  "hope": ["Heartwarming",0]
+}
