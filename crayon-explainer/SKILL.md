@@ -1,6 +1,6 @@
 ---
 name: crayon-explainer
-description: "Make a long-form 16:9 explainer video (about 2 to 15 minutes) in a flat 2D cartoon look, drawn and animated in code: one everyday analogy carries a money, tech or history story, in chapters, with local AI voices, music that follows the mood, GPU rendering, thumbnail and YouTube text. Use for a new flat cartoon explainer, a finance or business explainer 'like Crayon Capital', a new chapter or a revision of one, or when the user says crayon explainer, lemonade-style explainer or long explainer. Not for vertical story Shorts with cutout characters in a 3D world: that is faceless-video-v4."
+description: "Make a long-form 16:9 explainer video (about 2 to 15 minutes) in a flat 2D cartoon look, drawn and animated in code: one everyday analogy carries a money, tech or history story, in chapters, with local AI voices, music that follows the mood, GPU rendering, thumbnail and YouTube text, then two or three vertical Shorts cut from the finished video that link to it. Use for a new flat cartoon explainer, a finance or business explainer 'like Crayon Capital', a new chapter or a revision of one, Shorts from a finished long video, or when the user says crayon explainer, lemonade-style explainer or long explainer. Not for vertical story Shorts with cutout characters in a 3D world: that is faceless-video-v4."
 ---
 
 # Crayon explainer
@@ -19,6 +19,7 @@ are our own. Their videos stay in a git-ignored folder and are never published o
 | Look, places, people, shot helpers | `references/LOOK.md`, `src/flat2d/README.md` |
 | Voice, music, effects | `references/SOUND.md` |
 | Writing the story | `references/STORY.md` |
+| Shorts cut from the finished video | `references/SHORTS.md` |
 | Studying a reference video | `references/REFERENCE.md` |
 | The engine (shared with faceless-video-v4) | `src/engine/v3`, `scripts/v3`, `scripts/v4` |
 
@@ -87,6 +88,14 @@ Look at a contact sheet of the whole video, then send it. Say what nobody has wa
 3. Thumbnail: two or three options as the last shots of the look composition, 1280x720: two or three fat words, faces of at
    least a third of the height, one object. They must be readable at 168 pixels wide and must not repeat the title.
 4. The user uploads. Remind them to keep the video, voice and music files: they are not in git.
+
+### 9. Shorts
+Do this when the publish text is approved, without being asked. Read `references/SHORTS.md`. It is a quick step: no new voice, no
+rendering, no code changes.
+1. Write `src/episodes/<base>/shorts.json`: two or three Shorts, each a list of the video's own shots by name.
+2. `node crayon-explainer/scripts/short.mjs <base>` prints their scripts and lengths. Show them.
+3. Write `src/episodes/<base>/SHORTS.md`: for each Short a prompt for a new session (cut, crops, thumbnail art) and its publish text.
+   Show the prompts. **Stop.** The user starts them, or asks for one here: `short.mjs <base> s1` takes under a minute.
 
 ## Before you say it is done
 
