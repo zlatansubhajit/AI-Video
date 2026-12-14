@@ -1,0 +1,38 @@
+{
+ "theme": null,
+ "format": "wav",
+ "formats": [
+  "wav"
+ ],
+ "sounds": [
+  {
+   "name": "sign_tap",
+   "file": "sign_tap.wav",
+   "files": [
+    "sign_tap.wav"
+   ],
+   "sound": "tap/table",
+   "dur_s": 0.135,
+   "lufs_max": -19.8,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "heavy_pile",
+   "file": "heavy_pile.wav",
+   "files": [
+    "heavy_pile.wav"
+   ],
+   "sound": "book/shut",
+   "dur_s": 0.389,
+   "lufs_max": -21.5,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 4,
+    "of": 5,
+    "recording": "recording 4 of 5"
+   }
+  }
+ ]
+}

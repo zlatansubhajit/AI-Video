@@ -1,0 +1,11 @@
+{
+ "name": "a_banknote_snapped_taut_between_two_hand_parts",
+ "says": "a banknote snapped taut between two hands",
+ "layers": [
+  {
+   "sound": "next/page",
+   "stretch": 0.7
+  }
+ ],
+ "built": "parts: next/page (stretched 0.7 times)"
+}

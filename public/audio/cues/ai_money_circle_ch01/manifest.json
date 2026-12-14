@@ -1,0 +1,55 @@
+{
+ "theme": null,
+ "format": "wav",
+ "formats": [
+  "wav"
+ ],
+ "sounds": [
+  {
+   "name": "tiny_step",
+   "file": "tiny_step.wav",
+   "files": [
+    "tiny_step.wav"
+   ],
+   "sound": "step/heels",
+   "dur_s": 0.453,
+   "lufs_max": -20.5,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 3,
+    "recording": "recording 2 of 3"
+   }
+  },
+  {
+   "name": "page_rustle",
+   "file": "page_rustle.wav",
+   "files": [
+    "page_rustle.wav"
+   ],
+   "sound": "paper/page",
+   "dur_s": 0.511,
+   "lufs_max": -15.3,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "flutter",
+   "file": "flutter.wav",
+   "files": [
+    "flutter.wav"
+   ],
+   "sound": "paper/ball",
+   "dur_s": 1.665,
+   "lufs_max": -15.2,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 1,
+    "recording": "recording 1 of 1"
+   }
+  }
+ ]
+}

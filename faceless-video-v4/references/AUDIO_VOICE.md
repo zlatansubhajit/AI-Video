@@ -14,7 +14,7 @@ One male narrator, American English, a bright energetic storyteller with wide in
 | elevenlabs | paid, best quality | `voice_id`, `model_id`, `speed` 1.05-1.10 | `ELEVENLABS_API_KEY` in `.env`; pick a library voice matching the description above; returns exact timings |
 | chatterbox | free, local, MIT, English | `reference` (a clean recording over 5 s that the user owns), `device` | tags such as `[chuckle]`; CPU works, a GPU is faster; output carries an inaudible watermark |
 | qwen | free, local, Apache-2.0, heavier | `description`, `device` | designs a voice from the description, then reuses that clip for consistency |
-| kokoro | free, local, Apache-2.0, fast on CPU | `voice` (e.g. `am_michael`), `speed` | preset voices, less expressive |
+| kokoro | free, local, Apache-2.0, fast on CPU | `voice` (e.g. `am_michael`), `voices` (characters), `speed` | preset voices, less expressive; a good stand-in while shots are built |
 | placeholder | none | | wordless stand-in with realistic timing, for pipeline tests only |
 
 Build the image for the chosen engine: `$env:TTS_ENGINE="<engine>"; docker compose build tts`. Local engines
