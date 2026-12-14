@@ -42,10 +42,12 @@ import { buildVault } from "./Vault";
 import { buildGetawayVan } from "./GetawayVan";
 import { buildDesert } from "./Desert";
 import { buildPhulera } from "./Phulera";
+import { buildFlatStage } from "./FlatStage";
 
 export type LocationId = "casino_booth" | "casino_doors" | "vault" | "vault_replica" | "getaway_van" | "farm" | "porch" | "macro_ground" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "bank_lobby_b" | "fbi_office" | "mailroom" | "plane_cabin" | "cockpit" | "cliff_top" | "city_wall" | "city_plain" | "dark_alley" | "village_street" | "tower_base" | "hotel_salon" | "harbour_ny" | "desert" | "phulera";
 
-type SetId = "casino" | "vault" | "vault_replica" | "getaway_van" | "farm" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "bank_lobby_b" | "fbi_office" | "mailroom" | "plane_cabin" | "cockpit" | "cliff_top" | "city" | "dark_alley" | "village_street" | "tower_base" | "hotel_salon" | "harbour_ny" | "desert" | "phulera";
+/** `flat_<name>` is a drawn 2D place (FlatStage.ts) */
+type SetId = `flat_${string}` | "casino" | "vault" | "vault_replica" | "getaway_van" | "farm" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "bank_lobby_b" | "fbi_office" | "mailroom" | "plane_cabin" | "cockpit" | "cliff_top" | "city" | "dark_alley" | "village_street" | "tower_base" | "hotel_salon" | "harbour_ny" | "desert" | "phulera";
 const OWN_SETS: SetId[] = ["town_square", "macro_tabletop", "mars_surface", "hab_interior", "mission_control", "bank_lobby", "bank_lobby_b", "fbi_office", "mailroom", "plane_cabin", "cockpit", "cliff_top", "city", "dark_alley", "village_street", "casino", "vault", "vault_replica", "getaway_van", "tower_base", "hotel_salon", "harbour_ny", "desert", "phulera"];
 SET_MODELS.village_street = VILLAGE_MODELS;
 
@@ -59,7 +61,7 @@ export type LocationOpts = {
 };
 
 /** locations that share one 3D set */
-export const setOf = (id: string): SetId => (id === "city_wall" || id === "city_plain" ? "city" : id === "casino_booth" || id === "casino_doors" ? "casino" : OWN_SETS.includes(id as SetId) ? (id as SetId) : "farm");
+export const setOf = (id: string): SetId => (id.startsWith("flat_") ? (id as SetId) : id === "city_wall" || id === "city_plain" ? "city" : id === "casino_booth" || id === "casino_doors" ? "casino" : OWN_SETS.includes(id as SetId) ? (id as SetId) : "farm");
 
 const FARM_LAWNS: Lawn[] = [
   { x: 7.6, z: -8.2, rx: 7, rz: 5.6 },
@@ -193,6 +195,7 @@ export const buildLocation = (mats: Mats, id: string, opts: LocationOpts = {}): 
 
 const buildSet = (mats: Mats, id: string, opts: LocationOpts): Piece => {
   const set = setOf(id);
+  if (set.startsWith("flat_")) return buildFlatStage(mats, set);
   if (set === "town_square") return buildSquare(mats);
   if (set === "macro_tabletop") return buildTabletop(mats);
   if (set === "mars_surface") return buildMarsSurface(mats);

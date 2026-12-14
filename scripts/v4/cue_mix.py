@@ -19,7 +19,9 @@ import dsp  # noqa: E402
 from common import audio_path, read_json, rel  # noqa: E402
 from voice_lib import SR, decode, write_wav16  # noqa: E402
 
-# music: (file, start s, end s, dB vs the music level, options). off = start offset in the file, lp = low-pass Hz
+# music: (file, start s, end s, dB vs the music level, options). off = start offset in the file, lp = low-pass Hz,
+# rate = playback speed, pitch included (0.8 = slower and lower), swell = [dB, dB] ramp over the cue,
+# own_level = the level is measured on the part that plays, not on the whole file (tracks with quiet and loud parts)
 MUSIC = [
     ("m1_pipa_calm", 0.0, 17.8, 0, {}),
     ("m2_war_drums", 5.3, 11.1, -13, {"fin": 1.5}),            # soft drum pulse under the pipa
@@ -33,7 +35,7 @@ MUSIC = [
     ("m5_button", 53.0, None, 0, {"fin": 0.02, "fout": 0.5}),
 ]
 
-# sfx: (file, start s, end s or None, dB vs voice, options). count/period repeat, pan -1..1
+# sfx: (file, start s, end s or None, dB vs voice, options). count/period repeat, pan -1..1, sync = start is the hit
 SFX = [
     ("sfx08_whoosh", 0.1, None, -14, {}),                      # S01 fly-in over the wall
     ("sfx01_sword_clink", 1.6, None, -10, {}),
@@ -85,6 +87,9 @@ def fill(x, n):
 
 def clip(src, start, end, total, opt):
     x = src[:, int(opt.get("off", 0) * SR):]
+    if "rate" in opt:
+        pos = np.arange(0, x.shape[1] - 1, opt["rate"])
+        x = np.stack([np.interp(pos, np.arange(x.shape[1]), ch) for ch in x])
     n = min(total, int(round(end * SR))) - int(round(start * SR)) if end is not None else x.shape[1]
     x = fill(x, n).copy()
     if "lp" in opt:
@@ -139,14 +144,17 @@ def main():
 
     def load(name):
         if name not in files:
-            own = os.path.join(args.cues, name + ".wav")
+            own = os.path.join(args.cues, name if name.endswith(".mp3") else name + ".wav")
             files[name] = decode(own if os.path.exists(own) else os.path.join(ba.ROOT, "public", "audio", "sfx", name + ".wav"), 2)
         return files[name]
 
     music = np.zeros((2, n))
     for name, a, b, db, opt in music_cues:
         x = clip(load(name), a, b, n, opt)
-        ref = ba.lufs(fill(load(name), max(load(name).shape[1], 3 * SR)))  # level of the whole file, not the faded clip
+        part = x if opt.get("own_level") else load(name)
+        ref = ba.lufs(fill(part, max(part.shape[1], 3 * SR)))  # level of the whole file, not the faded clip
+        if "swell" in opt:
+            x = x * 10 ** (np.linspace(*opt["swell"], x.shape[1]) / 20)
         dsp.place(music, x, a, 10 ** ((v - ba.MUSIC_BELOW_VOICE + db - ref) / 20))
     music *= ba.duck(words, n)[None, :]
 
@@ -156,6 +164,8 @@ def main():
         peak = dsp.momentary_max(np.pad(x, ((0, 0), (0, max(0, int(0.4 * SR) - x.shape[1])))))
         if not np.isfinite(peak):
             continue
+        if opt.get("sync"):  # the start is the moment on screen: the loudest point of the sound lands there, not its first sample
+            a = max(0.0, a - min(0.5, float(np.abs(x).max(axis=0).argmax()) / SR))
         for k in range(opt.get("count", 1)):
             dsp.place(sfx, dsp.pan(x.mean(axis=0), opt["pan"]) if "pan" in opt else x,
                       a + k * opt.get("period", 0), 10 ** ((v + db - peak) / 20))

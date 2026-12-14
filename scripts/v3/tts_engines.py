@@ -4,6 +4,8 @@
 Heavy packages are imported only by the engine that needs them.
 """
 import base64
+import hashlib
+import json
 import os
 import tempfile
 
@@ -12,8 +14,8 @@ import numpy as np
 from common import ROOT, VOICE_TAG, die, norm_word, tokenize
 from voice_lib import SR, decode, resample
 
-ENGINES = ("elevenlabs", "chatterbox", "qwen", "kokoro", "placeholder")
-SPEED_CAPABLE = {"elevenlabs", "kokoro", "placeholder"}
+ENGINES = ("elevenlabs", "chatterbox", "qwen", "kokoro", "voicestudio", "placeholder")
+SPEED_CAPABLE = {"elevenlabs", "kokoro", "voicestudio", "placeholder"}
 
 
 def env_value(name):
@@ -171,13 +173,64 @@ class Kokoro:
     def __init__(self, cfg, speed):
         from kokoro import KPipeline
         self.voice = cfg.get("voice") or "am_michael"
+        self.voices = cfg.get("voices") or {}  # character voices for tagged quotes, as for ElevenLabs
         self.speed = speed or cfg.get("speed") or 1.05
         self.pipe = KPipeline(lang_code="a")
         self.name = self.voice
 
     def say(self, text):
-        parts = [np.asarray(audio, float).reshape(-1) for _, _, audio in self.pipe(text, voice=self.voice, speed=self.speed)]
+        text, who, _ = delivery(text)
+        voice = self.voices.get(who, self.voice)
+        parts = [np.asarray(audio, float).reshape(-1) for _, _, audio in self.pipe(text, voice=voice, speed=self.speed)]
         return resample(np.concatenate(parts), 24000), None
+
+
+class VoiceStudio:
+    """the user's local VoiceStudio server (KittenTTS stock voices); start it first, key in VOICESTUDIO_API_KEY"""
+
+    # what KittenTTS is sent instead: it garbles these names, and it spells out "can't" unless the apostrophe is curly
+    SAY = {"OpenAI's": "Open A-I’s", "OpenAI": "Open AI", "ChatGPT": "Chat Gee Pee Tee", "wasn't": "was not", "'": "’"}
+
+    def __init__(self, cfg, speed):
+        import requests
+        self.requests = requests
+        self.url = cfg.get("url") or "http://host.docker.internal:3900"
+        self.key = env_value("VOICESTUDIO_API_KEY")
+        self.model = cfg.get("model") or "kittentts"
+        self.voice = cfg.get("voice") or "expr-voice-3-m"
+        self.voices = cfg.get("voices") or {}
+        self.speed = speed or cfg.get("speed") or 1.0
+        self.name = self.voice
+        r = requests.get(f"{self.url}/v1/audio/voices", headers=self._auth(), timeout=30)
+        if r.status_code != 200:
+            die(f"VoiceStudio answered {r.status_code}: {r.text[:300]}")
+        # an unknown voice would silently become the default female one
+        missing = {self.voice, *self.voices.values()} - {v for e in r.json()["engines"] for v in e.get("preset_voices") or []}
+        if missing:
+            die(f"VoiceStudio has no voice {', '.join(sorted(missing))}")
+
+    def _auth(self):
+        return {"Authorization": f"Bearer {self.key}"} if self.key else {}
+
+    def say(self, text):
+        text, who, _ = delivery(text)
+        for written, spoken in self.SAY.items():
+            text = text.replace(written, spoken)
+        body = {"model": self.model, "voice": self.voices.get(who, self.voice), "input": text, "response_format": "wav", "speed": round(self.speed, 3)}
+        # finished clips are kept: the server can crash mid-script, and the next run then goes on from here
+        clip = os.path.join(ROOT, ".tts_cache", "voicestudio", hashlib.sha1(json.dumps(body, sort_keys=True).encode()).hexdigest() + ".wav")
+        if not os.path.exists(clip):
+            try:
+                r = self.requests.post(f"{self.url}/v1/audio/speech", json=body, headers=self._auth(), timeout=600)
+            except self.requests.ConnectionError:
+                die("VoiceStudio stopped answering: start it again and rerun, finished clips are kept")
+            if r.status_code != 200 or r.content[:4] != b"RIFF":
+                die(f"VoiceStudio answered {r.status_code}: {r.text[:300]}")
+            os.makedirs(os.path.dirname(clip), exist_ok=True)
+            with open(clip + ".part", "wb") as f:
+                f.write(r.content)
+            os.replace(clip + ".part", clip)
+        return decode(clip), None
 
 
 class Placeholder:
@@ -219,7 +272,7 @@ def make_engine(name, config, speed=None, voice=None):
     cfg = dict((config.get("voice") or {}).get(name) or {})
     if voice:
         cfg["voice_id" if name == "elevenlabs" else "reference" if name in ("chatterbox", "qwen") else "voice"] = voice
-    cls = {"elevenlabs": ElevenLabs, "chatterbox": Chatterbox, "qwen": Qwen, "kokoro": Kokoro, "placeholder": Placeholder}.get(name)
+    cls = {"elevenlabs": ElevenLabs, "chatterbox": Chatterbox, "qwen": Qwen, "kokoro": Kokoro, "voicestudio": VoiceStudio, "placeholder": Placeholder}.get(name)
     if not cls:
         die(f"unknown engine {name!r}; choose one of {', '.join(ENGINES)}")
     try:

@@ -1,7 +1,7 @@
 // The episode format. An episode folder exports one EpisodeV3Def; shots are matched to the timeline by id.
 // All times are anchors: "w13" (onset of narration word 13), "w13-2", "+10" (frames after the shot starts),
 // "end-4" (before the shot ends). The same grammar is used by scripts/v3.
-import type { ActionName, CharacterDef, PoseParams } from "../cutout/types";
+import type { ActionName, CharacterDef, PoseParams, View } from "../cutout/types";
 import type { ExprName } from "../cutout/face";
 import type { CrowdActionName } from "../cutout/CrowdAtlas";
 import type { LightName3 } from "../world/lights";
@@ -20,6 +20,8 @@ export type ActorChange = {
   expr?: ExprName;
   /** -1 faces screen left, 1 screen right, 0 the camera */
   facing?: -1 | 0 | 1;
+  /** the drawn side of a composed card that has `views`: profile (toward `facing`) or back of the head; default front */
+  view?: View;
   /** eyes: -1 screen left .. 1 screen right */
   look?: number;
   prop?: string | null;
@@ -119,6 +121,10 @@ export type ObjectDef =
       linear?: boolean;
       /** slide from `at` through `via` to `to` between `from` (default "+0") and `until` (default "end"), eased */
       to?: Place; via?: Place[]; from?: Anchor; until?: Anchor;
+      /** moving prop: hidden until it starts */
+      hideBefore?: boolean;
+      /** moving prop: takes turns with a second drawing of the same size every `every` frames (a two-step walk) */
+      swap?: { id: string; every: number };
       /** red dashes left along the travelled path */
       trail?: boolean;
       /** hidden from this anchor on (picked up, eaten) */
@@ -252,8 +258,20 @@ export type ShotDef = {
   ui?: UiDef[];
 };
 
+/** overlays of the 16:9 flat look (overlays/FlatUi.tsx). x, y are the centre, as fractions of the frame; colours are CSS */
+export type FlatUiDef =
+  /** a spoken line typed beside the speaker, 2 letters a frame: outlined white text with a tick toward `mouth`, or a white bubble. "\n" breaks lines */
+  | { kind: "speech"; at: Anchor; until?: Anchor; text: string; x: number; y: number; /** the speaker's mouth */ mouth: [number, number]; bubble?: boolean; size?: number }
+  /** a black card with a key sentence; a word every `pace` frames (default 8) */
+  | { kind: "card"; at: Anchor; until?: Anchor; text: string; pace?: number }
+  /** money going round: an arrow over the top left to right, then one back underneath, each drawn over `frames` (default 15) */
+  | { kind: "circle_arrows"; at: Anchor; until?: Anchor; x: number; y: number; w: number; h: number; labels?: [string, string]; colors?: [string, string]; frames?: number }
+  /** full-frame bar chart from zero; bars grow one after the other, `text` is the printed value */
+  | { kind: "bar_chart"; at: Anchor; until?: Anchor; title: string; bars: { label: string; value: number; text: string; color?: string; /** this bar starts growing here (default: 12 frames after the one before) */ from?: Anchor }[]; bg?: string };
+
 /** x, y, w, h are fractions of the frame */
 export type UiDef =
+  | FlatUiDef
   | { kind: "phone_ui"; at: Anchor; until?: Anchor; title: string; y?: number }
   | { kind: "volume_bar"; steps: { at: Anchor; pct: number }[]; until?: Anchor; y?: number }
   | { kind: "rec_ui"; at: Anchor; until?: Anchor; x?: number; y?: number; w?: number; h?: number }
@@ -299,10 +317,14 @@ export type Timeline = { total_frames: number; shots: TimelineShot[] };
 
 export type EpisodeV3Def = {
   slug: string;
+  /** folder of public/assets/v3 with this video's art (default: the slug); chapters of one video share it */
+  assetSlug?: string;
   /** composition id (hyphenated slug) */
   id: string;
   signText?: string;
   priceText?: string;
+  /** frame shape: vertical 1080x1920 (default), or 1920x1080 */
+  format?: "16:9";
   timeline: Timeline;
   words: WordRec[];
   /** voice loudness per frame, 0..1 (lip sync loudness: how far each shape opens) */

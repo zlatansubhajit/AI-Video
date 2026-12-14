@@ -4,12 +4,12 @@
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { asset } from "./manifest";
-import { white, blobTexture, TextureBank } from "./textures";
+import { white, blobTexture, discTexture, TextureBank } from "./textures";
 import { cardMaterial, cardDepthMaterial, CardMaterial, CardZones } from "./materials";
 import { Limb } from "./limbs";
 import { handPos, poseFor } from "./poses";
 import type { FaceState } from "./face";
-import { HD, AssetRec, AssetSet, Build, CharacterDef, Pose, RigGeom } from "./types";
+import { HD, AssetRec, AssetSet, Build, CharacterDef, Pose, RigGeom, View } from "./types";
 import expressions from "./expressions.json";
 import { MOUTH_H, MOUTH_W, mouthTexture } from "./mouth";
 import type { MouthShape } from "./visemes";
@@ -70,6 +70,8 @@ export type RigFrame = {
   facing: -1 | 0 | 1;
   camera: THREE.Camera;
   pose: Pose;
+  /** default: the front */
+  view?: View;
   face: FaceState | null;
   /** mask is on the head (or being lifted, see pose.maskLift) */
   masked: boolean;
@@ -86,6 +88,8 @@ export type RigFrame = {
   eyeLead?: number;
   /** contact shadow strength */
   blob: number;
+  /** flat look: the contact shadow has a hard edge */
+  flat?: boolean;
   renderHeight: number;
 };
 
@@ -96,7 +100,7 @@ export const characterTextures = (def: CharacterDef, set: AssetSet): string[] =>
   if (def.mask) ids.push(def.mask, "sack_mask_hand");
   if (card.parts) {
     const hat = def.hat === undefined ? card.parts.hat : def.hat;
-    ids.push(card.parts.torso, hat && card.parts.headc ? card.parts.headc : card.parts.head, ...(hat ? [hat] : []));
+    ids.push(card.parts.torso, hat && card.parts.headc ? card.parts.headc : card.parts.head, ...(hat ? [hat] : []), ...Object.values(card.parts.views ?? {}).flatMap((v) => [v.torso, v.head]));
   }
   return ids;
 };
@@ -125,6 +129,16 @@ export const geomOf = (card: AssetRec, build: Build, legs?: number): RigGeom => 
 };
 
 type Sprite = { mesh: THREE.Mesh; mat: CardMaterial };
+
+/** flat look: cards are blended by their alpha, so thin ink lines stay whole and every edge is smooth */
+const blendEdges = (o: THREE.Object3D) => {
+  const m = (o as THREE.Mesh).material as THREE.Material | undefined;
+  if (!m?.alphaToCoverage) return;
+  m.alphaToCoverage = false;
+  m.transparent = true;
+  m.alphaTest = 0.02;
+  m.needsUpdate = true;
+};
 
 export class CutoutRig {
   readonly root = new THREE.Group();
@@ -287,6 +301,15 @@ export class CutoutRig {
     return torso;
   }
 
+  /** swap the head and torso art for another view of the same size (composed cards with `views`) */
+  private showView(view: View) {
+    const parts = asset(this.set, this.def.card).parts;
+    const v = view === "front" ? parts : parts?.views?.[view];
+    if (!v || !this.headPart) throw new Error(`card "${this.def.card}" has no ${view} view`);
+    this.headPart.mat.map = this.texture(v.head);
+    this.card.mat.map = this.texture(v.torso);
+  }
+
   private partMesh(id: string, zones: CardZones | undefined, order: number): Sprite {
     const a = asset(this.set, id);
     const tex = this.texture(id);
@@ -350,7 +373,7 @@ export class CutoutRig {
   }
 
   /** the speaking mouth, drawn in code: the upper lip stays, the jaw drops. In a mask's mouth slot (width in head radii) it is a band that fills the slot */
-  private talkMouth(m: MouthShape, x: number, y: number, sc: number, slotW?: number) {
+  private talkMouth(m: MouthShape, x: number, y: number, sc: number, slotW?: number, sx = 1) {
     const { id, tex } = mouthTexture(m, !!slotW);
     if (!this.bank.has(id)) this.bank.set(id, tex);
     const r = HD / 2;
@@ -358,7 +381,7 @@ export class CutoutRig {
     s.mesh.position.set(x * r, (y - (slotW ? 0 : 0.3 * m.h * sc)) * r, Z.face);
     // shortcut: the slot art is 104 x 15 px (the doom mask), mouthHole stores no height, upgrade: store the slot height at ingest for a taller slot; the rim covers the margin
     if (slotW) s.mesh.scale.set(slotW * 1.1 * r, ((slotW * 15) / 104) * 1.6 * r, 1);
-    else s.mesh.scale.set(MOUTH_W * r * sc, MOUTH_H * r * sc, 1);
+    else s.mesh.scale.set(MOUTH_W * r * sc * sx, MOUTH_H * r * sc, 1);
   }
 
   private extraSprite(id: string, x: number, y: number, z: number, widthR?: number, rot = 0, parent: THREE.Object3D = this.head) {
@@ -417,6 +440,11 @@ export class CutoutRig {
     this.mirror.scale.x = mirrored ? -1 : 1;
     // lettering on the chest (a SWAT vest) must not read backwards: flip the torso back inside the mirrored rig
     this.card.mesh.scale.x = Math.abs(this.card.mesh.scale.x) * (mirrored && this.torsoNoMirror ? -1 : 1);
+    this.card.mat.userData.uBand.value = mirrored && this.torsoNoMirror ? -1 : 1;
+
+    if (f.view || asset(this.set, this.def.card).parts?.views) this.showView(f.view ?? "front");
+    // from behind, the arms reach away from the lens: they and what they hold pass behind the body
+    const behind = f.view === "back";
 
     // legs: keep the lowest foot on the ground, or use the seat height
     const L = geom.legSeg;
@@ -484,7 +512,8 @@ export class CutoutRig {
     };
     this.limbs.backArm.mesh.renderOrder = pose.backArmFront ? 11 : 0;
     const handBack = arm("backArm", -geom.shoulderX, pose.arm.back, pose.backArmFront ? Z.frontArm - 0.001 : Z.backLimb);
-    const handFront = arm("frontArm", geom.shoulderX, pose.arm.front, Z.frontArm);
+    this.limbs.frontArm.mesh.renderOrder = behind ? 0 : 12;
+    const handFront = arm("frontArm", geom.shoulderX, pose.arm.front, behind ? Z.backLimb : Z.frontArm);
     this.limbs.backArm.mesh.visible = this.limbs.frontArm.mesh.visible = !pose.noArms;
     if (this.fill) {
       this.fill.backArm.mesh.visible = this.fill.frontArm.mesh.visible = !pose.noArms;
@@ -505,7 +534,7 @@ export class CutoutRig {
     // the head takes back half of a body lean, so a leaning character still looks at what it leans toward
     this.head.rotation.z = pose.headTilt + 0.5 * lean;
     const maskOn = f.masked && !!this.def.mask && !this.def.maskShowsFace && pose.maskLift < 0.55;
-    if (face && f.face && !maskOn) {
+    if (face && f.face && !maskOn && !behind) {
       const fs = f.face;
       const sc = face.featureScale;
       // faceDx is authored in screen terms (+ = toward screen right); the mirror group flips x for facing -1
@@ -524,17 +553,19 @@ export class CutoutRig {
         : fs.eyeSpread * (this.def.eyeSpread ?? 1) * (1 - 0.18 * turn);
       // a mask's eye holes do not move, so its eyes never lead (CHARACTERS.md masks)
       const eyesX = look + (holed ? 0 : lead);
-      this.feature("eyeL", fs.eyeL, shift - spread + eyesX, eyeY, false, sc, Z.face, far(-1));
-      this.feature("eyeR", fs.eyeR, shift + spread + eyesX, eyeY, fs.mirrorEyeR, sc, Z.face, far(1));
-      this.feature("browL", fs.browL, shift - spread, browY, false, sc, Z.face, far(-1));
-      this.feature("browR", fs.browR, shift + spread, browY, fs.mirrorBrowR, sc, Z.face, far(1));
+      // in profile: the near eye and brow only, and a narrow mouth at the front of the head
+      const side = f.view === "side";
+      if (!side) this.feature("eyeL", fs.eyeL, shift - spread + eyesX, eyeY, false, sc, Z.face, far(-1));
+      this.feature("eyeR", fs.eyeR, shift + spread + eyesX + (side ? 0.16 : 0), eyeY, fs.mirrorEyeR, sc, Z.face, far(1));
+      if (!side) this.feature("browL", fs.browL, shift - spread, browY, false, sc, Z.face, far(-1));
+      this.feature("browR", fs.browR, shift + spread + (side ? 0.16 : 0), browY, fs.mirrorBrowR, sc, Z.face, far(1));
       // a mask with a mouth slot: the drawn mouth moves into the slot (the mask is drawn over the face)
       const mh = holed?.mouthHole;
       const per = holed ? holed.widthFrac! / holed.w : 0;
       const a0 = holed?.anchor ?? { x: (holed?.w ?? 0) / 2, y: (holed?.h ?? 0) / 2 };
-      const mx = mh ? shift + (mh.x - a0.x) * per : shift, my = mh ? eyeY - (mh.y - a0.y) * per : mouthY;
-      if (fs.talk) this.talkMouth(fs.talk, mx, my, sc, mh && mh.w * per);
-      else this.feature("mouth", fs.mouth, mx, my, false, sc);
+      const mx = mh ? shift + (mh.x - a0.x) * per : shift + (side ? 0.5 : 0), my = mh ? eyeY - (mh.y - a0.y) * per : mouthY;
+      if (fs.talk) this.talkMouth(fs.talk, mx, my, sc, mh && mh.w * per, side ? 0.6 : 1);
+      else this.feature("mouth", fs.mouth, mx, my, false, sc, Z.face, side ? 0.6 : 1);
       for (const id of extras) {
         const x = this.set.assets[id];
         if (!x) continue;
@@ -584,7 +615,7 @@ export class CutoutRig {
       const def = a.axis === "upright_top" ? -Math.PI / 2 : a.axis === "center" ? 0 : -1.05;
       const hold = !pose.prop ? { hand: "front" as const, angle: def } : pose.prop.rel ? { ...pose.prop, angle: def + pose.prop.angle } : pose.prop;
       const [hx, hy] = hold.at ? [hold.at[0] * HD, hold.at[1] * HD] : hold.hand === "front" ? handFront : handBack;
-      this.propSprite(f.prop, hx, hy, hold.angle, !!hold.behind, mirrored);
+      this.propSprite(f.prop, hx, hy, hold.angle, !!hold.behind || behind, mirrored);
       // contact = a hand anywhere on the prop's shaft (a lute neck, a broom handle), not only at the grip point
       const len = (a.lengthHD ?? 1) * HD, ux = Math.cos(hold.angle), uy = Math.sin(hold.angle);
       const gap = ([x, y]: [number, number]) => {
@@ -605,6 +636,8 @@ export class CutoutRig {
     } else ut.w = 0;
     for (const s of this.used) s.mat.color.setRGB(boost[0], boost[1], boost[2]);
     this.blobMat.opacity = f.blob;
+    this.blobMat.map = f.flat ? discTexture() : blobTexture();
+    if (f.flat) this.root.traverse(blendEdges);
   }
 
   private emotes(fs: FaceState) {

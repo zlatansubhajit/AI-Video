@@ -5,7 +5,7 @@ import { CHAR, TONE, untone } from "../../look/shade";
 import { V3K } from "../cutout/materials";
 import type { LightName } from "../../shot/types";
 
-export type LightName3 = "day" | "sunrise" | "golden" | "golden_drama" | "dusk" | "overcast_bright" | "night" | "night_lamp" | "interior_warm" | "mars" | "alarm" | "control_room";
+export type LightName3 = "day" | "sunrise" | "golden" | "golden_drama" | "dusk" | "overcast_bright" | "night" | "night_lamp" | "interior_warm" | "mars" | "alarm" | "control_room" | "flat";
 
 type RGB = [number, number, number];
 
@@ -21,7 +21,7 @@ export type LightPreset3 = {
   /** share of that grade */
   gradeAmount: number;
   /** card shading: tint (linear), tint share, brightness normalisation, shadow floor */
-  char: { tint: RGB; tintK: number; norm: number; shade: number; grad: number; bodyGrad: number; side: RGB; gain: number; /** cool rim on the far-side edge */ rimFar?: RGB; /** painted-can torso highlight, 0..1 */ sheen?: number };
+  char: { tint: RGB; tintK: number; norm: number; shade: number; grad: number; bodyGrad: number; side: RGB; gain: number; /** cool rim on the far-side edge */ rimFar?: RGB; /** painted-can torso highlight, 0..1 */ sheen?: number; /** 1 = flat cartoon look: no light, sheen, grade, blur or tone mapping (cutout/materials.ts, Stage) */ flat?: number };
   /** cloud crown (sun side), mid, underside */
   cloud: [string, string, string];
   night: boolean;
@@ -41,6 +41,14 @@ export type LightPreset3 = {
 const dayChar = { tint: [1.0, 0.96, 0.94] as RGB, tintK: 0.55, norm: 0.7, shade: 0.86, grad: 0.07, bodyGrad: 0.2, side: [0.92, 0.9, 0.96] as RGB, gain: 1.0 };
 
 export const LIGHTS3: Record<LightName3, LightPreset3> = {
+  /** flat 2D cartoon: colours exactly as drawn; pair with a "flat_<name>" location (FlatStage.ts) */
+  flat: {
+    sun: { color: "#ffffff", intensity: 1, elev: 50, az: 0 },
+    hemi: { sky: "#ffffff", ground: "#ffffff", intensity: 1 },
+    sky: ["#bfe6ff", "#bfe6ff", "#bfe6ff", "#bfe6ff"], skyE: [3, 14, 32],
+    fog: { color: "#bfe6ff", near: 500, far: 900 }, grade: "day", gradeAmount: 0,
+    char: { ...dayChar, flat: 1 }, cloud: ["#ffffff", "#ffffff", "#ffffff"], night: false, glow: 0, blob: 0.25,
+  },
   day: {
     sun: { color: "#fff1d8", intensity: 2.2, elev: 52, az: -32 },
     hemi: { sky: "#c6cdf5", ground: "#c2a878", intensity: 1.5 },
@@ -354,5 +362,6 @@ export const applyCardLight = (p: LightPreset3) => {
   V3K.uNorm.value = p.char.norm;
   V3K.uGain.value = p.char.gain;
   // glossy torso: full in sun, softer at night and indoors
+  V3K.uFlat.value = p.char.flat ?? 0;
   V3K.uSheen.value = p.char.sheen ?? (p.night ? 0.12 : 0.3);
 };

@@ -4,6 +4,9 @@
 /** metres per head diameter for an adult (1.80 m = 3.65 HD) */
 export const HD = 0.493;
 
+/** which side of a composed card the lens sees; "side" looks the way the character faces */
+export type View = "front" | "side" | "back";
+
 export type Build = "adult" | "stout" | "kid";
 
 export type CharacterDef = {
@@ -145,7 +148,7 @@ export type AssetRec = {
   face?: { eyesY: number; browsY: number; mouthY: number; featureScale: number } | null;
   extras?: string[];
   /** v4.2 composed cards (scripts/v4/compose_card.py): part asset ids drawn separately, so the head and hat move */
-  parts?: { torso: string; head: string; hat?: string; /** the head with hair tufts trimmed, used under a swapped-in hat */ headc?: string };
+  parts?: { torso: string; head: string; /** side (profile) and back views of both, drawn on the same canvas as the front ones */ views?: Partial<Record<"side" | "back", { torso: string; head: string }>>; hat?: string; /** the head with hair tufts trimmed, used under a swapped-in hat */ headc?: string };
   // part: image px per head radius; image centre in head radii from the head centre (+y down; a hat's y is from the
   // head's top, so any hat fits any head); a head part also records its top
   r?: number;

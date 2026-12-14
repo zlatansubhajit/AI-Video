@@ -8,6 +8,7 @@ import { Captions } from "../overlays/Captions";
 import { Callouts } from "../overlays/Callouts";
 import { Cctv } from "../overlays/Cctv";
 import { Bars, BarText, Plate } from "../overlays/Plate";
+import { FlatUi } from "../overlays/FlatUi";
 import { UiLayer } from "../overlays/Ui";
 import { VhsOverlay, VhsWrap } from "../overlays/Vhs";
 import { barsAt, clockFrame, makeFx } from "./fx";
@@ -17,7 +18,7 @@ import { useV3Assets } from "./useAssets";
 import type { EpisodeV3Def } from "./types";
 
 /** draft renders drop the lens blur and use cheaper shadows */
-const tierForWidth = (width: number): Tier => (width <= 600 ? "draft" : width <= 900 ? "preview" : "final");
+const tierForSize = (short: number): Tier => (short <= 600 ? "draft" : short <= 900 ? "preview" : "final");
 
 const useCrowdAtlas = (needed: boolean) => {
   const [atlas, setAtlas] = useState<CrowdAtlasData | null | undefined>(needed ? undefined : null);
@@ -41,9 +42,9 @@ export const EpisodeV3: React.FC<{ def: EpisodeV3Def }> = ({ def }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const ep = useMemo(() => resolveEpisode(def), [def]);
-  const assets = useV3Assets(def.slug, (set) => episodeTextures(ep, set));
+  const assets = useV3Assets(def.assetSlug ?? def.slug, (set) => episodeTextures(ep, set));
   const atlas = useCrowdAtlas(crowdNeeded(ep));
-  const tier = tierForWidth(width);
+  const tier = tierForSize(Math.min(width, height));
   const shot = shotAtFrame(ep, frame);
   const veil = overlayAt(ep, frame);
   const fxOf = useMemo(() => makeFx(def), [def]);
@@ -79,6 +80,7 @@ export const EpisodeV3: React.FC<{ def: EpisodeV3Def }> = ({ def }) => {
       </VhsWrap>
       {rewinding ? <VhsOverlay frame={frame} /> : null}
       {fx.ui.length ? <UiLayer items={fx.ui} /> : null}
+      {assets && def.format ? <FlatUi items={fx.ui} /> : null}
       {veil.alpha > 0 ? <AbsoluteFill style={{ background: veil.color, opacity: veil.alpha }} /> : null}
       {assets && def.captions !== false ? <Captions words={def.words} /> : null}
       {assets ? <Callouts list={shot.callouts} /> : null}

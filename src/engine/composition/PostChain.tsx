@@ -44,7 +44,7 @@ const makeBloom = (levels: number) => {
   return b;
 };
 
-export type PostToggles = { ink?: boolean; lens?: boolean; pre?: boolean; bloom?: boolean; grade?: boolean; grain?: boolean; ao?: boolean };
+export type PostToggles = { ink?: boolean; lens?: boolean; pre?: boolean; bloom?: boolean; grade?: boolean; grain?: boolean; ao?: boolean; tone?: boolean };
 
 export const PostChain: React.FC<{
   scene: THREE.Scene;
@@ -65,7 +65,7 @@ export const PostChain: React.FC<{
   /** camera motion blur vector in UV units; giving the prop (even zero) adds the pass */
   motionBlur?: THREE.Vector2;
 }> = ({ scene, camera, light, dof, focus, tier, toggles, world, gradeAmount, motionBlur, gradeTo }) => {
-  const on = useMemo(() => ({ ink: true, lens: true, pre: true, bloom: true, grade: true, grain: false, ao: false, ...toggles }), [toggles]);
+  const on = useMemo(() => ({ ink: true, lens: true, pre: true, bloom: true, grade: true, grain: false, ao: false, tone: true, ...toggles }), [toggles]);
   const fx = useMemo(() => ({
     ink: new InkPass(scene, camera),
     lens: new LensBlur({ maxCoC: tier === "draft" ? 14 : 24, nearScale: 1.2 }),
@@ -108,13 +108,13 @@ export const PostChain: React.FC<{
         {useLens && on.pre ? <primitive object={fx.lens.pre} dispose={null} /> : null}
         {useLens ? <primitive object={fx.lens.main} dispose={null} /> : null}
         {on.bloom ? <primitive object={fx.bloom} dispose={null} /> : null}
-        <primitive object={fx.tone} dispose={null} />
+        {on.tone ? <primitive object={fx.tone} dispose={null} /> : null}
         {on.grade ? <primitive object={fx.grade} dispose={null} /> : null}
         {useBlur ? <primitive object={fx.mblur} dispose={null} /> : null}
         {on.grain ? <primitive object={fx.grain} dispose={null} /> : null}
       </>
     ),
-    [fx, on.ink, on.ao, on.pre, on.bloom, on.grade, on.grain, useLens, useBlur],
+    [fx, on.ink, on.ao, on.pre, on.bloom, on.grade, on.grain, on.tone, useLens, useBlur],
   );
   return <EffectComposer multisampling={tier === "draft" ? 2 : 4}>{passes}</EffectComposer>;
 };

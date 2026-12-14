@@ -15,9 +15,10 @@ import { moodMouth } from "../cutout/visemes";
 import { applyFaceParts, applyParts, eyeLeadAt } from "../cutout/parts";
 import { HD, AssetSet, Pose } from "../cutout/types";
 import { cardDepthMaterial } from "../cutout/materials";
-import { blobTexture } from "../cutout/textures";
+import { blobTexture, discTexture } from "../cutout/textures";
 import { createMaterials, Mats, Piece, WIND, WorldCtx, WorldState, WORLD_TEXTURES } from "../world/materials";
 import { buildLocation, SET_CARDS, setOf } from "../world/WorldKit";
+import { flatLayerIds } from "../world/FlatStage";
 import { SET_MODELS } from "../world/models";
 import { applyLight3, createRig3, keyed, LIGHTS3, mixLight3 } from "../world/lights";
 import { twoTone } from "../../look/shade";
@@ -47,10 +48,11 @@ export const episodeTextures = (ep: ResolvedEpisode, set: AssetSet): string[] =>
   for (const c of Object.values(ep.def.cast)) ids.push(...characterTextures(c, set));
   for (const s of ep.shots) {
     ids.push(`${s.def.location}_backdrop`); // a new location's painted panorama (kept only if the asset exists)
+    if (s.def.location.startsWith("flat_")) ids.push(...flatLayerIds(s.def.location));
     ids.push(...(SET_MODELS[setOf(s.def.location)] ?? []), ...(SET_CARDS[setOf(s.def.location)] ?? []));
     for (const a of s.actors) for (const [, p] of a.prop) if (p && p !== AUTO_PROP) ids.push(p);
     for (const a of s.actors) for (const [, e] of a.extras) if (e) ids.push(...e);
-    for (const o of s.objects) if (o.def.type === "prop") ids.push(o.def.id);
+    for (const o of s.objects) if (o.def.type === "prop") ids.push(o.def.id, ...(o.def.swap ? [o.def.swap.id] : []));
     if (s.army) ids.push(...s.army.cards, ...(s.army.banners ? ["prop_banner"] : []));
     if (s.objects.some((o) => o.def.type === "lantern")) ids.push("prop_lantern");
     if (s.objects.some((o) => o.def.type === "worm_spin" || o.def.type === "worm_rise")) ids.push(...DESERT_TEXTURES);
@@ -104,6 +106,7 @@ const actorState = (a: ResolvedActor, frame: number, rig: CutoutRig): ActorState
     rig: {
       position: pos,
       facing: trackAt(a.facing, frame),
+      view: trackAt(a.view, frame),
       pose: p,
       face,
       masked: trackAt(a.mask, frame),
@@ -121,13 +124,15 @@ const actorState = (a: ResolvedActor, frame: number, rig: CutoutRig): ActorState
 /** contact-blob materials of grounded props: Stage sets their opacity from the light preset each frame */
 const PROP_BLOBS: THREE.MeshBasicMaterial[] = [];
 
-const propCard = (mats: Mats, id: string, length: number | undefined, turn: number, flat: boolean, grounded = false) => {
+const propCard = (mats: Mats, id: string, length: number | undefined, turn: number, flat: boolean, grounded = false, unlit = false) => {
   const rec = mats.set.assets[id];
   const tex = mats.bank.get(id);
   const root = new THREE.Group();
   if (!rec || !tex) return root;
   const mpp = (length ?? (rec.lengthHD ?? 1) * HD) / (rec.lengthPx ?? Math.max(rec.w, rec.h));
-  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(rec.w * mpp, rec.h * mpp), new THREE.MeshStandardMaterial({ map: tex, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.9 }));
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(rec.w * mpp, rec.h * mpp), unlit
+    ? new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.02, side: THREE.DoubleSide, fog: false, toneMapped: false })
+    : new THREE.MeshStandardMaterial({ map: tex, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.9 }));
   mesh.customDepthMaterial = cardDepthMaterial(tex);
   mesh.castShadow = true;
   mesh.rotation.z = (turn * Math.PI) / 180;
@@ -137,7 +142,7 @@ const propCard = (mats: Mats, id: string, length: number | undefined, turn: numb
   } else mesh.position.y = (rec.h * mpp) / 2;
   root.add(mesh);
   if (grounded && !flat) {
-    const mat = new THREE.MeshBasicMaterial({ map: blobTexture(), color: "#000000", transparent: true, depthWrite: false, opacity: 0.3 });
+    const mat = new THREE.MeshBasicMaterial({ map: unlit ? discTexture() : blobTexture(), color: "#000000", transparent: true, depthWrite: false, opacity: 0.3 });
     PROP_BLOBS.push(mat);
     const blob = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
     blob.rotation.x = -Math.PI / 2;
@@ -229,6 +234,7 @@ const buildStage = (ep: ResolvedEpisode, assets: V3Assets, atlas: CrowdAtlasData
   const objects = (shot: ResolvedShot) => {
     let list = things.get(shot.id);
     if (list) return list;
+    const unlit = shot.def.light === "flat";
     list = shot.objects.map((o): ShotThing => {
       const def = o.def;
       const root = new THREE.Group();
@@ -247,7 +253,9 @@ const buildStage = (ep: ResolvedEpisode, assets: V3Assets, atlas: CrowdAtlasData
         // the card moves inside a group that stays at the origin, so the trail can stay put
         root.position.set(0, 0, 0);
         const card = new THREE.Group();
-        card.add(propCard(mats, def.id, def.length, def.turn ?? 0, !!def.flat));
+        card.add(propCard(mats, def.id, def.length, def.turn ?? 0, !!def.flat, false, unlit));
+        const step = def.swap ? propCard(mats, def.swap.id, def.length, def.turn ?? 0, !!def.flat, false, unlit) : null;
+        if (step) card.add(step);
         if (def.flip) card.scale.x = -1;
         root.add(card);
         const path = new PathAt(o.path);
@@ -260,12 +268,16 @@ const buildStage = (ep: ResolvedEpisode, assets: V3Assets, atlas: CrowdAtlasData
             const u = Math.min(1, Math.max(0, (ctx.frame - from) / Math.max(1, to - from)));
             const e = def.linear ? u : u * u * (3 - 2 * u);
             card.position.copy(path.at(e));
+            if (step) {
+              step.visible = u < 1 && Math.floor((ctx.frame - from) / def.swap!.every) % 2 === 1;
+              card.children[0].visible = !step.visible;
+            }
             if (!def.flat) card.rotation.y = Math.atan2(ctx.camera.position.x - card.position.x, ctx.camera.position.z - card.position.z);
             dashes?.show(e);
           },
         };
       } else if (def.type === "prop") {
-        const card = propCard(mats, def.id, def.length, def.turn ?? 0, !!def.flat, o.at[1] < 0.05);
+        const card = propCard(mats, def.id, def.length, def.turn ?? 0, !!def.flat, o.at[1] < 0.05, unlit);
         if (def.flip) card.scale.x = -1;
         inner = { root: card };
         if (def.sway) {
@@ -332,6 +344,8 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
     if (k < 1) { preset = { ...preset, grade: base.grade, gradeAmount: base.gradeAmount + (to.gradeAmount - base.gradeAmount) * e }; gradeTo = { light: to.grade, t: e }; }
   }
 
+  const flat = !!preset.char.flat;
+
   // camera
   const camAt = (lf: number) => {
     const s = evalCamera(def.camera, shot.moves, {
@@ -393,7 +407,7 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
     const s = actorState(a, frame, rig);
     // lantern light reaches the card through the card shader's point-light loop (cardshade.ts), not a flat boost
     // an actor in flight (moved by `to` high above the ground) casts no contact blob
-    rig.update({ ...s.rig, camera: cam, blob: s.pos.y > 0.3 ? 0 : preset.blob, renderHeight: height, boost: null });
+    rig.update({ ...s.rig, camera: cam, blob: s.pos.y > 0.3 ? 0 : preset.blob, flat, renderHeight: height, boost: null });
     if (beamActors.has(a.id)) {
       const h = stage.hands.get(a.id) ?? { front: new THREE.Vector3(), back: new THREE.Vector3() };
       rig.handWorld(h.front, "front");
@@ -490,6 +504,8 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
         t.piece.root.position.set(p0[0] + 0.02, 0, p0[2] + 0.04);
       }
     }
+    // flat look: a prop that appears pops in over 5 frames
+    if (flat && o.appear !== undefined && !o.path) { const u = Math.min(1, Math.max(0, (frame - o.appear + 1) / 5)) - 1; t.piece.root.scale.setScalar(1 + 2.7 * u * u * u + 1.7 * u * u); }
     if (t.billboard) t.piece.root.rotation.y = Math.atan2(cam.position.x - t.piece.root.position.x, cam.position.z - t.piece.root.position.z);
     t.piece.update?.(ctx);
     if (t.lantern) lanternAt = t.lantern;
@@ -518,7 +534,7 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
         dof={def.dof ?? defaultDof(def.camera)}
         focus={focus}
         tier={tier}
-        toggles={{ ink: !!(getInputProps() as { ink?: boolean }).ink, lens: true, bloom: true, grade: true, ao: true, grain: tier !== "draft" }}
+        toggles={flat ? { ink: false, lens: false, bloom: false, tone: false, grade: false } : { ink: !!(getInputProps() as { ink?: boolean }).ink, lens: true, bloom: true, grade: true, ao: true, grain: tier !== "draft" }}
         world={stage.world}
         gradeAmount={preset.gradeAmount}
         motionBlur={blur}

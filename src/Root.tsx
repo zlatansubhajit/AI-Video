@@ -20,8 +20,8 @@ export const Root: React.FC = () => {
       {/* v3 episodes (src/engine/v3/episode/registry.ts): final and draft */}
       {V3_EPISODES.map((def) => (
         <React.Fragment key={def.id}>
-          <Composition id={def.id} component={EpisodeV3} durationInFrames={def.timeline.total_frames} fps={30} width={1080} height={1920} defaultProps={{ def }} />
-          <Composition id={`${def.id}Draft`} component={EpisodeV3} durationInFrames={def.timeline.total_frames} fps={30} width={540} height={960} defaultProps={{ def }} />
+          <Composition id={def.id} component={EpisodeV3} durationInFrames={def.timeline.total_frames} fps={30} width={def.format ? 1920 : 1080} height={def.format ? 1080 : 1920} defaultProps={{ def }} />
+          <Composition id={`${def.id}Draft`} component={EpisodeV3} durationInFrames={def.timeline.total_frames} fps={30} width={def.format ? 960 : 540} height={def.format ? 540 : 960} defaultProps={{ def }} />
         </React.Fragment>
       ))}
     </>

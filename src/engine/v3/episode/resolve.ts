@@ -1,7 +1,7 @@
 // Turns the authored episode (anchors, places) into absolute frames and positions. Pure data work.
 import { FPS } from "./fps";
 import { HD } from "../cutout/types";
-import type { ActionName, CharacterDef, PoseParams } from "../cutout/types";
+import type { ActionName, CharacterDef, PoseParams, View } from "../cutout/types";
 import type { ExprName, ExprStep } from "../cutout/face";
 import { emptyParts, PartKey, PartStyle, PartTracks } from "../cutout/parts";
 import { REST, talkTrack, type MouthShape } from "../cutout/visemes";
@@ -58,6 +58,7 @@ export type ResolvedActor = {
   motions: Motion[];
   expr: ExprStep[];
   facing: [number, -1 | 0 | 1][];
+  view: [number, View | undefined][];
   look: [number, number][];
   prop: [number, string | null][];
   mask: [number, boolean][];
@@ -191,7 +192,7 @@ const resolveActor = (def: EpisodeV3Def, actor: ActorDef, span: TimelineShot, at
   const out: ResolvedActor = {
     def: actor, id: actor.id, character,
     start: placeOf(actor.at, holes, first, where),
-    segments: [], motions: [], expr: [], facing: [], look: [], prop: [], mask: [], extras: [], hatOff: [], carry: [], visible: [],
+    segments: [], motions: [], expr: [], facing: [], view: [], look: [], prop: [], mask: [], extras: [], hatOff: [], carry: [], visible: [],
     talk: null, spoken: [],
     parts: emptyParts(),
     seed: actor.seed ?? [...actor.id].reduce((s, c) => (s * 31 + c.charCodeAt(0)) % 9973, 7) + index,
@@ -243,6 +244,7 @@ const resolveActor = (def: EpisodeV3Def, actor: ActorDef, span: TimelineShot, at
     if (k.facing !== undefined) facing = k.facing;
     if (initial || k.facing !== undefined || k.to !== undefined) out.facing.push([frame, facing]);
     if (k.expr || initial) out.expr.push({ frame, expr: (k.expr ?? "neutral") as ExprName });
+    if (k.view !== undefined || initial) out.view.push([frame, k.view]);
     if (k.look !== undefined || initial) out.look.push([frame, k.look ?? 0]);
     if (k.prop !== undefined || initial) out.prop.push([frame, k.prop === undefined ? (actor.lantern ? "prop_lantern" : AUTO_PROP) : k.prop]);
     if (k.mask !== undefined || initial) out.mask.push([frame, k.mask ?? !!character.mask]);
@@ -407,6 +409,7 @@ export const resolveEpisode = (def: EpisodeV3Def): ResolvedEpisode => {
         r.path = [r.at, ...(o.via ?? []).map((v) => placeOf(v, holes, 0, where)), placeOf(o.to, holes, 0, where)];
         r.frame = at(o.from ?? "+0", span, where);
         r.out = at(o.until ?? "end", span, where);
+        if (o.hideBefore) r.appear = r.frame;
       }
       if (o.type === "prop" && o.gone) r.gone = at(o.gone, span, where);
       if (o.type === "prop" && !o.to && o.from) r.appear = at(o.from, span, where);

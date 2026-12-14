@@ -1,8 +1,12 @@
 // Shot-level effects resolved from anchors (plate, letterbox, freeze, ui, rewind). Pure functions of the frame.
 import { makeAnchors, ResolvedShot } from "./resolve";
-import type { EpisodeV3Def } from "./types";
+import type { EpisodeV3Def, FlatUiDef } from "./types";
+
+type Timed<T> = T extends unknown ? Omit<T, "at" | "until" | "bars"> & { at: number; until: number } & (T extends { bars: (infer B)[] } ? { bars: (Omit<B, "from"> & { from: number })[] } : unknown) : never;
+export type FlatFxUi = Timed<FlatUiDef>;
 
 export type FxUi =
+  | FlatFxUi
   | { kind: "phone_ui"; at: number; until: number; title: string; y: number }
   | { kind: "volume_bar"; at: number; steps: { at: number; pct: number }[]; until: number; y: number }
   | { kind: "rec_ui"; at: number; until: number; x: number; y: number; w: number; h: number }
@@ -48,6 +52,8 @@ export const makeFx = (def: EpisodeV3Def) => {
           case "banner": return { kind: u.kind, at: A(u.at), until, text: u.text };
           case "checklist": return { kind: u.kind, at: A(u.at), until, x: u.x, y: u.y, rows: u.rows.map((r) => ({ at: A(r.at), text: r.text })) };
           case "subtitle": return { kind: u.kind, at: A(u.at), until, text: u.text, y: u.y ?? 0.72 };
+          case "speech": case "card": case "circle_arrows": return { ...u, at: A(u.at), until };
+          case "bar_chart": return { ...u, at: A(u.at), until, bars: u.bars.map((b, i) => ({ ...b, from: b.from ? A(b.from) : A(u.at) + 6 + i * 12 })) };
           case "stamp": return { kind: u.kind, at: A(u.at), until, text: u.text, color: u.color, tilt: u.tilt, slam: u.slam, y: u.y };
         }
       }),
