@@ -1,0 +1,149 @@
+{
+ "slug": "ai_money_long_ch06",
+ "voice": {
+  "elevenlabs": {
+   "speed": 0.95,
+   "voices": {
+    "mia": "cgSgspJ2msm6clMCkdW9",
+    "lenny": "iP95p4xoKVk53GoZ742B"
+   }
+  },
+  "voicestudio": {
+   "voice": "expr-voice-4-m",
+   "speed": 1.3,
+   "voices": {
+    "mia": "expr-voice-2-f",
+    "lenny": "expr-voice-2-m"
+   }
+  },
+  "GAP": 0.35,
+  "QUOTE_GAP": 0.35,
+  "PAUSE_MAX": 0.4,
+  "PAUSE_TO": 0.32,
+  "PACE_MIN": 2.1,
+  "PACE_MAX": 4.2,
+  "PACE_TARGET": 3
+ },
+ "narration": "Nvidia says this time is different. And it has a real argument.\n\nFirst, look at who's buying. More than half of its data center sales go to the giant cloud companies. They made billions from software, shopping and ads long before AI.\n\nSecond, Nvidia says its investments are small next to the business they create. Its chief executive put it like this: We put in one, and a hundred comes back in.\n\nAnd third, these chips aren't sitting in a warehouse. About 1.2 billion people use ChatGPT every week.\n\n[voice:mia] \"Next, please!\"\n\nSo there is lemonade now. And people love it. Lucent's boxes never had a queue like this.\n\n[voice:lenny] \"Look at all those customers!\"\n\n[voice:mia] \"Oh, most of them are here for the free samples.\"",
+ "shots": [
+  {
+   "id": "different",
+   "words": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "argument",
+   "words": [
+    6,
+    11
+   ]
+  },
+  {
+   "id": "who",
+   "words": [
+    12,
+    16
+   ]
+  },
+  {
+   "id": "half",
+   "words": [
+    17,
+    24
+   ]
+  },
+  {
+   "id": "giants",
+   "words": [
+    25,
+    30
+   ]
+  },
+  {
+   "id": "long_before",
+   "words": [
+    31,
+    41
+   ]
+  },
+  {
+   "id": "small",
+   "words": [
+    42,
+    54
+   ]
+  },
+  {
+   "id": "chief",
+   "words": [
+    55,
+    61
+   ]
+  },
+  {
+   "id": "quote",
+   "words": [
+    62,
+    71
+   ]
+  },
+  {
+   "id": "third",
+   "words": [
+    72,
+    80
+   ]
+  },
+  {
+   "id": "users",
+   "words": [
+    81,
+    88
+   ]
+  },
+  {
+   "id": "next",
+   "words": [
+    89,
+    90
+   ]
+  },
+  {
+   "id": "lemonade",
+   "words": [
+    91,
+    95
+   ]
+  },
+  {
+   "id": "love",
+   "words": [
+    96,
+    99
+   ]
+  },
+  {
+   "id": "queue",
+   "words": [
+    100,
+    107
+   ]
+  },
+  {
+   "id": "look",
+   "words": [
+    108,
+    112
+   ]
+  },
+  {
+   "id": "samples",
+   "words": [
+    113,
+    122
+   ]
+  }
+ ]
+}

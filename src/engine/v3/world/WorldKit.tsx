@@ -27,16 +27,32 @@ import { buildMarsSurface } from "./MarsSurface";
 import { buildMissionControl } from "./MissionControl";
 import { buildBankLobby } from "./BankLobby";
 import { buildFbiOffice } from "./FbiOffice";
+import { buildTowerBase } from "./TowerBase";
+import { buildHotelSalon } from "./HotelSalon";
+import { buildHarbourNY } from "./HarbourNY";
 import { buildMailroom } from "./Mailroom";
 import { buildCockpit, buildPlaneCabin } from "./PlaneCabin";
 import { buildCliffTop } from "./CliffTop";
 import { buildCityWall } from "./CityWall";
+import { buildVillage, VILLAGE_MODELS } from "./Village";
+import { SET_MODELS } from "./models";
 import { buildDarkAlley } from "./DarkAlley";
+import { buildCasino, CASINO_CARDS } from "./Casino";
+import { buildVault } from "./Vault";
+import { buildGetawayVan } from "./GetawayVan";
+import { buildDesert } from "./Desert";
+import { buildPhulera } from "./Phulera";
+import { buildFlatStage } from "./FlatStage";
 
-export type LocationId = "farm" | "porch" | "macro_ground" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "bank_lobby_b" | "fbi_office" | "mailroom" | "plane_cabin" | "cockpit" | "cliff_top" | "city_wall" | "city_plain" | "dark_alley";
+export type LocationId = "casino_booth" | "casino_doors" | "vault" | "vault_replica" | "getaway_van" | "farm" | "porch" | "macro_ground" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "bank_lobby_b" | "fbi_office" | "mailroom" | "plane_cabin" | "cockpit" | "cliff_top" | "city_wall" | "city_plain" | "dark_alley" | "village_street" | "tower_base" | "hotel_salon" | "harbour_ny" | "desert" | "phulera";
 
-type SetId = "farm" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "bank_lobby_b" | "fbi_office" | "mailroom" | "plane_cabin" | "cockpit" | "cliff_top" | "city" | "dark_alley";
-const OWN_SETS: SetId[] = ["town_square", "macro_tabletop", "mars_surface", "hab_interior", "mission_control", "bank_lobby", "bank_lobby_b", "fbi_office", "mailroom", "plane_cabin", "cockpit", "cliff_top", "city", "dark_alley"];
+/** `flat_<name>` is a drawn 2D place (FlatStage.ts) */
+type SetId = `flat_${string}` | "casino" | "vault" | "vault_replica" | "getaway_van" | "farm" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "bank_lobby_b" | "fbi_office" | "mailroom" | "plane_cabin" | "cockpit" | "cliff_top" | "city" | "dark_alley" | "village_street" | "tower_base" | "hotel_salon" | "harbour_ny" | "desert" | "phulera";
+const OWN_SETS: SetId[] = ["town_square", "macro_tabletop", "mars_surface", "hab_interior", "mission_control", "bank_lobby", "bank_lobby_b", "fbi_office", "mailroom", "plane_cabin", "cockpit", "cliff_top", "city", "dark_alley", "village_street", "casino", "vault", "vault_replica", "getaway_van", "tower_base", "hotel_salon", "harbour_ny", "desert", "phulera"];
+SET_MODELS.village_street = VILLAGE_MODELS;
+
+/** library cards a set draws itself (preloaded with the episode textures) */
+export const SET_CARDS: Record<string, string[]> = { casino: CASINO_CARDS };
 
 export type LocationOpts = {
   signText?: string;
@@ -45,7 +61,7 @@ export type LocationOpts = {
 };
 
 /** locations that share one 3D set */
-export const setOf = (id: string): SetId => (id === "city_wall" || id === "city_plain" ? "city" : OWN_SETS.includes(id as SetId) ? (id as SetId) : "farm");
+export const setOf = (id: string): SetId => (id.startsWith("flat_") ? (id as SetId) : id === "city_wall" || id === "city_plain" ? "city" : id === "casino_booth" || id === "casino_doors" ? "casino" : OWN_SETS.includes(id as SetId) ? (id as SetId) : "farm");
 
 const FARM_LAWNS: Lawn[] = [
   { x: 7.6, z: -8.2, rx: 7, rz: 5.6 },
@@ -118,7 +134,7 @@ const buildFarm = (mats: Mats, opts: LocationOpts): Piece => {
     ]),
     buildHills(mats),
     buildClouds(),
-    buildBackdrop(mats, "farm_backdrop"),
+    buildBackdrop(mats, "farm_backdrop", 230, 34), // land tops out about 7 deg up, behind the hills
     harvestOnly(buildCorn(mats, [...corn(-12, -3, -2, 12), ...corn(3, 5, 1, 12)])),
     harvestOnly(buildPumpkins(mats, scatter({ x: [-2.6, 2.6], z: [-6, 12] }, 26, 0.9, [{ x: 0, z: 0, r: 1.8 }], 29).map(([x, z], i) => [x, 0, z, 0.16 + (i % 4) * 0.06] as [number, number, number, number]))),
     harvestOnly(tall),
@@ -165,11 +181,21 @@ const buildSquare = (mats: Mats): Piece =>
     buildTrees(mats, [[-20, -22, 8], [-10, -27, 7], [4, -30, 9], [16, -24, 7.5], [25, -16, 8], [-26, -8, 7]]),
     buildHills(mats),
     buildClouds(),
-    buildBackdrop(mats, "town_square_backdrop"),
+    buildBackdrop(mats, "town_square_backdrop", 230, 44),
   ]);
 
+/** the set plus a painted `<location>_backdrop` of any location id that maps to it, unless the set placed its own */
 export const buildLocation = (mats: Mats, id: string, opts: LocationOpts = {}): Piece => {
+  const p = buildSet(mats, id, opts);
+  if (p.root.getObjectByName("backdrop")) return p;
   const set = setOf(id);
+  const bd = [...mats.bank.keys()].find((k) => k.endsWith("_backdrop") && setOf(k.slice(0, -9)) === set);
+  return bd ? all([p, buildBackdrop(mats, bd)]) : p;
+};
+
+const buildSet = (mats: Mats, id: string, opts: LocationOpts): Piece => {
+  const set = setOf(id);
+  if (set.startsWith("flat_")) return buildFlatStage(mats, set);
   if (set === "town_square") return buildSquare(mats);
   if (set === "macro_tabletop") return buildTabletop(mats);
   if (set === "mars_surface") return buildMarsSurface(mats);
@@ -184,5 +210,15 @@ export const buildLocation = (mats: Mats, id: string, opts: LocationOpts = {}): 
   if (set === "cliff_top") return buildCliffTop(mats);
   if (set === "city") return buildCityWall(mats);
   if (set === "dark_alley") return buildDarkAlley(mats);
+  if (set === "village_street") return buildVillage(mats);
+  if (set === "tower_base") return buildTowerBase(mats);
+  if (set === "hotel_salon") return buildHotelSalon(mats);
+  if (set === "harbour_ny") return buildHarbourNY(mats);
+  if (set === "casino") return buildCasino(mats);
+  if (set === "vault") return buildVault(mats);
+  if (set === "vault_replica") return buildVault(mats, true);
+  if (set === "getaway_van") return buildGetawayVan(mats);
+  if (set === "desert") return buildDesert(mats);
+  if (set === "phulera") return buildPhulera(mats);
   return buildFarm(mats, opts);
 };

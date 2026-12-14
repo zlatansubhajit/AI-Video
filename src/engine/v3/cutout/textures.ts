@@ -43,6 +43,21 @@ export const white = () => {
   return whiteTex;
 };
 
+let discTex: THREE.CanvasTexture | null = null;
+/** hard-edged contact shadow of the flat look */
+export const discTexture = () => {
+  if (!discTex) {
+    const c = document.createElement("canvas");
+    c.width = c.height = 256;
+    const g = c.getContext("2d")!;
+    g.arc(128, 128, 124, 0, 2 * Math.PI);
+    g.fill();
+    discTex = new THREE.CanvasTexture(c);
+    discTex.anisotropy = 8;
+  }
+  return discTex;
+};
+
 let blobTex: THREE.CanvasTexture | null = null;
 /** soft round contact shadow: black with alpha falling off towards the rim */
 export const blobTexture = () => {

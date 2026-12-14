@@ -1,0 +1,28 @@
+{"music": [
+["../../music/incompetech/Oppressive Gloom.mp3",0,8.7,-2,{"own_level":true,"off":0,"fin":0.3,"fout":0.05}],
+["../../music/incompetech/Oppressive Gloom.mp3",11.84,19.83,1,{"own_level":true,"off":30,"fin":0.03,"fout":0.4}],
+["../../music/incompetech/Oppressive Gloom.mp3",19.58,23.03,5,{"own_level":true,"off":60,"fin":0.03,"fout":0.4}],
+["../../music/incompetech/Fluffing a Duck.mp3",22.78,27.17,2,{"own_level":true,"off":0.45,"fin":0.03,"fout":0.4}],
+["../../music/incompetech/Fluffing a Duck.mp3",26.92,30.58,0,{"own_level":true,"off":0.45,"fin":0.03,"fout":0.05,"rate":0.72,"lp":1600}],
+["../../music/incompetech/Dark Walk.mp3",37.16,40.16,-4,{"own_level":true,"off":24,"fin":0.03,"fout":2.0999999999999996}]
+],
+"sfx": [
+["rain",0,17.27,-27,{"fin":0.4,"fout":0.4}],
+["glass_tap",5.53,null,-20,{"sync":true}],
+["pass_steps",6.7,8.73,-26,{"fin":0.1,"fout":0.3}],
+["knock",9.68,null,-12,{"sync":true}],
+["paper_thump",17.37,null,-20,{"sync":true}],
+["stamp_press",18.47,null,-16,{"sync":true}],
+["angry",19.57,22.77,-22,{"off":1,"fin":0.2,"fout":0.4}],
+["rain",19.57,22.77,-27,{"fin":0.4,"fout":0.4}],
+["pop_1",24.83,null,-16,{"sync":true}],
+["pop_1",25.57,null,-16,{"sync":true}],
+["pop_1",26.27,null,-16,{"sync":true}],
+["pop_1",28.3,null,-16,{"sync":true}],
+["pop_1",28.93,null,-16,{"sync":true}],
+["pop_1",29.77,null,-16,{"sync":true}],
+["rain",30.57,33.17,-27,{"fin":0.4,"fout":0.4}],
+["paper_thump",33.27,null,-20,{"sync":true}],
+["sign_tap",34.13,null,-18,{"sync":true}],
+["coin_clink",39.47,null,-18,{"sync":true}]
+]}

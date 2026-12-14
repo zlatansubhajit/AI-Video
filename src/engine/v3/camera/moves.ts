@@ -34,6 +34,8 @@ export type ResolvedMove = Timing &
     | { type: "GLIDE"; to: Pose; ease?: "inout" | "out" | "in"; arc?: number }
     /** slow orbit about the current target, degrees (+ = camera moves right); applied on top of every move */
     | { type: "ARC"; deg: number }
+    /** low rumble: 3 sines at 7-13 Hz across the view; `amp` = fraction of frame width (max 0.012); `ramp` grows it 0 -> amp over the move */
+    | { type: "RUMBLE"; amp: number; ramp?: boolean }
   );
 
 export type MoveType = ResolvedMove["type"];
@@ -50,6 +52,9 @@ export const softStart = (u: number) => {
 };
 /** moves applied after all others, on top of the framing they produced */
 const LAYERED: MoveType[] = ["ARC", "HOLD_PUSH"];
+/** moves that author a framing: a layered drift left at frame 0 waits until the last of them lands, so every
+ *  glide arrives exactly where it was framed and the orbit and push-in then run around that framing */
+const FRAMING: MoveType[] = ["SNAP_IN", "PUNCH_IN_SMALL", "REVEAL_OUT", "QUICK_PAN", "QUICK_TILT", "TRACK_SLIDE", "CRANE_DOWN", "CRANE_UP", "FLY_THROUGH", "GLIDE"];
 
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 export const smootherstep = (u: number) => { const x = clamp01(u); return x * x * x * (x * (6 * x - 15) + 10); };
@@ -189,6 +194,21 @@ const apply = (s: CameraState, m: ResolvedMove, env: Env) => {
       s.pos.copy(s.target).add(d);
       break;
     }
+    case "RUMBLE": {
+      if (t < 0 || t > dur) break;
+      const sec = env.frame / env.fps;
+      const d = s.pos.distanceTo(s.target);
+      const width = 2 * d * Math.tan((s.fov * Math.PI) / 360) * env.aspect;
+      const wave = (a: number) => 0.5 * Math.sin(2 * Math.PI * 7 * sec + a) + 0.3 * Math.sin(2 * Math.PI * 10 * sec + 1.7 + a) + 0.2 * Math.sin(2 * Math.PI * 13 * sec + 4.1 + a);
+      const amp = Math.min(m.amp, 0.012) * width * (m.ramp ? u : 1);
+      const fwd = s.target.clone().sub(s.pos).normalize();
+      const right = fwd.clone().cross(new THREE.Vector3(0, 1, 0)).normalize();
+      const up = right.clone().cross(fwd).normalize();
+      const o = right.multiplyScalar(amp * wave(0)).add(up.multiplyScalar(amp * 0.7 * wave(2.3)));
+      s.pos.add(o);
+      s.target.add(o);
+      break;
+    }
     case "HANDHELD_SWAY": {
       const sec = env.frame / env.fps;
       const d = s.pos.distanceTo(s.target);
@@ -206,9 +226,24 @@ const apply = (s: CameraState, m: ResolvedMove, env: Env) => {
 
 export const evalCamera = (base: CameraBase, moves: ResolvedMove[], env: Env): CameraState => {
   const s: CameraState = { pos: v(base.pos), target: v(base.target), fov: base.fov, roll: base.roll ?? 0 };
-  const ordered = [...moves.filter((m) => !LAYERED.includes(m.type)), ...LAYERED.flatMap((t) => moves.filter((m) => m.type === t))];
-  for (const m of ordered) apply(s, m, env);
+  for (const m of moves) if (!LAYERED.includes(m.type) && m.type !== "RUMBLE") apply(s, m, env);
+  const spans = moves.filter((m) => FRAMING.includes(m.type)).map((m) => [m.from ?? 0, (m.from ?? 0) + (m.dur ?? DEFAULT_DUR[m.type] ?? 0)] as [number, number]);
+  const te = driftFrame(env.frame, spans);
+  for (const t of LAYERED) for (const m of moves) if (m.type === t) apply(s, m.from ? m : { ...m, from: 0 }, m.from ? env : { ...env, frame: te });
+  for (const m of moves) if (m.type === "RUMBLE") apply(s, m, env); // real clock, never the drift clock
   return s;
+};
+
+/** Drift clock of a layered move left at the shot start: it runs from frame 0, fades back to zero while a framing
+ *  move plays (so a glide lands exactly on its framing) and restarts when it lands. The camera never freezes. */
+export const driftFrame = (frame: number, spans: [number, number][]) => {
+  let seg = 0;
+  for (const [a, b] of [...spans].sort((x, y) => x[0] - y[0])) {
+    if (frame < a) break;
+    if (frame < b) return Math.max(0, a - seg) * (1 - smootherstep((frame - a) / Math.max(1, b - a)));
+    seg = Math.max(seg, b);
+  }
+  return frame - seg;
 };
 
 export const placeCamera = (cam: THREE.PerspectiveCamera, s: CameraState) => {

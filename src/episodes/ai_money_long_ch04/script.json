@@ -1,0 +1,186 @@
+{
+ "slug": "ai_money_long_ch04",
+ "voice": {
+  "elevenlabs": {
+   "speed": 0.95,
+   "voices": {
+    "mia": "cgSgspJ2msm6clMCkdW9",
+    "lenny": "iP95p4xoKVk53GoZ742B",
+    "rita": "EXAVITQu4vr4xnSDxMaL"
+   }
+  },
+  "voicestudio": {
+   "voice": "expr-voice-4-m",
+   "speed": 1.3,
+   "voices": {
+    "mia": "expr-voice-2-f",
+    "lenny": "expr-voice-2-m",
+    "rita": "expr-voice-4-f"
+   }
+  },
+  "GAP": 0.35,
+  "QUOTE_GAP": 0.35,
+  "PAUSE_MAX": 0.4,
+  "PAUSE_TO": 0.32,
+  "PACE_MIN": 2.1,
+  "PACE_MAX": 4.2,
+  "PACE_TARGET": 3
+ },
+ "narration": "And Nvidia wasn't alone. AMD, its rival, agreed to supply OpenAI with chips. In return, OpenAI can earn up to 160 million AMD shares, for one cent each.\n\n[voice:mia] \"One cent?\"\n\n[voice:lenny] \"Just keep buying squeezers.\"\n\nThen Microsoft and Nvidia said they would put up to fifteen billion dollars into Anthropic, which makes Claude. And Anthropic agreed to buy thirty billion dollars of computing from Microsoft. Running on Nvidia chips.\n\nThe strangest circle belongs to Rita. She buys ten squeezers from Lenny, and rents them out by the hour.\n\n[voice:rita] \"What if nobody rents them?\"\n\n[voice:lenny] \"Then I will.\"\n\n[voice:rita] \"You'd rent your own squeezers?\"\n\n[voice:lenny] \"I believe in the product.\"\n\nThe real Rita is a company called CoreWeave. It rents out computers full of Nvidia chips. Nvidia owns part of it, and agreed to buy the computing power CoreWeave can't sell. The first order was worth 6.3 billion dollars.\n\nSo the same company can be the seller, the investor, and the customer of last resort.",
+ "shots": [
+  {
+   "id": "not_alone",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "amd",
+   "words": [
+    4,
+    12
+   ]
+  },
+  {
+   "id": "shares",
+   "words": [
+    13,
+    23
+   ]
+  },
+  {
+   "id": "cent",
+   "words": [
+    24,
+    27
+   ]
+  },
+  {
+   "id": "one_cent",
+   "words": [
+    28,
+    29
+   ]
+  },
+  {
+   "id": "keep",
+   "words": [
+    30,
+    33
+   ]
+  },
+  {
+   "id": "pair",
+   "words": [
+    34,
+    39
+   ]
+  },
+  {
+   "id": "fifteen",
+   "words": [
+    40,
+    51
+   ]
+  },
+  {
+   "id": "thirty",
+   "words": [
+    52,
+    63
+   ]
+  },
+  {
+   "id": "running",
+   "words": [
+    64,
+    67
+   ]
+  },
+  {
+   "id": "rita",
+   "words": [
+    68,
+    73
+   ]
+  },
+  {
+   "id": "rents",
+   "words": [
+    74,
+    86
+   ]
+  },
+  {
+   "id": "what_if",
+   "words": [
+    87,
+    91
+   ]
+  },
+  {
+   "id": "then_i",
+   "words": [
+    92,
+    94
+   ]
+  },
+  {
+   "id": "your_own",
+   "words": [
+    95,
+    99
+   ]
+  },
+  {
+   "id": "believe",
+   "words": [
+    100,
+    104
+   ]
+  },
+  {
+   "id": "coreweave",
+   "words": [
+    105,
+    112
+   ]
+  },
+  {
+   "id": "full",
+   "words": [
+    113,
+    120
+   ]
+  },
+  {
+   "id": "owns",
+   "words": [
+    121,
+    125
+   ]
+  },
+  {
+   "id": "unsold",
+   "words": [
+    126,
+    135
+   ]
+  },
+  {
+   "id": "order",
+   "words": [
+    136,
+    143
+   ]
+  },
+  {
+   "id": "all_three",
+   "words": [
+    144,
+    159
+   ]
+  }
+ ]
+}

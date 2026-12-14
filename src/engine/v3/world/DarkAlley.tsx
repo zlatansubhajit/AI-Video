@@ -3,7 +3,7 @@
 // street lamp at ALLEY.lamp whose hard spotlight cone lights the ground pool at ALLEY.bill. Use with light "night".
 import * as THREE from "three";
 import { Mats, Piece, WorldCtx, box, canvasTexture, instances, rod, shadowed } from "./materials";
-import { beamMaterial } from "./Vfx";
+import { lightShaft } from "./Vfx";
 import { ALLEY } from "./anchors";
 
 export const buildDarkAlley = (mats: Mats): Piece => {
@@ -65,10 +65,7 @@ export const buildDarkAlley = (mats: Mats): Piece => {
   root.add(spot, spot.target);
   const top = new THREE.Vector3(lx - 0.3, ly + 0.3, lz), bot = new THREE.Vector3(...ALLEY.bill);
   const len = top.distanceTo(bot), rad = Math.tan(0.34) * len * 0.95;
-  const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.06, rad, len, 32, 1, true), beamMaterial("#ffe9b8", 0.22));
-  cone.position.copy(top.clone().add(bot).multiplyScalar(0.5));
-  cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), bot.clone().sub(top).normalize());
-  root.add(cone);
+  root.add(lightShaft(top, bot, 0.06, rad, "#ffe9b8", 0.22));
   const poolTex = canvasTexture(128, 128, (g) => {
     const gr = g.createRadialGradient(64, 64, 4, 64, 64, 64);
     gr.addColorStop(0, "rgba(255,238,190,0.45)");

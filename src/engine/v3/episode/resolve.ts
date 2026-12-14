@@ -1,10 +1,10 @@
 // Turns the authored episode (anchors, places) into absolute frames and positions. Pure data work.
 import { FPS } from "./fps";
 import { HD } from "../cutout/types";
-import type { ActionName, CharacterDef, PoseParams } from "../cutout/types";
+import type { ActionName, CharacterDef, PoseParams, View } from "../cutout/types";
 import type { ExprName, ExprStep } from "../cutout/face";
-import { emptyParts, PartStyle, PartTracks } from "../cutout/parts";
-import { flapTrack } from "../cutout/face";
+import { emptyParts, PartKey, PartStyle, PartTracks } from "../cutout/parts";
+import { REST, talkTrack, type MouthShape } from "../cutout/visemes";
 import { ACTION_EVENTS, speedOf } from "../cutout/poses";
 import type { Hole } from "../world/holes";
 import { ANCHORS } from "../world/anchors";
@@ -43,6 +43,8 @@ export type ActorSegment = {
   from: number;
   action: ActionName;
   params: PoseParams;
+  /** frames the change from the previous segment blends over (default 4) */
+  blend?: number;
 };
 
 export type Motion = { from: number; to: number; a: V3; b: V3; stride: "walk" | "sneak" | null };
@@ -56,18 +58,25 @@ export type ResolvedActor = {
   motions: Motion[];
   expr: ExprStep[];
   facing: [number, -1 | 0 | 1][];
+  view: [number, View | undefined][];
   look: [number, number][];
   prop: [number, string | null][];
   mask: [number, boolean][];
+  /** extras drawn on the head (undefined = the cast's own) */
+  extras: [number, string[] | undefined][];
+  hatOff: [number, boolean][];
   carry: [number, boolean][];
   visible: [number, boolean][];
-  flap: Uint8Array | null;
+  /** lip-sync mouth per global frame (null = not speaking; REST around the lines) */
+  talk: (MouthShape | null)[] | null;
+  /** frame ranges of the spoken lines */
+  spoken: [number, number][];
   seed: number;
   /** layered part keys (head, lean, hands, face overrides) */
   parts: PartTracks;
 };
 
-export type ResolvedObject = { def: ObjectDef; at: V3; frame?: number; /** prop: hidden from this frame */ gone?: number; /** flame: bloom and out frames; prop: move end */ bloom?: number; out?: number; /** prop: path from `at` to `to` */ path?: V3[] };
+export type ResolvedObject = { def: ObjectDef; at: V3; frame?: number; /** prop: hidden from this frame */ gone?: number; /** static prop: shown from this frame */ appear?: number; /** flame: bloom and out frames; prop: move end */ bloom?: number; out?: number; /** prop: path from `at` to `to` */ path?: V3[]; /** thumper, worm_spin: anchor fields as global frames; `to` as a point */ fr?: Record<string, number>; to?: V3 };
 
 export type ResolvedShot = {
   def: ShotDef;
@@ -90,6 +99,22 @@ export type ResolvedShot = {
   shakes: { frame: number; amp: number; frames: number }[];
 };
 
+/** desert state anchors (ripples, bulge, shadow) become global frames, in the shot state and in then.state */
+const desertState = (st: ShotDef["state"], span: TimelineShot, at: (a: Anchor, span: TimelineShot, where: string) => number, where: string): ShotDef["state"] => {
+  if (!st || (st.ripples === undefined && !st.bulge && !st.shadow)) return st;
+  const { ripples, bulge, shadow, ...rest } = st;
+  const out: Record<string, unknown> = { ...rest };
+  if (ripples !== undefined) out.ripples = at(ripples, span, where);
+  if (bulge) out.bulge = { from: at(bulge.from, span, where), to: bulge.to, dur: bulge.dur ?? 60, start: bulge.start };
+  if (shadow) out.shadow = { from: at(shadow.from, span, where), dur: shadow.dur ?? 45, x: shadow.x };
+  return out as ShotDef["state"];
+};
+const withDesertState = (shot: ShotDef, span: TimelineShot, at: (a: Anchor, span: TimelineShot, where: string) => number, where: string): ShotDef => {
+  const st = desertState(shot.state, span, at, where);
+  const th = shot.then && desertState(shot.then.state, span, at, where);
+  return st === shot.state && th === shot.then?.state ? shot : { ...shot, state: st, then: shot.then && { ...shot.then, state: th } };
+};
+
 export type ResolvedEpisode = { def: EpisodeV3Def; total: number; shots: ResolvedShot[]; holes: Hole[] };
 
 /** value of a step track at a frame (first entry before it starts) */
@@ -97,6 +122,19 @@ export const trackAt = <T>(track: [number, T][], frame: number): T => {
   let v = track[0][1];
   for (const [f, x] of track) if (f <= frame) v = x;
   return v;
+};
+
+/** the glance before a facing flip (eyes lead the body by up to `lead` frames): the look value to blend toward and
+ *  the blend share. Toward the new side: from a side facing that is "behind" (-1); from facing 0 it is the screen side. */
+export const glanceAt = (facing: [number, -1 | 0 | 1][], frame: number, lead = 3): { target: number; k: number } => {
+  const cur = trackAt(facing, frame);
+  for (const [f, v] of facing) {
+    if (f <= frame || v === cur) continue;
+    if (f - frame > lead) break;
+    const target = cur === 0 ? v : v === -cur ? -1 : 0;
+    return { target, k: target ? (lead + 1 - (f - frame)) / lead : 0 };
+  }
+  return { target: 0, k: 0 };
 };
 
 const resolveHoles = (def: EpisodeV3Def, at: At): Hole[] =>
@@ -154,8 +192,8 @@ const resolveActor = (def: EpisodeV3Def, actor: ActorDef, span: TimelineShot, at
   const out: ResolvedActor = {
     def: actor, id: actor.id, character,
     start: placeOf(actor.at, holes, first, where),
-    segments: [], motions: [], expr: [], facing: [], look: [], prop: [], mask: [], carry: [], visible: [],
-    flap: null,
+    segments: [], motions: [], expr: [], facing: [], view: [], look: [], prop: [], mask: [], extras: [], hatOff: [], carry: [], visible: [],
+    talk: null, spoken: [],
     parts: emptyParts(),
     seed: actor.seed ?? [...actor.id].reduce((s, c) => (s * 31 + c.charCodeAt(0)) % 9973, 7) + index,
   };
@@ -182,7 +220,7 @@ const resolveActor = (def: EpisodeV3Def, actor: ActorDef, span: TimelineShot, at
     if (k.to !== undefined && !next && !isStride(action) && k.until === undefined) next = "walk";
     if (next || initial) {
       action = next ?? action;
-      out.segments.push({ from: frame, action, params: params(k.params, frame) });
+      out.segments.push({ from: frame, action, params: params(k.params, frame), blend: k.blend });
     } else if (k.params) {
       const last = out.segments[out.segments.length - 1];
       last.params = { ...last.params, ...params(k.params, last.from) };
@@ -206,9 +244,12 @@ const resolveActor = (def: EpisodeV3Def, actor: ActorDef, span: TimelineShot, at
     if (k.facing !== undefined) facing = k.facing;
     if (initial || k.facing !== undefined || k.to !== undefined) out.facing.push([frame, facing]);
     if (k.expr || initial) out.expr.push({ frame, expr: (k.expr ?? "neutral") as ExprName });
+    if (k.view !== undefined || initial) out.view.push([frame, k.view]);
     if (k.look !== undefined || initial) out.look.push([frame, k.look ?? 0]);
     if (k.prop !== undefined || initial) out.prop.push([frame, k.prop === undefined ? (actor.lantern ? "prop_lantern" : AUTO_PROP) : k.prop]);
     if (k.mask !== undefined || initial) out.mask.push([frame, k.mask ?? !!character.mask]);
+    if (k.extras !== undefined || initial) out.extras.push([frame, k.extras]);
+    if (k.hatOff !== undefined || initial) out.hatOff.push([frame, k.hatOff ?? false]);
     if (k.carry !== undefined || initial) out.carry.push([frame, !!k.carry]);
     if (k.visible !== undefined || initial) out.visible.push([frame, k.visible ?? true]);
     // part keys: the initial values hold from the start; later keys arrive at their frame
@@ -224,6 +265,13 @@ const resolveActor = (def: EpisodeV3Def, actor: ActorDef, span: TimelineShot, at
     num(P.turn, k.head?.turn);
     if (k.handF !== undefined) P.handF.push({ frame, value: k.handF, ease: ease(8), style: style("gesture") });
     if (k.handB !== undefined) P.handB.push({ frame, value: k.handB, ease: ease(8), style: style("gesture") });
+    // a new expression drops the earlier feature overrides it did not set again
+    if (k.expr && !initial) {
+      const clear = (list: PartKey<string | null>[], v: string | null | undefined) => {
+        if (v === undefined && list.length && list[list.length - 1].value !== null) list.push({ frame, value: null, ease: 0, style: "snap" });
+      };
+      clear(P.eyes, k.eyes); clear(P.brows, k.brows); clear(P.mouth, k.mouth);
+    }
     if (k.eyes !== undefined) P.eyes.push({ frame, value: k.eyes, ease: 0, style: "snap" });
     if (k.brows !== undefined) P.brows.push({ frame, value: k.brows, ease: 0, style: "snap" });
     if (k.mouth !== undefined) P.mouth.push({ frame, value: k.mouth, ease: 0, style: "snap" });
@@ -234,12 +282,22 @@ const resolveActor = (def: EpisodeV3Def, actor: ActorDef, span: TimelineShot, at
   });
   out.segments.sort((a, b) => a.from - b.from);
   if (actor.speaks?.length) {
-    const ranges = actor.speaks.map(([a, b]): [number, number] => {
-      const wa = def.words.find((w, i) => (w.idx ?? i) === a), wb = def.words.find((w, i) => (w.idx ?? i) === b);
-      if (!wa || !wb) throw new Error(`${where}: speaks words ${a}-${b} not found`);
-      return [Math.round(wa.start_s * FPS), Math.round(wb.end_s * FPS)];
+    const total = def.timeline.total_frames;
+    const wordAt = (idx: number) => def.words.findIndex((w, n) => (w.idx ?? n) === idx);
+    const lines = actor.speaks.map(([a, b]) => {
+      const ia = wordAt(a), ib = wordAt(b);
+      if (ia < 0 || ib < 0) throw new Error(`${where}: speaks words ${a}-${b} not found`);
+      return [ia, ib] as [number, number];
     });
-    out.flap = flapTrack(def.env, ranges, def.timeline.total_frames);
+    out.spoken = lines.map(([a, b]): [number, number] => [Math.round(def.words[a].start_s * FPS), Math.round(def.words[b].end_s * FPS)]);
+    const talk = talkTrack(def.words, def.env, lines, total, FPS);
+    // around a line the mouth rests shut: 3 frames before, and after until the next key that sets expr or mouth
+    const stop = keys.filter((k) => k.expr || k.mouth !== undefined).map((k) => k.frame);
+    for (const [lo, hi] of out.spoken) {
+      const until = Math.min(span.end, stop.find((f) => f >= hi) ?? span.end, total);
+      for (let f = Math.max(span.start, lo - 3); f < until; f++) if (!talk[f]) talk[f] = REST;
+    }
+    out.talk = talk;
   }
   return out;
 };
@@ -345,18 +403,35 @@ export const resolveEpisode = (def: EpisodeV3Def): ResolvedEpisode => {
     const objects = (shot.objects ?? []).map((o): ResolvedObject => {
       const anchor =
         o.type === "gold_rock" ? o.peelAt : o.type === "coin_rain" ? o.from ?? "+0" : o.type === "plow" ? o.breakAt
-        : o.type === "flame" ? o.from : o.type === "drip" ? o.from ?? "+0" : undefined;
-      const r: ResolvedObject = { def: o, at: placeOf(o.at, holes, o.type === "plow" ? o.facing ?? 1 : 0, where), frame: anchor ? at(anchor, span, where) : undefined };
+        : o.type === "flame" ? o.from : o.type === "drip" ? o.from ?? "+0" : o.type === "bomb" ? o.from : undefined;
+      const r: ResolvedObject = { def: o, at: o.type === "beam" ? [0, 0, 0] : placeOf(o.at, holes, o.type === "plow" ? o.facing ?? 1 : 0, where), frame: anchor ? at(anchor, span, where) : undefined };
       if (o.type === "prop" && o.to) {
         r.path = [r.at, ...(o.via ?? []).map((v) => placeOf(v, holes, 0, where)), placeOf(o.to, holes, 0, where)];
         r.frame = at(o.from ?? "+0", span, where);
         r.out = at(o.until ?? "end", span, where);
+        if (o.hideBefore) r.appear = r.frame;
       }
       if (o.type === "prop" && o.gone) r.gone = at(o.gone, span, where);
+      if (o.type === "prop" && !o.to && o.from) r.appear = at(o.from, span, where);
       if (o.type === "mark") {
         if (/^[?X!]$/i.test(o.text.trim())) console.warn(`shot ${span.id}: mark "${o.text}" is a banned callout glyph (WORLD.md): paint a world sign or drop it`);
         r.frame = at(o.from ?? "+0", span, where);
         if (o.until) r.out = at(o.until, span, where);
+      }
+      if (o.type === "thumper" || o.type === "worm_spin" || o.type === "worm_rise") {
+        const fr: Record<string, number> = {};
+        for (const k of ["openAt", "pressAt", "beatFrom", "dim", "freezeAt", "spinAgainAt", "pretzelAt", "pretzelUntil", "riseAt", "capAt", "dropAt"] as const) { const a = (o as Record<string, unknown>)[k]; if (typeof a === "string") fr[k] = at(a, span, where); }
+        fr.from = at((o as { from?: Anchor }).from ?? "+0", span, where);
+        if (o.type === "thumper") {
+          fr.until = at(o.until ?? "end", span, where);
+          if (o.to) r.to = placeOf(o.to, holes, 0, where);
+        }
+        r.fr = fr;
+      }
+      if (o.type === "portal" || o.type === "beam") {
+        const fr: Record<string, number> = {};
+        for (const k of ["openAt", "closeAt", "glowFrom", "chargeFrom", "from", "until", "turnAt"] as const) { const a = (o as Record<string, unknown>)[k]; if (typeof a === "string") fr[k] = at(a, span, where); }
+        r.fr = fr;
       }
       if (o.type === "flame") {
         if (o.bloom) r.bloom = at(o.bloom, span, where);
@@ -373,7 +448,7 @@ export const resolveEpisode = (def: EpisodeV3Def): ResolvedEpisode => {
       area: A.area, spacing: A.spacing ?? [0.85, 1.2], from: span.start, march: A.march ?? 0,
       turnAt: A.turnAt ? at(A.turnAt, span, where) : undefined, flee: A.flee ?? 0, cards: [A.card ?? "soldier"].flat(), banners: A.banners ?? 0,
     };
-    return { def: shot, id: span.id, start: span.start, end: span.end, moves, actors, objects, vfx, signHits, crowd: buildCrowd(shot, holes, span, at, where), army, callouts, thenAt, gusts, shakes };
+    return { def: withDesertState(shot, span, at, where), id: span.id, start: span.start, end: span.end, moves, actors, objects, vfx, signHits, crowd: buildCrowd(shot, holes, span, at, where), army, callouts, thenAt, gusts, shakes };
   });
   return { def, total: def.timeline.total_frames, shots, holes };
 };
@@ -384,7 +459,7 @@ const TRANSITION_FRAMES = { dip_black: 7, dip_white: 6, flash: 5, whip: 6 } as c
 export const overlayAt = (ep: ResolvedEpisode, frame: number): { color: string; alpha: number } => {
   for (const s of ep.shots) {
     const t = s.def.out;
-    if (!t || t.type === "whip") continue;
+    if (!t || t.type === "whip" || t.type === "rewind") continue;
     const n = t.frames ?? TRANSITION_FRAMES[t.type];
     const d = frame - s.end;
     if (t.type === "flash") {

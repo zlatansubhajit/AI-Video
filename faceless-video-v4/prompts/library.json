@@ -248,6 +248,27 @@
    "widthFrac": 1.6,
    "bg": "magenta",
    "text": "the same burlap sack crumpled, held up by its top corner"
+  },
+  {
+   "id": "ski_mask_black",
+   "bg": "magenta",
+   "slot": "glasses",
+   "widthFrac": 2.5,
+   "text": "Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.\na plain black knitted ski mask (balaclava) covering the whole head, one slim wide slot across the eyes and an oval mouth hole below it (both show the flat background), ribbed knit lines, no logo (the mouth hole and the slim slot are cut in code, 0.46 head radii apart, so the eyes and the mouth show through)"
+  },
+  {
+   "id": "mst_short_black",
+   "bg": "magenta",
+   "slot": "moustache",
+   "widthFrac": 0.85,
+   "text": "Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.\na short neat near-black moustache, slightly arched, ends trimmed short and rounded (not curled)"
+  },
+  {
+   "id": "goggles_brass",
+   "bg": "magenta",
+   "slot": "glasses",
+   "widthFrac": 1.9,
+   "text": "Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.\nbig round brass aviator goggles with riveted rims and a thick dark leather strap running off both sides; the two round lenses are empty holes (background colour shows through) so drawn eyes show inside them"
   }
  ],
  "sheets": [
@@ -752,6 +773,294 @@
    "axis": "center",
    "noMirror": false,
    "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. one crisp green hundred-dollar banknote seen from above, lying flat, slightly bent at one corner, simplified cartoon design with a big 100 in each corner and an oval portrait frame left blank"
+  },
+  {
+   "id": "prop_cake",
+   "bg": "magenta",
+   "lengthHD": 0.7,
+   "axis": "upright_top",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a perfect round two-layer cake with white frosting, a red cherry on top and neat piped rosettes, on a white cake stand"
+  },
+  {
+   "id": "prop_cash_stack",
+   "bg": "magenta",
+   "lengthHD": 0.35,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. one thick stack of green hundred-dollar bills held by a paper band, seen at a slight angle from above"
+  },
+  {
+   "id": "prop_clapperboard",
+   "bg": "magenta",
+   "lengthHD": 0.6,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a classic film clapperboard: black slate with white diagonal stripes on the hinged clapper arm, the slate left blank"
+  },
+  {
+   "id": "prop_clapperboard_closed",
+   "bg": "magenta",
+   "lengthHD": 0.6,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a classic film clapperboard snapped shut: black slate with the white diagonal-striped clapper arm closed flat on top, the slate left blank, same design as the open clapperboard"
+  },
+  {
+   "id": "prop_dough_bowl",
+   "bg": "magenta",
+   "lengthHD": 0.55,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a big round steel mixing bowl heaped with a smooth pale lump of raw dough dusted with flour, a wooden spoon resting in it, seen from the front at a slight angle from above"
+  },
+  {
+   "id": "prop_duffel_open",
+   "bg": "magenta",
+   "lengthHD": 1.4,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a big black nylon duffel bag lying open, its zip pulled back, stuffed with banded stacks of green cash, two grey straps"
+  },
+  {
+   "id": "prop_exec_chair",
+   "bg": "magenta",
+   "lengthHD": 1.3,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a big comfortable high-back executive office chair in glossy black leather with deep button tufting, a tall padded headrest, thick padded armrests and a chrome swivel base, seen from a three-quarter side view with its seat facing screen left, empty"
+  },
+  {
+   "id": "prop_gear_bag",
+   "bg": "magenta",
+   "lengthHD": 1.3,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a heavy black tactical gear bag, zipped shut and bulging, two short grab handles on top and a long shoulder strap, a small grey patch with no writing"
+  },
+  {
+   "id": "prop_getaway_van",
+   "bg": "magenta",
+   "lengthHD": 4.4,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a plain dull grey panel van seen from the side, facing screen right, no windows in the back, no writing, slightly dirty, black tyres, no people"
+  },
+  {
+   "id": "prop_phone",
+   "bg": "magenta",
+   "lengthHD": 0.45,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a modern black smartphone seen from the front, thin gold edge, the screen lit pale blue with a simple green call icon"
+  },
+  {
+   "id": "prop_slot_a",
+   "bg": "magenta",
+   "lengthHD": 1.9,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a tall upright casino slot machine seen from the front: an arched pink and gold neon marquee on top, a lit screen with three spinning reels showing red sevens and cherries, a row of round glowing buttons, a coin tray, a purple and gold cabinet with chrome trim"
+  },
+  {
+   "id": "prop_slot_b",
+   "bg": "magenta",
+   "lengthHD": 1.9,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a tall upright casino slot machine seen from the front: an arched blue and gold neon marquee on top, a lit screen with three reels showing gold bars and diamonds, a row of round glowing buttons, a coin tray, a deep red and gold cabinet with chrome trim"
+  },
+  {
+   "id": "prop_swat_van",
+   "bg": "magenta",
+   "lengthHD": 4.8,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a black armoured SWAT van seen from the side, facing screen right, flat roof with a red and blue light bar, a bold white SWAT on its side, small barred windows, big black tyres, a front bull bar, no people"
+  },
+  {
+   "id": "prop_bill_long",
+   "bg": "magenta",
+   "lengthHD": 2.4,
+   "axis": "upright_top",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a ridiculously long white paper restaurant bill hanging straight down from its top edge, unrolled, rows and rows of grey lines and little price columns, curling at the bottom end"
+  },
+  {
+   "id": "prop_bill_tray",
+   "bg": "magenta",
+   "lengthHD": 0.5,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a small round silver serving tray seen from the front, slightly tilted, with a folded white restaurant bill on it"
+  },
+  {
+   "id": "prop_cigar",
+   "bg": "magenta",
+   "lengthHD": 0.25,
+   "axis": "diagonal",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a fat brown cigar with a red-and-gold band, its tip glowing orange with a little grey ash"
+  },
+  {
+   "id": "prop_envelope",
+   "bg": "magenta",
+   "lengthHD": 0.35,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a fat bulging brown paper envelope, the corners of green banknotes peeking out of its flap"
+  },
+  {
+   "id": "prop_fish_crate",
+   "bg": "magenta",
+   "lengthHD": 1.5,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a wooden crate full of silver fish, one enormous grey fish sticking up out of the top with its tail hanging over the edge"
+  },
+  {
+   "id": "prop_key_brass",
+   "bg": "magenta",
+   "lengthHD": 0.3,
+   "axis": "diagonal",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a big old brass door key with a round ornate bow and a chunky toothed bit"
+  },
+  {
+   "id": "prop_letter",
+   "bg": "magenta",
+   "lengthHD": 0.5,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. an official government letter on cream paper lying flat, seen from above: an ornate printed letterhead at the top with a small blue-white-red ribbon emblem, rows of grey typed lines, an empty space at the bottom right"
+  },
+  {
+   "id": "prop_letter_stamped",
+   "bg": "magenta",
+   "lengthHD": 0.5,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. the same official letter on cream paper, now with a big round red ink stamp pressed into the empty space at the bottom right (second state of prop_letter: attach it)"
+  },
+  {
+   "id": "prop_limo",
+   "bg": "magenta",
+   "lengthHD": 9.0,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a shiny black 1920s limousine seen exactly from the side, facing left: a long bonnet with a chrome radiator, round chrome headlamps, a tall square cabin with three windows, white-wall wheels, a running board along the side, a spare wheel at the back"
+  },
+  {
+   "id": "prop_newspaper",
+   "bg": "magenta",
+   "lengthHD": 1.3,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. an open 1920s broadsheet newspaper front page seen flat from the front: a bold black masthead band across the top made of blocky shapes (no readable words), one big sepia photo of the Eiffel Tower standing tall in the middle, grey columns of tiny lines down both sides, off-white paper"
+  },
+  {
+   "id": "prop_newspaper_pile",
+   "bg": "magenta",
+   "lengthHD": 0.9,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a tall, slightly leaning stack of about twelve folded old newspapers, off-white and yellowed, grey lines on the folded edges, uneven corners"
+  },
+  {
+   "id": "prop_phone_candlestick",
+   "bg": "magenta",
+   "lengthHD": 0.7,
+   "axis": "upright_top",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a black 1920s candlestick telephone: a tall slim upright stand with a flared mouthpiece on top and a round base, a cone-shaped earpiece hanging on a hook at the side on a cord"
+  },
+  {
+   "id": "prop_rubber_stamp",
+   "bg": "magenta",
+   "lengthHD": 0.35,
+   "axis": "upright_top",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a wooden rubber stamp: a round dark-wood knob handle on top, a short neck, a square red rubber pad at the bottom"
+  },
+  {
+   "id": "prop_suitcase",
+   "bg": "magenta",
+   "lengthHD": 1.1,
+   "axis": "upright_top",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a closed brown leather suitcase standing upright, its handle at the top, two brass clasps, two darker leather straps"
+  },
+  {
+   "id": "prop_suitcase_cash",
+   "bg": "magenta",
+   "lengthHD": 1.2,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. the same brown leather suitcase seen from the front with its lid swung open upward, packed to the brim with stacks of green banknotes in paper bands (second state of prop_suitcase: attach it)"
+  },
+  {
+   "id": "prop_phone_hand",
+   "bg": "magenta",
+   "lengthHD": 0.35,
+   "axis": "upright_top",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a black smartphone held upright, seen from the back-front edge: thin black body, the whole screen a flat plain mid-grey rectangle (the engine draws the screen), rounded corners"
+  },
+  {
+   "id": "prop_cap_red",
+   "bg": "green",
+   "lengthHD": 3.0,
+   "axis": "upright_top",
+   "noMirror": false,
+   "text": "red baseball cap, flat green #00FF00 background"
+  },
+  {
+   "id": "prop_chain_gold",
+   "bg": "green",
+   "lengthHD": 6.0,
+   "axis": "upright_top",
+   "noMirror": false,
+   "text": "gold cuban chain in a U loop, flat green #00FF00 background"
+  },
+  {
+   "id": "prop_chai_cup",
+   "bg": "magenta",
+   "lengthHD": 0.42,
+   "axis": "upright_top",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a small white paper cup of hot milky chai, light brown tea filling it to near the brim, a thin red band printed round the cup; no steam (the engine adds it)"
+  },
+  {
+   "id": "prop_glasses",
+   "bg": "magenta",
+   "lengthHD": 0.35,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a pair of round thin-rimmed black reading glasses held by one arm, folded open, seen from the front"
+  },
+  {
+   "id": "prop_lauki",
+   "bg": "magenta",
+   "lengthHD": 1.0,
+   "axis": "diagonal",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. one shiny fresh green bottle gourd (lauki): long, smooth and pale green with faint lighter streaks, a slightly fat bottom end and a short brown stem at the top"
+  },
+  {
+   "id": "prop_notebook",
+   "bg": "magenta",
+   "lengthHD": 0.4,
+   "axis": "upright_top",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn UPRIGHT with its handle at the top, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a small spiral pocket notepad held upright, open, cream ruled pages with a few scribbled blue lines, a blue ballpoint pen clipped to the spiral"
+  },
+  {
+   "id": "prop_register",
+   "bg": "magenta",
+   "lengthHD": 1.0,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a huge dusty government register seen from the front, closed: thick, cloth-bound in faded red with a cracked spine, yellowed page edges, a white paper label on the cover with ruled lines, grey dust on the top edge"
   }
  ],
  "textures": [
@@ -1052,6 +1361,208 @@
     {
      "id": "hair_wrap_blue",
      "text": "a dark blue cloth head wrap painted over the top half of the head instead of hair, tied in a small knot on the right side, a little black hair showing at the temples"
+    }
+   ]
+  },
+  {
+   "id": "parts_torsos_4",
+   "kind": "torso",
+   "items": [
+    {
+     "id": "tux_white",
+     "text": "a white tuxedo dinner jacket painted on the can: two wide white lapels edged in gold meeting in a V over a black shirt front, a black bow tie at the top centre, a gold pocket square on the left chest, two black buttons"
+    },
+    {
+     "id": "tactical_black",
+     "text": "a plain black tactical sweater: a dark grey chest rig painted on it, two straps crossing the chest, three dark grey pouches in a row across the stomach, a black belt with a grey buckle"
+    },
+    {
+     "id": "swat_vest_navy",
+     "text": "a dark navy body-armour vest over a black shirt: a light grey rectangular chest panel with the word SWAT in bold white block letters, four dark navy pouches across the stomach, a black belt"
+    }
+   ]
+  },
+  {
+   "id": "parts_hair_3",
+   "kind": "hair",
+   "items": [
+    {
+     "id": "hair_slick_silver",
+     "text": "slicked-back silver-grey hair combed straight back from a high hairline, a neat side part on the left, a few long comb lines"
+    }
+   ]
+  },
+  {
+   "id": "parts_hats_4",
+   "kind": "hat",
+   "items": [
+    {
+     "id": "hat_swat_helmet",
+     "text": "a black tactical helmet: a rounded dome with a short rim all round, a grey rail strip along the side, a clear visor flipped up on the front of the dome"
+    }
+   ]
+  },
+  {
+   "id": "parts_torsos_5",
+   "kind": "torso",
+   "items": [
+    {
+     "id": "suit_grey_vest",
+     "text": "a slick con man's grey three-piece suit painted on the can: two wide charcoal-grey lapels meeting in a V over a buttoned light-grey waistcoat, a white shirt collar and a dark red tie at the top centre, a white pocket square on the left chest, a thin gold watch chain across the waistcoat"
+    },
+    {
+     "id": "suit_brown_tweed",
+     "text": "a modest brown tweed work suit: narrow brown lapels in a V over a tan waistcoat with four small buttons, a white shirt collar, a short crooked green tie, small dark-brown speckles all over the brown cloth"
+    },
+    {
+     "id": "dress_plum_pearls",
+     "text": "a 1920s plum-purple drop-waist dress: a plain straight shape with a darker plum sash band low across the hips, a small round neckline at the top centre, a long string of white pearls painted in a loop down the chest"
+    },
+    {
+     "id": "police_tunic_navy",
+     "text": "a 1920s French policeman's dark navy tunic: a stiff red collar band at the top, two straight rows of round brass buttons down the front, a black belt with a brass buckle, a small silver badge on the left chest"
+    }
+   ]
+  },
+  {
+   "id": "parts_torsos_6",
+   "kind": "torso",
+   "items": [
+    {
+     "id": "suit_pinstripe_navy",
+     "text": "a 1920s gangster's dark navy double-breasted suit with thin white pinstripes: wide peaked lapels in a V over a white shirt and a bright red tie, a white pocket square, two rows of three dark buttons"
+    },
+    {
+     "id": "coat_work_olive",
+     "text": "a scrap dealer's olive-green work coat: a turned-down collar over a collarless striped shirt, a row of four big brown buttons, two big patch pockets, one brown leather patch near the bottom"
+    },
+    {
+     "id": "suit_check_tan",
+     "text": "a loud tan suit with a big brown checked pattern: wide lapels in a V over a mustard waistcoat, a white collar, a fat brown bow tie at the top centre"
+    },
+    {
+     "id": "waistcoat_red_stripes",
+     "text": "a dark-red waistcoat with four brass buttons over a white shirt with thin blue stripes, a white collar with a black string tie, a pocket-watch chain"
+    }
+   ]
+  },
+  {
+   "id": "parts_hair_4",
+   "kind": "hair",
+   "items": [
+    {
+     "id": "hair_slick_black",
+     "text": "slicked-back black hair combed straight back from the forehead, a sharp side part on the right, a few long comb lines"
+    },
+    {
+     "id": "hair_bob_black",
+     "text": "a short black 1920s bob: a smooth cap of hair with a straight blunt fringe across the forehead, following the circle's edge down both sides to cheek level"
+    },
+    {
+     "id": "hair_parted_brown",
+     "text": "short neat brown hair with a centre parting, combed flat to both sides"
+    }
+   ]
+  },
+  {
+   "id": "parts_hats_5",
+   "kind": "hat",
+   "items": [
+    {
+     "id": "hat_bowler_black",
+     "text": "a black bowler hat: a round hard dome with a narrow curled brim all round and a thin dark-grey band"
+    },
+    {
+     "id": "hat_cloche_plum",
+     "text": "a plum-purple 1920s cloche hat: a close bell shape pulled low over the top of the head, a narrow brim curving down at the sides, a darker ribbon band with a small flat bow on one side"
+    },
+    {
+     "id": "hat_kepi_navy",
+     "text": "a navy French police kepi: a flat round top tilted slightly forward, straight sides, a short black visor at the front, a thin red band and a small silver badge"
+    }
+   ]
+  },
+  {
+   "id": "parts_hats_6",
+   "kind": "hat",
+   "items": [
+    {
+     "id": "hat_fedora_grey",
+     "text": "a dark grey fedora: a pinched crown with a centre crease, a wide brim turned down at the front, a thick black band"
+    },
+    {
+     "id": "hat_flatcap_grey",
+     "text": "a grey tweed flat cap: a low rounded cap lying flat on the head with a short stiff peak at the front and a small button on top"
+    }
+   ]
+  },
+  {
+   "id": "parts_torsos_7",
+   "kind": "torso",
+   "items": [
+    {
+     "id": "tunic_desert_scarf",
+     "text": "a sand-beige hooded desert tunic, the hood down and folded flat behind the collar, a tattered khaki scarf wrapped twice round the top with frayed edges (no loose tails), a dark brown belt with two small square pouches"
+    }
+   ]
+  },
+  {
+   "id": "parts_torsos_8",
+   "kind": "torso",
+   "items": [
+    {
+     "id": "kurta_white_gamchha",
+     "text": "a plain white kurta: a short buttoned placket down the top centre with three small white buttons, a red-and-white checked gamchha towel lying over the left shoulder and hanging down the chest as a flat painted band"
+    },
+    {
+     "id": "shirt_sky_pocket",
+     "text": "a plain light sky-blue half-sleeve office shirt seen as a sleeveless can: a pointed white-edged collar at the top, a row of small white buttons down the centre, one chest pocket on the left with a blue pen clipped in it"
+    },
+    {
+     "id": "tshirt_maroon",
+     "text": "a plain maroon round-neck t-shirt: a darker maroon ribbed neck band at the top, one thin white horizontal stripe across the chest, nothing else"
+    },
+    {
+     "id": "kurta_nehru_jacket",
+     "text": "a cream kurta under a sleeveless saffron-brown Nehru jacket: the jacket covers both sides with a short stand-up collar, five round gold buttons down the centre, a white pen in the left chest pocket, the cream kurta showing in a narrow strip down the middle and below the jacket hem"
+    }
+   ]
+  },
+  {
+   "id": "parts_torsos_9",
+   "kind": "torso",
+   "items": [
+    {
+     "id": "shirt_check_green",
+     "text": "a green and white checked shirt: a small pointed collar, a row of small buttons down the centre, the checks drawn as a bold simple grid of thin dark green lines on light green"
+    }
+   ]
+  },
+  {
+   "id": "parts_hair_5",
+   "kind": "hair",
+   "items": [
+    {
+     "id": "hair_side_part_black",
+     "text": "short neat black hair with a clean side parting on the left, combed flat, a straight hairline across the forehead"
+    },
+    {
+     "id": "hair_puffy_black",
+     "text": "thick puffy black hair, a rounded volume on top with three short tufts sticking up, a slightly messy fringe"
+    }
+   ]
+  },
+  {
+   "id": "parts_hats_7",
+   "kind": "hat",
+   "items": [
+    {
+     "id": "hat_gandhi_topi",
+     "text": "a white Gandhi cap: a soft folded boat-shaped cotton cap, flat on top with a crease along the middle, sitting low and straight across the head"
+    },
+    {
+     "id": "hat_pagdi_saffron",
+     "text": "a saffron-orange village turban (pagdi): wrapped cloth in four broad layered bands with one tucked end at the front, sitting low on the head"
     }
    ]
   }

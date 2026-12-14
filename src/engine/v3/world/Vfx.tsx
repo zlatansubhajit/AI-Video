@@ -6,7 +6,9 @@ import { starTexture } from "./inserts";
 
 export type VfxKind = "nails" | "clods" | "rocks" | "splinters" | "dust" | "sparkle" | "steam" | "spark" | "flash" | "notes"
   /** world scale (MOTION.md): a billowing dust wall along a moving crowd's front line, embers rising, a ground crack */
-  | "dust_plume" | "embers" | "cracks";
+  | "dust_plume" | "embers" | "cracks"
+  /** 2-4 forked jagged bolts radiating from `at` to a radius of `scale` metres for 4 frames (shape changes every 2 f) */
+  | "lightning";
 export type VfxEvent = {
   kind: VfxKind;
   /** tint of dust, steam, sparkle and spark */
@@ -26,19 +28,29 @@ export type VfxEvent = {
 /** a soft light shaft for an open cone or cylinder (WORLD.md: no hard cones): additive, bright where the surface
  *  faces the lens and fading to nothing at the silhouette (Fresnel), fading along its length from the source
  *  (uv.y = 1 at the top of a CylinderGeometry) */
-export const beamMaterial = (color: string, strength = 0.35) =>
+export const beamMaterial = (color: string, strength = 0.35, flatSides = 0) =>
   new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
     side: THREE.DoubleSide,
-    uniforms: { uColor: { value: new THREE.Color(color) }, uK: { value: strength } },
-    vertexShader: `varying vec3 vN; varying vec3 vV; varying float vY;
-      void main() { vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); vY = uv.y; gl_Position = projectionMatrix * mv; }`,
-    fragmentShader: `uniform vec3 uColor; uniform float uK; varying vec3 vN; varying vec3 vV; varying float vY;
-      void main() { float face = pow(abs(dot(normalize(vN), normalize(vV))), 2.5); float along = mix(0.25, 1.0, smoothstep(0.0, 1.0, vY));
+    uniforms: { uColor: { value: new THREE.Color(color) }, uK: { value: strength }, uSides: { value: flatSides } },
+    vertexShader: `varying vec3 vN; varying vec3 vV; varying vec2 vUv2; varying float vY;
+      void main() { vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); vUv2 = uv; vY = uv.y; gl_Position = projectionMatrix * mv; }`,
+    // a round cone fades toward its silhouette; a window beam's flat sides (uSides > 0) fade toward their corners
+    fragmentShader: `uniform vec3 uColor; uniform float uK; uniform float uSides; varying vec3 vN; varying vec3 vV; varying vec2 vUv2; varying float vY;
+      void main() { float face = uSides > 0.0 ? 0.5 * sin(fract(vUv2.x * uSides) * 3.14159) : pow(abs(dot(normalize(vN), normalize(vV))), 2.5); float along = mix(0.25, 1.0, smoothstep(0.0, 1.0, vY));
         gl_FragColor = vec4(uColor * uK * face * along, 1.0); }`,
   });
+
+/** a visible light shaft (WORLD.md "Light shafts"): an open frustum from the light at `from` (radius r0) to where it
+ *  lands at `to` (r1), additive, brightest at the source. 32 sides for a lamp cone, 4 for a window beam. */
+export const lightShaft = (from: THREE.Vector3, to: THREE.Vector3, r0: number, r1: number, color: string, k: number, sides = 32) => {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, from.distanceTo(to), sides, 1, true), beamMaterial(color, k, sides <= 4 ? sides : 0));
+  m.position.copy(from).add(to).multiplyScalar(0.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), to.clone().sub(from).normalize());
+  return m;
+};
 
 type Solid = { geo: THREE.BufferGeometry; color: string; metal: number; count: number; life: number; speed: number; up: number; size: [number, number] };
 
@@ -171,15 +183,94 @@ export const buildVfx = (events: () => VfxEvent[]): Piece => {
     return cracks[i];
   };
 
+  // lightning: two additive ribbon meshes (a wide soft glow, a narrow hot core) rebuilt every frame from seeded polylines
+  const QUADS = 1400;
+  const ribbon = (core: boolean) => {
+    const g = new THREE.BufferGeometry();
+    const uv = new Float32Array(QUADS * 8), index = new Uint16Array(QUADS * 6);
+    for (let i = 0; i < QUADS; i++) {
+      uv.set([0, 0, 1, 0, 0, 1, 1, 1], i * 8);
+      index.set([i * 4, i * 4 + 1, i * 4 + 2, i * 4 + 1, i * 4 + 3, i * 4 + 2], i * 6);
+    }
+    const pos = new THREE.BufferAttribute(new Float32Array(QUADS * 12), 3);
+    pos.setUsage(THREE.DynamicDrawUsage);
+    g.setAttribute("position", pos);
+    g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+    g.setIndex(new THREE.BufferAttribute(index, 1));
+    const mat = new THREE.MeshBasicMaterial({ map: boltTex, color: "#ffffff", transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false });
+    const mesh = new THREE.Mesh(g, mat);
+    mesh.frustumCulled = false;
+    mesh.renderOrder = core ? 21 : 20;
+    root.add(mesh);
+    return { mesh, mat, pos, n: 0 };
+  };
+  const boltTex = canvasTexture(64, 8, (g) => {
+    const r = g.createLinearGradient(0, 0, 64, 0);
+    r.addColorStop(0, "rgba(255,255,255,0)");
+    r.addColorStop(0.5, "rgba(255,255,255,1)");
+    r.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = r;
+    g.fillRect(0, 0, 64, 8);
+  });
+  const glowBolt = ribbon(false), coreBolt = ribbon(true);
+  const camRight = new THREE.Vector3(), camUp = new THREE.Vector3();
+  /** 2-4 forked jagged bolts radiating from the event's point, in the plane facing the lens */
+  const lightning = (ctx: WorldCtx, ev: VfxEvent, n: number, t: number) => {
+    const cam = ctx.camera as THREE.PerspectiveCamera;
+    const origin = new THREE.Vector3(...ev.at);
+    camRight.set(1, 0, 0).applyQuaternion(cam.quaternion);
+    camUp.set(0, 1, 0).applyQuaternion(cam.quaternion);
+    // metres per pixel of a 1920 px frame at the bolt's distance: the bolt stays thick enough to read from far away
+    const mpp = (2 * cam.position.distanceTo(origin) * Math.tan((cam.fov * Math.PI) / 360)) / 1920;
+    const r = rng(700 + n * 37 + ev.frame + Math.floor(t / 2) * 101);
+    const reach = ev.scale ?? 1;
+    const quad = (b: typeof glowBolt, x0: number, y0: number, x1: number, y1: number, w0: number, w1: number) => {
+      if (b.n >= QUADS) return;
+      const dx = x1 - x0, dy = y1 - y0, l = Math.hypot(dx, dy) || 1e-6, ux = dx / l, uy = dy / l;
+      // overlap the neighbours by half a width so the joints stay closed
+      const ax = x0 - ux * w0 * 0.5, ay = y0 - uy * w0 * 0.5, bx = x1 + ux * w1 * 0.5, by = y1 + uy * w1 * 0.5;
+      const put = (k: number, x: number, y: number) => {
+        const p = origin.clone().addScaledVector(camRight, x).addScaledVector(camUp, y);
+        b.pos.setXYZ(b.n * 4 + k, p.x, p.y, p.z);
+      };
+      put(0, ax - uy * w0 * 0.5, ay + ux * w0 * 0.5); put(1, ax + uy * w0 * 0.5, ay - ux * w0 * 0.5);
+      put(2, bx - uy * w1 * 0.5, by + ux * w1 * 0.5); put(3, bx + uy * w1 * 0.5, by - ux * w1 * 0.5);
+      b.n++;
+    };
+    const bolt = (x: number, y: number, ang: number, len: number, w: number, segs: number, forks: boolean) => {
+      const step = len / segs, base = ang;
+      let px = x, py = y;
+      for (let j = 0; j < segs; j++) {
+        ang = base + (r() - 0.5) * 1.1;
+        const nx = px + Math.cos(ang) * step, ny = py + Math.sin(ang) * step;
+        const k0 = 1 - 0.6 * (j / segs), k1 = 1 - 0.6 * ((j + 1) / segs);
+        quad(glowBolt, px, py, nx, ny, w * 3.4 * k0, w * 3.4 * k1);
+        quad(coreBolt, px, py, nx, ny, w * k0, w * k1);
+        if (forks && j >= 2 && j <= 5 && r() < 0.42) bolt(nx, ny, base + (r() < 0.5 ? -1 : 1) * (0.5 + r() * 0.5), len * 0.45, w * 0.65, 5, false);
+        px = nx;
+        py = ny;
+      }
+    };
+    const count = 2 + Math.floor(r() * 3), w = 10 * mpp;
+    for (let i = 0; i < count; i++) bolt(0, 0, ((i + r() * 0.5) / count) * Math.PI * 2 + r() * 0.4, reach * (0.8 + 0.2 * r()), w, 9, true);
+    glowBolt.mat.color.set(ev.color ?? "#4dff7a").multiplyScalar(2.4);
+    coreBolt.mat.color.set(ev.color ?? "#4dff7a").lerp(new THREE.Color("#ffffff"), 0.75).multiplyScalar(2.2);
+  };
+
   const tint = new THREE.Color();
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), s = new THREE.Vector3();
   const update = (ctx: WorldCtx) => {
     for (const mesh of Object.values(meshes)) mesh.count = 0;
     for (const l of glows) l.intensity = 0;
+    glowBolt.n = coreBolt.n = 0;
     let used = 0, lit = 0, cracked = 0;
     events().forEach((ev, n) => {
       const t = ctx.frame - ev.frame;
       if (t < 0) return;
+      if (ev.kind === "lightning") {
+        if (t < 4) lightning(ctx, ev, n, t);
+        return;
+      }
       const r = rng(500 + n * 31 + ev.frame);
       const scale = ev.scale ?? 1;
       const [x0, y0, z0] = ev.at;
@@ -353,6 +444,11 @@ export const buildVfx = (events: () => VfxEvent[]): Piece => {
     for (const mesh of Object.values(meshes)) {
       mesh.instanceMatrix.needsUpdate = true;
       if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+    }
+    for (const b of [glowBolt, coreBolt]) {
+      b.mesh.visible = b.n > 0;
+      b.mesh.geometry.setDrawRange(0, b.n * 6);
+      b.pos.needsUpdate = true;
     }
     for (let i = used; i < sprites.length; i++) sprites[i].visible = false;
     for (let i = cracked; i < cracks.length; i++) cracks[i].visible = false;

@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { geomOf } from "./Cutout2D";
 import { hash } from "./poses";
 import { HD, AssetRec } from "./types";
+import { crowdMaterial } from "./crowdShade";
 
 /** sprite height (feet to helmet top plus a margin) and width, metres */
 const H = 1.95;
@@ -68,10 +69,9 @@ export type ArmyBanner = { rec: AssetRec; image: CanvasImageSource };
 const mesh = (tex: THREE.Texture, count: number) => {
   const geo = new THREE.PlaneGeometry(W, H);
   geo.translate(0, H / 2, 0);
-  const mat = new THREE.MeshBasicMaterial({ map: tex, alphaTest: 0.5, side: THREE.DoubleSide });
-  const m = new THREE.InstancedMesh(geo, mat, Math.max(1, count));
+  const m = new THREE.InstancedMesh(geo, crowdMaterial(tex, "army"), Math.max(1, count));
   m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5, side: THREE.DoubleSide });
-  m.castShadow = true;
+  m.castShadow = m.receiveShadow = true;
   m.frustumCulled = false;
   return m;
 };
@@ -83,7 +83,6 @@ export class ArmyField {
   private meshes: THREE.InstancedMesh[] = [];
   /** banner pivots: x, z, row, phase */
   private flags: { g: THREE.Group; pole: THREE.Mesh; x: number; z: number; row: number; ph: number }[] = [];
-  private flagMat: THREE.MeshBasicMaterial | null = null;
   /** QA: distinct soldier sprites in the block (the crowd rule wants at least 10) */
   readonly variants: number;
   get count() { return this.men.length; }
@@ -120,15 +119,15 @@ export class ArmyField {
       const r = banner.rec, len = 3.4, mpp = len / (r.lengthPx ?? Math.max(r.w, r.h));
       const geo = new THREE.PlaneGeometry(r.w * mpp, r.h * mpp);
       geo.translate(0, (r.h * mpp) / 2, 0);
-      this.flagMat = new THREE.MeshBasicMaterial({ map: tex, alphaTest: 0.5, side: THREE.DoubleSide });
+      const flagMat = crowdMaterial(tex, "banner");
       const depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5, side: THREE.DoubleSide });
       const deep = Math.min(rows - 1, 70);
       for (let b = 0; b < layout.banners; b++) {
         const row = 2 + Math.floor(hash(b, 1.3) * Math.max(1, deep - 2));
         const g = new THREE.Group();
-        const pole = new THREE.Mesh(geo, this.flagMat);
+        const pole = new THREE.Mesh(geo, flagMat);
         pole.customDepthMaterial = depth;
-        pole.castShadow = true;
+        pole.castShadow = pole.receiveShadow = true;
         g.add(pole);
         this.root.add(g);
         this.flags.push({ g, pole, x: area.x[0] + hash(b, 2.7) * (area.x[1] - area.x[0]), z: area.z[1] - row * dz, row, ph: hash(b, 4.1) * 6.28 });
@@ -145,7 +144,7 @@ export class ArmyField {
     return z;
   }
 
-  update(frame: number, camera: THREE.Camera, tint: [number, number, number], gust = 0) {
+  update(frame: number, camera: THREE.Camera, gust = 0) {
     const { march, turnAt, flee } = this.layout;
     const fled = turnAt !== undefined && frame >= turnAt;
     const moving = fled ? flee > 0 : march > 0;
@@ -167,10 +166,6 @@ export class ArmyField {
       f.g.rotation.y = Math.atan2(cam.x - f.g.position.x, cam.z - f.g.position.z);
       f.pole.rotation.z = 0.05 * Math.sin(frame / 22 + f.ph) + 0.02 * Math.sin(frame / 9 + f.ph * 2) - 0.12 * gust;
     }
-    this.flagMat?.color.setRGB(tint[0], tint[1], tint[2]);
-    for (const k of this.meshes) {
-      k.instanceMatrix.needsUpdate = true;
-      (k.material as THREE.MeshBasicMaterial).color.setRGB(tint[0], tint[1], tint[2]);
-    }
+    for (const k of this.meshes) k.instanceMatrix.needsUpdate = true;
   }
 }

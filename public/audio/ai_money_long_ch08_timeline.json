@@ -1,0 +1,117 @@
+{
+ "total_frames": 1285,
+ "shots": [
+  {
+   "id": "rain",
+   "start": 0,
+   "end": 41,
+   "firstWord": 0,
+   "lastWord": 4
+  },
+  {
+   "id": "story",
+   "start": 41,
+   "end": 100,
+   "firstWord": 5,
+   "lastWord": 11
+  },
+  {
+   "id": "nobody",
+   "start": 100,
+   "end": 201,
+   "firstWord": 12,
+   "lastWord": 23
+  },
+  {
+   "id": "crosses",
+   "start": 201,
+   "end": 304,
+   "firstWord": 24,
+   "lastWord": 33
+  },
+  {
+   "id": "the_bill",
+   "start": 304,
+   "end": 354,
+   "firstWord": 34,
+   "lastWord": 40
+  },
+  {
+   "id": "stops",
+   "start": 354,
+   "end": 419,
+   "firstWord": 41,
+   "lastWord": 44
+  },
+  {
+   "id": "ritas",
+   "start": 419,
+   "end": 518,
+   "firstWord": 45,
+   "lastWord": 55
+  },
+  {
+   "id": "slice",
+   "start": 518,
+   "end": 587,
+   "firstWord": 56,
+   "lastWord": 63
+  },
+  {
+   "id": "neighbours",
+   "start": 587,
+   "end": 683,
+   "firstWord": 64,
+   "lastWord": 75
+  },
+  {
+   "id": "way_up",
+   "start": 683,
+   "end": 807,
+   "firstWord": 76,
+   "lastWord": 91
+  },
+  {
+   "id": "way_down",
+   "start": 807,
+   "end": 917,
+   "firstWord": 92,
+   "lastWord": 104
+  },
+  {
+   "id": "at_once",
+   "start": 917,
+   "end": 948,
+   "firstWord": 105,
+   "lastWord": 107
+  },
+  {
+   "id": "you",
+   "start": 948,
+   "end": 995,
+   "firstWord": 108,
+   "lastWord": 115
+  },
+  {
+   "id": "index",
+   "start": 995,
+   "end": 1114,
+   "firstWord": 116,
+   "lastWord": 127
+  },
+  {
+   "id": "savings",
+   "start": 1114,
+   "end": 1178,
+   "firstWord": 128,
+   "lastWord": 134
+  },
+  {
+   "id": "five_cents",
+   "start": 1178,
+   "end": 1285,
+   "firstWord": 135,
+   "lastWord": 145
+  }
+ ]
+}

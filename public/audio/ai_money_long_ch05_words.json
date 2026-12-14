@@ -1,0 +1,1402 @@
+[
+ {
+  "idx": 0,
+  "word": "We've",
+  "start_s": 0.0,
+  "end_s": 0.34,
+  "duration_s": 0.34
+ },
+ {
+  "idx": 1,
+  "word": "seen",
+  "start_s": 0.34,
+  "end_s": 0.52,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 2,
+  "word": "something",
+  "start_s": 0.52,
+  "end_s": 0.78,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 3,
+  "word": "like",
+  "start_s": 0.78,
+  "end_s": 1.06,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 4,
+  "word": "this",
+  "start_s": 1.06,
+  "end_s": 1.26,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 5,
+  "word": "before.",
+  "start_s": 1.26,
+  "end_s": 1.66,
+  "duration_s": 0.4
+ },
+ {
+  "idx": 6,
+  "word": "In",
+  "start_s": 2.06,
+  "end_s": 2.14,
+  "duration_s": 0.08
+ },
+ {
+  "idx": 7,
+  "word": "the",
+  "start_s": 2.14,
+  "end_s": 2.26,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 8,
+  "word": "nineties,",
+  "start_s": 2.26,
+  "end_s": 2.7,
+  "duration_s": 0.44
+ },
+ {
+  "idx": 9,
+  "word": "the",
+  "start_s": 2.82,
+  "end_s": 2.9,
+  "duration_s": 0.08
+ },
+ {
+  "idx": 10,
+  "word": "next",
+  "start_s": 2.9,
+  "end_s": 3.1,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 11,
+  "word": "big",
+  "start_s": 3.1,
+  "end_s": 3.32,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 12,
+  "word": "thing",
+  "start_s": 3.32,
+  "end_s": 3.54,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 13,
+  "word": "was",
+  "start_s": 3.54,
+  "end_s": 3.74,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 14,
+  "word": "the",
+  "start_s": 3.74,
+  "end_s": 3.92,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 15,
+  "word": "internet.",
+  "start_s": 3.92,
+  "end_s": 4.24,
+  "duration_s": 0.32
+ },
+ {
+  "idx": 16,
+  "word": "And",
+  "start_s": 4.68,
+  "end_s": 4.84,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 17,
+  "word": "Lucent",
+  "start_s": 4.84,
+  "end_s": 5.04,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 18,
+  "word": "sold",
+  "start_s": 5.04,
+  "end_s": 5.34,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 19,
+  "word": "the",
+  "start_s": 5.34,
+  "end_s": 5.54,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 20,
+  "word": "equipment",
+  "start_s": 5.54,
+  "end_s": 5.76,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 21,
+  "word": "to",
+  "start_s": 5.76,
+  "end_s": 6.04,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 22,
+  "word": "build",
+  "start_s": 6.04,
+  "end_s": 6.2,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 23,
+  "word": "it.",
+  "start_s": 6.2,
+  "end_s": 6.48,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 24,
+  "word": "At",
+  "start_s": 6.74,
+  "end_s": 6.88,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 25,
+  "word": "its",
+  "start_s": 6.88,
+  "end_s": 7.02,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 26,
+  "word": "peak,",
+  "start_s": 7.02,
+  "end_s": 7.26,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 27,
+  "word": "it",
+  "start_s": 7.5,
+  "end_s": 7.58,
+  "duration_s": 0.08
+ },
+ {
+  "idx": 28,
+  "word": "was",
+  "start_s": 7.58,
+  "end_s": 7.7,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 29,
+  "word": "worth",
+  "start_s": 7.7,
+  "end_s": 7.9,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 30,
+  "word": "more",
+  "start_s": 7.9,
+  "end_s": 8.08,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 31,
+  "word": "than",
+  "start_s": 8.08,
+  "end_s": 8.24,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 32,
+  "word": "250",
+  "start_s": 8.24,
+  "end_s": 8.8,
+  "duration_s": 0.56
+ },
+ {
+  "idx": 33,
+  "word": "billion",
+  "start_s": 8.8,
+  "end_s": 9.2,
+  "duration_s": 0.4
+ },
+ {
+  "idx": 34,
+  "word": "dollars.",
+  "start_s": 9.2,
+  "end_s": 9.94,
+  "duration_s": 0.74
+ },
+ {
+  "idx": 35,
+  "word": "One",
+  "start_s": 9.94,
+  "end_s": 10.16,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 36,
+  "word": "of",
+  "start_s": 10.16,
+  "end_s": 10.26,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 37,
+  "word": "its",
+  "start_s": 10.26,
+  "end_s": 10.38,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 38,
+  "word": "customers",
+  "start_s": 10.38,
+  "end_s": 10.76,
+  "duration_s": 0.38
+ },
+ {
+  "idx": 39,
+  "word": "was",
+  "start_s": 10.76,
+  "end_s": 11.08,
+  "duration_s": 0.32
+ },
+ {
+  "idx": 40,
+  "word": "a",
+  "start_s": 11.08,
+  "end_s": 11.2,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 41,
+  "word": "young",
+  "start_s": 11.2,
+  "end_s": 11.38,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 42,
+  "word": "phone",
+  "start_s": 11.38,
+  "end_s": 11.66,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 43,
+  "word": "company",
+  "start_s": 11.66,
+  "end_s": 12.04,
+  "duration_s": 0.38
+ },
+ {
+  "idx": 44,
+  "word": "called",
+  "start_s": 12.04,
+  "end_s": 12.38,
+  "duration_s": 0.34
+ },
+ {
+  "idx": 45,
+  "word": "Winstar.",
+  "start_s": 12.38,
+  "end_s": 12.78,
+  "duration_s": 0.4
+ },
+ {
+  "idx": 46,
+  "word": "Winstar",
+  "start_s": 13.32,
+  "end_s": 13.58,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 47,
+  "word": "had",
+  "start_s": 13.58,
+  "end_s": 13.78,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 48,
+  "word": "big",
+  "start_s": 13.78,
+  "end_s": 13.98,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 49,
+  "word": "plans,",
+  "start_s": 13.98,
+  "end_s": 14.34,
+  "duration_s": 0.36
+ },
+ {
+  "idx": 50,
+  "word": "and",
+  "start_s": 14.34,
+  "end_s": 14.64,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 51,
+  "word": "not",
+  "start_s": 14.64,
+  "end_s": 14.78,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 52,
+  "word": "enough",
+  "start_s": 14.78,
+  "end_s": 14.96,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 53,
+  "word": "money.",
+  "start_s": 14.96,
+  "end_s": 15.22,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 54,
+  "word": "So",
+  "start_s": 15.66,
+  "end_s": 15.8,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 55,
+  "word": "Lucent",
+  "start_s": 15.8,
+  "end_s": 16.1,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 56,
+  "word": "offered",
+  "start_s": 16.1,
+  "end_s": 16.4,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 57,
+  "word": "it",
+  "start_s": 16.4,
+  "end_s": 16.54,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 58,
+  "word": "a",
+  "start_s": 16.54,
+  "end_s": 16.68,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 59,
+  "word": "credit",
+  "start_s": 16.68,
+  "end_s": 16.82,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 60,
+  "word": "line",
+  "start_s": 16.82,
+  "end_s": 17.06,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 61,
+  "word": "of",
+  "start_s": 17.06,
+  "end_s": 17.2,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 62,
+  "word": "up",
+  "start_s": 17.2,
+  "end_s": 17.32,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 63,
+  "word": "to",
+  "start_s": 17.32,
+  "end_s": 17.48,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 64,
+  "word": "two",
+  "start_s": 17.48,
+  "end_s": 17.72,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 65,
+  "word": "billion",
+  "start_s": 17.72,
+  "end_s": 18.0,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 66,
+  "word": "dollars.",
+  "start_s": 18.0,
+  "end_s": 18.08,
+  "duration_s": 0.08
+ },
+ {
+  "idx": 67,
+  "word": "To",
+  "start_s": 18.033,
+  "end_s": 18.9,
+  "duration_s": 0.867
+ },
+ {
+  "idx": 68,
+  "word": "buy",
+  "start_s": 18.9,
+  "end_s": 19.1,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 69,
+  "word": "equipment",
+  "start_s": 19.1,
+  "end_s": 19.4,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 70,
+  "word": "from",
+  "start_s": 19.4,
+  "end_s": 19.72,
+  "duration_s": 0.32
+ },
+ {
+  "idx": 71,
+  "word": "Lucent.",
+  "start_s": 19.72,
+  "end_s": 20.04,
+  "duration_s": 0.32
+ },
+ {
+  "idx": 72,
+  "word": "\"We",
+  "start_s": 20.56,
+  "end_s": 20.6,
+  "duration_s": 0.04
+ },
+ {
+  "idx": 73,
+  "word": "don't",
+  "start_s": 20.6,
+  "end_s": 20.86,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 74,
+  "word": "need",
+  "start_s": 20.86,
+  "end_s": 21.1,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 75,
+  "word": "all",
+  "start_s": 21.1,
+  "end_s": 21.36,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 76,
+  "word": "this",
+  "start_s": 21.36,
+  "end_s": 21.6,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 77,
+  "word": "yet.\"",
+  "start_s": 21.6,
+  "end_s": 21.86,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 78,
+  "word": "\"Think",
+  "start_s": 22.44,
+  "end_s": 22.52,
+  "duration_s": 0.08
+ },
+ {
+  "idx": 79,
+  "word": "of",
+  "start_s": 22.52,
+  "end_s": 22.66,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 80,
+  "word": "it",
+  "start_s": 22.66,
+  "end_s": 22.76,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 81,
+  "word": "as",
+  "start_s": 22.76,
+  "end_s": 22.92,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 82,
+  "word": "planning",
+  "start_s": 22.92,
+  "end_s": 23.2,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 83,
+  "word": "ahead.\"",
+  "start_s": 23.2,
+  "end_s": 23.6,
+  "duration_s": 0.4
+ },
+ {
+  "idx": 84,
+  "word": "A",
+  "start_s": 24.04,
+  "end_s": 24.16,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 85,
+  "word": "court",
+  "start_s": 24.16,
+  "end_s": 24.36,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 86,
+  "word": "later",
+  "start_s": 24.36,
+  "end_s": 24.64,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 87,
+  "word": "found",
+  "start_s": 24.64,
+  "end_s": 24.92,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 88,
+  "word": "that",
+  "start_s": 24.92,
+  "end_s": 25.18,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 89,
+  "word": "Lucent",
+  "start_s": 25.18,
+  "end_s": 25.48,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 90,
+  "word": "had",
+  "start_s": 25.48,
+  "end_s": 25.68,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 91,
+  "word": "pushed",
+  "start_s": 25.68,
+  "end_s": 25.88,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 92,
+  "word": "Winstar",
+  "start_s": 25.88,
+  "end_s": 26.3,
+  "duration_s": 0.42
+ },
+ {
+  "idx": 93,
+  "word": "to",
+  "start_s": 26.3,
+  "end_s": 26.52,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 94,
+  "word": "buy",
+  "start_s": 26.52,
+  "end_s": 26.74,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 95,
+  "word": "equipment",
+  "start_s": 26.74,
+  "end_s": 27.12,
+  "duration_s": 0.38
+ },
+ {
+  "idx": 96,
+  "word": "long",
+  "start_s": 27.12,
+  "end_s": 27.52,
+  "duration_s": 0.4
+ },
+ {
+  "idx": 97,
+  "word": "before",
+  "start_s": 27.52,
+  "end_s": 27.84,
+  "duration_s": 0.32
+ },
+ {
+  "idx": 98,
+  "word": "it",
+  "start_s": 27.84,
+  "end_s": 27.98,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 99,
+  "word": "was",
+  "start_s": 27.98,
+  "end_s": 28.08,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 100,
+  "word": "needed.",
+  "start_s": 28.08,
+  "end_s": 28.36,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 101,
+  "word": "Some",
+  "start_s": 28.36,
+  "end_s": 28.82,
+  "duration_s": 0.46
+ },
+ {
+  "idx": 102,
+  "word": "was",
+  "start_s": 28.82,
+  "end_s": 28.98,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 103,
+  "word": "never",
+  "start_s": 28.98,
+  "end_s": 29.26,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 104,
+  "word": "needed",
+  "start_s": 29.26,
+  "end_s": 29.52,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 105,
+  "word": "at",
+  "start_s": 29.52,
+  "end_s": 29.68,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 106,
+  "word": "all.",
+  "start_s": 29.68,
+  "end_s": 30.0,
+  "duration_s": 0.32
+ },
+ {
+  "idx": 107,
+  "word": "And",
+  "start_s": 30.32,
+  "end_s": 30.36,
+  "duration_s": 0.04
+ },
+ {
+  "idx": 108,
+  "word": "often,",
+  "start_s": 30.36,
+  "end_s": 30.66,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 109,
+  "word": "the",
+  "start_s": 30.88,
+  "end_s": 30.98,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 110,
+  "word": "boxes",
+  "start_s": 30.98,
+  "end_s": 31.26,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 111,
+  "word": "never",
+  "start_s": 31.26,
+  "end_s": 31.56,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 112,
+  "word": "even",
+  "start_s": 31.56,
+  "end_s": 31.82,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 113,
+  "word": "left",
+  "start_s": 31.82,
+  "end_s": 32.14,
+  "duration_s": 0.32
+ },
+ {
+  "idx": 114,
+  "word": "Lucent's",
+  "start_s": 32.14,
+  "end_s": 32.58,
+  "duration_s": 0.44
+ },
+ {
+  "idx": 115,
+  "word": "own",
+  "start_s": 32.58,
+  "end_s": 32.76,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 116,
+  "word": "warehouse.",
+  "start_s": 32.76,
+  "end_s": 33.16,
+  "duration_s": 0.4
+ },
+ {
+  "idx": 117,
+  "word": "In",
+  "start_s": 33.64,
+  "end_s": 33.74,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 118,
+  "word": "the",
+  "start_s": 33.74,
+  "end_s": 33.84,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 119,
+  "word": "notebook,",
+  "start_s": 33.84,
+  "end_s": 34.12,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 120,
+  "word": "those",
+  "start_s": 34.3,
+  "end_s": 34.44,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 121,
+  "word": "were",
+  "start_s": 34.44,
+  "end_s": 34.62,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 122,
+  "word": "sales.",
+  "start_s": 34.62,
+  "end_s": 34.88,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 123,
+  "word": "In",
+  "start_s": 35.32,
+  "end_s": 35.46,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 124,
+  "word": "the",
+  "start_s": 35.46,
+  "end_s": 35.56,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 125,
+  "word": "warehouse,",
+  "start_s": 35.56,
+  "end_s": 35.84,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 126,
+  "word": "they",
+  "start_s": 36.0,
+  "end_s": 36.06,
+  "duration_s": 0.06
+ },
+ {
+  "idx": 127,
+  "word": "were",
+  "start_s": 36.06,
+  "end_s": 36.2,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 128,
+  "word": "just",
+  "start_s": 36.2,
+  "end_s": 36.4,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 129,
+  "word": "boxes.",
+  "start_s": 36.4,
+  "end_s": 36.74,
+  "duration_s": 0.34
+ },
+ {
+  "idx": 130,
+  "word": "In",
+  "start_s": 37.26,
+  "end_s": 37.36,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 131,
+  "word": "April",
+  "start_s": 37.36,
+  "end_s": 37.58,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 132,
+  "word": "2001,",
+  "start_s": 37.58,
+  "end_s": 38.4,
+  "duration_s": 0.82
+ },
+ {
+  "idx": 133,
+  "word": "Winstar",
+  "start_s": 38.6,
+  "end_s": 38.82,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 134,
+  "word": "went",
+  "start_s": 38.82,
+  "end_s": 39.04,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 135,
+  "word": "bankrupt.",
+  "start_s": 39.04,
+  "end_s": 39.42,
+  "duration_s": 0.38
+ },
+ {
+  "idx": 136,
+  "word": "So",
+  "start_s": 39.94,
+  "end_s": 40.02,
+  "duration_s": 0.08
+ },
+ {
+  "idx": 137,
+  "word": "did",
+  "start_s": 40.04,
+  "end_s": 40.14,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 138,
+  "word": "other",
+  "start_s": 40.14,
+  "end_s": 40.36,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 139,
+  "word": "customers.",
+  "start_s": 40.36,
+  "end_s": 40.76,
+  "duration_s": 0.4
+ },
+ {
+  "idx": 140,
+  "word": "The",
+  "start_s": 41.24,
+  "end_s": 41.42,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 141,
+  "word": "loans",
+  "start_s": 41.42,
+  "end_s": 41.64,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 142,
+  "word": "weren't",
+  "start_s": 41.64,
+  "end_s": 41.92,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 143,
+  "word": "Lucent's",
+  "start_s": 41.92,
+  "end_s": 42.26,
+  "duration_s": 0.34
+ },
+ {
+  "idx": 144,
+  "word": "only",
+  "start_s": 42.26,
+  "end_s": 42.48,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 145,
+  "word": "problem,",
+  "start_s": 42.48,
+  "end_s": 42.8,
+  "duration_s": 0.32
+ },
+ {
+  "idx": 146,
+  "word": "but",
+  "start_s": 43.18,
+  "end_s": 43.34,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 147,
+  "word": "in",
+  "start_s": 43.34,
+  "end_s": 43.46,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 148,
+  "word": "two",
+  "start_s": 43.46,
+  "end_s": 43.66,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 149,
+  "word": "years",
+  "start_s": 43.66,
+  "end_s": 43.9,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 150,
+  "word": "it",
+  "start_s": 43.9,
+  "end_s": 44.1,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 151,
+  "word": "lost",
+  "start_s": 44.1,
+  "end_s": 44.32,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 152,
+  "word": "more",
+  "start_s": 44.32,
+  "end_s": 44.58,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 153,
+  "word": "than",
+  "start_s": 44.58,
+  "end_s": 44.72,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 154,
+  "word": "half",
+  "start_s": 44.72,
+  "end_s": 44.9,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 155,
+  "word": "its",
+  "start_s": 44.9,
+  "end_s": 45.06,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 156,
+  "word": "sales.",
+  "start_s": 45.06,
+  "end_s": 45.3,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 157,
+  "word": "Its",
+  "start_s": 45.78,
+  "end_s": 45.96,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 158,
+  "word": "shares",
+  "start_s": 45.96,
+  "end_s": 46.18,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 159,
+  "word": "fell",
+  "start_s": 46.18,
+  "end_s": 46.5,
+  "duration_s": 0.32
+ },
+ {
+  "idx": 160,
+  "word": "from",
+  "start_s": 46.5,
+  "end_s": 46.7,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 161,
+  "word": "around",
+  "start_s": 46.7,
+  "end_s": 46.96,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 162,
+  "word": "eighty",
+  "start_s": 46.96,
+  "end_s": 47.119,
+  "duration_s": 0.159
+ },
+ {
+  "idx": 163,
+  "word": "dollars",
+  "start_s": 47.119,
+  "end_s": 47.3,
+  "duration_s": 0.181
+ },
+ {
+  "idx": 164,
+  "word": "to",
+  "start_s": 47.3,
+  "end_s": 47.82,
+  "duration_s": 0.52
+ },
+ {
+  "idx": 165,
+  "word": "less",
+  "start_s": 47.82,
+  "end_s": 48.02,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 166,
+  "word": "than",
+  "start_s": 48.02,
+  "end_s": 48.24,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 167,
+  "word": "one.",
+  "start_s": 48.24,
+  "end_s": 48.44,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 168,
+  "word": "Tens",
+  "start_s": 48.88,
+  "end_s": 49.0,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 169,
+  "word": "of",
+  "start_s": 49.0,
+  "end_s": 49.24,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 170,
+  "word": "thousands",
+  "start_s": 49.24,
+  "end_s": 49.56,
+  "duration_s": 0.32
+ },
+ {
+  "idx": 171,
+  "word": "of",
+  "start_s": 49.56,
+  "end_s": 49.7,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 172,
+  "word": "people",
+  "start_s": 49.7,
+  "end_s": 49.98,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 173,
+  "word": "lost",
+  "start_s": 49.98,
+  "end_s": 50.28,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 174,
+  "word": "their",
+  "start_s": 50.28,
+  "end_s": 50.48,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 175,
+  "word": "jobs.",
+  "start_s": 50.48,
+  "end_s": 50.76,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 176,
+  "word": "And",
+  "start_s": 51.22,
+  "end_s": 51.34,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 177,
+  "word": "here's",
+  "start_s": 51.34,
+  "end_s": 51.7,
+  "duration_s": 0.36
+ },
+ {
+  "idx": 178,
+  "word": "the",
+  "start_s": 51.7,
+  "end_s": 51.86,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 179,
+  "word": "strange",
+  "start_s": 51.86,
+  "end_s": 52.18,
+  "duration_s": 0.32
+ },
+ {
+  "idx": 180,
+  "word": "part.",
+  "start_s": 52.18,
+  "end_s": 52.54,
+  "duration_s": 0.36
+ },
+ {
+  "idx": 181,
+  "word": "Lucent",
+  "start_s": 52.86,
+  "end_s": 53.06,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 182,
+  "word": "was",
+  "start_s": 53.06,
+  "end_s": 53.22,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 183,
+  "word": "right.",
+  "start_s": 53.22,
+  "end_s": 53.5,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 184,
+  "word": "The",
+  "start_s": 53.84,
+  "end_s": 54.02,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 185,
+  "word": "internet",
+  "start_s": 54.02,
+  "end_s": 54.3,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 186,
+  "word": "really",
+  "start_s": 54.3,
+  "end_s": 54.64,
+  "duration_s": 0.34
+ },
+ {
+  "idx": 187,
+  "word": "did",
+  "start_s": 54.64,
+  "end_s": 54.92,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 188,
+  "word": "change",
+  "start_s": 54.92,
+  "end_s": 55.16,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 189,
+  "word": "everything.",
+  "start_s": 55.16,
+  "end_s": 55.62,
+  "duration_s": 0.46
+ },
+ {
+  "idx": 190,
+  "word": "It",
+  "start_s": 55.62,
+  "end_s": 56.24,
+  "duration_s": 0.62
+ },
+ {
+  "idx": 191,
+  "word": "just",
+  "start_s": 56.24,
+  "end_s": 56.42,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 192,
+  "word": "didn't",
+  "start_s": 56.42,
+  "end_s": 56.7,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 193,
+  "word": "change",
+  "start_s": 56.7,
+  "end_s": 56.88,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 194,
+  "word": "fast",
+  "start_s": 56.88,
+  "end_s": 57.16,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 195,
+  "word": "enough",
+  "start_s": 57.16,
+  "end_s": 57.4,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 196,
+  "word": "to",
+  "start_s": 57.4,
+  "end_s": 57.54,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 197,
+  "word": "pay",
+  "start_s": 57.54,
+  "end_s": 57.68,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 198,
+  "word": "the",
+  "start_s": 57.68,
+  "end_s": 57.8,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 199,
+  "word": "bills.",
+  "start_s": 57.8,
+  "end_s": 58.0,
+  "duration_s": 0.2
+ }
+]

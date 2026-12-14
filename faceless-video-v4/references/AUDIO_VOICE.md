@@ -3,7 +3,7 @@
 ## The target voice
 
 One male narrator, American English, a bright energetic storyteller with wide intonation; pitch median about
-150-170 Hz; fast and continuous (3.3 words/s); compressed, always over a light music bed.
+150-170 Hz; fast and continuous (3.5-4.5 words/s, about 3.7; the pace comes from the script, never from atempo); compressed, always over a light music bed.
 
 **Never clone the reference narrator.** Clone only a voice the user owns or has licensed.
 
@@ -33,7 +33,7 @@ docker compose run --rm remotion python3 scripts/v3/build_audio.py --slug <slug>
 | step | reads | writes (in `public/audio/`) |
 |---|---|---|
 | synth_voice | `script.json` narration | `<slug>_voice.wav` (48 kHz mono, -16 LUFS), `<slug>_align.json` |
-| align_words | voice, align | `<slug>_words.json`, `<slug>_env.json` (loudness per frame, drives mouth flaps) |
+| align_words | voice, align | `<slug>_words.json` (with each word's letter times when the engine reports them: they shape the mouths), `<slug>_env.json` (loudness per frame: how far the mouths open) |
 | build_timeline | words, `script.json` | `<slug>_timeline.json` (`total_frames`, shot start/end) |
 | build_audio | voice, words, timeline, `script.json` | `<slug>_mix.mp3` |
 

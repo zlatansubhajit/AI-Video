@@ -1,10 +1,15 @@
 # Story: <title>
 Slug: <slug>
-Length target: 40-60 s (<n> words, about <s> s)
+Length target: 55-75 s (<n> words, about <s> s)
 Pivot: <the "You see," line, or "omitted (reason)">
 
 ## Logline
 <one sentence: who, the trick or problem, the ironic outcome>
+
+## Research (checked <YYYY-MM-DD>)
+- Trending keywords: <phrase: evidence>
+- Existing videos: <title, views, angle; the angle this story takes instead>
+- Sources: <title, URL>
 
 ## Beats
 <!-- follow references/SCRIPT_FORMULA.md -->
@@ -32,5 +37,5 @@ Pivot: <the "You see," line, or "omitted (reason)">
 <one or two sentences>
 
 ## Narration
-<!-- 130-190 words of spoken English, in paragraphs. This text is what the voice reads: SCRIPT.md must
+<!-- 200-280 words of spoken English (SCRIPT_FORMULA.md structure), in paragraphs. This text is what the voice reads: SCRIPT.md must
      match it word for word. -->

@@ -46,6 +46,8 @@ Beats    "#### Beats" table under each shot: one row per event on one track, in 
          Tracks: CAM, ENV (wind, clouds, particles), LIGHT, VFX, SFX, OUT (transition into the next shot),
          and per character <id>.body | .head | .eyes | .brows | .mouth | .hand_f | .hand_b | .legs | .prop
          (hand_f = the hand nearer the camera). A beat moves one or two parts; listeners react 6-10 frames later.
+         A spoken line (Speaks) gets 1-3 .eyes or .brows rows, each on the word that turns the feeling, and never a
+         .mouth row: the engine lip-syncs it.
 -->
 
 ## Cast
@@ -100,7 +102,7 @@ Narration: <the first 9 words>
 Look: <what the viewer sees, one line>
 Location: farm | Light: day
 Imitates: R1 (medium shot with action)
-Camera: base MS (dist 2.4, h 1.35, fov 34) | REVEAL_OUT at w5-6 dur 40 | HOLD_PUSH 0.0015
+Camera: base MS (dist 2.4, h 1.35, fov 34) | REVEAL_OUT at w5-6 dur 40 | ARC 30 | HOLD_PUSH 0.004
 Cast: farmer left of the sign, action hammer from +0; expr determined@+0, smug@w4
 World: sign; field cracked, no holes
 Motion: windmill, smoke, clouds

@@ -4,6 +4,8 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { TextureBank } from "../cutout/textures";
 import type { AssetSet } from "../cutout/types";
+import { painted } from "./painters";
+import type { ModelBank } from "./models";
 
 export type Piece = { root: THREE.Object3D; update?: (ctx: WorldCtx) => void };
 
@@ -11,7 +13,7 @@ export type Piece = { root: THREE.Object3D; update?: (ctx: WorldCtx) => void };
 export const WIND = { value: new THREE.Vector2() };
 
 /** bend a card's top with the wind (after instancing, so neighbours sway together and gusts all lean one way) */
-const sway = (m: THREE.Material) => {
+export const sway = (m: THREE.Material) => {
   m.onBeforeCompile = (sh) => {
     sh.uniforms.uWind = WIND;
     sh.vertexShader = sh.vertexShader
@@ -58,6 +60,37 @@ export type WorldState = {
   gust?: number;
   /** city: 0 closed .. 1 wide open */
   gateOpen?: number;
+  /** casino: red/blue police light pulse from the far doors */
+  police?: boolean;
+  /** vault: bare shelves and one paper band */
+  shelvesEmpty?: boolean;
+  /** vault: the cold lamp one step dimmer */
+  lampDim?: boolean;
+  /** vault replica: global frame the film camera's tally light comes on */
+  tallyFrom?: number;
+  /** van: global frame of a passing car's headlight sweep */
+  headlightAt?: number;
+  /** getaway van: global frame the cash bags start glowing green */
+  cashGlowFrom?: number;
+  /** casino street: [arrive, leave] global frames of the SWAT van card */
+  swatVan?: [number, number];
+  /** hotel salon: 0 morning .. 1 evening .. 2 night (eases over then.fade) */
+  salonTime?: number;
+  /** hotel salon: 0 closed .. 1 burst open */
+  doorsOpen?: number;
+  /** harbour: global frame the liner stops alongside (it slides in linearly over shipDur frames; unset = already there) */
+  ship?: number;
+  shipDur?: number;
+  /** fbi_office read as the 1920s: no modern phone */
+  period?: boolean;
+  /** macro_tabletop by day: curtains drawn, one window shaft */
+  roomDay?: boolean;
+  /** desert (global frames; shots.ts writes anchor strings, resolve.ts turns them into numbers, so the world only sees numbers): sand ripple rings travel toward thumper_spot from this frame, with dust puffs */
+  ripples?: number | string;
+  /** desert: a dune hump at (2,0,-6) rises from `start` (default 0) to `to` (0..1) over `dur` frames from `from` */
+  bulge?: { from: number | string; to: number; dur?: number; start?: number };
+  /** desert: a huge soft shadow sweeps across the play area (x from -22 to 22 unless `x`) from `from` over `dur` */
+  shadow?: { from: number | string; dur?: number; x?: [number, number] };
 };
 
 export type WorldCtx = {
@@ -66,15 +99,17 @@ export type WorldCtx = {
   camera: THREE.Camera;
   night: boolean;
   glow: number;
-  cloud: string;
   /** the preset's fog colour (the backdrop fades into it) */
   fog: string;
+  /** backdrop share of the fog colour (LightPreset3.haze) */
+  haze: number;
   state: WorldState;
 };
 
 export const WORLD_TEXTURES = [
   "tex_cracked_earth", "tex_tilled_soil", "tex_grass", "tex_roof_tiles_grey", "tex_plaster_white", "tex_wood_planks",
   "tex_red_brick", "tex_barn_boards_red", "tex_cobblestone", "tex_dirt_path", "tex_sign_wood_blank",
+  "tex_city_wall_stone", "tex_red_lacquer",
   "tex_sunflower_head", "tex_leaf", "tex_grass_tuft", "tex_dead_grass_tuft",
   "tex_mars_regolith", "tex_mars_cracked", "tex_hab_canvas", "tex_hab_floor", "tex_screen_alert", "tex_screen_feed", "tex_potato_leaf",
 ];
@@ -87,10 +122,10 @@ const FALLBACK: Record<string, string> = {
 
 export type Mats = ReturnType<typeof createMaterials>;
 
-export const createMaterials = (set: AssetSet, bank: TextureBank) => {
+export const createMaterials = (set: AssetSet, bank: TextureBank, models: ModelBank = new Map()) => {
   const std = new Map<string, THREE.MeshStandardMaterial>();
   const map = (id: string) => {
-    const t = bank.get(id);
+    const t = painted(id) ?? bank.get(id);
     if (t) {
       t.wrapS = t.wrapT = THREE.RepeatWrapping;
       t.needsUpdate = true;
@@ -122,14 +157,14 @@ export const createMaterials = (set: AssetSet, bank: TextureBank) => {
     let m = std.get(key);
     if (!m) {
       const t = bank.get(id) ?? null;
-      m = new THREE.MeshStandardMaterial({ map: t, color: t ? "#ffffff" : fallback, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.95, metalness: 0 });
+      m = new THREE.MeshStandardMaterial({ map: t, color: t ? "#ffffff" : fallback, alphaTest: 0.5, alphaToCoverage: true, side: THREE.DoubleSide, roughness: 0.95, metalness: 0 });
       // grass is never frozen (MOTION.md): every tuft card sways
       if (id.includes("grass_tuft")) sway(m);
       std.set(key, m);
     }
     return m;
   };
-  return { set, bank, map, textured, flat, cutout };
+  return { set, bank, models, map, textured, flat, cutout };
 };
 
 export const rng = (seed: number) => {

@@ -8,7 +8,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FPS = 30
-PACE_WPS = 3.3
+PACE_WPS = 3.7  # SCRIPT_FORMULA.md (Ricks Clips calibration)
 SKILL_DIR = os.path.join(ROOT, "faceless-video-v4")
 PROMPTS = os.path.join(SKILL_DIR, "prompts")
 ENGINE = os.path.join(ROOT, "src", "engine", "v3")

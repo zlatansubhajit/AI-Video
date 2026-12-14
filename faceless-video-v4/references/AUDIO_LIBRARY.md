@@ -1,8 +1,8 @@
 # Audio library
 
-Reusable music and SFX made by the user for earlier videos. **Check this list before writing a cue sheet**: reuse
-what fits, re-time it, and ask the user only for sounds nothing here covers. At the end of every video, add its new
-cue files here (SKILL.md phase 8).
+Reusable music and SFX from earlier videos. **Check this list before writing a cue sheet**: reuse
+what fits, re-time it, and make only the sounds nothing here covers (`fv-audio`). At the very end of every video,
+`fv-promote` adds its new files here (SKILL.md phase 11).
 
 Where the files live (git-ignored: the user's audio stays on disk; this catalog is tracked):
 
@@ -22,6 +22,18 @@ Where the files live (git-ignored: the user's audio stays on disk; this catalog 
 | `tension/pipa_dread_drone.wav` | tension | 8.0 s | the calm pipa tune over a low uneasy drone | dread, a villain realising something | stopping_150000 |
 | `battle/retreat_drums_horn.wav` | battle | 4.0 s | fast war drums and a horn blast | a charge, a retreat, a stampede | stopping_150000 |
 | `triumph/pipa_flourish_button.wav` | triumph | 3.0 s | one bright pipa flourish ending on a gong | the ironic last line, a button ending | stopping_150000 |
+| `drama/z_heist_drama_pulse.wav` | drama | 11.0 s | synth: driving low pulse and hits (original, scripts/v4/heist_audio.py) | a blast, a charge in, the stakes peak | billionaire_ran_his_own_heist |
+| `intrigue/z_heist_noir_intrigue.wav` | intrigue | 18.5 s | synth: noir bass walk and soft keys | a con, a heist set-up, the explainer middle (low-pass for flashbacks) | billionaire_ran_his_own_heist |
+| `tension/z_heist_tension_drone.wav` | tension | 8.0 s | synth: low uneasy drone | a threat on the phone, waiting, dread | billionaire_ran_his_own_heist |
+| `triumph/z_heist_triumph_stab.wav` | triumph | 3.0 s | synth: one bright stab ending | the ironic last line | billionaire_ran_his_own_heist |
+| `intrigue/paris_noir_jazz.wav` | intrigue | 20.0 s | ElevenLabs SFX endpoint: 1920s noir jazz, muted trumpet, brushed snare, upright bass | Paris/con-man intrigue; loops | sold_eiffel_tower_twice |
+| `tension/paris_tension_strings.wav` | tension | 10.0 s | ElevenLabs SFX endpoint: low string tremolo, soft pizzicato pulse | suspense, a deal going wrong; loops | sold_eiffel_tower_twice |
+| `comedy/paris_musette_sneaky.wav` | comedy | 20.0 s | ElevenLabs SFX endpoint: sneaky French accordion musette waltz, pizzicato | sly comedy, a scam going well; loops | sold_eiffel_tower_twice |
+| `triumph/paris_brass_button.wav` | triumph | 4.0 s | ElevenLabs SFX endpoint: big-band brass hit, low dun-dun ending | closing sting | sold_eiffel_tower_twice |
+| `drama/emperor_brass_choir.wav` | drama | 20.0 s | ElevenLabs SFX endpoint: evil-emperor low brass, choir pads, big drums; hard start | a villain arrives, a conquest | doom_lands_in_phulera |
+| `comedy/village_harmonium_tabla.wav` | comedy | 20.0 s | ElevenLabs SFX endpoint: cheeky Indian village comedy, harmonium, tabla, bansuri, sitar; loops | Indian stories, village comedy | doom_lands_in_phulera |
+| `tension/dhol_showdown.wav` | tension | 16.0 s | ElevenLabs SFX endpoint: dhol-driven comic showdown | a mock-heroic entrance, an argument | doom_lands_in_phulera |
+| `tension/rise_to_loop.wav` | tension | 10.0 s | ElevenLabs SFX endpoint: rising tension (peak near 6.5 s) | a loop join, a build | doom_lands_in_phulera |
 
 ## SFX
 
@@ -58,3 +70,121 @@ Where the files live (git-ignored: the user's audio stays on disk; this catalog 
 | `whoosh_long_airy` | 3.6 s | a long airy fly-over whoosh with a faint murmur | stopping_150000 |
 | `wind_gust_dust` | 2.0 s | a light wind gust with a little dust | stopping_150000 |
 | `wind_room_tone` | 2.5 s | light wind, room tone for a silence (loop it) | stopping_150000 |
+| `heist_amb_casino_floor` | 12.0 s | synth: casino floor room tone, slot chimes (loop it) | billionaire_ran_his_own_heist |
+| `heist_amb_siren_far` | 5.0 s | synth: distant police siren (loop it) | billionaire_ran_his_own_heist |
+| `heist_amb_van_idle` | 5.0 s | synth: van engine idling (loop it) | billionaire_ran_his_own_heist |
+| `heist_amb_vault_hum` | 6.0 s | synth: low vault air hum (loop it) | billionaire_ran_his_own_heist |
+| `heist_amb_warehouse_hum` | 6.0 s | synth: big empty warehouse room tone (loop it) | billionaire_ran_his_own_heist |
+| `heist_blast` | 2.2 s | synth: an explosion with a low tail | billionaire_ran_his_own_heist |
+| `heist_bomb_beep` | 0.12 s | synth: one timer beep (repeat it) | billionaire_ran_his_own_heist |
+| `heist_car_pass` | 2.2 s | synth: a vehicle pulling away | billionaire_ran_his_own_heist |
+| `heist_cash_riffle` | 0.7 s | synth: a riffle through a stack of bills | billionaire_ran_his_own_heist |
+| `heist_clapper` | 0.3 s | synth: a film clapperboard snap | billionaire_ran_his_own_heist |
+| `heist_cloth` | 0.8 s | ElevenLabs: a cloth rustle (replaces the synth) | billionaire_ran_his_own_heist |
+| `heist_hammer` | 0.9 s | synth: a hammer blow on wood | billionaire_ran_his_own_heist |
+| `heist_phone_ring` | 0.45 s | synth: one phone ring burst (repeat it) | billionaire_ran_his_own_heist |
+| `heist_pop` | 0.11 s | synth: a tiny pop, a key tap | billionaire_ran_his_own_heist |
+| `heist_walla_swell` | 2.1 s | synth: a crowd murmur swelling | billionaire_ran_his_own_heist |
+| `stamp_thunk` | 0.5 s | synth: a rubber stamp thumped on a letter (`scripts/v4/eiffel_audio.py`) | sold_eiffel_tower_twice |
+| `paper_slap` | 0.8 s | ElevenLabs: a newspaper or letter laid flat on a table (replaces the synth) | sold_eiffel_tower_twice |
+| `paper_rustle` | 1.8 s | ElevenLabs: a newspaper or letters crinkling (replaces the synth) | sold_eiffel_tower_twice |
+| `envelope_slip` | 1.0 s | ElevenLabs: an envelope slid into a hand (replaces the synth) | sold_eiffel_tower_twice |
+| `key_lock` | 1.0 s | synth: a key, tumblers and a bolt sliding home (bolt lands at 0.6 s) | sold_eiffel_tower_twice |
+| `chandelier_tinkle` | 2.0 s | synth: crystal drops tinkling in a gust | sold_eiffel_tower_twice |
+| `suitcase_latch` | 0.8 s | ElevenLabs: a lid dropped shut, two catches clicking (replaces the synth) | sold_eiffel_tower_twice |
+| `bill_unroll` | 1.4 s | synth: a long paper roll flapping open, the end landing on stone | sold_eiffel_tower_twice |
+| `rotary_dial` | 2.2 s | synth: a candlestick phone lifted, three digits dialled | sold_eiffel_tower_twice |
+| `door_burst` | 1.8 s | synth: double doors kicked in, splinters, bounce off the walls | sold_eiffel_tower_twice |
+| `ship_horn` | 3.2 s | synth: a deep two-note liner horn | sold_eiffel_tower_twice |
+| `cigar_puff` | 1.2 s | ElevenLabs: a draw on a cigar, the ember crackling (replaces the synth) | sold_eiffel_tower_twice |
+| `coin_palm` | 0.7 s | synth: a coin pinging into a palm | sold_eiffel_tower_twice |
+| `limo_pull_away` | 4.0 s | synth: an old car idling up and driving off, panning left | sold_eiffel_tower_twice |
+| `cafe_murmur` | 10.0 s | synth: café chatter, cutlery and cups (one-shot, covers a 9 s setup) | sold_eiffel_tower_twice |
+| `amb_tower_base_day` | 14.0 s | synth: Paris boulevard: breeze, far traffic, sparrows, a horn (loop; auto-plays under `tower_base`) | sold_eiffel_tower_twice |
+| `amb_hotel_salon_day` | 12.0 s | synth: a grand room: room tone, clock tick, muffled corridor (loop; auto-plays under `hotel_salon`) | sold_eiffel_tower_twice |
+| `amb_macro_tabletop_day` | 10.0 s | synth: a heavy curtained room, clock tick, far street (loop; auto-plays under `macro_tabletop`) | sold_eiffel_tower_twice |
+| `amb_fbi_office_day` | 10.0 s | synth: office: lamp buzz, clock, a typewriter in the next room (loop; auto-plays under `fbi_office`) | sold_eiffel_tower_twice |
+| `amb_harbour_ny_night` | 14.0 s | synth: night dock: water lap, idling liner, rope creak, bell buoy (loop; auto-plays under `harbour_ny`) | sold_eiffel_tower_twice |
+| `car_vintage_drive_off` | 6.0 s | ElevenLabs: 1920s car starts, revs and drives off over cobbles with an awooga horn | sold_eiffel_tower_twice |
+| `car_vintage_putter` | 5.0 s | ElevenLabs: 1920s car engine puttering (loop under a car ride) | sold_eiffel_tower_twice |
+| `ship_horn_steam` | 6.0 s | ElevenLabs: deep steamship horn with a harbour echo | sold_eiffel_tower_twice |
+| `amb_harbour_night_real` | 10.0 s | ElevenLabs: night harbour: water lap on a hull, engine rumble, ropes, gull (loop) | sold_eiffel_tower_twice |
+| `amb_paris_street_day_real` | 10.0 s | ElevenLabs: 1920s Paris street by day: cart, pigeons, chatter (loop) | sold_eiffel_tower_twice |
+| `amb_hotel_room_clock_real` | 10.0 s | ElevenLabs: quiet grand room, ticking clock (loop; very quiet, mix about -24 dB) | sold_eiffel_tower_twice |
+| `cash_register_kaching` | 3.5 s | ElevenLabs: paper receipt unrolling then a brass cash register ka-ching | sold_eiffel_tower_twice |
+| `rubber_stamp` | 0.8 s | ElevenLabs: wooden rubber stamp thunk on paper (quiet file, normalise) | sold_eiffel_tower_twice |
+| `key_turn_heavy_lock` | 1.8 s | ElevenLabs: skeleton key turning in a heavy lock | sold_eiffel_tower_twice |
+| `door_kick_splinter` | 1.5 s | ElevenLabs: door kicked in, splintering crash | sold_eiffel_tower_twice |
+| `police_whistle` | 1.5 s | ElevenLabs: one long police whistle blast | sold_eiffel_tower_twice |
+| `phone_candlestick_dial` | 3.0 s | ElevenLabs: 1920s candlestick phone dialled | sold_eiffel_tower_twice |
+| `iron_tower_groan` | 2.5 s | ElevenLabs: huge iron tower creak and groan | sold_eiffel_tower_twice |
+| `men_ooh_murmur` | 2.0 s | ElevenLabs: group of men low impressed 'ooh' | sold_eiffel_tower_twice |
+| `banknotes_counted` | 3.0 s | ElevenLabs: banknotes counted out by hand | sold_eiffel_tower_twice |
+| `brass_sting_ominous` | 2.5 s | ElevenLabs: low ominous brass stab | sold_eiffel_tower_twice |
+| `amb_cafe_night_real` | 10.0 s | ElevenLabs: Paris cafe at night, glasses, chatter (loop) | sold_eiffel_tower_twice |
+| `amb_quiet_room_clock_real` | 8.0 s | ElevenLabs: quiet curtained room, slow clock, far street (loop; very quiet) | sold_eiffel_tower_twice |
+| `amb_police_office_typewriter_real` | 8.0 s | ElevenLabs: police office, typewriter clacks, clock (loop) | sold_eiffel_tower_twice |
+| `hmph_female` | 1.0 s | ElevenLabs: a woman's dismissive 'hmph' | sold_eiffel_tower_twice |
+| `coin_saucer` | 1.0 s | ElevenLabs: a coin dropped on a café saucer | sold_eiffel_tower_twice |
+| `rust_flakes_cobble` | 1.5 s | ElevenLabs: rust flakes rattling down onto cobbles | sold_eiffel_tower_twice |
+| `banknotes_palm_slap` | 1.2 s | ElevenLabs: crisp banknotes slapped into a palm | sold_eiffel_tower_twice |
+| `bolt_tap_stone` | 0.8 s | ElevenLabs: a single iron bolt tapped and dropped on stone (quiet file, normalise) | sold_eiffel_tower_twice |
+| `wallet_open` | 0.9 s | ElevenLabs: a leather wallet opened | sold_eiffel_tower_twice |
+| `footsteps_run` | 2.0 s | ElevenLabs: quick running footsteps on wood | sold_eiffel_tower_twice |
+| `dune_phonk_140_intro` (music/comedy) | 20.0 s | ElevenLabs SFX endpoint: drift phonk 140 BPM, distorted 808, cowbell lead (clips; low-pass it for a muffled intro) | dune_worm_bluetooth |
+| `dune_phonk_140_drop` (music/drama) | 20.0 s | ElevenLabs SFX endpoint: heavy drift phonk drop 140 BPM, 808 slides, cowbell, claps; loops | dune_worm_bluetooth |
+| `dune_tension_drone` (music/tension) | 16.0 s | ElevenLabs SFX endpoint: dark desert tension drone bed (quiet file) | dune_worm_bluetooth |
+| `braam_open` | 4.0 s | ElevenLabs: huge cinematic low brass braam hit with decaying tail | dune_worm_bluetooth |
+| `braam_swell` | 3.5 s | ElevenLabs: low brass swell into a short braam | dune_worm_bluetooth |
+| `braam_low_tail` | 12.0 s | ElevenLabs: very low sustained braam/sub drone tail (loop; flows into braam_open) | dune_worm_bluetooth |
+| `sand_hiss` | 3.5 s | ElevenLabs: sand hissing off giant scales | dune_worm_bluetooth |
+| `worm_growl` | 2.5 s | ElevenLabs: deep guttural giant-creature growl | dune_worm_bluetooth |
+| `worm_roar` | 4.5 s | ElevenLabs: gigantic monster roar | dune_worm_bluetooth |
+| `sand_explosion` | 3.0 s | ElevenLabs: sand explosion burst and fall | dune_worm_bluetooth |
+| `riser` | 4.0 s | ElevenLabs: cinematic tension riser | dune_worm_bluetooth |
+| `rumble_rising` | 5.0 s | ElevenLabs: ground rumble rising in intensity | dune_worm_bluetooth |
+| `rumble_deep` | 10.0 s | ElevenLabs: steady deep earth rumble (loop) | dune_worm_bluetooth |
+| `heartbeat_loop` | 4.0 s | ElevenLabs: slow heavy heartbeat pairs (loop) | dune_worm_bluetooth |
+| `chime_connect` | 1.5 s | ElevenLabs: generic two-note rising device-connected chime | dune_worm_bluetooth |
+| `vhs_rewind` | 1.2 s | ElevenLabs: VHS tape rewind squeal | dune_worm_bluetooth |
+| `wind_desert` | 6.0 s | ElevenLabs: desert wind bed (loop; quiet file) | dune_worm_bluetooth |
+| `metal_scrape` | 3.0 s | ElevenLabs: heavy metal dragged over sand and gravel (loop) | dune_worm_bluetooth |
+| `metal_thud_sand` | 1.5 s | ElevenLabs: heavy metal slammed into sand | dune_worm_bluetooth |
+| `switch_click` | 0.8 s | ElevenLabs: chunky plastic switch click | dune_worm_bluetooth |
+| `panel_clacks` | 1.2 s | ElevenLabs: two metal panels snapping open | dune_worm_bluetooth |
+| `hand_slap` | 0.6 s | ElevenLabs: hand slap on hard plastic (quiet file, normalise) | dune_worm_bluetooth |
+| `volume_beep` | 0.5 s | ElevenLabs: digital volume-up beep | dune_worm_bluetooth |
+| `vine_boom` | 2.0 s | ElevenLabs: vine-boom style low bass hit | dune_worm_bluetooth |
+| `tape_stop` | 1.5 s | ElevenLabs: tape-stop pitch drop | dune_worm_bluetooth |
+| `chain_jingle` | 1.2 s | ElevenLabs: heavy gold chain jingle | dune_worm_bluetooth |
+| `shutter` | 0.6 s | ElevenLabs: phone camera shutter | dune_worm_bluetooth |
+| `whoosh_a` | 1.0 s | ElevenLabs: punchy fast whoosh | dune_worm_bluetooth |
+| `whoosh_b` | 1.0 s | ElevenLabs: gritty sand-air whoosh | dune_worm_bluetooth |
+| `sub_drop` | 1.6 s | Mixkit 2303 (Mixkit free licence: no Content ID): deep electronic bass drop | doom_lands_in_phulera |
+| `thunder_a` | 2.2 s | Mixkit 1300 (Mixkit free licence: no Content ID): close thunder crack with rumble | doom_lands_in_phulera |
+| `thunder_b` | 2.0 s | Mixkit 1279 (Mixkit free licence: no Content ID): fast dry thunder impact | doom_lands_in_phulera |
+| `record_scratch` | 1.2 s | Freesound 683321 (CC0): DJ record scratch | doom_lands_in_phulera |
+| `rooster_far` | 2.0 s | Mixkit 1761 (Mixkit free licence: no Content ID): a cock crow (low it for distance) | doom_lands_in_phulera |
+| `tea_slurp` | 1.1 s | Mixkit 3207 (Mixkit free licence: no Content ID): a soft cheeky slurp | doom_lands_in_phulera |
+| `ground_slam` | 2.2 s | Mixkit 1703 (Mixkit free licence: no Content ID): explosion with falling rock debris (hero landing) | doom_lands_in_phulera |
+| `gauntlet_zap_a` | 0.6 s | Mixkit 2595 (Mixkit free licence: no Content ID): short electric zap | doom_lands_in_phulera |
+| `gauntlet_zap_b` | 0.6 s | Mixkit 2597 (Mixkit free licence: no Content ID): short static zap | doom_lands_in_phulera |
+| `book_slam` | 1.1 s | Freesound 836521 (CC0): a heavy book dropped on a table | doom_lands_in_phulera |
+| `buzzer_wrong` | 0.7 s | Mixkit 950 (Mixkit free licence: no Content ID): game-show wrong-answer buzz | doom_lands_in_phulera |
+| `chair_scrape` | 0.9 s | Freesound 161225 (CC0): plastic chair dragged on stone | doom_lands_in_phulera |
+| `sandal_steps` | 3.0 s | Mixkit 540 (Mixkit free licence: no Content ID): footsteps on dry ground (loop it) | doom_lands_in_phulera |
+| `bansuri_riff` | 2.0 s | Mixkit 2312 (Mixkit free licence: no Content ID): short bright Indian flute phrase | doom_lands_in_phulera |
+| `cartoon_boop` | 0.8 s | Mixkit 2894 (Mixkit free licence: no Content ID): cartoon boing hit | doom_lands_in_phulera |
+| `dhol_stomp` | 0.9 s | Freesound 536872 (CC0): one dholak bass hit | doom_lands_in_phulera |
+| `pen_scribble` | 3.3 s | Freesound 347150 (CC0): pen writing on paper (quiet) | doom_lands_in_phulera |
+| `men_arguing` | 5.0 s | Mixkit 458 (Mixkit free licence: no Content ID): angry male crowd, no clear words | doom_lands_in_phulera |
+| `charge_whine` | 0.9 s | Mixkit 1679 (Mixkit free licence: no Content ID): sci-fi weapon charging up | doom_lands_in_phulera |
+| `blast_zap` | 1.0 s | Mixkit 1681 (Mixkit free licence: no Content ID): laser weapon shot | doom_lands_in_phulera |
+| `balloon_deflate` | 1.2 s | Mixkit 3052 (Mixkit free licence: no Content ID): balloon deflating raspberry | doom_lands_in_phulera |
+| `portal_open` | 2.0 s | Mixkit 2345 (Mixkit free licence: no Content ID): magic whoosh, a portal opening | doom_lands_in_phulera |
+| `yoink` | 0.7 s | Mixkit 2888 (Mixkit free licence: no Content ID): cartoon slide, a snatch | doom_lands_in_phulera |
+| `portal_shut` | 0.7 s | Mixkit 2608 (Mixkit free licence: no Content ID): short vacuum suck, a portal closing | doom_lands_in_phulera |
+| `chai_ahh` | 2.3 s | Mixkit 2832 (Mixkit free licence: no Content ID): slurp then a satisfied "ahh" | doom_lands_in_phulera |
+| `portal_hum` | - | ElevenLabs: swirling portal hum (loop) | doom_lands_in_phulera |
+| `glasses_off` | - | ElevenLabs: glasses taken off, a tiny click | doom_lands_in_phulera |
+| `amb_village_loop` | 18.1 s | ElevenLabs: Indian village afternoon: sparrows, goat bell, light wind (seamless loop; mix about -26 dB) | doom_lands_in_phulera |

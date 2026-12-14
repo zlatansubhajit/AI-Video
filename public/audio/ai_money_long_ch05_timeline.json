@@ -1,0 +1,187 @@
+{
+ "total_frames": 1764,
+ "shots": [
+  {
+   "id": "before",
+   "start": 0,
+   "end": 60,
+   "firstWord": 0,
+   "lastWord": 5
+  },
+  {
+   "id": "internet",
+   "start": 60,
+   "end": 138,
+   "firstWord": 6,
+   "lastWord": 15
+  },
+  {
+   "id": "sold",
+   "start": 138,
+   "end": 200,
+   "firstWord": 16,
+   "lastWord": 23
+  },
+  {
+   "id": "peak",
+   "start": 200,
+   "end": 296,
+   "firstWord": 24,
+   "lastWord": 34
+  },
+  {
+   "id": "customer",
+   "start": 296,
+   "end": 398,
+   "firstWord": 35,
+   "lastWord": 45
+  },
+  {
+   "id": "plans",
+   "start": 398,
+   "end": 468,
+   "firstWord": 46,
+   "lastWord": 53
+  },
+  {
+   "id": "credit",
+   "start": 468,
+   "end": 539,
+   "firstWord": 54,
+   "lastWord": 66
+  },
+  {
+   "id": "to_buy",
+   "start": 539,
+   "end": 615,
+   "firstWord": 67,
+   "lastWord": 71
+  },
+  {
+   "id": "yet",
+   "start": 615,
+   "end": 671,
+   "firstWord": 72,
+   "lastWord": 77
+  },
+  {
+   "id": "ahead",
+   "start": 671,
+   "end": 719,
+   "firstWord": 78,
+   "lastWord": 83
+  },
+  {
+   "id": "court",
+   "start": 719,
+   "end": 774,
+   "firstWord": 84,
+   "lastWord": 91
+  },
+  {
+   "id": "pushed",
+   "start": 774,
+   "end": 849,
+   "firstWord": 92,
+   "lastWord": 100
+  },
+  {
+   "id": "never_needed",
+   "start": 849,
+   "end": 908,
+   "firstWord": 101,
+   "lastWord": 106
+  },
+  {
+   "id": "never_left",
+   "start": 908,
+   "end": 1007,
+   "firstWord": 107,
+   "lastWord": 116
+  },
+  {
+   "id": "notebook",
+   "start": 1007,
+   "end": 1058,
+   "firstWord": 117,
+   "lastWord": 122
+  },
+  {
+   "id": "boxes",
+   "start": 1058,
+   "end": 1116,
+   "firstWord": 123,
+   "lastWord": 129
+  },
+  {
+   "id": "april",
+   "start": 1116,
+   "end": 1156,
+   "firstWord": 130,
+   "lastWord": 132
+  },
+  {
+   "id": "bankrupt",
+   "start": 1156,
+   "end": 1235,
+   "firstWord": 133,
+   "lastWord": 139
+  },
+  {
+   "id": "loans",
+   "start": 1235,
+   "end": 1298,
+   "firstWord": 140,
+   "lastWord": 146
+  },
+  {
+   "id": "half",
+   "start": 1298,
+   "end": 1371,
+   "firstWord": 147,
+   "lastWord": 156
+  },
+  {
+   "id": "shares",
+   "start": 1371,
+   "end": 1464,
+   "firstWord": 157,
+   "lastWord": 167
+  },
+  {
+   "id": "jobs",
+   "start": 1464,
+   "end": 1535,
+   "firstWord": 168,
+   "lastWord": 175
+  },
+  {
+   "id": "strange",
+   "start": 1535,
+   "end": 1584,
+   "firstWord": 176,
+   "lastWord": 180
+  },
+  {
+   "id": "right",
+   "start": 1584,
+   "end": 1613,
+   "firstWord": 181,
+   "lastWord": 183
+  },
+  {
+   "id": "changed",
+   "start": 1613,
+   "end": 1667,
+   "firstWord": 184,
+   "lastWord": 189
+  },
+  {
+   "id": "bills",
+   "start": 1667,
+   "end": 1764,
+   "firstWord": 190,
+   "lastWord": 199
+  }
+ ]
+}

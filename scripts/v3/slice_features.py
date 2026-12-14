@@ -17,6 +17,10 @@ import imaging as im
 from common import ROOT, die, library, read_json, rel, write_json
 
 
+# The engine draws a sprite as-is on the screen-left side (nose on the image's right edge); these were drawn the other way.
+FLIP = {"brow_thick_angry", "brow_droop"}
+
+
 def find_items(alpha):
     """Boxes [(x0, y0, x1, y1)] of the separate drawings on a keyed sheet."""
     mask = ndimage.binary_dilation(alpha > 40, iterations=6)
@@ -92,6 +96,58 @@ def add_code_features(feat_dir, manifest):
     manifest["assets"]["mouth_sip"] = {"file": "features/mouth_sip.png", "w": w + 16, "h": h + 16, "cx": (w + 16) / 2, "cy": (h + 16) / 2, "kind": "feature", "sheet": "mouths"}
 
 
+def add_lidded_eyes(feat_dir, manifest):
+    """Lid line over a solid black half-oval, sized from eye_dot. Image centre = centre of the full eye_dot oval, so blinks do not jump.
+    specs: (id, lid angle in degrees (+ = down toward the image's right/nose edge), visible fraction of the oval, oval shift in ow)"""
+    dot = np.array(Image.open(os.path.join(feat_dir, "eye_dot.png")))
+    ys, xs = np.where(dot[..., 3] > 20)
+    ow, oh = int(xs.max() - xs.min() + 1), int(ys.max() - ys.min() + 1)
+    ink = tuple(int(v) for v in dot[dot[..., 3] > 200][:, :3].mean(0)) + (255,)
+    k, ext = 4, 30
+    W, H = round(2.3 * ow) + 16, oh + 2 * ext + 16
+    specs = [("eye_lidded", 0, .7, 0), ("eye_lidded_angry", 15, .7, 0), ("eye_lidded_tired", -12, .5, 0),
+             ("eye_sly", 0, .6, .55), ("eye_half", 0, .35, 0)]
+    for name, ang, vis, shift in specs:
+        cx, cy = W * k / 2, H * k / 2
+        t = np.tan(np.radians(ang))
+        ly = cy - oh * k / 2 + (1 - vis) * oh * k  # lid height at the image's centre column
+        ox = cx + shift * ow * k
+        eye = Image.new("L", (W * k, H * k), 0)
+        ImageDraw.Draw(eye).ellipse([ox - 1.05 * ow * k / 2, cy - oh * k / 2, ox + 1.05 * ow * k / 2, cy + oh * k / 2], fill=255)
+        below = Image.new("L", eye.size, 0)  # half-plane under the lid line
+        ImageDraw.Draw(below).polygon([(0, ly - cx * t), (W * k, ly + (W * k - cx) * t), (W * k, H * k), (0, H * k)], fill=255)
+        img = Image.new("RGBA", eye.size, ink[:3] + (0,))
+        img.putalpha(Image.fromarray(np.minimum(np.array(eye), np.array(below))))
+        d = ImageDraw.Draw(img)
+        half, lw = 1.15 * ow * k, round(0.13 * oh * k)
+        p0, p1 = (cx - half, ly - half * t), (cx + half, ly + half * t)
+        d.line([p0, p1], fill=ink, width=lw)
+        for q in (p0, p1):
+            d.ellipse([q[0] - lw / 2, q[1] - lw / 2, q[0] + lw / 2, q[1] + lw / 2], fill=ink)
+        img.resize((W, H), Image.LANCZOS).save(os.path.join(feat_dir, name + ".png"))
+        manifest["assets"][name] = {"file": f"features/{name}.png", "w": W, "h": H, "cx": W / 2, "cy": H / 2, "kind": "feature", "sheet": "eyes"}
+
+
+def pad_closed_line(feat_dir, manifest):
+    """A blink goes eye_half -> eye_closed_line: put the line 0.03 * oh below the eye_half lid (0.15 * oh below the centre),
+    so the lid only ever moves down. Pads the top of the sprite; its image centre stays the middle of the (taller) image."""
+    path = os.path.join(feat_dir, "eye_closed_line.png")
+    dot = np.array(Image.open(os.path.join(feat_dir, "eye_dot.png")))
+    ys = np.where(dot[..., 3] > 20)[0]
+    oh = ys.max() - ys.min() + 1
+    img = Image.open(path).convert("RGBA")
+    a = np.array(img)[..., 3].astype(float)
+    h = a.shape[0]
+    yc = (a.sum(1) * np.arange(h)).sum() / a.sum()  # centre row of the line's ink
+    pt = int(np.ceil(2 * (0.18 * oh - (yc - h / 2))))
+    if pt <= 0:
+        return
+    out = Image.new("RGBA", (img.width, h + pt), (0, 0, 0, 0))
+    out.paste(img, (0, pt))
+    out.save(path)
+    manifest["assets"]["eye_closed_line"].update({"h": h + pt, "cy": (h + pt) / 2})
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--in", dest="src", default="assets_src/v4/lib/raw")
@@ -123,6 +179,8 @@ def main():
             crop = rgba[y0 + ty0:y0 + ty1, x0 + tx0:x0 + tx1]
             pad = np.zeros((crop.shape[0] + 16, crop.shape[1] + 16, 4), np.float32)
             pad[8:-8, 8:-8] = crop
+            if item["id"] in FLIP:
+                pad = pad[:, ::-1]
             im.save_rgba(pad, os.path.join(feat_dir, item["id"] + ".png"))
             manifest["assets"][item["id"]] = {"file": f"features/{item['id']}.png", "w": pad.shape[1], "h": pad.shape[0],
                                               "cx": pad.shape[1] / 2, "cy": pad.shape[0] / 2, "kind": "feature", "sheet": sheet["sheet"]}
@@ -130,6 +188,8 @@ def main():
         manifest["refSize"][sheet["sheet"]] = (ref["h"] if sheet["refDim"] == "h" else ref["w"]) - 16
         print(f"OK      {sheet['id']}: {len(items)} sprites")
     add_code_features(feat_dir, manifest)
+    add_lidded_eyes(feat_dir, manifest)
+    pad_closed_line(feat_dir, manifest)
     write_json(os.path.join(out, "manifest.json"), manifest)
     sys.exit(1 if failed else 0)
 

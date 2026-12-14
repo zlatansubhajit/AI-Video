@@ -1,0 +1,159 @@
+{
+ "total_frames": 1590,
+ "shots": [
+  {
+   "id": "not_alone",
+   "start": 0,
+   "end": 60,
+   "firstWord": 0,
+   "lastWord": 3
+  },
+  {
+   "id": "amd",
+   "start": 60,
+   "end": 163,
+   "firstWord": 4,
+   "lastWord": 12
+  },
+  {
+   "id": "shares",
+   "start": 163,
+   "end": 281,
+   "firstWord": 13,
+   "lastWord": 23
+  },
+  {
+   "id": "cent",
+   "start": 281,
+   "end": 330,
+   "firstWord": 24,
+   "lastWord": 27
+  },
+  {
+   "id": "one_cent",
+   "start": 330,
+   "end": 361,
+   "firstWord": 28,
+   "lastWord": 29
+  },
+  {
+   "id": "keep",
+   "start": 361,
+   "end": 416,
+   "firstWord": 30,
+   "lastWord": 33
+  },
+  {
+   "id": "pair",
+   "start": 416,
+   "end": 468,
+   "firstWord": 34,
+   "lastWord": 39
+  },
+  {
+   "id": "fifteen",
+   "start": 468,
+   "end": 582,
+   "firstWord": 40,
+   "lastWord": 51
+  },
+  {
+   "id": "thirty",
+   "start": 582,
+   "end": 704,
+   "firstWord": 52,
+   "lastWord": 63
+  },
+  {
+   "id": "running",
+   "start": 704,
+   "end": 752,
+   "firstWord": 64,
+   "lastWord": 67
+  },
+  {
+   "id": "rita",
+   "start": 752,
+   "end": 801,
+   "firstWord": 68,
+   "lastWord": 73
+  },
+  {
+   "id": "rents",
+   "start": 801,
+   "end": 915,
+   "firstWord": 74,
+   "lastWord": 86
+  },
+  {
+   "id": "what_if",
+   "start": 915,
+   "end": 962,
+   "firstWord": 87,
+   "lastWord": 91
+  },
+  {
+   "id": "then_i",
+   "start": 962,
+   "end": 994,
+   "firstWord": 92,
+   "lastWord": 94
+  },
+  {
+   "id": "your_own",
+   "start": 994,
+   "end": 1044,
+   "firstWord": 95,
+   "lastWord": 99
+  },
+  {
+   "id": "believe",
+   "start": 1044,
+   "end": 1090,
+   "firstWord": 100,
+   "lastWord": 104
+  },
+  {
+   "id": "coreweave",
+   "start": 1090,
+   "end": 1158,
+   "firstWord": 105,
+   "lastWord": 112
+  },
+  {
+   "id": "full",
+   "start": 1158,
+   "end": 1231,
+   "firstWord": 113,
+   "lastWord": 120
+  },
+  {
+   "id": "owns",
+   "start": 1231,
+   "end": 1264,
+   "firstWord": 121,
+   "lastWord": 125
+  },
+  {
+   "id": "unsold",
+   "start": 1264,
+   "end": 1359,
+   "firstWord": 126,
+   "lastWord": 135
+  },
+  {
+   "id": "order",
+   "start": 1359,
+   "end": 1445,
+   "firstWord": 136,
+   "lastWord": 143
+  },
+  {
+   "id": "all_three",
+   "start": 1445,
+   "end": 1590,
+   "firstWord": 144,
+   "lastWord": 159
+  }
+ ]
+}

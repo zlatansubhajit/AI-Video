@@ -256,46 +256,46 @@
   },
   "eye_lidded": {
    "file": "features/eye_lidded.png",
-   "w": 177,
-   "h": 95,
-   "cx": 88.5,
-   "cy": 47.5,
+   "w": 166,
+   "h": 190,
+   "cx": 83.0,
+   "cy": 95.0,
    "kind": "feature",
    "sheet": "eyes"
   },
   "eye_lidded_angry": {
    "file": "features/eye_lidded_angry.png",
-   "w": 172,
-   "h": 121,
-   "cx": 86.0,
-   "cy": 60.5,
+   "w": 166,
+   "h": 190,
+   "cx": 83.0,
+   "cy": 95.0,
    "kind": "feature",
    "sheet": "eyes"
   },
   "eye_lidded_tired": {
    "file": "features/eye_lidded_tired.png",
-   "w": 161,
-   "h": 101,
-   "cx": 80.5,
-   "cy": 50.5,
+   "w": 166,
+   "h": 190,
+   "cx": 83.0,
+   "cy": 95.0,
    "kind": "feature",
    "sheet": "eyes"
   },
   "eye_half": {
    "file": "features/eye_half.png",
-   "w": 161,
-   "h": 144,
-   "cx": 80.5,
-   "cy": 72.0,
+   "w": 166,
+   "h": 190,
+   "cx": 83.0,
+   "cy": 95.0,
    "kind": "feature",
    "sheet": "eyes"
   },
   "eye_closed_line": {
    "file": "features/eye_closed_line.png",
    "w": 150,
-   "h": 31,
+   "h": 73,
    "cx": 75.0,
-   "cy": 15.5,
+   "cy": 36.5,
    "kind": "feature",
    "sheet": "eyes"
   },
@@ -409,10 +409,10 @@
   },
   "eye_sly": {
    "file": "features/eye_sly.png",
-   "w": 179,
-   "h": 83,
-   "cx": 89.5,
-   "cy": 41.5,
+   "w": 166,
+   "h": 190,
+   "cx": 83.0,
+   "cy": 95.0,
    "kind": "feature",
    "sheet": "eyes"
   },
@@ -2888,7 +2888,7 @@
    },
    "extras": [],
    "legHD": 1.21,
-   "outlineRatio": 0.0281,
+   "outlineRatio": 0.0275,
    "composed": {
     "torso": "coat_modern_grey",
     "torsoShape": "can",
@@ -3815,6 +3815,8066 @@
     "torso": "guard_blue_c__torso",
     "head": "guard_blue_c__head",
     "headc": "guard_blue_c__headc"
+   }
+  },
+  "mars_surface_backdrop": {
+   "file": "mars_surface_backdrop.png",
+   "w": 4096,
+   "h": 1024,
+   "kind": "texture",
+   "tile": false
+  },
+  "tex_hab_canvas": {
+   "file": "tex_hab_canvas.png",
+   "w": 1024,
+   "h": 1024,
+   "kind": "texture",
+   "tile": true
+  },
+  "tex_hab_floor": {
+   "file": "tex_hab_floor.png",
+   "w": 1024,
+   "h": 1024,
+   "kind": "texture",
+   "tile": true
+  },
+  "tex_mars_cracked": {
+   "file": "tex_mars_cracked.png",
+   "w": 1024,
+   "h": 1024,
+   "kind": "texture",
+   "tile": true
+  },
+  "tex_mars_regolith": {
+   "file": "tex_mars_regolith.png",
+   "w": 1024,
+   "h": 1024,
+   "kind": "texture",
+   "tile": true
+  },
+  "tex_potato_leaf": {
+   "file": "tex_potato_leaf.png",
+   "w": 437,
+   "h": 512,
+   "kind": "texture",
+   "tile": false
+  },
+  "tex_screen_alert": {
+   "file": "tex_screen_alert.png",
+   "w": 512,
+   "h": 512,
+   "kind": "texture",
+   "tile": false
+  },
+  "tex_screen_feed": {
+   "file": "tex_screen_feed.png",
+   "w": 512,
+   "h": 456,
+   "kind": "texture",
+   "tile": false
+  },
+  "city_plain_backdrop": {
+   "file": "city_plain_backdrop.png",
+   "w": 4096,
+   "h": 1024,
+   "kind": "texture",
+   "tile": false
+  },
+  "cliff_top_backdrop": {
+   "file": "cliff_top_backdrop.png",
+   "w": 4096,
+   "h": 1024,
+   "kind": "texture",
+   "tile": false
+  },
+  "farm_backdrop": {
+   "file": "farm_backdrop.png",
+   "w": 4096,
+   "h": 1024,
+   "kind": "texture",
+   "tile": false
+  },
+  "town_square_backdrop": {
+   "file": "town_square_backdrop.png",
+   "w": 4096,
+   "h": 1024,
+   "kind": "texture",
+   "tile": false
+  },
+  "kaykit_medieval_building_archeryrange_red": {
+   "file": "models/kaykit_medieval/building_archeryrange_red.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/red/building_archeryrange_red.gltf"
+  },
+  "kaykit_medieval_building_barracks_red": {
+   "file": "models/kaykit_medieval/building_barracks_red.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/red/building_barracks_red.gltf"
+  },
+  "kaykit_medieval_building_blacksmith_red": {
+   "file": "models/kaykit_medieval/building_blacksmith_red.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/red/building_blacksmith_red.gltf"
+  },
+  "kaykit_medieval_building_castle_red": {
+   "file": "models/kaykit_medieval/building_castle_red.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/red/building_castle_red.gltf"
+  },
+  "kaykit_medieval_building_church_red": {
+   "file": "models/kaykit_medieval/building_church_red.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/red/building_church_red.gltf"
+  },
+  "kaykit_medieval_building_home_a_red": {
+   "file": "models/kaykit_medieval/building_home_a_red.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/red/building_home_A_red.gltf"
+  },
+  "kaykit_medieval_building_home_b_red": {
+   "file": "models/kaykit_medieval/building_home_b_red.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/red/building_home_B_red.gltf"
+  },
+  "kaykit_medieval_building_lumbermill_red": {
+   "file": "models/kaykit_medieval/building_lumbermill_red.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/red/building_lumbermill_red.gltf"
+  },
+  "kaykit_medieval_building_market_red": {
+   "file": "models/kaykit_medieval/building_market_red.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/red/building_market_red.gltf"
+  },
+  "kaykit_medieval_building_mine_red": {
+   "file": "models/kaykit_medieval/building_mine_red.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/red/building_mine_red.gltf"
+  },
+  "kaykit_medieval_building_tavern_red": {
+   "file": "models/kaykit_medieval/building_tavern_red.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/red/building_tavern_red.gltf"
+  },
+  "kaykit_medieval_building_tower_a_red": {
+   "file": "models/kaykit_medieval/building_tower_a_red.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/red/building_tower_A_red.gltf"
+  },
+  "kaykit_medieval_building_tower_b_red": {
+   "file": "models/kaykit_medieval/building_tower_b_red.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/red/building_tower_B_red.gltf"
+  },
+  "kaykit_medieval_building_tower_base_red": {
+   "file": "models/kaykit_medieval/building_tower_base_red.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/red/building_tower_base_red.gltf"
+  },
+  "kaykit_medieval_building_tower_catapult_red": {
+   "file": "models/kaykit_medieval/building_tower_catapult_red.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/red/building_tower_catapult_red.gltf"
+  },
+  "kaykit_medieval_building_watermill_red": {
+   "file": "models/kaykit_medieval/building_watermill_red.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/red/building_watermill_red.gltf"
+  },
+  "kaykit_medieval_building_well_red": {
+   "file": "models/kaykit_medieval/building_well_red.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/red/building_well_red.gltf"
+  },
+  "kaykit_medieval_building_windmill_red": {
+   "file": "models/kaykit_medieval/building_windmill_red.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/red/building_windmill_red.gltf"
+  },
+  "kaykit_medieval_building_bridge_a": {
+   "file": "models/kaykit_medieval/building_bridge_a.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/neutral/building_bridge_A.gltf"
+  },
+  "kaykit_medieval_building_bridge_b": {
+   "file": "models/kaykit_medieval/building_bridge_b.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/neutral/building_bridge_B.gltf"
+  },
+  "kaykit_medieval_building_destroyed": {
+   "file": "models/kaykit_medieval/building_destroyed.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/neutral/building_destroyed.gltf"
+  },
+  "kaykit_medieval_building_dirt": {
+   "file": "models/kaykit_medieval/building_dirt.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/neutral/building_dirt.gltf"
+  },
+  "kaykit_medieval_building_grain": {
+   "file": "models/kaykit_medieval/building_grain.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/neutral/building_grain.gltf"
+  },
+  "kaykit_medieval_building_scaffolding": {
+   "file": "models/kaykit_medieval/building_scaffolding.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/neutral/building_scaffolding.gltf"
+  },
+  "kaykit_medieval_building_stage_a": {
+   "file": "models/kaykit_medieval/building_stage_a.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/neutral/building_stage_A.gltf"
+  },
+  "kaykit_medieval_building_stage_b": {
+   "file": "models/kaykit_medieval/building_stage_b.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/neutral/building_stage_B.gltf"
+  },
+  "kaykit_medieval_building_stage_c": {
+   "file": "models/kaykit_medieval/building_stage_c.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/neutral/building_stage_C.gltf"
+  },
+  "kaykit_medieval_fence_stone_straight": {
+   "file": "models/kaykit_medieval/fence_stone_straight.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/neutral/fence_stone_straight.gltf"
+  },
+  "kaykit_medieval_fence_stone_straight_gate": {
+   "file": "models/kaykit_medieval/fence_stone_straight_gate.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/neutral/fence_stone_straight_gate.gltf"
+  },
+  "kaykit_medieval_fence_wood_straight": {
+   "file": "models/kaykit_medieval/fence_wood_straight.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/neutral/fence_wood_straight.gltf"
+  },
+  "kaykit_medieval_fence_wood_straight_gate": {
+   "file": "models/kaykit_medieval/fence_wood_straight_gate.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/neutral/fence_wood_straight_gate.gltf"
+  },
+  "kaykit_medieval_projectile_catapult": {
+   "file": "models/kaykit_medieval/projectile_catapult.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/neutral/projectile_catapult.gltf"
+  },
+  "kaykit_medieval_wall_corner_a_gate": {
+   "file": "models/kaykit_medieval/wall_corner_a_gate.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/neutral/wall_corner_A_gate.gltf"
+  },
+  "kaykit_medieval_wall_corner_a_inside": {
+   "file": "models/kaykit_medieval/wall_corner_a_inside.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/neutral/wall_corner_A_inside.gltf"
+  },
+  "kaykit_medieval_wall_corner_a_outside": {
+   "file": "models/kaykit_medieval/wall_corner_a_outside.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/neutral/wall_corner_A_outside.gltf"
+  },
+  "kaykit_medieval_wall_corner_b_inside": {
+   "file": "models/kaykit_medieval/wall_corner_b_inside.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/neutral/wall_corner_B_inside.gltf"
+  },
+  "kaykit_medieval_wall_corner_b_outside": {
+   "file": "models/kaykit_medieval/wall_corner_b_outside.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/neutral/wall_corner_B_outside.gltf"
+  },
+  "kaykit_medieval_wall_straight": {
+   "file": "models/kaykit_medieval/wall_straight.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/neutral/wall_straight.gltf"
+  },
+  "kaykit_medieval_wall_straight_gate": {
+   "file": "models/kaykit_medieval/wall_straight_gate.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/buildings/neutral/wall_straight_gate.gltf"
+  },
+  "kaykit_medieval_barrel": {
+   "file": "models/kaykit_medieval/barrel.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/props/barrel.gltf"
+  },
+  "kaykit_medieval_bucket_arrows": {
+   "file": "models/kaykit_medieval/bucket_arrows.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/props/bucket_arrows.gltf"
+  },
+  "kaykit_medieval_bucket_empty": {
+   "file": "models/kaykit_medieval/bucket_empty.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/props/bucket_empty.gltf"
+  },
+  "kaykit_medieval_bucket_water": {
+   "file": "models/kaykit_medieval/bucket_water.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/props/bucket_water.gltf"
+  },
+  "kaykit_medieval_crate_a_big": {
+   "file": "models/kaykit_medieval/crate_a_big.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/props/crate_A_big.gltf"
+  },
+  "kaykit_medieval_crate_a_small": {
+   "file": "models/kaykit_medieval/crate_a_small.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/props/crate_A_small.gltf"
+  },
+  "kaykit_medieval_crate_b_big": {
+   "file": "models/kaykit_medieval/crate_b_big.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/props/crate_B_big.gltf"
+  },
+  "kaykit_medieval_crate_b_small": {
+   "file": "models/kaykit_medieval/crate_b_small.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/props/crate_B_small.gltf"
+  },
+  "kaykit_medieval_crate_long_a": {
+   "file": "models/kaykit_medieval/crate_long_a.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/props/crate_long_A.gltf"
+  },
+  "kaykit_medieval_crate_long_b": {
+   "file": "models/kaykit_medieval/crate_long_b.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/props/crate_long_B.gltf"
+  },
+  "kaykit_medieval_crate_long_c": {
+   "file": "models/kaykit_medieval/crate_long_c.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/props/crate_long_C.gltf"
+  },
+  "kaykit_medieval_crate_long_empty": {
+   "file": "models/kaykit_medieval/crate_long_empty.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/props/crate_long_empty.gltf"
+  },
+  "kaykit_medieval_crate_open": {
+   "file": "models/kaykit_medieval/crate_open.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/props/crate_open.gltf"
+  },
+  "kaykit_medieval_flag_blue": {
+   "file": "models/kaykit_medieval/flag_blue.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/props/flag_blue.gltf"
+  },
+  "kaykit_medieval_flag_green": {
+   "file": "models/kaykit_medieval/flag_green.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/props/flag_green.gltf"
+  },
+  "kaykit_medieval_flag_red": {
+   "file": "models/kaykit_medieval/flag_red.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/props/flag_red.gltf"
+  },
+  "kaykit_medieval_flag_yellow": {
+   "file": "models/kaykit_medieval/flag_yellow.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/props/flag_yellow.gltf"
+  },
+  "kaykit_medieval_ladder": {
+   "file": "models/kaykit_medieval/ladder.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/props/ladder.gltf"
+  },
+  "kaykit_medieval_pallet": {
+   "file": "models/kaykit_medieval/pallet.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/props/pallet.gltf"
+  },
+  "kaykit_medieval_resource_lumber": {
+   "file": "models/kaykit_medieval/resource_lumber.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/props/resource_lumber.gltf"
+  },
+  "kaykit_medieval_resource_stone": {
+   "file": "models/kaykit_medieval/resource_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/props/resource_stone.gltf"
+  },
+  "kaykit_medieval_sack": {
+   "file": "models/kaykit_medieval/sack.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/props/sack.gltf"
+  },
+  "kaykit_medieval_target": {
+   "file": "models/kaykit_medieval/target.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/props/target.gltf"
+  },
+  "kaykit_medieval_tent": {
+   "file": "models/kaykit_medieval/tent.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/props/tent.gltf"
+  },
+  "kaykit_medieval_weaponrack": {
+   "file": "models/kaykit_medieval/weaponrack.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/props/weaponrack.gltf"
+  },
+  "kaykit_medieval_wheelbarrow": {
+   "file": "models/kaykit_medieval/wheelbarrow.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/props/wheelbarrow.gltf"
+  },
+  "kaykit_medieval_cloud_big": {
+   "file": "models/kaykit_medieval/cloud_big.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/cloud_big.gltf"
+  },
+  "kaykit_medieval_cloud_small": {
+   "file": "models/kaykit_medieval/cloud_small.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/cloud_small.gltf"
+  },
+  "kaykit_medieval_hill_single_a": {
+   "file": "models/kaykit_medieval/hill_single_a.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/hill_single_A.gltf"
+  },
+  "kaykit_medieval_hill_single_b": {
+   "file": "models/kaykit_medieval/hill_single_b.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/hill_single_B.gltf"
+  },
+  "kaykit_medieval_hill_single_c": {
+   "file": "models/kaykit_medieval/hill_single_c.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/hill_single_C.gltf"
+  },
+  "kaykit_medieval_hills_a": {
+   "file": "models/kaykit_medieval/hills_a.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/hills_A.gltf"
+  },
+  "kaykit_medieval_hills_a_trees": {
+   "file": "models/kaykit_medieval/hills_a_trees.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/hills_A_trees.gltf"
+  },
+  "kaykit_medieval_hills_b": {
+   "file": "models/kaykit_medieval/hills_b.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/hills_B.gltf"
+  },
+  "kaykit_medieval_hills_b_trees": {
+   "file": "models/kaykit_medieval/hills_b_trees.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/hills_B_trees.gltf"
+  },
+  "kaykit_medieval_hills_c": {
+   "file": "models/kaykit_medieval/hills_c.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/hills_C.gltf"
+  },
+  "kaykit_medieval_hills_c_trees": {
+   "file": "models/kaykit_medieval/hills_c_trees.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/hills_C_trees.gltf"
+  },
+  "kaykit_medieval_mountain_a": {
+   "file": "models/kaykit_medieval/mountain_a.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/mountain_A.gltf"
+  },
+  "kaykit_medieval_mountain_a_grass": {
+   "file": "models/kaykit_medieval/mountain_a_grass.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/mountain_A_grass.gltf"
+  },
+  "kaykit_medieval_mountain_a_grass_trees": {
+   "file": "models/kaykit_medieval/mountain_a_grass_trees.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/mountain_A_grass_trees.gltf"
+  },
+  "kaykit_medieval_mountain_b": {
+   "file": "models/kaykit_medieval/mountain_b.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/mountain_B.gltf"
+  },
+  "kaykit_medieval_mountain_b_grass": {
+   "file": "models/kaykit_medieval/mountain_b_grass.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/mountain_B_grass.gltf"
+  },
+  "kaykit_medieval_mountain_b_grass_trees": {
+   "file": "models/kaykit_medieval/mountain_b_grass_trees.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/mountain_B_grass_trees.gltf"
+  },
+  "kaykit_medieval_mountain_c": {
+   "file": "models/kaykit_medieval/mountain_c.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/mountain_C.gltf"
+  },
+  "kaykit_medieval_mountain_c_grass": {
+   "file": "models/kaykit_medieval/mountain_c_grass.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/mountain_C_grass.gltf"
+  },
+  "kaykit_medieval_mountain_c_grass_trees": {
+   "file": "models/kaykit_medieval/mountain_c_grass_trees.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/mountain_C_grass_trees.gltf"
+  },
+  "kaykit_medieval_rock_single_a": {
+   "file": "models/kaykit_medieval/rock_single_a.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/rock_single_A.gltf"
+  },
+  "kaykit_medieval_rock_single_b": {
+   "file": "models/kaykit_medieval/rock_single_b.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/rock_single_B.gltf"
+  },
+  "kaykit_medieval_rock_single_c": {
+   "file": "models/kaykit_medieval/rock_single_c.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/rock_single_C.gltf"
+  },
+  "kaykit_medieval_rock_single_d": {
+   "file": "models/kaykit_medieval/rock_single_d.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/rock_single_D.gltf"
+  },
+  "kaykit_medieval_rock_single_e": {
+   "file": "models/kaykit_medieval/rock_single_e.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/rock_single_E.gltf"
+  },
+  "kaykit_medieval_tree_single_a": {
+   "file": "models/kaykit_medieval/tree_single_a.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/tree_single_A.gltf"
+  },
+  "kaykit_medieval_tree_single_a_cut": {
+   "file": "models/kaykit_medieval/tree_single_a_cut.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/tree_single_A_cut.gltf"
+  },
+  "kaykit_medieval_tree_single_b": {
+   "file": "models/kaykit_medieval/tree_single_b.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/tree_single_B.gltf"
+  },
+  "kaykit_medieval_tree_single_b_cut": {
+   "file": "models/kaykit_medieval/tree_single_b_cut.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/tree_single_B_cut.gltf"
+  },
+  "kaykit_medieval_trees_a_cut": {
+   "file": "models/kaykit_medieval/trees_a_cut.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/trees_A_cut.gltf"
+  },
+  "kaykit_medieval_trees_a_large": {
+   "file": "models/kaykit_medieval/trees_a_large.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/trees_A_large.gltf"
+  },
+  "kaykit_medieval_trees_a_medium": {
+   "file": "models/kaykit_medieval/trees_a_medium.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/trees_A_medium.gltf"
+  },
+  "kaykit_medieval_trees_a_small": {
+   "file": "models/kaykit_medieval/trees_a_small.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/trees_A_small.gltf"
+  },
+  "kaykit_medieval_trees_b_cut": {
+   "file": "models/kaykit_medieval/trees_b_cut.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/trees_B_cut.gltf"
+  },
+  "kaykit_medieval_trees_b_large": {
+   "file": "models/kaykit_medieval/trees_b_large.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/trees_B_large.gltf"
+  },
+  "kaykit_medieval_trees_b_medium": {
+   "file": "models/kaykit_medieval/trees_b_medium.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/trees_B_medium.gltf"
+  },
+  "kaykit_medieval_trees_b_small": {
+   "file": "models/kaykit_medieval/trees_b_small.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/trees_B_small.gltf"
+  },
+  "kaykit_medieval_waterlily_a": {
+   "file": "models/kaykit_medieval/waterlily_a.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/waterlily_A.gltf"
+  },
+  "kaykit_medieval_waterlily_b": {
+   "file": "models/kaykit_medieval/waterlily_b.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/waterlily_B.gltf"
+  },
+  "kaykit_medieval_waterplant_a": {
+   "file": "models/kaykit_medieval/waterplant_a.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/waterplant_A.gltf"
+  },
+  "kaykit_medieval_waterplant_b": {
+   "file": "models/kaykit_medieval/waterplant_b.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/waterplant_B.gltf"
+  },
+  "kaykit_medieval_waterplant_c": {
+   "file": "models/kaykit_medieval/waterplant_c.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kaykit_medieval",
+   "license": "CC0",
+   "src": "kaykit_medieval/gltf/decoration/nature/waterplant_C.gltf"
+  },
+  "polypizza_city_adventurer": {
+   "file": "models/polypizza_city/adventurer.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Adventurer.glb"
+  },
+  "polypizza_city_air_conditioner": {
+   "file": "models/polypizza_city/air_conditioner.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Air conditioner.glb"
+  },
+  "polypizza_city_animated_woman_niitlv9nxs": {
+   "file": "models/polypizza_city/animated_woman_niitlv9nxs.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Animated Woman-nIItLV9nxS.glb"
+  },
+  "polypizza_city_animated_woman_qj2gstubhl": {
+   "file": "models/polypizza_city/animated_woman_qj2gstubhl.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Animated Woman-qJ2gsTUBHL.glb"
+  },
+  "polypizza_city_animated_woman": {
+   "file": "models/polypizza_city/animated_woman.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Animated Woman.glb"
+  },
+  "polypizza_city_atm": {
+   "file": "models/polypizza_city/atm.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/ATM.glb"
+  },
+  "polypizza_city_bench": {
+   "file": "models/polypizza_city/bench.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Bench.glb"
+  },
+  "polypizza_city_bicycle": {
+   "file": "models/polypizza_city/bicycle.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Bicycle.glb"
+  },
+  "polypizza_city_big_building": {
+   "file": "models/polypizza_city/big_building.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Big Building.glb"
+  },
+  "polypizza_city_billboard": {
+   "file": "models/polypizza_city/billboard.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Billboard.glb"
+  },
+  "polypizza_city_box": {
+   "file": "models/polypizza_city/box.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Box.glb"
+  },
+  "polypizza_city_brown_building": {
+   "file": "models/polypizza_city/brown_building.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Brown Building.glb"
+  },
+  "polypizza_city_building_green": {
+   "file": "models/polypizza_city/building_green.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Building Green.glb"
+  },
+  "polypizza_city_building_red_corner": {
+   "file": "models/polypizza_city/building_red_corner.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Building Red Corner.glb"
+  },
+  "polypizza_city_building_red": {
+   "file": "models/polypizza_city/building_red.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Building Red.glb"
+  },
+  "polypizza_city_bus_stop_sign": {
+   "file": "models/polypizza_city/bus_stop_sign.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Bus stop sign.glb"
+  },
+  "polypizza_city_bus_stop": {
+   "file": "models/polypizza_city/bus_stop.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Bus Stop.glb"
+  },
+  "polypizza_city_bus": {
+   "file": "models/polypizza_city/bus.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Bus.glb"
+  },
+  "polypizza_city_car_unqqkultru": {
+   "file": "models/polypizza_city/car_unqqkultru.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Car-unqqkULtRU.glb"
+  },
+  "polypizza_city_car": {
+   "file": "models/polypizza_city/car.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Car.glb"
+  },
+  "polypizza_city_cone": {
+   "file": "models/polypizza_city/cone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Cone.glb"
+  },
+  "polypizza_city_debris_papers": {
+   "file": "models/polypizza_city/debris_papers.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Debris Papers.glb"
+  },
+  "polypizza_city_dumpster": {
+   "file": "models/polypizza_city/dumpster.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Dumpster.glb"
+  },
+  "polypizza_city_fence_end": {
+   "file": "models/polypizza_city/fence_end.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Fence End.glb"
+  },
+  "polypizza_city_fence_piece": {
+   "file": "models/polypizza_city/fence_piece.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Fence Piece.glb"
+  },
+  "polypizza_city_fence": {
+   "file": "models/polypizza_city/fence.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Fence.glb"
+  },
+  "polypizza_city_fire_exit": {
+   "file": "models/polypizza_city/fire_exit.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Fire Exit.glb"
+  },
+  "polypizza_city_fire_hydrant": {
+   "file": "models/polypizza_city/fire_hydrant.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Fire hydrant.glb"
+  },
+  "polypizza_city_floor_hole": {
+   "file": "models/polypizza_city/floor_hole.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Floor Hole.glb"
+  },
+  "polypizza_city_flower_pot_kgt363wkkd": {
+   "file": "models/polypizza_city/flower_pot_kgt363wkkd.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Flower Pot-Kgt363WkKd.glb"
+  },
+  "polypizza_city_flower_pot": {
+   "file": "models/polypizza_city/flower_pot.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Flower Pot.glb"
+  },
+  "polypizza_city_gb_blank": {
+   "file": "models/polypizza_city/gb_blank.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Gb Blank.glb"
+  },
+  "polypizza_city_greenhouse": {
+   "file": "models/polypizza_city/greenhouse.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Greenhouse.glb"
+  },
+  "polypizza_city_mailbox": {
+   "file": "models/polypizza_city/mailbox.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Mailbox.glb"
+  },
+  "polypizza_city_man": {
+   "file": "models/polypizza_city/man.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Man.glb"
+  },
+  "polypizza_city_manhole_cover": {
+   "file": "models/polypizza_city/manhole_cover.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Manhole Cover.glb"
+  },
+  "polypizza_city_motorcycle": {
+   "file": "models/polypizza_city/motorcycle.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Motorcycle.glb"
+  },
+  "polypizza_city_pickup_truck": {
+   "file": "models/polypizza_city/pickup_truck.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Pickup Truck.glb"
+  },
+  "polypizza_city_pizza_corner": {
+   "file": "models/polypizza_city/pizza_corner.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Pizza Corner.glb"
+  },
+  "polypizza_city_planter_bushes": {
+   "file": "models/polypizza_city/planter_bushes.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Planter & Bushes.glb"
+  },
+  "polypizza_city_police_car": {
+   "file": "models/polypizza_city/police_car.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Police Car.glb"
+  },
+  "polypizza_city_power_box": {
+   "file": "models/polypizza_city/power_box.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Power Box.glb"
+  },
+  "polypizza_city_rb_blank": {
+   "file": "models/polypizza_city/rb_blank.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/RB Blank.glb"
+  },
+  "polypizza_city_road_bits": {
+   "file": "models/polypizza_city/road_bits.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Road Bits.glb"
+  },
+  "polypizza_city_rock_band_poster": {
+   "file": "models/polypizza_city/rock_band_poster.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Rock band poster.glb"
+  },
+  "polypizza_city_roof_exit": {
+   "file": "models/polypizza_city/roof_exit.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Roof Exit.glb"
+  },
+  "polypizza_city_sports_car_gzj704dxdr": {
+   "file": "models/polypizza_city/sports_car_gzj704dxdr.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Sports Car-Gzj704DXdr.glb"
+  },
+  "polypizza_city_sports_car": {
+   "file": "models/polypizza_city/sports_car.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Sports Car.glb"
+  },
+  "polypizza_city_stop_sign": {
+   "file": "models/polypizza_city/stop_sign.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Stop sign.glb"
+  },
+  "polypizza_city_suv": {
+   "file": "models/polypizza_city/suv.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/SUV.glb"
+  },
+  "polypizza_city_traffic_light": {
+   "file": "models/polypizza_city/traffic_light.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Traffic Light.glb"
+  },
+  "polypizza_city_trah_bag_grey": {
+   "file": "models/polypizza_city/trah_bag_grey.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/trah bag grey.glb"
+  },
+  "polypizza_city_trash_can": {
+   "file": "models/polypizza_city/trash_can.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Trash Can.glb"
+  },
+  "polypizza_city_tree": {
+   "file": "models/polypizza_city/tree.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Tree.glb"
+  },
+  "polypizza_city_van": {
+   "file": "models/polypizza_city/van.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Van.glb"
+  },
+  "polypizza_city_washing_line": {
+   "file": "models/polypizza_city/washing_line.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Washing Line.glb"
+  },
+  "polypizza_city_yellow_post_it": {
+   "file": "models/polypizza_city/yellow_post_it.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "polypizza_city",
+   "license": "unverified: Poly Pizza, check each model's page (CC0 or CC-BY)",
+   "src": "city/Yellow Post-it.glb"
+  },
+  "kenney_nature_bed": {
+   "file": "models/kenney_nature/bed.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/bed.glb"
+  },
+  "kenney_nature_bed_floor": {
+   "file": "models/kenney_nature/bed_floor.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/bed_floor.glb"
+  },
+  "kenney_nature_bridge_center_stone": {
+   "file": "models/kenney_nature/bridge_center_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/bridge_center_stone.glb"
+  },
+  "kenney_nature_bridge_center_stoneround": {
+   "file": "models/kenney_nature/bridge_center_stoneround.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/bridge_center_stoneRound.glb"
+  },
+  "kenney_nature_bridge_center_wood": {
+   "file": "models/kenney_nature/bridge_center_wood.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/bridge_center_wood.glb"
+  },
+  "kenney_nature_bridge_center_woodround": {
+   "file": "models/kenney_nature/bridge_center_woodround.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/bridge_center_woodRound.glb"
+  },
+  "kenney_nature_bridge_side_stone": {
+   "file": "models/kenney_nature/bridge_side_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/bridge_side_stone.glb"
+  },
+  "kenney_nature_bridge_side_stoneround": {
+   "file": "models/kenney_nature/bridge_side_stoneround.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/bridge_side_stoneRound.glb"
+  },
+  "kenney_nature_bridge_side_wood": {
+   "file": "models/kenney_nature/bridge_side_wood.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/bridge_side_wood.glb"
+  },
+  "kenney_nature_bridge_side_woodround": {
+   "file": "models/kenney_nature/bridge_side_woodround.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/bridge_side_woodRound.glb"
+  },
+  "kenney_nature_bridge_stone": {
+   "file": "models/kenney_nature/bridge_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/bridge_stone.glb"
+  },
+  "kenney_nature_bridge_stonenarrow": {
+   "file": "models/kenney_nature/bridge_stonenarrow.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/bridge_stoneNarrow.glb"
+  },
+  "kenney_nature_bridge_stoneround": {
+   "file": "models/kenney_nature/bridge_stoneround.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/bridge_stoneRound.glb"
+  },
+  "kenney_nature_bridge_stoneroundnarrow": {
+   "file": "models/kenney_nature/bridge_stoneroundnarrow.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/bridge_stoneRoundNarrow.glb"
+  },
+  "kenney_nature_bridge_wood": {
+   "file": "models/kenney_nature/bridge_wood.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/bridge_wood.glb"
+  },
+  "kenney_nature_bridge_woodnarrow": {
+   "file": "models/kenney_nature/bridge_woodnarrow.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/bridge_woodNarrow.glb"
+  },
+  "kenney_nature_bridge_woodround": {
+   "file": "models/kenney_nature/bridge_woodround.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/bridge_woodRound.glb"
+  },
+  "kenney_nature_bridge_woodroundnarrow": {
+   "file": "models/kenney_nature/bridge_woodroundnarrow.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/bridge_woodRoundNarrow.glb"
+  },
+  "kenney_nature_cactus_short": {
+   "file": "models/kenney_nature/cactus_short.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cactus_short.glb"
+  },
+  "kenney_nature_cactus_tall": {
+   "file": "models/kenney_nature/cactus_tall.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cactus_tall.glb"
+  },
+  "kenney_nature_campfire_bricks": {
+   "file": "models/kenney_nature/campfire_bricks.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/campfire_bricks.glb"
+  },
+  "kenney_nature_campfire_logs": {
+   "file": "models/kenney_nature/campfire_logs.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/campfire_logs.glb"
+  },
+  "kenney_nature_campfire_planks": {
+   "file": "models/kenney_nature/campfire_planks.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/campfire_planks.glb"
+  },
+  "kenney_nature_campfire_stones": {
+   "file": "models/kenney_nature/campfire_stones.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/campfire_stones.glb"
+  },
+  "kenney_nature_canoe": {
+   "file": "models/kenney_nature/canoe.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/canoe.glb"
+  },
+  "kenney_nature_canoe_paddle": {
+   "file": "models/kenney_nature/canoe_paddle.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/canoe_paddle.glb"
+  },
+  "kenney_nature_cliff_blockcave_rock": {
+   "file": "models/kenney_nature/cliff_blockcave_rock.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_blockCave_rock.glb"
+  },
+  "kenney_nature_cliff_blockcave_stone": {
+   "file": "models/kenney_nature/cliff_blockcave_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_blockCave_stone.glb"
+  },
+  "kenney_nature_cliff_blockdiagonal_rock": {
+   "file": "models/kenney_nature/cliff_blockdiagonal_rock.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_blockDiagonal_rock.glb"
+  },
+  "kenney_nature_cliff_blockdiagonal_stone": {
+   "file": "models/kenney_nature/cliff_blockdiagonal_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_blockDiagonal_stone.glb"
+  },
+  "kenney_nature_cliff_blockhalf_rock": {
+   "file": "models/kenney_nature/cliff_blockhalf_rock.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_blockHalf_rock.glb"
+  },
+  "kenney_nature_cliff_blockhalf_stone": {
+   "file": "models/kenney_nature/cliff_blockhalf_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_blockHalf_stone.glb"
+  },
+  "kenney_nature_cliff_blockquarter_rock": {
+   "file": "models/kenney_nature/cliff_blockquarter_rock.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_blockQuarter_rock.glb"
+  },
+  "kenney_nature_cliff_blockquarter_stone": {
+   "file": "models/kenney_nature/cliff_blockquarter_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_blockQuarter_stone.glb"
+  },
+  "kenney_nature_cliff_blockslopehalfwalls_rock": {
+   "file": "models/kenney_nature/cliff_blockslopehalfwalls_rock.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_blockSlopeHalfWalls_rock.glb"
+  },
+  "kenney_nature_cliff_blockslopehalfwalls_stone": {
+   "file": "models/kenney_nature/cliff_blockslopehalfwalls_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_blockSlopeHalfWalls_stone.glb"
+  },
+  "kenney_nature_cliff_blockslopewalls_rock": {
+   "file": "models/kenney_nature/cliff_blockslopewalls_rock.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_blockSlopeWalls_rock.glb"
+  },
+  "kenney_nature_cliff_blockslopewalls_stone": {
+   "file": "models/kenney_nature/cliff_blockslopewalls_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_blockSlopeWalls_stone.glb"
+  },
+  "kenney_nature_cliff_blockslope_rock": {
+   "file": "models/kenney_nature/cliff_blockslope_rock.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_blockSlope_rock.glb"
+  },
+  "kenney_nature_cliff_blockslope_stone": {
+   "file": "models/kenney_nature/cliff_blockslope_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_blockSlope_stone.glb"
+  },
+  "kenney_nature_cliff_block_rock": {
+   "file": "models/kenney_nature/cliff_block_rock.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_block_rock.glb"
+  },
+  "kenney_nature_cliff_block_stone": {
+   "file": "models/kenney_nature/cliff_block_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_block_stone.glb"
+  },
+  "kenney_nature_cliff_cave_rock": {
+   "file": "models/kenney_nature/cliff_cave_rock.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_cave_rock.glb"
+  },
+  "kenney_nature_cliff_cave_stone": {
+   "file": "models/kenney_nature/cliff_cave_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_cave_stone.glb"
+  },
+  "kenney_nature_cliff_cornerinnerlarge_rock": {
+   "file": "models/kenney_nature/cliff_cornerinnerlarge_rock.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_cornerInnerLarge_rock.glb"
+  },
+  "kenney_nature_cliff_cornerinnerlarge_stone": {
+   "file": "models/kenney_nature/cliff_cornerinnerlarge_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_cornerInnerLarge_stone.glb"
+  },
+  "kenney_nature_cliff_cornerinnertop_rock": {
+   "file": "models/kenney_nature/cliff_cornerinnertop_rock.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_cornerInnerTop_rock.glb"
+  },
+  "kenney_nature_cliff_cornerinnertop_stone": {
+   "file": "models/kenney_nature/cliff_cornerinnertop_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_cornerInnerTop_stone.glb"
+  },
+  "kenney_nature_cliff_cornerinner_rock": {
+   "file": "models/kenney_nature/cliff_cornerinner_rock.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_cornerInner_rock.glb"
+  },
+  "kenney_nature_cliff_cornerinner_stone": {
+   "file": "models/kenney_nature/cliff_cornerinner_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_cornerInner_stone.glb"
+  },
+  "kenney_nature_cliff_cornerlarge_rock": {
+   "file": "models/kenney_nature/cliff_cornerlarge_rock.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_cornerLarge_rock.glb"
+  },
+  "kenney_nature_cliff_cornerlarge_stone": {
+   "file": "models/kenney_nature/cliff_cornerlarge_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_cornerLarge_stone.glb"
+  },
+  "kenney_nature_cliff_cornertop_rock": {
+   "file": "models/kenney_nature/cliff_cornertop_rock.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_cornerTop_rock.glb"
+  },
+  "kenney_nature_cliff_cornertop_stone": {
+   "file": "models/kenney_nature/cliff_cornertop_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_cornerTop_stone.glb"
+  },
+  "kenney_nature_cliff_corner_rock": {
+   "file": "models/kenney_nature/cliff_corner_rock.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_corner_rock.glb"
+  },
+  "kenney_nature_cliff_corner_stone": {
+   "file": "models/kenney_nature/cliff_corner_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_corner_stone.glb"
+  },
+  "kenney_nature_cliff_diagonal_rock": {
+   "file": "models/kenney_nature/cliff_diagonal_rock.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_diagonal_rock.glb"
+  },
+  "kenney_nature_cliff_diagonal_stone": {
+   "file": "models/kenney_nature/cliff_diagonal_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_diagonal_stone.glb"
+  },
+  "kenney_nature_cliff_halfcornerinner_rock": {
+   "file": "models/kenney_nature/cliff_halfcornerinner_rock.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_halfCornerInner_rock.glb"
+  },
+  "kenney_nature_cliff_halfcornerinner_stone": {
+   "file": "models/kenney_nature/cliff_halfcornerinner_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_halfCornerInner_stone.glb"
+  },
+  "kenney_nature_cliff_halfcorner_rock": {
+   "file": "models/kenney_nature/cliff_halfcorner_rock.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_halfCorner_rock.glb"
+  },
+  "kenney_nature_cliff_halfcorner_stone": {
+   "file": "models/kenney_nature/cliff_halfcorner_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_halfCorner_stone.glb"
+  },
+  "kenney_nature_cliff_half_rock": {
+   "file": "models/kenney_nature/cliff_half_rock.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_half_rock.glb"
+  },
+  "kenney_nature_cliff_half_stone": {
+   "file": "models/kenney_nature/cliff_half_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_half_stone.glb"
+  },
+  "kenney_nature_cliff_large_rock": {
+   "file": "models/kenney_nature/cliff_large_rock.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_large_rock.glb"
+  },
+  "kenney_nature_cliff_large_stone": {
+   "file": "models/kenney_nature/cliff_large_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_large_stone.glb"
+  },
+  "kenney_nature_cliff_rock": {
+   "file": "models/kenney_nature/cliff_rock.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_rock.glb"
+  },
+  "kenney_nature_cliff_stepscornerinner_rock": {
+   "file": "models/kenney_nature/cliff_stepscornerinner_rock.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_stepsCornerInner_rock.glb"
+  },
+  "kenney_nature_cliff_stepscornerinner_stone": {
+   "file": "models/kenney_nature/cliff_stepscornerinner_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_stepsCornerInner_stone.glb"
+  },
+  "kenney_nature_cliff_stepscorner_rock": {
+   "file": "models/kenney_nature/cliff_stepscorner_rock.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_stepsCorner_rock.glb"
+  },
+  "kenney_nature_cliff_stepscorner_stone": {
+   "file": "models/kenney_nature/cliff_stepscorner_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_stepsCorner_stone.glb"
+  },
+  "kenney_nature_cliff_steps_rock": {
+   "file": "models/kenney_nature/cliff_steps_rock.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_steps_rock.glb"
+  },
+  "kenney_nature_cliff_steps_stone": {
+   "file": "models/kenney_nature/cliff_steps_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_steps_stone.glb"
+  },
+  "kenney_nature_cliff_stone": {
+   "file": "models/kenney_nature/cliff_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_stone.glb"
+  },
+  "kenney_nature_cliff_topdiagonal_rock": {
+   "file": "models/kenney_nature/cliff_topdiagonal_rock.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_topDiagonal_rock.glb"
+  },
+  "kenney_nature_cliff_topdiagonal_stone": {
+   "file": "models/kenney_nature/cliff_topdiagonal_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_topDiagonal_stone.glb"
+  },
+  "kenney_nature_cliff_top_rock": {
+   "file": "models/kenney_nature/cliff_top_rock.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_top_rock.glb"
+  },
+  "kenney_nature_cliff_top_stone": {
+   "file": "models/kenney_nature/cliff_top_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_top_stone.glb"
+  },
+  "kenney_nature_cliff_waterfalltop_rock": {
+   "file": "models/kenney_nature/cliff_waterfalltop_rock.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_waterfallTop_rock.glb"
+  },
+  "kenney_nature_cliff_waterfalltop_stone": {
+   "file": "models/kenney_nature/cliff_waterfalltop_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_waterfallTop_stone.glb"
+  },
+  "kenney_nature_cliff_waterfall_rock": {
+   "file": "models/kenney_nature/cliff_waterfall_rock.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_waterfall_rock.glb"
+  },
+  "kenney_nature_cliff_waterfall_stone": {
+   "file": "models/kenney_nature/cliff_waterfall_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/cliff_waterfall_stone.glb"
+  },
+  "kenney_nature_crops_bamboostagea": {
+   "file": "models/kenney_nature/crops_bamboostagea.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/crops_bambooStageA.glb"
+  },
+  "kenney_nature_crops_bamboostageb": {
+   "file": "models/kenney_nature/crops_bamboostageb.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/crops_bambooStageB.glb"
+  },
+  "kenney_nature_crops_cornstagea": {
+   "file": "models/kenney_nature/crops_cornstagea.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/crops_cornStageA.glb"
+  },
+  "kenney_nature_crops_cornstageb": {
+   "file": "models/kenney_nature/crops_cornstageb.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/crops_cornStageB.glb"
+  },
+  "kenney_nature_crops_cornstagec": {
+   "file": "models/kenney_nature/crops_cornstagec.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/crops_cornStageC.glb"
+  },
+  "kenney_nature_crops_cornstaged": {
+   "file": "models/kenney_nature/crops_cornstaged.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/crops_cornStageD.glb"
+  },
+  "kenney_nature_crops_dirtdoublerow": {
+   "file": "models/kenney_nature/crops_dirtdoublerow.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/crops_dirtDoubleRow.glb"
+  },
+  "kenney_nature_crops_dirtdoublerowcorner": {
+   "file": "models/kenney_nature/crops_dirtdoublerowcorner.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/crops_dirtDoubleRowCorner.glb"
+  },
+  "kenney_nature_crops_dirtdoublerowend": {
+   "file": "models/kenney_nature/crops_dirtdoublerowend.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/crops_dirtDoubleRowEnd.glb"
+  },
+  "kenney_nature_crops_dirtrow": {
+   "file": "models/kenney_nature/crops_dirtrow.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/crops_dirtRow.glb"
+  },
+  "kenney_nature_crops_dirtrowcorner": {
+   "file": "models/kenney_nature/crops_dirtrowcorner.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/crops_dirtRowCorner.glb"
+  },
+  "kenney_nature_crops_dirtrowend": {
+   "file": "models/kenney_nature/crops_dirtrowend.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/crops_dirtRowEnd.glb"
+  },
+  "kenney_nature_crops_dirtsingle": {
+   "file": "models/kenney_nature/crops_dirtsingle.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/crops_dirtSingle.glb"
+  },
+  "kenney_nature_crops_leafsstagea": {
+   "file": "models/kenney_nature/crops_leafsstagea.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/crops_leafsStageA.glb"
+  },
+  "kenney_nature_crops_leafsstageb": {
+   "file": "models/kenney_nature/crops_leafsstageb.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/crops_leafsStageB.glb"
+  },
+  "kenney_nature_crops_wheatstagea": {
+   "file": "models/kenney_nature/crops_wheatstagea.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/crops_wheatStageA.glb"
+  },
+  "kenney_nature_crops_wheatstageb": {
+   "file": "models/kenney_nature/crops_wheatstageb.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/crops_wheatStageB.glb"
+  },
+  "kenney_nature_crop_carrot": {
+   "file": "models/kenney_nature/crop_carrot.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/crop_carrot.glb"
+  },
+  "kenney_nature_crop_melon": {
+   "file": "models/kenney_nature/crop_melon.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/crop_melon.glb"
+  },
+  "kenney_nature_crop_pumpkin": {
+   "file": "models/kenney_nature/crop_pumpkin.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/crop_pumpkin.glb"
+  },
+  "kenney_nature_crop_turnip": {
+   "file": "models/kenney_nature/crop_turnip.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/crop_turnip.glb"
+  },
+  "kenney_nature_fence_bend": {
+   "file": "models/kenney_nature/fence_bend.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/fence_bend.glb"
+  },
+  "kenney_nature_fence_bendcenter": {
+   "file": "models/kenney_nature/fence_bendcenter.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/fence_bendCenter.glb"
+  },
+  "kenney_nature_fence_corner": {
+   "file": "models/kenney_nature/fence_corner.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/fence_corner.glb"
+  },
+  "kenney_nature_fence_gate": {
+   "file": "models/kenney_nature/fence_gate.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/fence_gate.glb"
+  },
+  "kenney_nature_fence_planks": {
+   "file": "models/kenney_nature/fence_planks.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/fence_planks.glb"
+  },
+  "kenney_nature_fence_planksdouble": {
+   "file": "models/kenney_nature/fence_planksdouble.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/fence_planksDouble.glb"
+  },
+  "kenney_nature_fence_simple": {
+   "file": "models/kenney_nature/fence_simple.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/fence_simple.glb"
+  },
+  "kenney_nature_fence_simplecenter": {
+   "file": "models/kenney_nature/fence_simplecenter.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/fence_simpleCenter.glb"
+  },
+  "kenney_nature_fence_simplediagonal": {
+   "file": "models/kenney_nature/fence_simplediagonal.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/fence_simpleDiagonal.glb"
+  },
+  "kenney_nature_fence_simplediagonalcenter": {
+   "file": "models/kenney_nature/fence_simplediagonalcenter.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/fence_simpleDiagonalCenter.glb"
+  },
+  "kenney_nature_fence_simplehigh": {
+   "file": "models/kenney_nature/fence_simplehigh.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/fence_simpleHigh.glb"
+  },
+  "kenney_nature_fence_simplelow": {
+   "file": "models/kenney_nature/fence_simplelow.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/fence_simpleLow.glb"
+  },
+  "kenney_nature_flower_purplea": {
+   "file": "models/kenney_nature/flower_purplea.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/flower_purpleA.glb"
+  },
+  "kenney_nature_flower_purpleb": {
+   "file": "models/kenney_nature/flower_purpleb.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/flower_purpleB.glb"
+  },
+  "kenney_nature_flower_purplec": {
+   "file": "models/kenney_nature/flower_purplec.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/flower_purpleC.glb"
+  },
+  "kenney_nature_flower_reda": {
+   "file": "models/kenney_nature/flower_reda.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/flower_redA.glb"
+  },
+  "kenney_nature_flower_redb": {
+   "file": "models/kenney_nature/flower_redb.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/flower_redB.glb"
+  },
+  "kenney_nature_flower_redc": {
+   "file": "models/kenney_nature/flower_redc.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/flower_redC.glb"
+  },
+  "kenney_nature_flower_yellowa": {
+   "file": "models/kenney_nature/flower_yellowa.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/flower_yellowA.glb"
+  },
+  "kenney_nature_flower_yellowb": {
+   "file": "models/kenney_nature/flower_yellowb.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/flower_yellowB.glb"
+  },
+  "kenney_nature_flower_yellowc": {
+   "file": "models/kenney_nature/flower_yellowc.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/flower_yellowC.glb"
+  },
+  "kenney_nature_grass": {
+   "file": "models/kenney_nature/grass.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/grass.glb"
+  },
+  "kenney_nature_grass_large": {
+   "file": "models/kenney_nature/grass_large.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/grass_large.glb"
+  },
+  "kenney_nature_grass_leafs": {
+   "file": "models/kenney_nature/grass_leafs.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/grass_leafs.glb"
+  },
+  "kenney_nature_grass_leafslarge": {
+   "file": "models/kenney_nature/grass_leafslarge.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/grass_leafsLarge.glb"
+  },
+  "kenney_nature_ground_grass": {
+   "file": "models/kenney_nature/ground_grass.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/ground_grass.glb"
+  },
+  "kenney_nature_ground_pathbend": {
+   "file": "models/kenney_nature/ground_pathbend.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/ground_pathBend.glb"
+  },
+  "kenney_nature_ground_pathbendbank": {
+   "file": "models/kenney_nature/ground_pathbendbank.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/ground_pathBendBank.glb"
+  },
+  "kenney_nature_ground_pathcorner": {
+   "file": "models/kenney_nature/ground_pathcorner.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/ground_pathCorner.glb"
+  },
+  "kenney_nature_ground_pathcornersmall": {
+   "file": "models/kenney_nature/ground_pathcornersmall.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/ground_pathCornerSmall.glb"
+  },
+  "kenney_nature_ground_pathcross": {
+   "file": "models/kenney_nature/ground_pathcross.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/ground_pathCross.glb"
+  },
+  "kenney_nature_ground_pathend": {
+   "file": "models/kenney_nature/ground_pathend.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/ground_pathEnd.glb"
+  },
+  "kenney_nature_ground_pathendclosed": {
+   "file": "models/kenney_nature/ground_pathendclosed.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/ground_pathEndClosed.glb"
+  },
+  "kenney_nature_ground_pathopen": {
+   "file": "models/kenney_nature/ground_pathopen.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/ground_pathOpen.glb"
+  },
+  "kenney_nature_ground_pathrocks": {
+   "file": "models/kenney_nature/ground_pathrocks.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/ground_pathRocks.glb"
+  },
+  "kenney_nature_ground_pathside": {
+   "file": "models/kenney_nature/ground_pathside.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/ground_pathSide.glb"
+  },
+  "kenney_nature_ground_pathsideopen": {
+   "file": "models/kenney_nature/ground_pathsideopen.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/ground_pathSideOpen.glb"
+  },
+  "kenney_nature_ground_pathsplit": {
+   "file": "models/kenney_nature/ground_pathsplit.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/ground_pathSplit.glb"
+  },
+  "kenney_nature_ground_pathstraight": {
+   "file": "models/kenney_nature/ground_pathstraight.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/ground_pathStraight.glb"
+  },
+  "kenney_nature_ground_pathtile": {
+   "file": "models/kenney_nature/ground_pathtile.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/ground_pathTile.glb"
+  },
+  "kenney_nature_ground_riverbend": {
+   "file": "models/kenney_nature/ground_riverbend.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/ground_riverBend.glb"
+  },
+  "kenney_nature_ground_riverbendbank": {
+   "file": "models/kenney_nature/ground_riverbendbank.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/ground_riverBendBank.glb"
+  },
+  "kenney_nature_ground_rivercorner": {
+   "file": "models/kenney_nature/ground_rivercorner.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/ground_riverCorner.glb"
+  },
+  "kenney_nature_ground_rivercornersmall": {
+   "file": "models/kenney_nature/ground_rivercornersmall.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/ground_riverCornerSmall.glb"
+  },
+  "kenney_nature_ground_rivercross": {
+   "file": "models/kenney_nature/ground_rivercross.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/ground_riverCross.glb"
+  },
+  "kenney_nature_ground_riverend": {
+   "file": "models/kenney_nature/ground_riverend.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/ground_riverEnd.glb"
+  },
+  "kenney_nature_ground_riverendclosed": {
+   "file": "models/kenney_nature/ground_riverendclosed.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/ground_riverEndClosed.glb"
+  },
+  "kenney_nature_ground_riveropen": {
+   "file": "models/kenney_nature/ground_riveropen.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/ground_riverOpen.glb"
+  },
+  "kenney_nature_ground_riverrocks": {
+   "file": "models/kenney_nature/ground_riverrocks.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/ground_riverRocks.glb"
+  },
+  "kenney_nature_ground_riverside": {
+   "file": "models/kenney_nature/ground_riverside.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/ground_riverSide.glb"
+  },
+  "kenney_nature_ground_riversideopen": {
+   "file": "models/kenney_nature/ground_riversideopen.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/ground_riverSideOpen.glb"
+  },
+  "kenney_nature_ground_riversplit": {
+   "file": "models/kenney_nature/ground_riversplit.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/ground_riverSplit.glb"
+  },
+  "kenney_nature_ground_riverstraight": {
+   "file": "models/kenney_nature/ground_riverstraight.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/ground_riverStraight.glb"
+  },
+  "kenney_nature_ground_rivertile": {
+   "file": "models/kenney_nature/ground_rivertile.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/ground_riverTile.glb"
+  },
+  "kenney_nature_hanging_moss": {
+   "file": "models/kenney_nature/hanging_moss.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/hanging_moss.glb"
+  },
+  "kenney_nature_lily_large": {
+   "file": "models/kenney_nature/lily_large.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/lily_large.glb"
+  },
+  "kenney_nature_lily_small": {
+   "file": "models/kenney_nature/lily_small.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/lily_small.glb"
+  },
+  "kenney_nature_log": {
+   "file": "models/kenney_nature/log.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/log.glb"
+  },
+  "kenney_nature_log_large": {
+   "file": "models/kenney_nature/log_large.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/log_large.glb"
+  },
+  "kenney_nature_log_stack": {
+   "file": "models/kenney_nature/log_stack.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/log_stack.glb"
+  },
+  "kenney_nature_log_stacklarge": {
+   "file": "models/kenney_nature/log_stacklarge.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/log_stackLarge.glb"
+  },
+  "kenney_nature_mushroom_red": {
+   "file": "models/kenney_nature/mushroom_red.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/mushroom_red.glb"
+  },
+  "kenney_nature_mushroom_redgroup": {
+   "file": "models/kenney_nature/mushroom_redgroup.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/mushroom_redGroup.glb"
+  },
+  "kenney_nature_mushroom_redtall": {
+   "file": "models/kenney_nature/mushroom_redtall.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/mushroom_redTall.glb"
+  },
+  "kenney_nature_mushroom_tan": {
+   "file": "models/kenney_nature/mushroom_tan.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/mushroom_tan.glb"
+  },
+  "kenney_nature_mushroom_tangroup": {
+   "file": "models/kenney_nature/mushroom_tangroup.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/mushroom_tanGroup.glb"
+  },
+  "kenney_nature_mushroom_tantall": {
+   "file": "models/kenney_nature/mushroom_tantall.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/mushroom_tanTall.glb"
+  },
+  "kenney_nature_path_stone": {
+   "file": "models/kenney_nature/path_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/path_stone.glb"
+  },
+  "kenney_nature_path_stonecircle": {
+   "file": "models/kenney_nature/path_stonecircle.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/path_stoneCircle.glb"
+  },
+  "kenney_nature_path_stonecorner": {
+   "file": "models/kenney_nature/path_stonecorner.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/path_stoneCorner.glb"
+  },
+  "kenney_nature_path_stoneend": {
+   "file": "models/kenney_nature/path_stoneend.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/path_stoneEnd.glb"
+  },
+  "kenney_nature_path_wood": {
+   "file": "models/kenney_nature/path_wood.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/path_wood.glb"
+  },
+  "kenney_nature_path_woodcorner": {
+   "file": "models/kenney_nature/path_woodcorner.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/path_woodCorner.glb"
+  },
+  "kenney_nature_path_woodend": {
+   "file": "models/kenney_nature/path_woodend.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/path_woodEnd.glb"
+  },
+  "kenney_nature_plant_bush": {
+   "file": "models/kenney_nature/plant_bush.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/plant_bush.glb"
+  },
+  "kenney_nature_plant_bushdetailed": {
+   "file": "models/kenney_nature/plant_bushdetailed.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/plant_bushDetailed.glb"
+  },
+  "kenney_nature_plant_bushlarge": {
+   "file": "models/kenney_nature/plant_bushlarge.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/plant_bushLarge.glb"
+  },
+  "kenney_nature_plant_bushlargetriangle": {
+   "file": "models/kenney_nature/plant_bushlargetriangle.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/plant_bushLargeTriangle.glb"
+  },
+  "kenney_nature_plant_bushsmall": {
+   "file": "models/kenney_nature/plant_bushsmall.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/plant_bushSmall.glb"
+  },
+  "kenney_nature_plant_bushtriangle": {
+   "file": "models/kenney_nature/plant_bushtriangle.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/plant_bushTriangle.glb"
+  },
+  "kenney_nature_plant_flatshort": {
+   "file": "models/kenney_nature/plant_flatshort.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/plant_flatShort.glb"
+  },
+  "kenney_nature_plant_flattall": {
+   "file": "models/kenney_nature/plant_flattall.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/plant_flatTall.glb"
+  },
+  "kenney_nature_platform_beach": {
+   "file": "models/kenney_nature/platform_beach.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/platform_beach.glb"
+  },
+  "kenney_nature_platform_grass": {
+   "file": "models/kenney_nature/platform_grass.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/platform_grass.glb"
+  },
+  "kenney_nature_platform_stone": {
+   "file": "models/kenney_nature/platform_stone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/platform_stone.glb"
+  },
+  "kenney_nature_pot_large": {
+   "file": "models/kenney_nature/pot_large.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/pot_large.glb"
+  },
+  "kenney_nature_pot_small": {
+   "file": "models/kenney_nature/pot_small.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/pot_small.glb"
+  },
+  "kenney_nature_rock_largea": {
+   "file": "models/kenney_nature/rock_largea.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/rock_largeA.glb"
+  },
+  "kenney_nature_rock_largeb": {
+   "file": "models/kenney_nature/rock_largeb.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/rock_largeB.glb"
+  },
+  "kenney_nature_rock_largec": {
+   "file": "models/kenney_nature/rock_largec.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/rock_largeC.glb"
+  },
+  "kenney_nature_rock_larged": {
+   "file": "models/kenney_nature/rock_larged.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/rock_largeD.glb"
+  },
+  "kenney_nature_rock_largee": {
+   "file": "models/kenney_nature/rock_largee.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/rock_largeE.glb"
+  },
+  "kenney_nature_rock_largef": {
+   "file": "models/kenney_nature/rock_largef.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/rock_largeF.glb"
+  },
+  "kenney_nature_rock_smalla": {
+   "file": "models/kenney_nature/rock_smalla.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/rock_smallA.glb"
+  },
+  "kenney_nature_rock_smallb": {
+   "file": "models/kenney_nature/rock_smallb.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/rock_smallB.glb"
+  },
+  "kenney_nature_rock_smallc": {
+   "file": "models/kenney_nature/rock_smallc.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/rock_smallC.glb"
+  },
+  "kenney_nature_rock_smalld": {
+   "file": "models/kenney_nature/rock_smalld.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/rock_smallD.glb"
+  },
+  "kenney_nature_rock_smalle": {
+   "file": "models/kenney_nature/rock_smalle.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/rock_smallE.glb"
+  },
+  "kenney_nature_rock_smallf": {
+   "file": "models/kenney_nature/rock_smallf.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/rock_smallF.glb"
+  },
+  "kenney_nature_rock_smallflata": {
+   "file": "models/kenney_nature/rock_smallflata.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/rock_smallFlatA.glb"
+  },
+  "kenney_nature_rock_smallflatb": {
+   "file": "models/kenney_nature/rock_smallflatb.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/rock_smallFlatB.glb"
+  },
+  "kenney_nature_rock_smallflatc": {
+   "file": "models/kenney_nature/rock_smallflatc.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/rock_smallFlatC.glb"
+  },
+  "kenney_nature_rock_smallg": {
+   "file": "models/kenney_nature/rock_smallg.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/rock_smallG.glb"
+  },
+  "kenney_nature_rock_smallh": {
+   "file": "models/kenney_nature/rock_smallh.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/rock_smallH.glb"
+  },
+  "kenney_nature_rock_smalli": {
+   "file": "models/kenney_nature/rock_smalli.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/rock_smallI.glb"
+  },
+  "kenney_nature_rock_smalltopa": {
+   "file": "models/kenney_nature/rock_smalltopa.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/rock_smallTopA.glb"
+  },
+  "kenney_nature_rock_smalltopb": {
+   "file": "models/kenney_nature/rock_smalltopb.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/rock_smallTopB.glb"
+  },
+  "kenney_nature_rock_talla": {
+   "file": "models/kenney_nature/rock_talla.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/rock_tallA.glb"
+  },
+  "kenney_nature_rock_tallb": {
+   "file": "models/kenney_nature/rock_tallb.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/rock_tallB.glb"
+  },
+  "kenney_nature_rock_tallc": {
+   "file": "models/kenney_nature/rock_tallc.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/rock_tallC.glb"
+  },
+  "kenney_nature_rock_talld": {
+   "file": "models/kenney_nature/rock_talld.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/rock_tallD.glb"
+  },
+  "kenney_nature_rock_talle": {
+   "file": "models/kenney_nature/rock_talle.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/rock_tallE.glb"
+  },
+  "kenney_nature_rock_tallf": {
+   "file": "models/kenney_nature/rock_tallf.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/rock_tallF.glb"
+  },
+  "kenney_nature_rock_tallg": {
+   "file": "models/kenney_nature/rock_tallg.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/rock_tallG.glb"
+  },
+  "kenney_nature_rock_tallh": {
+   "file": "models/kenney_nature/rock_tallh.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/rock_tallH.glb"
+  },
+  "kenney_nature_rock_talli": {
+   "file": "models/kenney_nature/rock_talli.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/rock_tallI.glb"
+  },
+  "kenney_nature_rock_tallj": {
+   "file": "models/kenney_nature/rock_tallj.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/rock_tallJ.glb"
+  },
+  "kenney_nature_sign": {
+   "file": "models/kenney_nature/sign.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/sign.glb"
+  },
+  "kenney_nature_statue_block": {
+   "file": "models/kenney_nature/statue_block.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/statue_block.glb"
+  },
+  "kenney_nature_statue_column": {
+   "file": "models/kenney_nature/statue_column.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/statue_column.glb"
+  },
+  "kenney_nature_statue_columndamaged": {
+   "file": "models/kenney_nature/statue_columndamaged.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/statue_columnDamaged.glb"
+  },
+  "kenney_nature_statue_head": {
+   "file": "models/kenney_nature/statue_head.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/statue_head.glb"
+  },
+  "kenney_nature_statue_obelisk": {
+   "file": "models/kenney_nature/statue_obelisk.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/statue_obelisk.glb"
+  },
+  "kenney_nature_statue_ring": {
+   "file": "models/kenney_nature/statue_ring.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/statue_ring.glb"
+  },
+  "kenney_nature_stone_largea": {
+   "file": "models/kenney_nature/stone_largea.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stone_largeA.glb"
+  },
+  "kenney_nature_stone_largeb": {
+   "file": "models/kenney_nature/stone_largeb.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stone_largeB.glb"
+  },
+  "kenney_nature_stone_largec": {
+   "file": "models/kenney_nature/stone_largec.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stone_largeC.glb"
+  },
+  "kenney_nature_stone_larged": {
+   "file": "models/kenney_nature/stone_larged.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stone_largeD.glb"
+  },
+  "kenney_nature_stone_largee": {
+   "file": "models/kenney_nature/stone_largee.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stone_largeE.glb"
+  },
+  "kenney_nature_stone_largef": {
+   "file": "models/kenney_nature/stone_largef.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stone_largeF.glb"
+  },
+  "kenney_nature_stone_smalla": {
+   "file": "models/kenney_nature/stone_smalla.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stone_smallA.glb"
+  },
+  "kenney_nature_stone_smallb": {
+   "file": "models/kenney_nature/stone_smallb.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stone_smallB.glb"
+  },
+  "kenney_nature_stone_smallc": {
+   "file": "models/kenney_nature/stone_smallc.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stone_smallC.glb"
+  },
+  "kenney_nature_stone_smalld": {
+   "file": "models/kenney_nature/stone_smalld.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stone_smallD.glb"
+  },
+  "kenney_nature_stone_smalle": {
+   "file": "models/kenney_nature/stone_smalle.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stone_smallE.glb"
+  },
+  "kenney_nature_stone_smallf": {
+   "file": "models/kenney_nature/stone_smallf.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stone_smallF.glb"
+  },
+  "kenney_nature_stone_smallflata": {
+   "file": "models/kenney_nature/stone_smallflata.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stone_smallFlatA.glb"
+  },
+  "kenney_nature_stone_smallflatb": {
+   "file": "models/kenney_nature/stone_smallflatb.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stone_smallFlatB.glb"
+  },
+  "kenney_nature_stone_smallflatc": {
+   "file": "models/kenney_nature/stone_smallflatc.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stone_smallFlatC.glb"
+  },
+  "kenney_nature_stone_smallg": {
+   "file": "models/kenney_nature/stone_smallg.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stone_smallG.glb"
+  },
+  "kenney_nature_stone_smallh": {
+   "file": "models/kenney_nature/stone_smallh.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stone_smallH.glb"
+  },
+  "kenney_nature_stone_smalli": {
+   "file": "models/kenney_nature/stone_smalli.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stone_smallI.glb"
+  },
+  "kenney_nature_stone_smalltopa": {
+   "file": "models/kenney_nature/stone_smalltopa.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stone_smallTopA.glb"
+  },
+  "kenney_nature_stone_smalltopb": {
+   "file": "models/kenney_nature/stone_smalltopb.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stone_smallTopB.glb"
+  },
+  "kenney_nature_stone_talla": {
+   "file": "models/kenney_nature/stone_talla.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stone_tallA.glb"
+  },
+  "kenney_nature_stone_tallb": {
+   "file": "models/kenney_nature/stone_tallb.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stone_tallB.glb"
+  },
+  "kenney_nature_stone_tallc": {
+   "file": "models/kenney_nature/stone_tallc.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stone_tallC.glb"
+  },
+  "kenney_nature_stone_talld": {
+   "file": "models/kenney_nature/stone_talld.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stone_tallD.glb"
+  },
+  "kenney_nature_stone_talle": {
+   "file": "models/kenney_nature/stone_talle.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stone_tallE.glb"
+  },
+  "kenney_nature_stone_tallf": {
+   "file": "models/kenney_nature/stone_tallf.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stone_tallF.glb"
+  },
+  "kenney_nature_stone_tallg": {
+   "file": "models/kenney_nature/stone_tallg.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stone_tallG.glb"
+  },
+  "kenney_nature_stone_tallh": {
+   "file": "models/kenney_nature/stone_tallh.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stone_tallH.glb"
+  },
+  "kenney_nature_stone_talli": {
+   "file": "models/kenney_nature/stone_talli.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stone_tallI.glb"
+  },
+  "kenney_nature_stone_tallj": {
+   "file": "models/kenney_nature/stone_tallj.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stone_tallJ.glb"
+  },
+  "kenney_nature_stump_old": {
+   "file": "models/kenney_nature/stump_old.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stump_old.glb"
+  },
+  "kenney_nature_stump_oldtall": {
+   "file": "models/kenney_nature/stump_oldtall.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stump_oldTall.glb"
+  },
+  "kenney_nature_stump_round": {
+   "file": "models/kenney_nature/stump_round.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stump_round.glb"
+  },
+  "kenney_nature_stump_rounddetailed": {
+   "file": "models/kenney_nature/stump_rounddetailed.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stump_roundDetailed.glb"
+  },
+  "kenney_nature_stump_square": {
+   "file": "models/kenney_nature/stump_square.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stump_square.glb"
+  },
+  "kenney_nature_stump_squaredetailed": {
+   "file": "models/kenney_nature/stump_squaredetailed.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stump_squareDetailed.glb"
+  },
+  "kenney_nature_stump_squaredetailedwide": {
+   "file": "models/kenney_nature/stump_squaredetailedwide.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/stump_squareDetailedWide.glb"
+  },
+  "kenney_nature_tent_detailedclosed": {
+   "file": "models/kenney_nature/tent_detailedclosed.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tent_detailedClosed.glb"
+  },
+  "kenney_nature_tent_detailedopen": {
+   "file": "models/kenney_nature/tent_detailedopen.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tent_detailedOpen.glb"
+  },
+  "kenney_nature_tent_smallclosed": {
+   "file": "models/kenney_nature/tent_smallclosed.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tent_smallClosed.glb"
+  },
+  "kenney_nature_tent_smallopen": {
+   "file": "models/kenney_nature/tent_smallopen.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tent_smallOpen.glb"
+  },
+  "kenney_nature_tree_blocks": {
+   "file": "models/kenney_nature/tree_blocks.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_blocks.glb"
+  },
+  "kenney_nature_tree_blocks_dark": {
+   "file": "models/kenney_nature/tree_blocks_dark.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_blocks_dark.glb"
+  },
+  "kenney_nature_tree_blocks_fall": {
+   "file": "models/kenney_nature/tree_blocks_fall.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_blocks_fall.glb"
+  },
+  "kenney_nature_tree_cone": {
+   "file": "models/kenney_nature/tree_cone.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_cone.glb"
+  },
+  "kenney_nature_tree_cone_dark": {
+   "file": "models/kenney_nature/tree_cone_dark.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_cone_dark.glb"
+  },
+  "kenney_nature_tree_cone_fall": {
+   "file": "models/kenney_nature/tree_cone_fall.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_cone_fall.glb"
+  },
+  "kenney_nature_tree_default": {
+   "file": "models/kenney_nature/tree_default.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_default.glb"
+  },
+  "kenney_nature_tree_default_dark": {
+   "file": "models/kenney_nature/tree_default_dark.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_default_dark.glb"
+  },
+  "kenney_nature_tree_default_fall": {
+   "file": "models/kenney_nature/tree_default_fall.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_default_fall.glb"
+  },
+  "kenney_nature_tree_detailed": {
+   "file": "models/kenney_nature/tree_detailed.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_detailed.glb"
+  },
+  "kenney_nature_tree_detailed_dark": {
+   "file": "models/kenney_nature/tree_detailed_dark.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_detailed_dark.glb"
+  },
+  "kenney_nature_tree_detailed_fall": {
+   "file": "models/kenney_nature/tree_detailed_fall.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_detailed_fall.glb"
+  },
+  "kenney_nature_tree_fat": {
+   "file": "models/kenney_nature/tree_fat.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_fat.glb"
+  },
+  "kenney_nature_tree_fat_darkh": {
+   "file": "models/kenney_nature/tree_fat_darkh.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_fat_darkh.glb"
+  },
+  "kenney_nature_tree_fat_fall": {
+   "file": "models/kenney_nature/tree_fat_fall.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_fat_fall.glb"
+  },
+  "kenney_nature_tree_oak": {
+   "file": "models/kenney_nature/tree_oak.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_oak.glb"
+  },
+  "kenney_nature_tree_oak_dark": {
+   "file": "models/kenney_nature/tree_oak_dark.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_oak_dark.glb"
+  },
+  "kenney_nature_tree_oak_fall": {
+   "file": "models/kenney_nature/tree_oak_fall.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_oak_fall.glb"
+  },
+  "kenney_nature_tree_palm": {
+   "file": "models/kenney_nature/tree_palm.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_palm.glb"
+  },
+  "kenney_nature_tree_palmbend": {
+   "file": "models/kenney_nature/tree_palmbend.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_palmBend.glb"
+  },
+  "kenney_nature_tree_palmdetailedshort": {
+   "file": "models/kenney_nature/tree_palmdetailedshort.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_palmDetailedShort.glb"
+  },
+  "kenney_nature_tree_palmdetailedtall": {
+   "file": "models/kenney_nature/tree_palmdetailedtall.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_palmDetailedTall.glb"
+  },
+  "kenney_nature_tree_palmshort": {
+   "file": "models/kenney_nature/tree_palmshort.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_palmShort.glb"
+  },
+  "kenney_nature_tree_palmtall": {
+   "file": "models/kenney_nature/tree_palmtall.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_palmTall.glb"
+  },
+  "kenney_nature_tree_pinedefaulta": {
+   "file": "models/kenney_nature/tree_pinedefaulta.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_pineDefaultA.glb"
+  },
+  "kenney_nature_tree_pinedefaultb": {
+   "file": "models/kenney_nature/tree_pinedefaultb.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_pineDefaultB.glb"
+  },
+  "kenney_nature_tree_pinegrounda": {
+   "file": "models/kenney_nature/tree_pinegrounda.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_pineGroundA.glb"
+  },
+  "kenney_nature_tree_pinegroundb": {
+   "file": "models/kenney_nature/tree_pinegroundb.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_pineGroundB.glb"
+  },
+  "kenney_nature_tree_pinerounda": {
+   "file": "models/kenney_nature/tree_pinerounda.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_pineRoundA.glb"
+  },
+  "kenney_nature_tree_pineroundb": {
+   "file": "models/kenney_nature/tree_pineroundb.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_pineRoundB.glb"
+  },
+  "kenney_nature_tree_pineroundc": {
+   "file": "models/kenney_nature/tree_pineroundc.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_pineRoundC.glb"
+  },
+  "kenney_nature_tree_pineroundd": {
+   "file": "models/kenney_nature/tree_pineroundd.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_pineRoundD.glb"
+  },
+  "kenney_nature_tree_pinerounde": {
+   "file": "models/kenney_nature/tree_pinerounde.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_pineRoundE.glb"
+  },
+  "kenney_nature_tree_pineroundf": {
+   "file": "models/kenney_nature/tree_pineroundf.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_pineRoundF.glb"
+  },
+  "kenney_nature_tree_pinesmalla": {
+   "file": "models/kenney_nature/tree_pinesmalla.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_pineSmallA.glb"
+  },
+  "kenney_nature_tree_pinesmallb": {
+   "file": "models/kenney_nature/tree_pinesmallb.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_pineSmallB.glb"
+  },
+  "kenney_nature_tree_pinesmallc": {
+   "file": "models/kenney_nature/tree_pinesmallc.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_pineSmallC.glb"
+  },
+  "kenney_nature_tree_pinesmalld": {
+   "file": "models/kenney_nature/tree_pinesmalld.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_pineSmallD.glb"
+  },
+  "kenney_nature_tree_pinetalla": {
+   "file": "models/kenney_nature/tree_pinetalla.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_pineTallA.glb"
+  },
+  "kenney_nature_tree_pinetalla_detailed": {
+   "file": "models/kenney_nature/tree_pinetalla_detailed.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_pineTallA_detailed.glb"
+  },
+  "kenney_nature_tree_pinetallb": {
+   "file": "models/kenney_nature/tree_pinetallb.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_pineTallB.glb"
+  },
+  "kenney_nature_tree_pinetallb_detailed": {
+   "file": "models/kenney_nature/tree_pinetallb_detailed.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_pineTallB_detailed.glb"
+  },
+  "kenney_nature_tree_pinetallc": {
+   "file": "models/kenney_nature/tree_pinetallc.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_pineTallC.glb"
+  },
+  "kenney_nature_tree_pinetallc_detailed": {
+   "file": "models/kenney_nature/tree_pinetallc_detailed.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_pineTallC_detailed.glb"
+  },
+  "kenney_nature_tree_pinetalld": {
+   "file": "models/kenney_nature/tree_pinetalld.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_pineTallD.glb"
+  },
+  "kenney_nature_tree_pinetalld_detailed": {
+   "file": "models/kenney_nature/tree_pinetalld_detailed.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_pineTallD_detailed.glb"
+  },
+  "kenney_nature_tree_plateau": {
+   "file": "models/kenney_nature/tree_plateau.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_plateau.glb"
+  },
+  "kenney_nature_tree_plateau_dark": {
+   "file": "models/kenney_nature/tree_plateau_dark.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_plateau_dark.glb"
+  },
+  "kenney_nature_tree_plateau_fall": {
+   "file": "models/kenney_nature/tree_plateau_fall.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_plateau_fall.glb"
+  },
+  "kenney_nature_tree_simple": {
+   "file": "models/kenney_nature/tree_simple.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_simple.glb"
+  },
+  "kenney_nature_tree_simple_dark": {
+   "file": "models/kenney_nature/tree_simple_dark.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_simple_dark.glb"
+  },
+  "kenney_nature_tree_simple_fall": {
+   "file": "models/kenney_nature/tree_simple_fall.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_simple_fall.glb"
+  },
+  "kenney_nature_tree_small": {
+   "file": "models/kenney_nature/tree_small.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_small.glb"
+  },
+  "kenney_nature_tree_small_dark": {
+   "file": "models/kenney_nature/tree_small_dark.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_small_dark.glb"
+  },
+  "kenney_nature_tree_small_fall": {
+   "file": "models/kenney_nature/tree_small_fall.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_small_fall.glb"
+  },
+  "kenney_nature_tree_tall": {
+   "file": "models/kenney_nature/tree_tall.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_tall.glb"
+  },
+  "kenney_nature_tree_tall_dark": {
+   "file": "models/kenney_nature/tree_tall_dark.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_tall_dark.glb"
+  },
+  "kenney_nature_tree_tall_fall": {
+   "file": "models/kenney_nature/tree_tall_fall.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_tall_fall.glb"
+  },
+  "kenney_nature_tree_thin": {
+   "file": "models/kenney_nature/tree_thin.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_thin.glb"
+  },
+  "kenney_nature_tree_thin_dark": {
+   "file": "models/kenney_nature/tree_thin_dark.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_thin_dark.glb"
+  },
+  "kenney_nature_tree_thin_fall": {
+   "file": "models/kenney_nature/tree_thin_fall.glb",
+   "w": 0,
+   "h": 0,
+   "kind": "model",
+   "kit": "kenney_nature",
+   "license": "CC0",
+   "src": "nature/Models/GLTF format/tree_thin_fall.glb"
+  },
+  "prop_cake": {
+   "file": "prop_cake.png",
+   "w": 455,
+   "h": 512,
+   "kind": "prop",
+   "axis": "upright_top",
+   "grip": {
+    "x": 227.5,
+    "y": 35.2
+   },
+   "axisDeg": -90.0,
+   "lengthPx": 480.0,
+   "lengthHD": 0.7,
+   "noMirror": false
+  },
+  "prop_cash_stack": {
+   "file": "prop_cash_stack.png",
+   "w": 512,
+   "h": 474,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 256.5,
+    "y": 237.0
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 481.0,
+   "lengthHD": 0.35,
+   "noMirror": false
+  },
+  "prop_clapperboard": {
+   "file": "prop_clapperboard.png",
+   "w": 512,
+   "h": 490,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 255.5,
+    "y": 245.0
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 481.0,
+   "lengthHD": 0.6,
+   "noMirror": false
+  },
+  "prop_clapperboard_closed": {
+   "file": "prop_clapperboard_closed.png",
+   "w": 512,
+   "h": 434,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 256.5,
+    "y": 216.5
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 481.0,
+   "lengthHD": 0.6,
+   "noMirror": false
+  },
+  "prop_dough_bowl": {
+   "file": "prop_dough_bowl.png",
+   "w": 512,
+   "h": 456,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 256.0,
+    "y": 228.0
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 480.0,
+   "lengthHD": 0.55,
+   "noMirror": false
+  },
+  "prop_duffel_open": {
+   "file": "prop_duffel_open.png",
+   "w": 512,
+   "h": 419,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 256.0,
+    "y": 209.5
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 482.0,
+   "lengthHD": 1.4,
+   "noMirror": false
+  },
+  "prop_exec_chair": {
+   "file": "prop_exec_chair.png",
+   "w": 353,
+   "h": 512,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 177.0,
+    "y": 256.5
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 481.0,
+   "lengthHD": 1.3,
+   "noMirror": false
+  },
+  "prop_gear_bag": {
+   "file": "prop_gear_bag.png",
+   "w": 512,
+   "h": 442,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 255.5,
+    "y": 220.5
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 481.0,
+   "lengthHD": 1.3,
+   "noMirror": false
+  },
+  "prop_getaway_van": {
+   "file": "prop_getaway_van.png",
+   "w": 512,
+   "h": 281,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 256.5,
+    "y": 141.0
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 481.0,
+   "lengthHD": 4.4,
+   "noMirror": false
+  },
+  "prop_phone": {
+   "file": "prop_phone.png",
+   "w": 292,
+   "h": 512,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 146.0,
+    "y": 256.0
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 480.0,
+   "lengthHD": 0.45,
+   "noMirror": false
+  },
+  "prop_slot_a": {
+   "file": "prop_slot_a.png",
+   "w": 289,
+   "h": 512,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 144.5,
+    "y": 255.5
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 481.0,
+   "lengthHD": 1.9,
+   "noMirror": false
+  },
+  "prop_slot_b": {
+   "file": "prop_slot_b.png",
+   "w": 306,
+   "h": 512,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 152.5,
+    "y": 255.5
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 481.0,
+   "lengthHD": 1.9,
+   "noMirror": false
+  },
+  "prop_swat_van": {
+   "file": "prop_swat_van.png",
+   "w": 512,
+   "h": 294,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 256.0,
+    "y": 146.5
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 480.0,
+   "lengthHD": 4.8,
+   "noMirror": false
+  },
+  "ski_mask_black": {
+   "file": "ski_mask_black.png",
+   "w": 326,
+   "h": 512,
+   "kind": "extra",
+   "slot": "glasses",
+   "widthFrac": 2.5,
+   "anchor": {
+    "x": 162.2,
+    "y": 209.0
+   }
+  },
+  "mst_short_black": {
+   "file": "mst_short_black.png",
+   "w": 512,
+   "h": 202,
+   "kind": "extra",
+   "slot": "moustache",
+   "widthFrac": 0.85,
+   "anchor": {
+    "x": 256.0,
+    "y": 101.0
+   }
+  },
+  "billionaire__torso": {
+   "file": "billionaire__torso.png",
+   "w": 486,
+   "h": 564,
+   "kind": "part",
+   "r": 251.9,
+   "x": 0.005,
+   "y": 1.715
+  },
+  "billionaire__head": {
+   "file": "billionaire__head.png",
+   "w": 540,
+   "h": 514,
+   "kind": "part",
+   "r": 251.9,
+   "x": 0.0075,
+   "y": -0.065,
+   "top": -0.9022
+  },
+  "billionaire__headc": {
+   "file": "billionaire__headc.png",
+   "w": 505,
+   "h": 470,
+   "kind": "part",
+   "r": 251.9,
+   "x": 0.0025,
+   "y": 0.0225,
+   "top": -0.9022
+  },
+  "billionaire": {
+   "file": "billionaire.png",
+   "w": 578,
+   "h": 1024,
+   "kind": "bust",
+   "build": "stout",
+   "headwear": "hair",
+   "head": {
+    "cx": 288.4,
+    "cy": 293.4,
+    "r": 251.9
+   },
+   "shoulders": {
+    "y": 705.7,
+    "left": 49.1,
+    "right": 522.6
+   },
+   "hipY": 975.2,
+   "face": {
+    "eyesY": 0.025,
+    "browsY": -0.241,
+    "mouthY": 0.481,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 0.913,
+   "outlineRatio": 0.015,
+   "composed": {
+    "torso": "tux_white",
+    "torsoShape": "barrel",
+    "hair": "hair_slick_silver",
+    "head": {
+     "h": 0.95,
+     "seed": 71
+    },
+    "torsoW": 0.95,
+    "torsoH": 0.82
+   },
+   "parts": {
+    "torso": "billionaire__torso",
+    "head": "billionaire__head",
+    "headc": "billionaire__headc"
+   }
+  },
+  "crew_boss__torso": {
+   "file": "crew_boss__torso.png",
+   "w": 397,
+   "h": 586,
+   "kind": "part",
+   "r": 243.1,
+   "x": 0.0025,
+   "y": 1.811
+  },
+  "crew_boss__head": {
+   "file": "crew_boss__head.png",
+   "w": 498,
+   "h": 492,
+   "kind": "part",
+   "r": 243.1,
+   "x": -0.015,
+   "y": -0.0365,
+   "top": -0.97
+  },
+  "crew_boss__headc": {
+   "file": "crew_boss__headc.png",
+   "w": 479,
+   "h": 473,
+   "kind": "part",
+   "r": 243.1,
+   "x": -0.015,
+   "y": 0.0035,
+   "top": -0.97
+  },
+  "crew_boss": {
+   "file": "crew_boss.png",
+   "w": 536,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "hair",
+   "head": {
+    "cx": 272.3,
+    "cy": 274.4,
+    "r": 243.1
+   },
+   "shoulders": {
+    "y": 687.3,
+    "left": 89.9,
+    "right": 460.6
+   },
+   "hipY": 973.6,
+   "face": {
+    "eyesY": 0.188,
+    "browsY": -0.083,
+    "mouthY": 0.654,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.138,
+   "outlineRatio": 0.03,
+   "composed": {
+    "torso": "tactical_black",
+    "torsoShape": "taper",
+    "hair": "hair_short",
+    "head": {
+     "h": 0.97,
+     "seed": 73
+    },
+    "torsoW": 0.8,
+    "torsoH": 1
+   },
+   "parts": {
+    "torso": "crew_boss__torso",
+    "head": "crew_boss__head",
+    "headc": "crew_boss__headc"
+   }
+  },
+  "crew_boss_swat__torso": {
+   "file": "crew_boss_swat__torso.png",
+   "w": 337,
+   "h": 502,
+   "kind": "part",
+   "r": 206.3,
+   "x": 0.0025,
+   "y": 1.8235
+  },
+  "crew_boss_swat__head": {
+   "file": "crew_boss_swat__head.png",
+   "w": 423,
+   "h": 418,
+   "kind": "part",
+   "r": 206.3,
+   "x": -0.015,
+   "y": -0.0365,
+   "top": -0.97
+  },
+  "crew_boss_swat__headc": {
+   "file": "crew_boss_swat__headc.png",
+   "w": 406,
+   "h": 401,
+   "kind": "part",
+   "r": 206.3,
+   "x": -0.015,
+   "y": 0.0035,
+   "top": -0.97
+  },
+  "crew_boss_swat__hat": {
+   "file": "crew_boss_swat__hat.png",
+   "w": 559,
+   "h": 414,
+   "kind": "part",
+   "r": 206.3,
+   "x": 0.005,
+   "y": 0.1785
+  },
+  "crew_boss_swat": {
+   "file": "crew_boss_swat.png",
+   "w": 585,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "low_hat",
+   "head": {
+    "cx": 292.0,
+    "cy": 383.6,
+    "r": 206.3
+   },
+   "shoulders": {
+    "y": 735.9,
+    "left": 137.2,
+    "right": 451.9
+   },
+   "hipY": 982.0,
+   "face": {
+    "eyesY": 0.188,
+    "browsY": -0.083,
+    "mouthY": 0.625,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.145,
+   "outlineRatio": 0.03,
+   "composed": {
+    "torso": "swat_vest_navy",
+    "torsoShape": "taper",
+    "hair": "hair_short",
+    "hat": "hat_swat_helmet",
+    "head": {
+     "h": 0.97,
+     "seed": 73
+    },
+    "torsoW": 0.8,
+    "torsoH": 1
+   },
+   "parts": {
+    "torso": "crew_boss_swat__torso",
+    "head": "crew_boss_swat__head",
+    "headc": "crew_boss_swat__headc",
+    "hat": "crew_boss_swat__hat"
+   }
+  },
+  "crew_boss_bare__torso": {
+   "file": "crew_boss_bare__torso.png",
+   "w": 405,
+   "h": 598,
+   "kind": "part",
+   "r": 248.0,
+   "x": 0.0025,
+   "y": 1.811
+  },
+  "crew_boss_bare__head": {
+   "file": "crew_boss_bare__head.png",
+   "w": 489,
+   "h": 482,
+   "kind": "part",
+   "r": 248.0,
+   "x": -0.015,
+   "y": 0.0035,
+   "top": -0.97
+  },
+  "crew_boss_bare": {
+   "file": "crew_boss_bare.png",
+   "w": 527,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "none",
+   "head": {
+    "cx": 267.8,
+    "cy": 260.2,
+    "r": 248.0
+   },
+   "shoulders": {
+    "y": 681.4,
+    "left": 81.8,
+    "right": 460.0
+   },
+   "hipY": 973.4,
+   "face": {
+    "eyesY": -0.097,
+    "browsY": -0.369,
+    "mouthY": 0.369,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.138,
+   "outlineRatio": 0.0262,
+   "composed": {
+    "torso": "tactical_black",
+    "torsoShape": "taper",
+    "head": {
+     "h": 0.97,
+     "seed": 73
+    },
+    "torsoW": 0.8,
+    "torsoH": 1
+   },
+   "parts": {
+    "torso": "crew_boss_bare__torso",
+    "head": "crew_boss_bare__head"
+   }
+  },
+  "crew_a__torso": {
+   "file": "crew_a__torso.png",
+   "w": 422,
+   "h": 525,
+   "kind": "part",
+   "r": 244.4,
+   "x": 0.0025,
+   "y": 1.677
+  },
+  "crew_a__head": {
+   "file": "crew_a__head.png",
+   "w": 556,
+   "h": 547,
+   "kind": "part",
+   "r": 244.4,
+   "x": 0.0975,
+   "y": -0.173,
+   "top": -0.9231
+  },
+  "crew_a__headc": {
+   "file": "crew_a__headc.png",
+   "w": 490,
+   "h": 459,
+   "kind": "part",
+   "r": 244.4,
+   "x": 0.0025,
+   "y": 0.007,
+   "top": -0.9231
+  },
+  "crew_a": {
+   "file": "crew_a.png",
+   "w": 594,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "hair",
+   "head": {
+    "cx": 273.8,
+    "cy": 335.6,
+    "r": 244.4
+   },
+   "shoulders": {
+    "y": 728.2,
+    "left": 80.7,
+    "right": 476.7
+   },
+   "hipY": 976.7,
+   "face": {
+    "eyesY": 0.092,
+    "browsY": -0.172,
+    "mouthY": 0.543,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 0.975,
+   "outlineRatio": 0.0288,
+   "composed": {
+    "torso": "tactical_black",
+    "torsoShape": "cup",
+    "hair": "hair_band_bun",
+    "head": {
+     "h": 0.94,
+     "seed": 75
+    },
+    "torsoW": 0.85,
+    "torsoH": 0.85
+   },
+   "parts": {
+    "torso": "crew_a__torso",
+    "head": "crew_a__head",
+    "headc": "crew_a__headc"
+   }
+  },
+  "crew_a_swat__torso": {
+   "file": "crew_a_swat__torso.png",
+   "w": 382,
+   "h": 479,
+   "kind": "part",
+   "r": 220.1,
+   "x": 0.0025,
+   "y": 1.6845
+  },
+  "crew_a_swat__head": {
+   "file": "crew_a_swat__head.png",
+   "w": 501,
+   "h": 493,
+   "kind": "part",
+   "r": 220.1,
+   "x": 0.0975,
+   "y": -0.173,
+   "top": -0.9231
+  },
+  "crew_a_swat__headc": {
+   "file": "crew_a_swat__headc.png",
+   "w": 441,
+   "h": 414,
+   "kind": "part",
+   "r": 220.1,
+   "x": 0.0025,
+   "y": 0.007,
+   "top": -0.9231
+  },
+  "crew_a_swat__hat": {
+   "file": "crew_a_swat__hat.png",
+   "w": 598,
+   "h": 461,
+   "kind": "part",
+   "r": 220.1,
+   "x": 0.0075,
+   "y": 0.2226
+  },
+  "crew_a_swat": {
+   "file": "crew_a_swat.png",
+   "w": 625,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "low_hat",
+   "head": {
+    "cx": 311.4,
+    "cy": 399.0,
+    "r": 220.1
+   },
+   "shoulders": {
+    "y": 754.0,
+    "left": 137.5,
+    "right": 493.0
+   },
+   "hipY": 980.4,
+   "face": {
+    "eyesY": 0.151,
+    "browsY": -0.112,
+    "mouthY": 0.574,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 0.981,
+   "outlineRatio": 0.0275,
+   "composed": {
+    "torso": "swat_vest_navy",
+    "torsoShape": "cup",
+    "hair": "hair_band_bun",
+    "hat": "hat_swat_helmet",
+    "head": {
+     "h": 0.94,
+     "seed": 75
+    },
+    "torsoW": 0.85,
+    "torsoH": 0.85
+   },
+   "parts": {
+    "torso": "crew_a_swat__torso",
+    "head": "crew_a_swat__head",
+    "headc": "crew_a_swat__headc",
+    "hat": "crew_a_swat__hat"
+   }
+  },
+  "crew_a_bare__torso": {
+   "file": "crew_a_bare__torso.png",
+   "w": 462,
+   "h": 575,
+   "kind": "part",
+   "r": 267.6,
+   "x": 0.0025,
+   "y": 1.677
+  },
+  "crew_a_bare__head": {
+   "file": "crew_a_bare__head.png",
+   "w": 537,
+   "h": 503,
+   "kind": "part",
+   "r": 267.6,
+   "x": 0.0025,
+   "y": 0.007,
+   "top": -0.9231
+  },
+  "crew_a_bare": {
+   "file": "crew_a_bare.png",
+   "w": 578,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "none",
+   "head": {
+    "cx": 289.0,
+    "cy": 271.1,
+    "r": 267.6
+   },
+   "shoulders": {
+    "y": 700.9,
+    "left": 77.6,
+    "right": 511.1
+   },
+   "hipY": 972.9,
+   "face": {
+    "eyesY": -0.094,
+    "browsY": -0.357,
+    "mouthY": 0.357,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 0.975,
+   "outlineRatio": 0.0262,
+   "composed": {
+    "torso": "tactical_black",
+    "torsoShape": "cup",
+    "head": {
+     "h": 0.94,
+     "seed": 75
+    },
+    "torsoW": 0.85,
+    "torsoH": 0.85
+   },
+   "parts": {
+    "torso": "crew_a_bare__torso",
+    "head": "crew_a_bare__head"
+   }
+  },
+  "crew_b__torso": {
+   "file": "crew_b__torso.png",
+   "w": 463,
+   "h": 595,
+   "kind": "part",
+   "r": 241.4,
+   "x": 0.005,
+   "y": 1.8251
+  },
+  "crew_b__head": {
+   "file": "crew_b__head.png",
+   "w": 505,
+   "h": 484,
+   "kind": "part",
+   "r": 241.4,
+   "x": 0.0,
+   "y": -0.0399,
+   "top": -0.96
+  },
+  "crew_b__headc": {
+   "file": "crew_b__headc.png",
+   "w": 484,
+   "h": 465,
+   "kind": "part",
+   "r": 241.4,
+   "x": 0.0025,
+   "y": 0.0001,
+   "top": -0.96
+  },
+  "crew_b": {
+   "file": "crew_b.png",
+   "w": 542,
+   "h": 1024,
+   "kind": "bust",
+   "build": "stout",
+   "headwear": "hair",
+   "head": {
+    "cx": 271.6,
+    "cy": 271.0,
+    "r": 241.4
+   },
+   "shoulders": {
+    "y": 684.6,
+    "left": 42.2,
+    "right": 499.8
+   },
+   "hipY": 975.0,
+   "face": {
+    "eyesY": 0.186,
+    "browsY": -0.083,
+    "mouthY": 0.528,
+    "featureScale": 1.0
+   },
+   "extras": [
+    "mst_short_black"
+   ],
+   "legHD": 0.964,
+   "outlineRatio": 0.025,
+   "composed": {
+    "torso": "tactical_black",
+    "torsoShape": "barrel",
+    "hair": "hair_short",
+    "head": {
+     "h": 0.96,
+     "seed": 77,
+     "lump": 0.5
+    },
+    "torsoW": 0.95,
+    "torsoH": 0.88
+   },
+   "parts": {
+    "torso": "crew_b__torso",
+    "head": "crew_b__head",
+    "headc": "crew_b__headc"
+   }
+  },
+  "crew_b_swat__torso": {
+   "file": "crew_b_swat__torso.png",
+   "w": 398,
+   "h": 509,
+   "kind": "part",
+   "r": 206.0,
+   "x": 0.005,
+   "y": 1.8276
+  },
+  "crew_b_swat__head": {
+   "file": "crew_b_swat__head.png",
+   "w": 431,
+   "h": 413,
+   "kind": "part",
+   "r": 206.0,
+   "x": 0.0,
+   "y": -0.0399,
+   "top": -0.96
+  },
+  "crew_b_swat__headc": {
+   "file": "crew_b_swat__headc.png",
+   "w": 413,
+   "h": 397,
+   "kind": "part",
+   "r": 206.0,
+   "x": 0.0025,
+   "y": 0.0001,
+   "top": -0.96
+  },
+  "crew_b_swat__hat": {
+   "file": "crew_b_swat__hat.png",
+   "w": 559,
+   "h": 426,
+   "kind": "part",
+   "r": 206.0,
+   "x": 0.0025,
+   "y": 0.2076
+  },
+  "crew_b_swat": {
+   "file": "crew_b_swat.png",
+   "w": 585,
+   "h": 1024,
+   "kind": "bust",
+   "build": "stout",
+   "headwear": "low_hat",
+   "head": {
+    "cx": 292.5,
+    "cy": 380.5,
+    "r": 206.0
+   },
+   "shoulders": {
+    "y": 734.1,
+    "left": 97.8,
+    "right": 486.1
+   },
+   "hipY": 983.2,
+   "face": {
+    "eyesY": 0.186,
+    "browsY": -0.083,
+    "mouthY": 0.528,
+    "featureScale": 1.0
+   },
+   "extras": [
+    "mst_short_black"
+   ],
+   "legHD": 0.967,
+   "outlineRatio": 0.025,
+   "composed": {
+    "torso": "swat_vest_navy",
+    "torsoShape": "barrel",
+    "hair": "hair_short",
+    "hat": "hat_swat_helmet",
+    "head": {
+     "h": 0.96,
+     "seed": 77,
+     "lump": 0.5
+    },
+    "torsoW": 0.95,
+    "torsoH": 0.88
+   },
+   "parts": {
+    "torso": "crew_b_swat__torso",
+    "head": "crew_b_swat__head",
+    "headc": "crew_b_swat__headc",
+    "hat": "crew_b_swat__hat"
+   }
+  },
+  "crew_b_bare__torso": {
+   "file": "crew_b_bare__torso.png",
+   "w": 472,
+   "h": 606,
+   "kind": "part",
+   "r": 245.8,
+   "x": 0.005,
+   "y": 1.8251
+  },
+  "crew_b_bare__head": {
+   "file": "crew_b_bare__head.png",
+   "w": 493,
+   "h": 473,
+   "kind": "part",
+   "r": 245.8,
+   "x": 0.0025,
+   "y": 0.0001,
+   "top": -0.96
+  },
+  "crew_b_bare": {
+   "file": "crew_b_bare.png",
+   "w": 531,
+   "h": 1024,
+   "kind": "bust",
+   "build": "stout",
+   "headwear": "none",
+   "head": {
+    "cx": 265.5,
+    "cy": 256.3,
+    "r": 245.8
+   },
+   "shoulders": {
+    "y": 677.4,
+    "left": 32.0,
+    "right": 497.8
+   },
+   "hipY": 973.1,
+   "face": {
+    "eyesY": -0.096,
+    "browsY": -0.365,
+    "mouthY": 0.365,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 0.964,
+   "outlineRatio": 0.0256,
+   "composed": {
+    "torso": "tactical_black",
+    "torsoShape": "barrel",
+    "head": {
+     "h": 0.96,
+     "seed": 77,
+     "lump": 0.5
+    },
+    "torsoW": 0.95,
+    "torsoH": 0.88
+   },
+   "parts": {
+    "torso": "crew_b_bare__torso",
+    "head": "crew_b_bare__head"
+   }
+  },
+  "prop_bill_long": {
+   "file": "prop_bill_long.png",
+   "w": 138,
+   "h": 512,
+   "kind": "prop",
+   "axis": "upright_top",
+   "grip": {
+    "x": 69.5,
+    "y": 34.3
+   },
+   "axisDeg": -90.0,
+   "lengthPx": 482.0,
+   "lengthHD": 2.4,
+   "noMirror": false
+  },
+  "prop_bill_tray": {
+   "file": "prop_bill_tray.png",
+   "w": 512,
+   "h": 335,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 255.5,
+    "y": 167.0
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 481.0,
+   "lengthHD": 0.5,
+   "noMirror": false
+  },
+  "prop_cigar": {
+   "file": "prop_cigar.png",
+   "w": 511,
+   "h": 512,
+   "kind": "prop",
+   "axis": "diagonal",
+   "grip": {
+    "x": 73.5,
+    "y": 438.4
+   },
+   "axisDeg": 45.06,
+   "lengthPx": 678.1,
+   "lengthHD": 0.25,
+   "noMirror": false
+  },
+  "prop_envelope": {
+   "file": "prop_envelope.png",
+   "w": 512,
+   "h": 461,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 256.0,
+    "y": 231.0
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 480.0,
+   "lengthHD": 0.35,
+   "noMirror": false
+  },
+  "prop_fish_crate": {
+   "file": "prop_fish_crate.png",
+   "w": 501,
+   "h": 512,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 250.0,
+    "y": 255.5
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 481.0,
+   "lengthHD": 1.5,
+   "noMirror": false
+  },
+  "prop_key_brass": {
+   "file": "prop_key_brass.png",
+   "w": 512,
+   "h": 483,
+   "kind": "prop",
+   "axis": "diagonal",
+   "grip": {
+    "x": 73.7,
+    "y": 413.6
+   },
+   "axisDeg": 43.28,
+   "lengthPx": 660.7,
+   "lengthHD": 0.3,
+   "noMirror": false
+  },
+  "prop_letter": {
+   "file": "prop_letter.png",
+   "w": 392,
+   "h": 512,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 195.5,
+    "y": 255.5
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 481.0,
+   "lengthHD": 0.5,
+   "noMirror": false
+  },
+  "prop_letter_stamped": {
+   "file": "prop_letter_stamped.png",
+   "w": 392,
+   "h": 512,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 195.5,
+    "y": 255.5
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 481.0,
+   "lengthHD": 0.5,
+   "noMirror": false
+  },
+  "prop_limo": {
+   "file": "prop_limo.png",
+   "w": 512,
+   "h": 256,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 255.5,
+    "y": 127.5
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 481.0,
+   "lengthHD": 9.0,
+   "noMirror": false
+  },
+  "prop_newspaper": {
+   "file": "prop_newspaper.png",
+   "w": 504,
+   "h": 512,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 251.5,
+    "y": 256.0
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 480.0,
+   "lengthHD": 1.3,
+   "noMirror": false
+  },
+  "prop_newspaper_pile": {
+   "file": "prop_newspaper_pile.png",
+   "w": 486,
+   "h": 512,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 243.5,
+    "y": 256.5
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 481.0,
+   "lengthHD": 0.9,
+   "noMirror": false
+  },
+  "prop_phone_candlestick": {
+   "file": "prop_phone_candlestick.png",
+   "w": 276,
+   "h": 512,
+   "kind": "prop",
+   "axis": "upright_top",
+   "grip": {
+    "x": 138.0,
+    "y": 34.3
+   },
+   "axisDeg": -90.0,
+   "lengthPx": 482.0,
+   "lengthHD": 0.7,
+   "noMirror": false
+  },
+  "prop_rubber_stamp": {
+   "file": "prop_rubber_stamp.png",
+   "w": 376,
+   "h": 512,
+   "kind": "prop",
+   "axis": "upright_top",
+   "grip": {
+    "x": 188.5,
+    "y": 35.2
+   },
+   "axisDeg": -90.0,
+   "lengthPx": 481.0,
+   "lengthHD": 0.35,
+   "noMirror": false
+  },
+  "prop_suitcase": {
+   "file": "prop_suitcase.png",
+   "w": 452,
+   "h": 512,
+   "kind": "prop",
+   "axis": "upright_top",
+   "grip": {
+    "x": 226.5,
+    "y": 34.2
+   },
+   "axisDeg": -90.0,
+   "lengthPx": 481.0,
+   "lengthHD": 1.1,
+   "noMirror": false
+  },
+  "prop_suitcase_cash": {
+   "file": "prop_suitcase_cash.png",
+   "w": 434,
+   "h": 512,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 217.0,
+    "y": 256.0
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 480.0,
+   "lengthHD": 1.2,
+   "noMirror": false
+  },
+  "swindler__torso": {
+   "file": "swindler__torso.png",
+   "w": 312,
+   "h": 664,
+   "kind": "part",
+   "r": 180.1,
+   "x": 0.0025,
+   "y": 2.4635
+  },
+  "swindler__head": {
+   "file": "swindler__head.png",
+   "w": 377,
+   "h": 394,
+   "kind": "part",
+   "r": 180.1,
+   "x": 0.0025,
+   "y": -0.1165,
+   "top": -0.97
+  },
+  "swindler__headc": {
+   "file": "swindler__headc.png",
+   "w": 361,
+   "h": 350,
+   "kind": "part",
+   "r": 180.1,
+   "x": 0.0025,
+   "y": 0.0035,
+   "top": -0.97
+  },
+  "swindler": {
+   "file": "swindler.png",
+   "w": 407,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "hair",
+   "head": {
+    "cx": 204.4,
+    "cy": 233.9,
+    "r": 180.1
+   },
+   "shoulders": {
+    "y": 621.8,
+    "left": 56.7,
+    "right": 345.8
+   },
+   "hipY": 976.6,
+   "face": {
+    "eyesY": -0.097,
+    "browsY": -0.369,
+    "mouthY": 0.533,
+    "featureScale": 1.0
+   },
+   "extras": [
+    "mst_short_black"
+   ],
+   "legHD": 1.57,
+   "outlineRatio": 0.03,
+   "composed": {
+    "torso": "suit_grey_vest",
+    "torsoShape": "taper",
+    "hair": "hair_slick_black",
+    "head": {
+     "h": 0.97,
+     "seed": 13
+    },
+    "torsoW": 0.85,
+    "torsoH": 0.89
+   },
+   "parts": {
+    "torso": "swindler__torso",
+    "head": "swindler__head",
+    "headc": "swindler__headc"
+   }
+  },
+  "dealer_tweed__torso": {
+   "file": "dealer_tweed__torso.png",
+   "w": 303,
+   "h": 534,
+   "kind": "part",
+   "r": 191.9,
+   "x": 0.0,
+   "y": 2.0525
+  },
+  "dealer_tweed__head": {
+   "file": "dealer_tweed__head.png",
+   "w": 410,
+   "h": 423,
+   "kind": "part",
+   "r": 191.9,
+   "x": 0.0025,
+   "y": -0.0975,
+   "top": -1.0
+  },
+  "dealer_tweed__headc": {
+   "file": "dealer_tweed__headc.png",
+   "w": 384,
+   "h": 385,
+   "kind": "part",
+   "r": 191.9,
+   "x": 0.005,
+   "y": 0.0025,
+   "top": -1.0
+  },
+  "dealer_tweed__hat": {
+   "file": "dealer_tweed__hat.png",
+   "w": 539,
+   "h": 287,
+   "kind": "part",
+   "r": 191.9,
+   "x": 0.005,
+   "y": -0.0025
+  },
+  "dealer_tweed": {
+   "file": "dealer_tweed.png",
+   "w": 566,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "low_hat",
+   "head": {
+    "cx": 283.0,
+    "cy": 350.2,
+    "r": 191.9
+   },
+   "shoulders": {
+    "y": 705.2,
+    "left": 155.4,
+    "right": 422.1
+   },
+   "hipY": 981.9,
+   "face": {
+    "eyesY": 0.0,
+    "browsY": -0.28,
+    "mouthY": 0.45,
+    "featureScale": 1.0
+   },
+   "extras": [
+    "glasses_round"
+   ],
+   "legHD": 1.057,
+   "outlineRatio": 0.0275,
+   "composed": {
+    "torso": "suit_brown_tweed",
+    "torsoShape": "pear",
+    "hair": "hair_parted_brown",
+    "hat": "hat_bowler_black",
+    "head": {
+     "h": 1,
+     "seed": 41
+    },
+    "torsoW": 0.78,
+    "torsoH": 0.77
+   },
+   "parts": {
+    "torso": "dealer_tweed__torso",
+    "head": "dealer_tweed__head",
+    "headc": "dealer_tweed__headc",
+    "hat": "dealer_tweed__hat"
+   }
+  },
+  "wife_plum__torso": {
+   "file": "wife_plum__torso.png",
+   "w": 293,
+   "h": 582,
+   "kind": "part",
+   "r": 180.3,
+   "x": 0.0075,
+   "y": 2.215
+  },
+  "wife_plum__head": {
+   "file": "wife_plum__head.png",
+   "w": 419,
+   "h": 375,
+   "kind": "part",
+   "r": 180.3,
+   "x": 0.0025,
+   "y": -0.085,
+   "top": -0.9483
+  },
+  "wife_plum__headc": {
+   "file": "wife_plum__headc.png",
+   "w": 362,
+   "h": 343,
+   "kind": "part",
+   "r": 180.3,
+   "x": 0.0025,
+   "y": 0.0025,
+   "top": -0.9483
+  },
+  "wife_plum__hat": {
+   "file": "wife_plum__hat.png",
+   "w": 507,
+   "h": 347,
+   "kind": "part",
+   "r": 180.3,
+   "x": 0.005,
+   "y": 0.2108
+  },
+  "wife_plum": {
+   "file": "wife_plum.png",
+   "w": 532,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "low_hat",
+   "head": {
+    "cx": 266.0,
+    "cy": 321.0,
+    "r": 180.3
+   },
+   "shoulders": {
+    "y": 678.7,
+    "left": 125.3,
+    "right": 400.4
+   },
+   "hipY": 980.6,
+   "face": {
+    "eyesY": 0.073,
+    "browsY": -0.193,
+    "mouthY": 0.5,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.427,
+   "outlineRatio": 0.0462,
+   "composed": {
+    "torso": "dress_plum_pearls",
+    "torsoShape": "cup",
+    "hair": "hair_bob_black",
+    "hat": "hat_cloche_plum",
+    "head": {
+     "h": 0.95,
+     "seed": 58
+    },
+    "torsoW": 0.8,
+    "torsoH": 0.85
+   },
+   "parts": {
+    "torso": "wife_plum__torso",
+    "head": "wife_plum__head",
+    "headc": "wife_plum__headc",
+    "hat": "wife_plum__hat"
+   }
+  },
+  "dealer_b__torso": {
+   "file": "dealer_b__torso.png",
+   "w": 323,
+   "h": 617,
+   "kind": "part",
+   "r": 166.7,
+   "x": 0.0,
+   "y": 2.619
+  },
+  "dealer_b__head": {
+   "file": "dealer_b__head.png",
+   "w": 348,
+   "h": 341,
+   "kind": "part",
+   "r": 166.7,
+   "x": 0.0,
+   "y": -0.0385,
+   "top": -0.98
+  },
+  "dealer_b__headc": {
+   "file": "dealer_b__headc.png",
+   "w": 334,
+   "h": 328,
+   "kind": "part",
+   "r": 166.7,
+   "x": 0.0025,
+   "y": 0.0015,
+   "top": -0.98
+  },
+  "dealer_b__hat": {
+   "file": "dealer_b__hat.png",
+   "w": 408,
+   "h": 213,
+   "kind": "part",
+   "r": 166.7,
+   "x": -0.03,
+   "y": 0.119
+  },
+  "dealer_b": {
+   "file": "dealer_b.png",
+   "w": 436,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "low_hat",
+   "head": {
+    "cx": 223.4,
+    "cy": 264.4,
+    "r": 166.7
+   },
+   "shoulders": {
+    "y": 632.4,
+    "left": 65.0,
+    "right": 381.0
+   },
+   "hipY": 976.5,
+   "face": {
+    "eyesY": 0.19,
+    "browsY": -0.084,
+    "mouthY": 0.631,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.482,
+   "outlineRatio": 0.0288,
+   "composed": {
+    "torso": "coat_work_olive",
+    "torsoShape": "can",
+    "hair": "hair_short",
+    "hat": "hat_flatcap_grey",
+    "head": {
+     "h": 0.98,
+     "seed": 7
+    },
+    "torsoW": 0.95,
+    "torsoH": 0.85
+   },
+   "parts": {
+    "torso": "dealer_b__torso",
+    "head": "dealer_b__head",
+    "headc": "dealer_b__headc",
+    "hat": "dealer_b__hat"
+   }
+  },
+  "dealer_c__torso": {
+   "file": "dealer_c__torso.png",
+   "w": 381,
+   "h": 599,
+   "kind": "part",
+   "r": 177.7,
+   "x": 0.0075,
+   "y": 2.239
+  },
+  "dealer_c__head": {
+   "file": "dealer_c__head.png",
+   "w": 379,
+   "h": 364,
+   "kind": "part",
+   "r": 177.7,
+   "x": 0.0025,
+   "y": -0.091,
+   "top": -0.93
+  },
+  "dealer_c__headc": {
+   "file": "dealer_c__headc.png",
+   "w": 356,
+   "h": 331,
+   "kind": "part",
+   "r": 177.7,
+   "x": 0.0025,
+   "y": 0.0015,
+   "top": -0.93
+  },
+  "dealer_c__hat": {
+   "file": "dealer_c__hat.png",
+   "w": 499,
+   "h": 266,
+   "kind": "part",
+   "r": 177.7,
+   "x": 0.005,
+   "y": -0.0035
+  },
+  "dealer_c": {
+   "file": "dealer_c.png",
+   "w": 527,
+   "h": 1024,
+   "kind": "bust",
+   "build": "stout",
+   "headwear": "low_hat",
+   "head": {
+    "cx": 263.1,
+    "cy": 313.0,
+    "r": 177.7
+   },
+   "shoulders": {
+    "y": 672.0,
+    "left": 77.3,
+    "right": 449.7
+   },
+   "hipY": 980.8,
+   "face": {
+    "eyesY": 0.001,
+    "browsY": -0.259,
+    "mouthY": 0.42,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.172,
+   "outlineRatio": 0.0275,
+   "composed": {
+    "torso": "suit_check_tan",
+    "torsoShape": "barrel",
+    "hair": "hair_parted_brown",
+    "hat": "hat_bowler_black",
+    "head": {
+     "h": 0.93,
+     "seed": 66
+    },
+    "torsoW": 1.05,
+    "torsoH": 0.77
+   },
+   "parts": {
+    "torso": "dealer_c__torso",
+    "head": "dealer_c__head",
+    "headc": "dealer_c__headc",
+    "hat": "dealer_c__hat"
+   }
+  },
+  "dealer_d__torso": {
+   "file": "dealer_d__torso.png",
+   "w": 332,
+   "h": 588,
+   "kind": "part",
+   "r": 191.3,
+   "x": 0.0025,
+   "y": 2.1785
+  },
+  "dealer_d__head": {
+   "file": "dealer_d__head.png",
+   "w": 408,
+   "h": 480,
+   "kind": "part",
+   "r": 191.3,
+   "x": 0.0675,
+   "y": -0.229,
+   "top": -1.02
+  },
+  "dealer_d__headc": {
+   "file": "dealer_d__headc.png",
+   "w": 384,
+   "h": 391,
+   "kind": "part",
+   "r": 191.3,
+   "x": 0.0025,
+   "y": 0.0035,
+   "top": -1.02
+  },
+  "dealer_d": {
+   "file": "dealer_d.png",
+   "w": 439,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "hair",
+   "head": {
+    "cx": 207.5,
+    "cy": 300.1,
+    "r": 191.3
+   },
+   "shoulders": {
+    "y": 672.2,
+    "left": 50.7,
+    "right": 358.7
+   },
+   "hipY": 979.8,
+   "face": {
+    "eyesY": -0.102,
+    "browsY": -0.388,
+    "mouthY": 0.388,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.337,
+   "outlineRatio": 0.0275,
+   "composed": {
+    "torso": "waistcoat_red_stripes",
+    "torsoShape": "taper",
+    "hair": "hair_old_grey",
+    "head": {
+     "h": 1.02,
+     "seed": 19
+    },
+    "torsoW": 0.85,
+    "torsoH": 0.85
+   },
+   "parts": {
+    "torso": "dealer_d__torso",
+    "head": "dealer_d__head",
+    "headc": "dealer_d__headc"
+   }
+  },
+  "dealer_e__torso": {
+   "file": "dealer_e__torso.png",
+   "w": 307,
+   "h": 651,
+   "kind": "part",
+   "r": 167.5,
+   "x": 0.005,
+   "y": 2.5255
+  },
+  "dealer_e__head": {
+   "file": "dealer_e__head.png",
+   "w": 350,
+   "h": 336,
+   "kind": "part",
+   "r": 167.5,
+   "x": 0.0,
+   "y": -0.0395,
+   "top": -0.96
+  },
+  "dealer_e__headc": {
+   "file": "dealer_e__headc.png",
+   "w": 335,
+   "h": 322,
+   "kind": "part",
+   "r": 167.5,
+   "x": 0.005,
+   "y": 0.0005,
+   "top": -0.96
+  },
+  "dealer_e__hat": {
+   "file": "dealer_e__hat.png",
+   "w": 410,
+   "h": 214,
+   "kind": "part",
+   "r": 167.5,
+   "x": -0.03,
+   "y": 0.118
+  },
+  "dealer_e": {
+   "file": "dealer_e.png",
+   "w": 438,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "low_hat",
+   "head": {
+    "cx": 224.4,
+    "cy": 262.5,
+    "r": 167.5
+   },
+   "shoulders": {
+    "y": 632.1,
+    "left": 75.4,
+    "right": 374.4
+   },
+   "hipY": 977.7,
+   "face": {
+    "eyesY": 0.186,
+    "browsY": -0.083,
+    "mouthY": 0.618,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.482,
+   "outlineRatio": 0.025,
+   "composed": {
+    "torso": "suit_brown_tweed",
+    "torsoShape": "can",
+    "hair": "hair_short",
+    "hat": "hat_flatcap_grey",
+    "head": {
+     "h": 0.96,
+     "seed": 83
+    },
+    "torsoW": 0.9,
+    "torsoH": 0.85
+   },
+   "parts": {
+    "torso": "dealer_e__torso",
+    "head": "dealer_e__head",
+    "headc": "dealer_e__headc",
+    "hat": "dealer_e__hat"
+   }
+  },
+  "dealer_f__torso": {
+   "file": "dealer_f__torso.png",
+   "w": 373,
+   "h": 521,
+   "kind": "part",
+   "r": 203.7,
+   "x": 0.0,
+   "y": 1.867
+  },
+  "dealer_f__head": {
+   "file": "dealer_f__head.png",
+   "w": 431,
+   "h": 445,
+   "kind": "part",
+   "r": 203.7,
+   "x": 0.0225,
+   "y": -0.0955,
+   "top": -0.99
+  },
+  "dealer_f__headc": {
+   "file": "dealer_f__headc.png",
+   "w": 398,
+   "h": 404,
+   "kind": "part",
+   "r": 203.7,
+   "x": 0.0275,
+   "y": 0.0045,
+   "top": -0.99
+  },
+  "dealer_f__hat": {
+   "file": "dealer_f__hat.png",
+   "w": 572,
+   "h": 305,
+   "kind": "part",
+   "r": 203.7,
+   "x": 0.005,
+   "y": -0.0055
+  },
+  "dealer_f": {
+   "file": "dealer_f.png",
+   "w": 600,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "low_hat",
+   "head": {
+    "cx": 299.5,
+    "cy": 369.4,
+    "r": 203.7
+   },
+   "shoulders": {
+    "y": 725.1,
+    "left": 128.4,
+    "right": 454.3
+   },
+   "hipY": 981.9,
+   "face": {
+    "eyesY": 0.006,
+    "browsY": -0.271,
+    "mouthY": 0.451,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.079,
+   "outlineRatio": 0.0262,
+   "composed": {
+    "torso": "coat_modern_grey",
+    "torsoShape": "pear",
+    "hair": "hair_slick_silver",
+    "hat": "hat_bowler_black",
+    "head": {
+     "h": 0.99,
+     "seed": 34
+    },
+    "torsoW": 0.9,
+    "torsoH": 0.85
+   },
+   "parts": {
+    "torso": "dealer_f__torso",
+    "head": "dealer_f__head",
+    "headc": "dealer_f__headc",
+    "hat": "dealer_f__hat"
+   }
+  },
+  "dealer_g__torso": {
+   "file": "dealer_g__torso.png",
+   "w": 315,
+   "h": 564,
+   "kind": "part",
+   "r": 188.4,
+   "x": 0.005,
+   "y": 2.2905
+  },
+  "dealer_g__head": {
+   "file": "dealer_g__head.png",
+   "w": 394,
+   "h": 392,
+   "kind": "part",
+   "r": 188.4,
+   "x": 0.0,
+   "y": -0.027,
+   "top": -0.9721
+  },
+  "dealer_g__headc": {
+   "file": "dealer_g__headc.png",
+   "w": 378,
+   "h": 379,
+   "kind": "part",
+   "r": 188.4,
+   "x": 0.0025,
+   "y": 0.008,
+   "top": -0.9721
+  },
+  "dealer_g__hat": {
+   "file": "dealer_g__hat.png",
+   "w": 462,
+   "h": 241,
+   "kind": "part",
+   "r": 188.4,
+   "x": -0.03,
+   "y": 0.1151
+  },
+  "dealer_g": {
+   "file": "dealer_g.png",
+   "w": 489,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "low_hat",
+   "head": {
+    "cx": 250.6,
+    "cy": 296.2,
+    "r": 188.4
+   },
+   "shoulders": {
+    "y": 667.6,
+    "left": 97.0,
+    "right": 397.6
+   },
+   "hipY": 978.8,
+   "face": {
+    "eyesY": 0.204,
+    "browsY": -0.079,
+    "mouthY": 0.658,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.357,
+   "outlineRatio": 0.03,
+   "composed": {
+    "torso": "coat_work_olive",
+    "torsoShape": "cup",
+    "hair": "hair_short",
+    "hat": "hat_flatcap_grey",
+    "head": {
+     "h": 1.01,
+     "seed": 91
+    },
+    "torsoW": 0.82,
+    "torsoH": 0.85
+   },
+   "parts": {
+    "torso": "dealer_g__torso",
+    "head": "dealer_g__head",
+    "headc": "dealer_g__headc",
+    "hat": "dealer_g__hat"
+   }
+  },
+  "dealer_h__torso": {
+   "file": "dealer_h__torso.png",
+   "w": 365,
+   "h": 680,
+   "kind": "part",
+   "r": 194.3,
+   "x": 0.005,
+   "y": 2.2414
+  },
+  "dealer_h__head": {
+   "file": "dealer_h__head.png",
+   "w": 416,
+   "h": 395,
+   "kind": "part",
+   "r": 194.3,
+   "x": 0.005,
+   "y": -0.1111,
+   "top": -0.94
+  },
+  "dealer_h__headc": {
+   "file": "dealer_h__headc.png",
+   "w": 390,
+   "h": 358,
+   "kind": "part",
+   "r": 194.3,
+   "x": 0.0025,
+   "y": -0.0161,
+   "top": -0.94
+  },
+  "dealer_h": {
+   "file": "dealer_h.png",
+   "w": 447,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "hair",
+   "head": {
+    "cx": 222.5,
+    "cy": 233.9,
+    "r": 194.3
+   },
+   "shoulders": {
+    "y": 630.4,
+    "left": 43.7,
+    "right": 401.3
+   },
+   "hipY": 974.9,
+   "face": {
+    "eyesY": 0.006,
+    "browsY": -0.258,
+    "mouthY": 0.457,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.354,
+   "outlineRatio": 0.0156,
+   "composed": {
+    "torso": "suit_check_tan",
+    "torsoShape": "can",
+    "hair": "hair_slick_silver",
+    "head": {
+     "h": 0.94,
+     "seed": 47
+    },
+    "torsoW": 0.92,
+    "torsoH": 0.85
+   },
+   "parts": {
+    "torso": "dealer_h__torso",
+    "head": "dealer_h__head",
+    "headc": "dealer_h__headc"
+   }
+  },
+  "dealer_i__torso": {
+   "file": "dealer_i__torso.png",
+   "w": 370,
+   "h": 580,
+   "kind": "part",
+   "r": 181.1,
+   "x": 0.0075,
+   "y": 2.1881
+  },
+  "dealer_i__head": {
+   "file": "dealer_i__head.png",
+   "w": 387,
+   "h": 433,
+   "kind": "part",
+   "r": 181.1,
+   "x": 0.0675,
+   "y": -0.2194,
+   "top": -0.97
+  },
+  "dealer_i__headc": {
+   "file": "dealer_i__headc.png",
+   "w": 363,
+   "h": 352,
+   "kind": "part",
+   "r": 181.1,
+   "x": 0.0025,
+   "y": 0.0031,
+   "top": -0.97
+  },
+  "dealer_i__hat": {
+   "file": "dealer_i__hat.png",
+   "w": 509,
+   "h": 271,
+   "kind": "part",
+   "r": 181.1,
+   "x": 0.005,
+   "y": -0.0019
+  },
+  "dealer_i": {
+   "file": "dealer_i.png",
+   "w": 536,
+   "h": 1024,
+   "kind": "bust",
+   "build": "stout",
+   "headwear": "low_hat",
+   "head": {
+    "cx": 268.0,
+    "cy": 325.8,
+    "r": 181.1
+   },
+   "shoulders": {
+    "y": 682.5,
+    "left": 87.8,
+    "right": 448.2
+   },
+   "hipY": 981.3,
+   "face": {
+    "eyesY": 0.0,
+    "browsY": -0.272,
+    "mouthY": 0.436,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.19,
+   "outlineRatio": 0.0275,
+   "composed": {
+    "torso": "waistcoat_red_stripes",
+    "torsoShape": "barrel",
+    "hair": "hair_old_grey",
+    "hat": "hat_bowler_black",
+    "head": {
+     "h": 0.97,
+     "seed": 3
+    },
+    "torsoW": 1,
+    "torsoH": 0.77
+   },
+   "parts": {
+    "torso": "dealer_i__torso",
+    "head": "dealer_i__head",
+    "headc": "dealer_i__headc",
+    "hat": "dealer_i__hat"
+   }
+  },
+  "waiter_cafe__torso": {
+   "file": "waiter_cafe__torso.png",
+   "w": 403,
+   "h": 536,
+   "kind": "part",
+   "r": 246.4,
+   "x": 0.0025,
+   "y": 1.7225
+  },
+  "waiter_cafe__head": {
+   "file": "waiter_cafe__head.png",
+   "w": 526,
+   "h": 543,
+   "kind": "part",
+   "r": 246.4,
+   "x": 0.0025,
+   "y": -0.0975,
+   "top": -1.0
+  },
+  "waiter_cafe__headc": {
+   "file": "waiter_cafe__headc.png",
+   "w": 494,
+   "h": 494,
+   "kind": "part",
+   "r": 246.4,
+   "x": 0.0025,
+   "y": 0.0025,
+   "top": -1.0
+  },
+  "waiter_cafe": {
+   "file": "waiter_cafe.png",
+   "w": 563,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "hair",
+   "head": {
+    "cx": 280.9,
+    "cy": 315.4,
+    "r": 246.4
+   },
+   "shoulders": {
+    "y": 716.1,
+    "left": 97.3,
+    "right": 473.1
+   },
+   "hipY": 975.3,
+   "face": {
+    "eyesY": -0.1,
+    "browsY": -0.38,
+    "mouthY": 0.38,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.226,
+   "outlineRatio": 0.0275,
+   "composed": {
+    "torso": "tux_white",
+    "torsoShape": "taper",
+    "hair": "hair_parted_brown",
+    "head": {
+     "h": 1,
+     "seed": 25
+    },
+    "torsoW": 0.8,
+    "torsoH": 0.92
+   },
+   "parts": {
+    "torso": "waiter_cafe__torso",
+    "head": "waiter_cafe__head",
+    "headc": "waiter_cafe__headc"
+   }
+  },
+  "police_a__torso": {
+   "file": "police_a__torso.png",
+   "w": 298,
+   "h": 640,
+   "kind": "part",
+   "r": 158.3,
+   "x": 0.005,
+   "y": 2.5115
+  },
+  "police_a__head": {
+   "file": "police_a__head.png",
+   "w": 331,
+   "h": 324,
+   "kind": "part",
+   "r": 158.3,
+   "x": 0.0,
+   "y": -0.0385,
+   "top": -0.98
+  },
+  "police_a__headc": {
+   "file": "police_a__headc.png",
+   "w": 317,
+   "h": 311,
+   "kind": "part",
+   "r": 158.3,
+   "x": 0.0025,
+   "y": 0.0015,
+   "top": -0.98
+  },
+  "police_a__hat": {
+   "file": "police_a__hat.png",
+   "w": 409,
+   "h": 203,
+   "kind": "part",
+   "r": 158.3,
+   "x": 0.0075,
+   "y": -0.146
+  },
+  "police_a": {
+   "file": "police_a.png",
+   "w": 436,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "low_hat",
+   "head": {
+    "cx": 216.8,
+    "cy": 293.7,
+    "r": 158.3
+   },
+   "shoulders": {
+    "y": 646.6,
+    "left": 72.0,
+    "right": 361.6
+   },
+   "hipY": 979.5,
+   "face": {
+    "eyesY": 0.19,
+    "browsY": -0.084,
+    "mouthY": 0.631,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.634,
+   "outlineRatio": 0.03,
+   "composed": {
+    "torso": "police_tunic_navy",
+    "torsoShape": "can",
+    "hair": "hair_short",
+    "hat": "hat_kepi_navy",
+    "head": {
+     "h": 0.98,
+     "seed": 52
+    },
+    "torsoW": 0.92,
+    "torsoH": 0.85
+   },
+   "parts": {
+    "torso": "police_a__torso",
+    "head": "police_a__head",
+    "headc": "police_a__headc",
+    "hat": "police_a__hat"
+   }
+  },
+  "police_b__torso": {
+   "file": "police_b__torso.png",
+   "w": 291,
+   "h": 603,
+   "kind": "part",
+   "r": 168.3,
+   "x": 0.005,
+   "y": 2.3265
+  },
+  "police_b__head": {
+   "file": "police_b__head.png",
+   "w": 352,
+   "h": 362,
+   "kind": "part",
+   "r": 168.3,
+   "x": 0.0,
+   "y": -0.041,
+   "top": -1.0114
+  },
+  "police_b__headc": {
+   "file": "police_b__headc.png",
+   "w": 337,
+   "h": 347,
+   "kind": "part",
+   "r": 168.3,
+   "x": 0.0025,
+   "y": 0.004,
+   "top": -1.0114
+  },
+  "police_b__hat": {
+   "file": "police_b__hat.png",
+   "w": 435,
+   "h": 215,
+   "kind": "part",
+   "r": 168.3,
+   "x": 0.0075,
+   "y": -0.1446
+  },
+  "police_b": {
+   "file": "police_b.png",
+   "w": 462,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "low_hat",
+   "head": {
+    "cx": 229.7,
+    "cy": 316.6,
+    "r": 168.3
+   },
+   "shoulders": {
+    "y": 667.7,
+    "left": 90.0,
+    "right": 361.0
+   },
+   "hipY": 979.7,
+   "face": {
+    "eyesY": 0.204,
+    "browsY": -0.085,
+    "mouthY": 0.667,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.647,
+   "outlineRatio": 0.0312,
+   "composed": {
+    "torso": "police_tunic_navy",
+    "torsoShape": "taper",
+    "hair": "hair_short",
+    "hat": "hat_kepi_navy",
+    "head": {
+     "h": 1.03,
+     "seed": 88
+    },
+    "torsoW": 0.85,
+    "torsoH": 0.85
+   },
+   "parts": {
+    "torso": "police_b__torso",
+    "head": "police_b__head",
+    "headc": "police_b__headc",
+    "hat": "police_b__hat"
+   }
+  },
+  "police_c__torso": {
+   "file": "police_c__torso.png",
+   "w": 319,
+   "h": 626,
+   "kind": "part",
+   "r": 164.0,
+   "x": 0.0025,
+   "y": 2.4275
+  },
+  "police_c__head": {
+   "file": "police_c__head.png",
+   "w": 343,
+   "h": 326,
+   "kind": "part",
+   "r": 164.0,
+   "x": 0.0,
+   "y": -0.0375,
+   "top": -0.95
+  },
+  "police_c__headc": {
+   "file": "police_c__headc.png",
+   "w": 328,
+   "h": 312,
+   "kind": "part",
+   "r": 164.0,
+   "x": 0.005,
+   "y": 0.0025,
+   "top": -0.95
+  },
+  "police_c__hat": {
+   "file": "police_c__hat.png",
+   "w": 424,
+   "h": 210,
+   "kind": "part",
+   "r": 164.0,
+   "x": 0.0075,
+   "y": -0.145
+  },
+  "police_c": {
+   "file": "police_c.png",
+   "w": 451,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "low_hat",
+   "head": {
+    "cx": 223.9,
+    "cy": 298.5,
+    "r": 164.0
+   },
+   "shoulders": {
+    "y": 653.0,
+    "left": 77.9,
+    "right": 356.7
+   },
+   "hipY": 978.6,
+   "face": {
+    "eyesY": 0.184,
+    "browsY": -0.082,
+    "mouthY": 0.612,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.448,
+   "outlineRatio": 0.03,
+   "composed": {
+    "torso": "police_tunic_navy",
+    "torsoShape": "pear",
+    "hair": "hair_short",
+    "hat": "hat_kepi_navy",
+    "head": {
+     "h": 0.95,
+     "seed": 61
+    },
+    "torsoW": 0.95,
+    "torsoH": 0.85
+   },
+   "parts": {
+    "torso": "police_c__torso",
+    "head": "police_c__head",
+    "headc": "police_c__headc",
+    "hat": "police_c__hat"
+   }
+  },
+  "police_sgt__torso": {
+   "file": "police_sgt__torso.png",
+   "w": 350,
+   "h": 638,
+   "kind": "part",
+   "r": 164.0,
+   "x": 0.0075,
+   "y": 2.4078
+  },
+  "police_sgt__head": {
+   "file": "police_sgt__head.png",
+   "w": 350,
+   "h": 380,
+   "kind": "part",
+   "r": 164.0,
+   "x": 0.0675,
+   "y": -0.2147,
+   "top": -0.94
+  },
+  "police_sgt__headc": {
+   "file": "police_sgt__headc.png",
+   "w": 329,
+   "h": 309,
+   "kind": "part",
+   "r": 164.0,
+   "x": 0.0025,
+   "y": 0.0003,
+   "top": -0.94
+  },
+  "police_sgt__hat": {
+   "file": "police_sgt__hat.png",
+   "w": 424,
+   "h": 210,
+   "kind": "part",
+   "r": 164.0,
+   "x": 0.0075,
+   "y": -0.1422
+  },
+  "police_sgt": {
+   "file": "police_sgt.png",
+   "w": 451,
+   "h": 1024,
+   "kind": "bust",
+   "build": "stout",
+   "headwear": "low_hat",
+   "head": {
+    "cx": 223.9,
+    "cy": 296.4,
+    "r": 164.0
+   },
+   "shoulders": {
+    "y": 652.0,
+    "left": 54.1,
+    "right": 395.2
+   },
+   "hipY": 979.3,
+   "face": {
+    "eyesY": 0.0,
+    "browsY": -0.263,
+    "mouthY": 0.517,
+    "featureScale": 1.0
+   },
+   "extras": [
+    "mst_short_black"
+   ],
+   "legHD": 1.272,
+   "outlineRatio": 0.025,
+   "composed": {
+    "torso": "police_tunic_navy",
+    "torsoShape": "barrel",
+    "hair": "hair_old_grey",
+    "hat": "hat_kepi_navy",
+    "head": {
+     "h": 0.94,
+     "seed": 76
+    },
+    "torsoW": 1.05,
+    "torsoH": 0.77
+   },
+   "parts": {
+    "torso": "police_sgt__torso",
+    "head": "police_sgt__head",
+    "headc": "police_sgt__headc",
+    "hat": "police_sgt__hat"
+   }
+  },
+  "gangster__torso": {
+   "file": "gangster__torso.png",
+   "w": 393,
+   "h": 626,
+   "kind": "part",
+   "r": 183.1,
+   "x": 0.0025,
+   "y": 2.241
+  },
+  "gangster__head": {
+   "file": "gangster__head.png",
+   "w": 383,
+   "h": 352,
+   "kind": "part",
+   "r": 183.1,
+   "x": 0.0,
+   "y": -0.034,
+   "top": -0.92
+  },
+  "gangster__headc": {
+   "file": "gangster__headc.png",
+   "w": 367,
+   "h": 338,
+   "kind": "part",
+   "r": 183.1,
+   "x": 0.0025,
+   "y": 0.0035,
+   "top": -0.92
+  },
+  "gangster__hat": {
+   "file": "gangster__hat.png",
+   "w": 536,
+   "h": 263,
+   "kind": "part",
+   "r": 183.1,
+   "x": 0.0075,
+   "y": 0.1485
+  },
+  "gangster": {
+   "file": "gangster.png",
+   "w": 563,
+   "h": 1024,
+   "kind": "bust",
+   "build": "stout",
+   "headwear": "low_hat",
+   "head": {
+    "cx": 280.1,
+    "cy": 286.4,
+    "r": 183.1
+   },
+   "shoulders": {
+    "y": 657.6,
+    "left": 87.9,
+    "right": 471.5
+   },
+   "hipY": 978.2,
+   "face": {
+    "eyesY": 0.23,
+    "browsY": -0.028,
+    "mouthY": 0.644,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.231,
+   "outlineRatio": 0.0288,
+   "composed": {
+    "torso": "suit_pinstripe_navy",
+    "torsoShape": "barrel",
+    "hair": "hair_short",
+    "hat": "hat_fedora_grey",
+    "head": {
+     "h": 0.92,
+     "seed": 44
+    },
+    "torsoW": 1.05,
+    "torsoH": 0.78
+   },
+   "parts": {
+    "torso": "gangster__torso",
+    "head": "gangster__head",
+    "headc": "gangster__headc",
+    "hat": "gangster__hat"
+   }
+  },
+  "goggles_brass": {
+   "file": "goggles_brass.png",
+   "w": 512,
+   "h": 216,
+   "kind": "extra",
+   "slot": "glasses",
+   "widthFrac": 1.9,
+   "anchor": {
+    "x": 255.6,
+    "y": 107.25
+   },
+   "holes": [
+    [
+     152.8,
+     107.3
+    ],
+    [
+     358.4,
+     107.2
+    ]
+   ]
+  },
+  "prop_phone_hand": {
+   "file": "prop_phone_hand.png",
+   "w": 296,
+   "h": 512,
+   "kind": "prop",
+   "axis": "upright_top",
+   "grip": {
+    "x": 147.5,
+    "y": 35.2
+   },
+   "axisDeg": -90.0,
+   "lengthPx": 480.0,
+   "lengthHD": 0.35,
+   "noMirror": false
+  },
+  "prop_cap_red": {
+   "file": "prop_cap_red.png",
+   "w": 512,
+   "h": 373,
+   "kind": "prop",
+   "axis": "upright_top",
+   "grip": {
+    "x": 255.5,
+    "y": 28.7
+   },
+   "axisDeg": -90.0,
+   "lengthPx": 342.0,
+   "lengthHD": 3.0,
+   "noMirror": false
+  },
+  "prop_chain_gold": {
+   "file": "prop_chain_gold.png",
+   "w": 512,
+   "h": 502,
+   "kind": "prop",
+   "axis": "upright_top",
+   "grip": {
+    "x": 255.5,
+    "y": 33.8
+   },
+   "axisDeg": -90.0,
+   "lengthPx": 471.0,
+   "lengthHD": 6.0,
+   "noMirror": false
+  },
+  "desert_backdrop": {
+   "file": "desert_backdrop.png",
+   "w": 4096,
+   "h": 1024,
+   "kind": "texture",
+   "tile": false
+  },
+  "desert_wanderer__torso": {
+   "file": "desert_wanderer__torso.png",
+   "w": 430,
+   "h": 544,
+   "kind": "part",
+   "r": 258.3,
+   "x": 0.0025,
+   "y": 1.8055
+  },
+  "desert_wanderer__head": {
+   "file": "desert_wanderer__head.png",
+   "w": 518,
+   "h": 497,
+   "kind": "part",
+   "r": 258.3,
+   "x": 0.0025,
+   "y": 0.0005,
+   "top": -0.96
+  },
+  "desert_wanderer": {
+   "file": "desert_wanderer.png",
+   "w": 558,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "none",
+   "head": {
+    "cx": 279.0,
+    "cy": 269.2,
+    "r": 258.3
+   },
+   "shoulders": {
+    "y": 693.7,
+    "left": 81.4,
+    "right": 475.3
+   },
+   "hipY": 973.0,
+   "face": {
+    "eyesY": -0.096,
+    "browsY": -0.365,
+    "mouthY": 0.365,
+    "featureScale": 1.0
+   },
+   "extras": [
+    "goggles_brass"
+   ],
+   "legHD": 1.048,
+   "outlineRatio": 0.0256,
+   "composed": {
+    "torso": "tunic_desert_scarf",
+    "torsoShape": "can",
+    "head": {
+     "h": 0.96,
+     "seed": 64
+    },
+    "torsoW": 0.82,
+    "torsoH": 0.85
+   },
+   "parts": {
+    "torso": "desert_wanderer__torso",
+    "head": "desert_wanderer__head"
+   }
+  },
+  "prop_chai_cup": {
+   "file": "prop_chai_cup.png",
+   "w": 438,
+   "h": 512,
+   "kind": "prop",
+   "axis": "upright_top",
+   "grip": {
+    "x": 219.0,
+    "y": 35.2
+   },
+   "axisDeg": -90.0,
+   "lengthPx": 481.0,
+   "lengthHD": 0.42,
+   "noMirror": false
+  },
+  "prop_glasses": {
+   "file": "prop_glasses.png",
+   "w": 512,
+   "h": 248,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 255.5,
+    "y": 123.5
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 481.0,
+   "lengthHD": 0.35,
+   "noMirror": false
+  },
+  "prop_lauki": {
+   "file": "prop_lauki.png",
+   "w": 512,
+   "h": 509,
+   "kind": "prop",
+   "axis": "diagonal",
+   "grip": {
+    "x": 73.7,
+    "y": 436.6
+   },
+   "axisDeg": 44.82,
+   "lengthPx": 678.1,
+   "lengthHD": 1.0,
+   "noMirror": false
+  },
+  "prop_notebook": {
+   "file": "prop_notebook.png",
+   "w": 407,
+   "h": 512,
+   "kind": "prop",
+   "axis": "upright_top",
+   "grip": {
+    "x": 204.0,
+    "y": 35.2
+   },
+   "axisDeg": -90.0,
+   "lengthPx": 481.0,
+   "lengthHD": 0.4,
+   "noMirror": false
+  },
+  "prop_register": {
+   "file": "prop_register.png",
+   "w": 425,
+   "h": 512,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 212.5,
+    "y": 256.5
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 481.0,
+   "lengthHD": 1.0,
+   "noMirror": false
+  },
+  "phulera_backdrop": {
+   "file": "phulera_backdrop.png",
+   "w": 4096,
+   "h": 1024,
+   "kind": "texture",
+   "tile": false
+  },
+  "office_clerk_sky__torso": {
+   "file": "office_clerk_sky__torso.png",
+   "w": 367,
+   "h": 510,
+   "kind": "part",
+   "r": 231.4,
+   "x": -0.0025,
+   "y": 1.8635
+  },
+  "office_clerk_sky__head": {
+   "file": "office_clerk_sky__head.png",
+   "w": 517,
+   "h": 532,
+   "kind": "part",
+   "r": 231.4,
+   "x": 0.0025,
+   "y": -0.174,
+   "top": -0.97
+  },
+  "office_clerk_sky__headc": {
+   "file": "office_clerk_sky__headc.png",
+   "w": 463,
+   "h": 450,
+   "kind": "part",
+   "r": 231.4,
+   "x": 0.005,
+   "y": 0.0035,
+   "top": -0.97
+  },
+  "office_clerk_sky": {
+   "file": "office_clerk_sky.png",
+   "w": 553,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "hair",
+   "head": {
+    "cx": 276.5,
+    "cy": 322.5,
+    "r": 231.4
+   },
+   "shoulders": {
+    "y": 711.5,
+    "left": 106.4,
+    "right": 433.8
+   },
+   "hipY": 976.9,
+   "face": {
+    "eyesY": -0.039,
+    "browsY": -0.31,
+    "mouthY": 0.427,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.124,
+   "outlineRatio": 0.0262,
+   "composed": {
+    "torso": "shirt_sky_pocket",
+    "torsoShape": "taper",
+    "hair": "hair_side_part_black",
+    "head": {
+     "h": 0.97,
+     "seed": 83
+    },
+    "torsoW": 0.78,
+    "torsoH": 0.71
+   },
+   "parts": {
+    "torso": "office_clerk_sky__torso",
+    "head": "office_clerk_sky__head",
+    "headc": "office_clerk_sky__headc"
+   }
+  },
+  "village_elder__torso": {
+   "file": "village_elder__torso.png",
+   "w": 430,
+   "h": 546,
+   "kind": "part",
+   "r": 210.5,
+   "x": 0.0075,
+   "y": 2.0375
+  },
+  "village_elder__head": {
+   "file": "village_elder__head.png",
+   "w": 449,
+   "h": 493,
+   "kind": "part",
+   "r": 210.5,
+   "x": 0.0675,
+   "y": -0.215,
+   "top": -0.95
+  },
+  "village_elder__headc": {
+   "file": "village_elder__headc.png",
+   "w": 422,
+   "h": 401,
+   "kind": "part",
+   "r": 210.5,
+   "x": 0.0025,
+   "y": 0.0025,
+   "top": -0.95
+  },
+  "village_elder": {
+   "file": "village_elder.png",
+   "w": 482,
+   "h": 1024,
+   "kind": "bust",
+   "build": "stout",
+   "headwear": "hair",
+   "head": {
+    "cx": 227.3,
+    "cy": 308.4,
+    "r": 210.5
+   },
+   "shoulders": {
+    "y": 689.4,
+    "left": 25.3,
+    "right": 429.4
+   },
+   "hipY": 978.2,
+   "face": {
+    "eyesY": -0.095,
+    "browsY": -0.361,
+    "mouthY": 0.361,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.077,
+   "outlineRatio": 0.0275,
+   "composed": {
+    "torso": "kurta_white_gamchha",
+    "torsoShape": "barrel",
+    "hair": "hair_old_grey",
+    "head": {
+     "h": 0.95,
+     "seed": 87
+    },
+    "torsoW": 1.0,
+    "torsoH": 0.69
+   },
+   "parts": {
+    "torso": "village_elder__torso",
+    "head": "village_elder__head",
+    "headc": "village_elder__headc"
+   }
+  },
+  "young_man_maroon__torso": {
+   "file": "young_man_maroon__torso.png",
+   "w": 410,
+   "h": 555,
+   "kind": "part",
+   "r": 245.4,
+   "x": 0.005,
+   "y": 1.864
+  },
+  "young_man_maroon__head": {
+   "file": "young_man_maroon__head.png",
+   "w": 513,
+   "h": 496,
+   "kind": "part",
+   "r": 245.4,
+   "x": 0.0,
+   "y": -0.026,
+   "top": -0.9432
+  },
+  "young_man_maroon__headc": {
+   "file": "young_man_maroon__headc.png",
+   "w": 492,
+   "h": 480,
+   "kind": "part",
+   "r": 245.4,
+   "x": 0.0025,
+   "y": 0.0065,
+   "top": -0.9432
+  },
+  "young_man_maroon": {
+   "file": "young_man_maroon.png",
+   "w": 551,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "hair",
+   "head": {
+    "cx": 276.1,
+    "cy": 273.9,
+    "r": 245.4
+   },
+   "shoulders": {
+    "y": 689.3,
+    "left": 92.0,
+    "right": 461.4
+   },
+   "hipY": 975.8,
+   "face": {
+    "eyesY": 0.198,
+    "browsY": -0.077,
+    "mouthY": 0.668,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.086,
+   "outlineRatio": 0.0288,
+   "composed": {
+    "torso": "tshirt_maroon",
+    "torsoShape": "can",
+    "hair": "hair_short",
+    "head": {
+     "h": 0.98,
+     "seed": 91
+    },
+    "torsoW": 0.82,
+    "torsoH": 0.74
+   },
+   "parts": {
+    "torso": "young_man_maroon__torso",
+    "head": "young_man_maroon__head",
+    "headc": "young_man_maroon__headc"
+   }
+  },
+  "village_politician__torso": {
+   "file": "village_politician__torso.png",
+   "w": 429,
+   "h": 612,
+   "kind": "part",
+   "r": 201.3,
+   "x": 0.0,
+   "y": 2.257
+  },
+  "village_politician__head": {
+   "file": "village_politician__head.png",
+   "w": 422,
+   "h": 427,
+   "kind": "part",
+   "r": 201.3,
+   "x": 0.0025,
+   "y": -0.113,
+   "top": -0.94
+  },
+  "village_politician__headc": {
+   "file": "village_politician__headc.png",
+   "w": 403,
+   "h": 379,
+   "kind": "part",
+   "r": 201.3,
+   "x": 0.0,
+   "y": 0.0045,
+   "top": -0.94
+  },
+  "village_politician": {
+   "file": "village_politician.png",
+   "w": 457,
+   "h": 1024,
+   "kind": "bust",
+   "build": "stout",
+   "headwear": "hair",
+   "head": {
+    "cx": 227.5,
+    "cy": 251.2,
+    "r": 201.3
+   },
+   "shoulders": {
+    "y": 646.8,
+    "left": 57.4,
+    "right": 415.7
+   },
+   "hipY": 977.4,
+   "face": {
+    "eyesY": -0.094,
+    "browsY": -0.357,
+    "mouthY": 0.357,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.134,
+   "outlineRatio": 0.0256,
+   "composed": {
+    "torso": "kurta_nehru_jacket",
+    "torsoShape": "pear",
+    "hair": "hair_slick_black",
+    "head": {
+     "h": 0.94,
+     "seed": 95
+    },
+    "torsoW": 1.05,
+    "torsoH": 0.77
+   },
+   "parts": {
+    "torso": "village_politician__torso",
+    "head": "village_politician__head",
+    "headc": "village_politician__headc"
+   }
+  },
+  "sidekick_check__torso": {
+   "file": "sidekick_check__torso.png",
+   "w": 336,
+   "h": 444,
+   "kind": "part",
+   "r": 235.8,
+   "x": 0.0075,
+   "y": 1.6025
+  },
+  "sidekick_check__head": {
+   "file": "sidekick_check__head.png",
+   "w": 611,
+   "h": 626,
+   "kind": "part",
+   "r": 235.8,
+   "x": -0.005,
+   "y": -0.3225,
+   "top": -1.0
+  },
+  "sidekick_check__headc": {
+   "file": "sidekick_check__headc.png",
+   "w": 463,
+   "h": 473,
+   "kind": "part",
+   "r": 235.8,
+   "x": -0.0175,
+   "y": 0.0025,
+   "top": -1.0
+  },
+  "sidekick_check": {
+   "file": "sidekick_check.png",
+   "w": 645,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "hair",
+   "head": {
+    "cx": 324.3,
+    "cy": 408.0,
+    "r": 235.8
+   },
+   "shoulders": {
+    "y": 770.1,
+    "left": 162.7,
+    "right": 479.9
+   },
+   "hipY": 980.8,
+   "face": {
+    "eyesY": 0.219,
+    "browsY": -0.061,
+    "mouthY": 0.699,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.051,
+   "outlineRatio": 0.0275,
+   "composed": {
+    "torso": "shirt_check_green",
+    "torsoShape": "taper",
+    "hair": "hair_puffy_black",
+    "head": {
+     "h": 1.0,
+     "seed": 99
+    },
+    "torsoW": 0.7,
+    "torsoH": 0.86
+   },
+   "parts": {
+    "torso": "sidekick_check__torso",
+    "head": "sidekick_check__head",
+    "headc": "sidekick_check__headc"
+   }
+  },
+  "villager_topi__torso": {
+   "file": "villager_topi__torso.png",
+   "w": 389,
+   "h": 511,
+   "kind": "part",
+   "r": 226.4,
+   "x": 0.005,
+   "y": 1.8539
+  },
+  "villager_topi__head": {
+   "file": "villager_topi__head.png",
+   "w": 473,
+   "h": 451,
+   "kind": "part",
+   "r": 226.4,
+   "x": 0.0,
+   "y": -0.0436,
+   "top": -0.9599
+  },
+  "villager_topi__headc": {
+   "file": "villager_topi__headc.png",
+   "w": 454,
+   "h": 432,
+   "kind": "part",
+   "r": 226.4,
+   "x": 0.0025,
+   "y": -0.0036,
+   "top": -0.9599
+  },
+  "villager_topi__hat": {
+   "file": "villager_topi__hat.png",
+   "w": 441,
+   "h": 255,
+   "kind": "part",
+   "r": 226.4,
+   "x": 0.005,
+   "y": 0.1188
+  },
+  "villager_topi": {
+   "file": "villager_topi.png",
+   "w": 489,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "low_hat",
+   "head": {
+    "cx": 244.5,
+    "cy": 333.6,
+    "r": 226.4
+   },
+   "shoulders": {
+    "y": 715.4,
+    "left": 70.2,
+    "right": 418.8
+   },
+   "hipY": 977.2,
+   "face": {
+    "eyesY": 0.186,
+    "browsY": -0.083,
+    "mouthY": 0.618,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.081,
+   "outlineRatio": 0.0275,
+   "composed": {
+    "torso": "kurta_white_gamchha",
+    "torsoShape": "can",
+    "hair": "hair_short",
+    "hat": "hat_gandhi_topi",
+    "head": {
+     "h": 0.96,
+     "seed": 103
+    },
+    "torsoW": 0.85,
+    "torsoH": 0.7
+   },
+   "parts": {
+    "torso": "villager_topi__torso",
+    "head": "villager_topi__head",
+    "headc": "villager_topi__headc",
+    "hat": "villager_topi__hat"
+   }
+  },
+  "villager_pagdi__torso": {
+   "file": "villager_pagdi__torso.png",
+   "w": 430,
+   "h": 530,
+   "kind": "part",
+   "r": 229.1,
+   "x": 0.0025,
+   "y": 1.7475
+  },
+  "villager_pagdi__head": {
+   "file": "villager_pagdi__head.png",
+   "w": 478,
+   "h": 455,
+   "kind": "part",
+   "r": 229.1,
+   "x": 0.0025,
+   "y": -0.0375,
+   "top": -0.95
+  },
+  "villager_pagdi__headc": {
+   "file": "villager_pagdi__headc.png",
+   "w": 459,
+   "h": 436,
+   "kind": "part",
+   "r": 229.1,
+   "x": 0.0025,
+   "y": 0.0025,
+   "top": -0.95
+  },
+  "villager_pagdi__hat": {
+   "file": "villager_pagdi__hat.png",
+   "w": 568,
+   "h": 418,
+   "kind": "part",
+   "r": 229.1,
+   "x": 0.01,
+   "y": 0.4325
+  },
+  "villager_pagdi": {
+   "file": "villager_pagdi.png",
+   "w": 599,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "low_hat",
+   "head": {
+    "cx": 297.8,
+    "cy": 343.6,
+    "r": 229.1
+   },
+   "shoulders": {
+    "y": 723.8,
+    "left": 88.2,
+    "right": 506.2
+   },
+   "hipY": 978.0,
+   "face": {
+    "eyesY": 0.184,
+    "browsY": -0.082,
+    "mouthY": 0.612,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.015,
+   "outlineRatio": 0.0206,
+   "composed": {
+    "torso": "shirt_check_green",
+    "torsoShape": "barrel",
+    "hair": "hair_short",
+    "hat": "hat_pagdi_saffron",
+    "head": {
+     "h": 0.95,
+     "seed": 107
+    },
+    "torsoW": 0.92,
+    "torsoH": 0.82
+   },
+   "parts": {
+    "torso": "villager_pagdi__torso",
+    "head": "villager_pagdi__head",
+    "headc": "villager_pagdi__headc",
+    "hat": "villager_pagdi__hat"
+   }
+  },
+  "villager_jacket_old__torso": {
+   "file": "villager_jacket_old__torso.png",
+   "w": 384,
+   "h": 526,
+   "kind": "part",
+   "r": 214.8,
+   "x": 0.005,
+   "y": 1.986
+  },
+  "villager_jacket_old__head": {
+   "file": "villager_jacket_old__head.png",
+   "w": 459,
+   "h": 513,
+   "kind": "part",
+   "r": 214.8,
+   "x": 0.0675,
+   "y": -0.219,
+   "top": -0.97
+  },
+  "villager_jacket_old__headc": {
+   "file": "villager_jacket_old__headc.png",
+   "w": 431,
+   "h": 418,
+   "kind": "part",
+   "r": 214.8,
+   "x": 0.0025,
+   "y": 0.0035,
+   "top": -0.97
+  },
+  "villager_jacket_old": {
+   "file": "villager_jacket_old.png",
+   "w": 492,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "hair",
+   "head": {
+    "cx": 232.0,
+    "cy": 321.0,
+    "r": 214.8
+   },
+   "shoulders": {
+    "y": 700.6,
+    "left": 62.3,
+    "right": 395.3
+   },
+   "hipY": 979.1,
+   "face": {
+    "eyesY": -0.097,
+    "browsY": -0.369,
+    "mouthY": 0.369,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.094,
+   "outlineRatio": 0.0262,
+   "composed": {
+    "torso": "kurta_nehru_jacket",
+    "torsoShape": "cup",
+    "hair": "hair_old_grey",
+    "head": {
+     "h": 0.97,
+     "seed": 111
+    },
+    "torsoW": 0.88,
+    "torsoH": 0.74
+   },
+   "parts": {
+    "torso": "villager_jacket_old__torso",
+    "head": "villager_jacket_old__head",
+    "headc": "villager_jacket_old__headc"
+   }
+  },
+  "villager_tshirt__torso": {
+   "file": "villager_tshirt__torso.png",
+   "w": 367,
+   "h": 499,
+   "kind": "part",
+   "r": 236.0,
+   "x": 0.0025,
+   "y": 1.7942
+  },
+  "villager_tshirt__head": {
+   "file": "villager_tshirt__head.png",
+   "w": 527,
+   "h": 552,
+   "kind": "part",
+   "r": 236.0,
+   "x": 0.0025,
+   "y": -0.1733,
+   "top": -0.9885
+  },
+  "villager_tshirt__headc": {
+   "file": "villager_tshirt__headc.png",
+   "w": 473,
+   "h": 468,
+   "kind": "part",
+   "r": 236.0,
+   "x": 0.0025,
+   "y": 0.0042,
+   "top": -0.9885
+  },
+  "villager_tshirt": {
+   "file": "villager_tshirt.png",
+   "w": 564,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "hair",
+   "head": {
+    "cx": 282.0,
+    "cy": 335.9,
+    "r": 236.0
+   },
+   "shoulders": {
+    "y": 723.2,
+    "left": 122.7,
+    "right": 450.7
+   },
+   "hipY": 977.4,
+   "face": {
+    "eyesY": -0.039,
+    "browsY": -0.316,
+    "mouthY": 0.436,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.092,
+   "outlineRatio": 0.0256,
+   "composed": {
+    "torso": "tshirt_maroon",
+    "torsoShape": "taper",
+    "hair": "hair_side_part_black",
+    "head": {
+     "h": 0.99,
+     "seed": 115
+    },
+    "torsoW": 0.76,
+    "torsoH": 0.75
+   },
+   "parts": {
+    "torso": "villager_tshirt__torso",
+    "head": "villager_tshirt__head",
+    "headc": "villager_tshirt__headc"
+   }
+  },
+  "village_rival__torso": {
+   "file": "village_rival__torso.png",
+   "w": 478,
+   "h": 612,
+   "kind": "part",
+   "r": 223.2,
+   "x": 0.005,
+   "y": 1.977
+  },
+  "village_rival__head": {
+   "file": "village_rival__head.png",
+   "w": 478,
+   "h": 458,
+   "kind": "part",
+   "r": 223.2,
+   "x": 0.005,
+   "y": -0.073,
+   "top": -0.94
+  },
+  "village_rival__headc": {
+   "file": "village_rival__headc.png",
+   "w": 446,
+   "h": 421,
+   "kind": "part",
+   "r": 223.2,
+   "x": 0.0,
+   "y": 0.0045,
+   "top": -0.94
+  },
+  "village_rival": {
+   "file": "village_rival.png",
+   "w": 509,
+   "h": 1024,
+   "kind": "bust",
+   "build": "stout",
+   "headwear": "hair",
+   "head": {
+    "cx": 254.5,
+    "cy": 261.9,
+    "r": 223.2
+   },
+   "shoulders": {
+    "y": 667.3,
+    "left": 53.6,
+    "right": 471.0
+   },
+   "hipY": 976.0,
+   "face": {
+    "eyesY": -0.094,
+    "browsY": -0.357,
+    "mouthY": 0.357,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.034,
+   "outlineRatio": 0.0406,
+   "composed": {
+    "torso": "sweater_argyle",
+    "torsoShape": "pear",
+    "hair": "hair_thin_beard",
+    "head": {
+     "h": 0.94,
+     "seed": 95
+    },
+    "torsoW": 1.05,
+    "torsoH": 0.77
+   },
+   "parts": {
+    "torso": "village_rival__torso",
+    "head": "village_rival__head",
+    "headc": "village_rival__headc"
    }
   }
  },

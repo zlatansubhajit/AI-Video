@@ -1,0 +1,31 @@
+{"music": [
+["../../music/incompetech/Investigations.mp3",0,9.18,1,{"own_level":true,"off":0,"fin":0.3,"fout":0.05}],
+["../../music/incompetech/Investigations.mp3",10.94,16.07,-1,{"own_level":true,"off":30,"fin":0.03,"fout":0.4}],
+["../../music/incompetech/Rising Tide.mp3",15.82,21.39,1,{"own_level":true,"off":0,"fin":0.03,"fout":0.4,"swell":[-5,2]}],
+["../../music/incompetech/Sneaky Snitch.mp3",21.14,29.96,1,{"own_level":true,"off":0,"fin":0.03,"fout":0.05}],
+["../../music/incompetech/Rising Tide.mp3",31.74,46,-2,{"own_level":true,"off":0,"fin":0.03,"fout":1}]
+],
+"sfx": [
+["street",0,2.67,-32,{"fin":0.4,"fout":0.4}],
+["chat_blip_1",5.13,null,-20,{"sync":true}],
+["page_rustle",9.43,null,-20,{"sync":true}],
+["bar_rise",11.05,null,-20,{"sync":true}],
+["bar_tick",11.4,null,-20,{"sync":true}],
+["bar_fall",12.85,null,-20,{"sync":true}],
+["bar_tick",13.2,null,-20,{"sync":true}],
+["calendar_set",15.83,null,-16,{"sync":true}],
+["pass_steps",19.33,21.37,-26,{"fin":0.1,"fout":0.3}],
+["street",19.33,28.2,-32,{"fin":0.4,"fout":0.4}],
+["paper_thump",28.3,null,-20,{"sync":true}],
+["page_rustle",28.63,null,-20,{"sync":true}],
+["key_tick_1",29.93,null,-20,{"sync":true}],
+["key_tick_2",30.17,null,-20,{"sync":true}],
+["key_tick_3",30.4,null,-20,{"sync":true}],
+["key_tick_4",30.63,null,-20,{"sync":true}],
+["page_rustle",33.23,null,-20,{"sync":true}],
+["server_hum",34.2,37.57,-34,{"fin":0.4,"fout":0.4}],
+["coin_clink",39.03,null,-20,{"sync":true}],
+["server_hum",40.9,42.13,-34,{"fin":0.4,"fout":0.4}],
+["paper_thump",42.23,null,-20,{"sync":true}],
+["paper_thump",44.1,null,-20,{"sync":true}]
+]}

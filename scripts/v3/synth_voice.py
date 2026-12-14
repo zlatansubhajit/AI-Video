@@ -4,8 +4,9 @@
   python3 scripts/v3/synth_voice.py --slug <slug> [--engine elevenlabs|chatterbox|qwen|kokoro|placeholder]
 
 Paragraph chunks of whole sentences (~600 characters), joined with 5-frame gaps; pauses over 0.30 s cut to
-0.20 s; pace held at 3.15-3.6 words per second (engine speed first, then atempo up to 1.12); -16 LUFS,
-48 kHz mono. Engines that report character timings also get <slug>_align.json, mapped through every edit.
+0.20 s; pace 3.5-4.5 words per second from the script and the engine speed (a second synthesis), never sped up
+with atempo afterwards (SCRIPT_FORMULA.md); a too-fast read may be slowed to 0.92; -16 LUFS,
+48 kHz mono. A video with its own rhythm sets "voice" in its script.json (see OVERRIDES). Engines that report character timings also get <slug>_align.json, mapped through every edit.
 """
 import argparse
 import re
@@ -21,7 +22,10 @@ GAP = 5 / 30
 # a tight comic beat around a quoted line (MOTION.md: 80-150 ms), so a shout lands right after its set-up
 QUOTE_GAP = 0.12
 PAUSE_MAX, PAUSE_TO = 0.30, 0.20
-PACE_MIN, PACE_MAX, PACE_TARGET = 3.15, 3.6, 3.3
+PACE_MIN, PACE_MAX, PACE_TARGET = 3.5, 4.5, 3.7
+# script.json "voice" keys that replace the constants above for one video (a calm long-form read); every other key
+# ("speed", "voices": {...}) goes to the engine's own settings; a key named after an engine applies to that engine only
+OVERRIDES = {"GAP", "QUOTE_GAP", "PAUSE_MAX", "PAUSE_TO", "PACE_MIN", "PACE_MAX", "PACE_TARGET"}
 TARGET_LUFS = -16.0
 PEAK = 10 ** (-1.5 / 20)
 
@@ -143,6 +147,9 @@ def main():
 
     script = read_json(f"{episode_dir(args.slug)}/script.json")
     narration = script["narration"]
+    own = script.get("voice") or {}
+    globals().update({k: v for k, v in own.items() if k in OVERRIDES})
+    cfg.setdefault("voice", {}).setdefault(name, {}).update({**{k: v for k, v in own.items() if k not in OVERRIDES and k not in tts_engines.ENGINES}, **own.get(name, {})})
     n_words = len(tokenize(narration))
     chunks = chunks_of(narration)
     print(f"{args.slug}: {n_words} words in {len(chunks)} chunk(s), engine {name}")
@@ -153,7 +160,7 @@ def main():
     rate = pace(x, n_words)
 
     # engine speed first: worth a second synthesis only when tempo change alone cannot reach the window
-    if name in tts_engines.SPEED_CAPABLE and not args.speed and (rate < PACE_MIN / 1.12 or rate > PACE_MAX * 1.1) and name != "placeholder":
+    if name in tts_engines.SPEED_CAPABLE and not args.speed and (rate < PACE_MIN or rate > PACE_MAX * 1.1) and name != "placeholder":
         engine.speed = float(np.clip(engine.speed * PACE_TARGET / rate, 0.85, 1.2))
         print(f"pace {rate:.2f} w/s is far off; synthesising again at speed {engine.speed:.2f}")
         x, chars = render(engine, chunks)
@@ -162,9 +169,9 @@ def main():
 
     tempo = 1.0
     if rate < PACE_MIN:
-        tempo = min(1.12, PACE_TARGET / rate)
+        print(f"WARN pace {rate:.2f} w/s is under {PACE_MIN}: tighten the script or raise the engine speed (no atempo)")
     elif rate > PACE_MAX:
-        tempo = max(0.9, PACE_TARGET / rate)
+        tempo = max(0.92, PACE_MAX / rate)
     if abs(tempo - 1) > 1e-3:
         before = len(x)
         x = atempo(x, tempo)

@@ -4,6 +4,7 @@ import * as THREE from "three";
 import { staticFile } from "remotion";
 import layout from "./crowdLayout.json";
 import { hash } from "./poses";
+import { crowdMaterial } from "./crowdShade";
 
 export type CrowdActionName = keyof typeof layout.actions;
 
@@ -69,7 +70,6 @@ const travel = (c: CrowdMember, frame: number): [number, number] => {
 export class CrowdField {
   readonly mesh: THREE.InstancedMesh;
   private cell: THREE.InstancedBufferAttribute;
-  private material: THREE.MeshBasicMaterial;
 
   constructor(private atlas: CrowdAtlasData, private members: CrowdMember[]) {
     const [w, h] = layout.cellWorld;
@@ -79,19 +79,17 @@ export class CrowdField {
     this.cell.setUsage(THREE.DynamicDrawUsage);
     geo.setAttribute("aCell", this.cell);
     const rows = atlas.outfits.length;
-    this.material = new THREE.MeshBasicMaterial({ map: atlas.texture, alphaTest: 0.5, side: THREE.DoubleSide });
-    this.material.onBeforeCompile = (s) => patch(s, rows);
-    this.material.customProgramCacheKey = () => "crowd" + rows;
+    const material = crowdMaterial(atlas.texture, "atlas" + rows, (s) => patch(s, rows));
     const depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: atlas.texture, alphaTest: 0.5, side: THREE.DoubleSide });
     depth.onBeforeCompile = (s) => patch(s, rows);
     depth.customProgramCacheKey = () => "crowdDepth" + rows;
-    this.mesh = new THREE.InstancedMesh(geo, this.material, Math.max(1, members.length));
+    this.mesh = new THREE.InstancedMesh(geo, material, Math.max(1, members.length));
     this.mesh.customDepthMaterial = depth;
-    this.mesh.castShadow = true;
+    this.mesh.castShadow = this.mesh.receiveShadow = true;
     this.mesh.frustumCulled = false;
   }
 
-  update(frame: number, camera: THREE.Camera, tint: [number, number, number]) {
+  update(frame: number, camera: THREE.Camera) {
     const m = new THREE.Matrix4();
     const q = new THREE.Quaternion();
     const up = new THREE.Vector3(0, 1, 0);
@@ -119,6 +117,5 @@ export class CrowdField {
     this.mesh.count = n;
     this.mesh.instanceMatrix.needsUpdate = true;
     this.cell.needsUpdate = true;
-    this.material.color.setRGB(tint[0], tint[1], tint[2]);
   }
 }

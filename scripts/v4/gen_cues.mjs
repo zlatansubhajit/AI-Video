@@ -1,11 +1,14 @@
-// Generates AUDIO_CUES.md sounds via ElevenLabs sound-generation / music APIs. Usage: node gen_cues.mjs [name...]
+// Generates AUDIO_CUES.md sounds via ElevenLabs sound-generation / music APIs. Usage: node gen_cues.mjs [--plan list.json --out dir] [name...]
 import fs from "fs"; import path from "path"; import { execFileSync } from "child_process";
 const ROOT = path.resolve(import.meta.dirname, "../..");
 const key = (process.env.ELEVENLABS_API_KEY || fs.readFileSync(path.join(ROOT, ".env"), "utf8").match(/^\s*ELEVENLABS_API_KEY\s*=\s*(.+)$/m)?.[1] || "").trim().replace(/^["']|["']$/g, "");
 if (!key) throw new Error("no ELEVENLABS_API_KEY");
-const OUT = path.join(ROOT, "public/audio/cues/stopping_150000"); fs.mkdirSync(OUT, { recursive: true });
+const argv = process.argv.slice(2);
+const opt = (f) => { const i = argv.indexOf(f); return i < 0 ? null : argv.splice(i, 2)[1]; };
+const planFile = opt("--plan"), outDir = opt("--out");  // --plan <json list of [name, secs, prompt, kind?]> --out <dir>
+const OUT = outDir ? path.resolve(outDir) : path.join(ROOT, "public/audio/cues/stopping_150000"); fs.mkdirSync(OUT, { recursive: true });
 // [name, seconds, prompt, kind]  kind: sfx (default) | music
-const J = [
+let J = [
 ["m4_pipa_dread", 8, "Slow solo pipa Chinese lute melody, calm pentatonic tune, with a low uneasy drone and string tremolo underneath, tense dread, instrumental"],
 ["m4b_retreat_drums_horn", 4, "Big taiko war drums driving hard with a loud low horn blast, panicked army retreat, cinematic, instrumental"],
 ["m5_button", 3, "Short light triumphant comic button: one bright pipa flourish ending on a gong hit, plucked strings, instrumental"],
@@ -41,14 +44,15 @@ const J = [
 ["sfx31_tea_sip", 1, "Small polite tea sip slurp"],
 ["sfx32_army_fade_birds", 2.4, "Distant fleeing army rumble fading away, one or two birds chirping"],
 ];
-const only = process.argv.slice(2);
-for (const [name, secs, prompt, kind] of J) {
+if (planFile) J = JSON.parse(fs.readFileSync(planFile, "utf8"));
+const only = argv;
+for (const [name, secs, prompt, kind, infl] of J) {
   if (only.length && !only.includes(name)) continue;
   const mp3 = path.join(OUT, name + ".mp3"); if (fs.existsSync(mp3) && !only.length) continue;
   const isMusic = kind === "music";
   const url = isMusic ? "https://api.elevenlabs.io/v1/music" : "https://api.elevenlabs.io/v1/sound-generation";
   const body = isMusic ? { prompt, music_length_ms: Math.max(3000, secs * 1000), force_instrumental: true }
-    : { text: prompt, duration_seconds: Math.max(0.5, secs), prompt_influence: 0.5 };
+    : { text: prompt, duration_seconds: Math.max(0.5, secs), prompt_influence: infl ?? 0.5 };
   const r = await fetch(url, { method: "POST", headers: { "xi-api-key": key, "content-type": "application/json" }, body: JSON.stringify(body) });
   if (!r.ok) { console.log("FAIL", name, r.status, (await r.text()).slice(0, 200)); continue; }
   fs.writeFileSync(mp3, Buffer.from(await r.arrayBuffer()));

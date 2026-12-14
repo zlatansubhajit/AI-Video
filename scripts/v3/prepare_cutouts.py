@@ -15,6 +15,7 @@ import sys
 
 import numpy as np
 from PIL import Image
+from scipy import ndimage
 
 import imaging as im
 from common import PROMPTS, ROOT, check_slug, die, library, read_json, rel, write_json
@@ -105,8 +106,8 @@ def bust(name, entry, rgba, out_path, head=None):
     return rec, warn
 
 
-def eye_holes(alpha):
-    """centres [[x, y], [x, y]] of the two enclosed see-through holes of a mask or glasses (left to right), or None"""
+def enclosed(alpha):
+    """bool mask of the see-through pixels enclosed by the art (holes), not connected to the image border"""
     clear = alpha < 128
     h, w = clear.shape
     outside = np.zeros((h + 2, w + 2), bool)
@@ -122,10 +123,40 @@ def eye_holes(alpha):
         if (grown == outside).all():
             break
         outside = grown
-    holes = clear & ~outside[1:-1, 1:-1]
-    ys, xs = np.nonzero(holes)
+    return clear & ~outside[1:-1, 1:-1]
+
+
+def top_hole(alpha):
+    """centre [x, y] of the upper hole when the holes stack vertically (one eye slot over a mouth hole), or None"""
+    ys, xs = np.nonzero(enclosed(alpha))
     if len(xs) < 200:
         return None
+    rows = np.unique(ys)
+    gaps = np.diff(rows)
+    top = ys <= rows[int(np.argmax(gaps))] if len(gaps) and gaps.max() >= 4 else ys >= 0
+    return [round(float(xs[top].mean()), 1), round(float(ys[top].mean()), 1)]
+
+
+def hole_blobs(alpha):
+    """[(area, x, y)] of each enclosed see-through hole of 100+ px, top to bottom"""
+    lab, n = ndimage.label(enclosed(alpha))
+    out = []
+    for i in range(1, n + 1):
+        ys, xs = np.nonzero(lab == i)
+        if len(xs) >= 100:
+            out.append((len(xs), round(float(xs.mean()), 1), round(float(ys.mean()), 1)))
+    return sorted(out, key=lambda b: b[2])
+
+
+def eye_holes(alpha):
+    """centres [[x, y], [x, y]] of the two enclosed see-through holes of a mask or glasses (left to right), or None.
+    A mask with three holes (two eye slots over a mouth slot) gives its top two."""
+    ys, xs = np.nonzero(enclosed(alpha))
+    if len(xs) < 200:
+        return None
+    blobs = hole_blobs(alpha)
+    if len(blobs) >= 3 and blobs[1][2] - blobs[0][2] < 0.08 * alpha.shape[0]:
+        return sorted([[b[1], b[2]] for b in blobs[:2]])
     cols = np.unique(xs)
     gaps = np.diff(cols)
     if not len(gaps) or gaps.max() < 4:
@@ -137,6 +168,18 @@ def eye_holes(alpha):
             return None
         out.append([round(float(xs[side].mean()), 1), round(float(ys[side].mean()), 1)])
     return out
+
+
+def mouth_hole(alpha):
+    """{x, y, w} of a third hole below two eye slots (a mask's mouth slot), or None"""
+    ys, xs = np.nonzero(enclosed(alpha))
+    blobs = hole_blobs(alpha)
+    if len(blobs) < 3 or blobs[1][2] - blobs[0][2] >= 0.08 * alpha.shape[0]:
+        return None
+    b = blobs[2]
+    lab, _ = ndimage.label(enclosed(alpha))
+    my, mx = np.nonzero(lab == lab[int(round(b[2])), int(round(b[1]))])
+    return {"x": b[1], "y": b[2], "w": int(mx.max() - mx.min() + 1)} if len(mx) else None
 
 
 def extra(name, entry, rgba, out_path):
@@ -151,6 +194,11 @@ def extra(name, entry, rgba, out_path):
             # the engine puts the anchor on the eyes and spaces the eyes like the holes
             rec["holes"] = holes
             rec["anchor"] = {"x": (holes[0][0] + holes[1][0]) / 2, "y": (holes[0][1] + holes[1][1]) / 2}
+            if (mouth := mouth_hole(img[:, :, 3])):
+                rec["mouthHole"] = mouth  # the engine moves the drawn mouth into this slot
+        elif (top := top_hole(img[:, :, 3])):
+            # one wide eye slot (a mouth hole may sit below it): the slot goes on the eyes, the eyes keep their spacing
+            rec["anchor"] = {"x": top[0], "y": top[1]}
     return rec, None
 
 
@@ -160,12 +208,21 @@ if __name__ == "__main__" and os.environ.get("SELFCHECK"):
     a[20:40, 80:100] = 0
     got = eye_holes(a)
     assert got == [[29.5, 29.5], [89.5, 29.5]], got
-    print("eye_holes: ok")
+    s = np.full((100, 120), 255, np.uint8)
+    s[20:35, 20:100] = 0   # eye slot
+    s[60:75, 45:75] = 0    # mouth hole
+    assert eye_holes(s) is None and top_hole(s) == [59.5, 27.0], (eye_holes(s), top_hole(s))
+    t = np.full((100, 120), 255, np.uint8)
+    t[20:35, 15:45] = 0
+    t[20:35, 75:105] = 0
+    t[70:80, 40:80] = 0
+    assert eye_holes(t) == [[29.5, 27.0], [89.5, 27.0]] and mouth_hole(t)["w"] == 40, (eye_holes(t), mouth_hole(t))
+    print("eye_holes, top_hole, mouth_hole: ok")
     sys.exit(0)
 
 
 def prop(name, entry, rgba, out_path):
-    img, *_ = im.trim_resize(rgba, 512)
+    img, *_ = im.trim_resize(rgba, entry.get("longSide", 512))  # hero cut-outs that fill the frame set a bigger longSide
     h, w = img.shape[:2]
     x0, y0, x1, y1 = im.bbox(img[..., 3])
     bw, bh = x1 - x0, y1 - y0
@@ -193,6 +250,10 @@ def texture(name, entry, rgba, out_path, raw_path):
             # a backdrop's corners are half sky, half ground, so the corner key can miss the magenta sky: drop it by chroma
             mag = np.minimum(keyed[..., 0], keyed[..., 2]).astype(float) - keyed[..., 1]
             keyed[..., 3] = keyed[..., 3] * np.clip((150.0 - mag) / 60.0, 0.0, 1.0)
+            # despill that new skyline rim too (key_alpha only despilled the corner-keyed edge)
+            rim = ndimage.binary_dilation(keyed[..., 3] < 128, iterations=3) & (keyed[..., 3] > 0)
+            for c in (0, 2):
+                keyed[..., c] = np.where(rim, np.minimum(keyed[..., c], keyed[..., 1] + 40), keyed[..., c])
             keyed = im.resize_rgba(keyed, (4096, 1024))
         im.save_rgba(keyed, out_path)
         return {"file": os.path.basename(out_path), "w": keyed.shape[1], "h": keyed.shape[0], "kind": "texture", "tile": False}, None

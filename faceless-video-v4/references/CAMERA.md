@@ -15,11 +15,15 @@ dof: 6, focus: 2.6,     // on the shot: blur in px at 1080 wide (final render on
 
 Each move takes `at` (start anchor, default the shot start) **or** `ending` (finish exactly there), and an
 optional `dur` in frames (clamped to the end of the shot). Anchors: `w13`, `w13-2`, `+10`, `end-4`.
-ARC and HOLD_PUSH are applied last, on top of every other move.
+ARC and HOLD_PUSH are applied last, on top of every other move. Left at the shot start, they run from the first
+frame, fade back to zero while a framing move (GLIDE, SNAP_IN, FLY_THROUGH, ...) plays, and restart when it lands
+(`driftFrame`), so every glide arrives exactly where it was framed and the camera never sits still waiting for it.
+`deg` is the arc over the whole shot; between glides only its share of that time is reached.
 
-**v4:** the cut grammar is MOTION.md first. A shot is a *setup* (one place, 2.5-4 s) whose camera never stops:
-every setup carries the base drift `ARC` 6-10 degrees + `HOLD_PUSH` 0.002-0.003, and reframes inside the setup
-with `GLIDE` instead of cutting. The SNAP_IN / QUICK_PAN grammar below still works for single stressed words.
+**v4:** the cut grammar is MOTION.md first. A shot is a *setup* (one place, at most 7 per Short) whose camera never
+stops: every setup carries the base drift `ARC` about 5 degrees per second of setup + `HOLD_PUSH` 0.004, and reframes about every 3.5 s inside the
+setup with `GLIDE` instead of cutting. Depth of field defaults by shot size (frame under about 1.4 m tall at the
+subject = 5, else 0; `dof` overrides). The key light is per setup (`key: { az, el }` from the base camera's axis). The SNAP_IN / QUICK_PAN grammar below still works for single stressed words.
 
 ## Moves
 
@@ -39,7 +43,7 @@ with `GLIDE` instead of cutting. The SNAP_IN / QUICK_PAN grammar below still wor
 | FOLLOW | `actor` id or a moving prop id, `lag` 0.7 | camera x follows a character or prop | walking, a thrown cup |
 | DRIFT | `offset` | linear slide over the move's duration or the shot | gentle lateral motion |
 | GLIDE | `to {pos,target,fov}`, `ease` inout/out/in, `arc` m (24) | eased reframe: position, aim and lens travel together; `arc` bows the path sideways for parallax | every reframe inside a setup (18-30 f in-out; 6-10 f `ease: "out"` ending 1 f before a stressed word) |
-| ARC | `deg` (rest of the shot) | orbit about the current target, soft start then constant; layered on top | the base drift of every setup (6-10 degrees, sign alternating between setups) |
+| ARC | `deg` (rest of the shot) | orbit about the current target, soft start then constant; layered on top | the base drift of every setup (about 5 degrees per second of setup, sign alternating between setups) |
 
 Fast moves get **motion blur** automatically (a directional blur from the aim point's screen travel over a
 180-degree shutter). Only moves above about 4 % of the frame per frame blur, so glides stay sharp and whips
@@ -89,8 +93,9 @@ to cut off hats.
 - Macro cameras must look straight at the object (camera x = object x); off-axis, a mark anchored at its
   bottom-left corner lands beside the object.
 - Anchors cannot chain (`w1-3+6` is an error): compute the offset in code (`w${w}${off}`).
-- `camspeed.py` on a v4 cut: holds measure 0.07-0.2 px/f with ARC 6-10 + push. Under 0.06 means the drift is
-  missing; a hold above 0.5 is too busy.
+- `camspeed.py` on a v4 cut: holds measure 0.13-0.25 px/f on a still set with the base drift, 0.2-0.5 with
+  acting (reference median 0.36). Under 0.1 means the drift is missing or too small; a hold above 0.5 is too busy.
+  `look_metrics.py --camera` on the final: moving at least 55 %, 2-4 moves per 10 s (LOOK_TARGETS "Camera").
 
 ## Measured grammar of the older reference (v3 fast-cut style; MOTION.md supersedes it)
 

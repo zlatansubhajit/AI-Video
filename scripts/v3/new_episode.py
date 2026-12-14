@@ -82,7 +82,7 @@ def shot_skeleton(shot):
     lines.append(f'    location: "{shot["location"]}",')
     lines.append(f'    light: "{shot["light"]}",')
     lines.append(comment("camera", shot.get("camera", "")))
-    lines.append(f"    camera: {{ pos: {ts(pos)}, target: {ts(target)}, fov: {fov}, moves: [{{ type: \"HOLD_PUSH\", rate: 0.002 }}] }},")
+    lines.append(f"    camera: {{ pos: {ts(pos)}, target: {ts(target)}, fov: {fov}, moves: [{{ type: \"HOLD_PUSH\", rate: 0.004 }}] }},")
     for c in shot.get("cast", []):
         lines.append(comment("cast", c))
     ids = []

@@ -1,0 +1,131 @@
+{
+ "total_frames": 1391,
+ "shots": [
+  {
+   "id": "one_in_twelve",
+   "start": 0,
+   "end": 71,
+   "firstWord": 0,
+   "lastWord": 7
+  },
+  {
+   "id": "a_lot",
+   "start": 71,
+   "end": 119,
+   "firstWord": 8,
+   "lastWord": 13
+  },
+  {
+   "id": "november",
+   "start": 119,
+   "end": 201,
+   "firstWord": 14,
+   "lastWord": 21
+  },
+  {
+   "id": "pace",
+   "start": 201,
+   "end": 268,
+   "firstWord": 22,
+   "lastWord": 30
+  },
+  {
+   "id": "signed",
+   "start": 268,
+   "end": 458,
+   "firstWord": 31,
+   "lastWord": 49
+  },
+  {
+   "id": "street",
+   "start": 458,
+   "end": 506,
+   "firstWord": 50,
+   "lastWord": 54
+  },
+  {
+   "id": "fifty",
+   "start": 506,
+   "end": 581,
+   "firstWord": 55,
+   "lastWord": 62
+  },
+  {
+   "id": "tower",
+   "start": 581,
+   "end": 686,
+   "firstWord": 63,
+   "lastWord": 72
+  },
+  {
+   "id": "how_long",
+   "start": 686,
+   "end": 747,
+   "firstWord": 73,
+   "lastWord": 80
+  },
+  {
+   "id": "fifteen",
+   "start": 747,
+   "end": 826,
+   "firstWord": 81,
+   "lastWord": 85
+  },
+  {
+   "id": "how_long_got",
+   "start": 826,
+   "end": 859,
+   "firstWord": 86,
+   "lastWord": 91
+  },
+  {
+   "id": "four",
+   "start": 859,
+   "end": 902,
+   "firstWord": 92,
+   "lastWord": 92
+  },
+  {
+   "id": "grow",
+   "start": 902,
+   "end": 965,
+   "firstWord": 93,
+   "lastWord": 99
+  },
+  {
+   "id": "says",
+   "start": 965,
+   "end": 1026,
+   "firstWord": 100,
+   "lastWord": 105
+  },
+  {
+   "id": "journal",
+   "start": 1026,
+   "end": 1178,
+   "firstWord": 106,
+   "lastWord": 123
+  },
+  {
+   "id": "pause",
+   "start": 1178,
+   "end": 1244,
+   "firstWord": 124,
+   "lastWord": 131
+  },
+  {
+   "id": "nobody_knows",
+   "start": 1244,
+   "end": 1295,
+   "firstWord": 132,
+   "lastWord": 136
+  },
+  {
+   "id": "backwards",
+   "start": 1295,
+   "end": 1391,
+   "firstWord": 137,
+   "lastWord": 146
+  }
+ ]
+}

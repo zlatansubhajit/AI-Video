@@ -5,6 +5,7 @@
 import * as THREE from "three";
 import { Mats, Piece, WorldCtx, box, canvasTexture, rng, rod, shadowed } from "./materials";
 import { FBI } from "./anchors";
+import { lightShaft } from "./Vfx";
 
 const W = 6, BACK = -2.6, FRONT = 4, CEIL = 3.0;
 
@@ -113,7 +114,7 @@ export const buildFbiOffice = (mats: Mats): Piece => {
   }
   // cork board
   const cork = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.2), new THREE.MeshStandardMaterial({ map: corkBoard(), roughness: 0.95 }));
-  cork.position.set(FBI.board[0], FBI.board[1], BACK + 0.12);
+  cork.position.set(FBI.board[0], FBI.board[1], BACK + 0.125); // clear of the frame face at +0.12 (z-fight)
   shell.add(cork);
   box(shell, frame, 1.7, 1.3, 0.03, FBI.board[0], FBI.board[1], BACK + 0.105);
   shadowed(shell, false, true);
@@ -131,7 +132,7 @@ export const buildFbiOffice = (mats: Mats): Piece => {
   paperStack(desk, mats, -0.3, dy, dz + 0.12, 0.12, 7);
   box(desk, mats.flat("#6a6a6a", { roughness: 0.5 }), 0.36, 0.08, 0.26, 0.45, dy + 0.04, dz - 0.15);
   paperStack(desk, mats, 0.45, dy + 0.02, dz - 0.15, 0.1, 9);
-  box(desk, mats.flat("#141414", { roughness: 0.4 }), 0.22, 0.08, 0.18, 0.72, dy + 0.04, dz + 0.15);
+  const phone = box(desk, mats.flat("#141414", { roughness: 0.4 }), 0.22, 0.08, 0.18, 0.72, dy + 0.04, dz + 0.15);
   const brass = mats.flat("#b88a3a", { roughness: 0.4 });
   rod(desk, brass, [-0.15, dy, dz - 0.2], [-0.15, dy + 0.38, dz - 0.2], 0.015);
   const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.14, 0.12, 14, 1, true, 0, Math.PI), mats.flat("#1f8a4a", { roughness: 0.35, side: THREE.DoubleSide }));
@@ -162,10 +163,13 @@ export const buildFbiOffice = (mats: Mats): Piece => {
   const moon = new THREE.PointLight("#8aa0ff", 4, 5, 1.6);
   moon.position.set(wx, wy, BACK + 0.6);
   root.add(moon);
+  // and its beam through the blinds, slanting down into the room (WORLD.md "Light shafts")
+  const beam = lightShaft(new THREE.Vector3(wx, wy, BACK + 0.25), new THREE.Vector3(wx - 0.35, 0, BACK + 1.3), ww * 0.62, ww * 0.8, "#8aa0ff", 0.35, 4);
+  beam.rotateY(Math.PI / 4);
+  root.add(beam);
 
   const update = (ctx: WorldCtx) => {
-    bulbMat.color.setRGB(3, 2.6, 1.6).multiplyScalar(1 + 0.03 * Math.sin(ctx.frame * 0.9));
-    lamp.intensity = 9 * (1 + 0.03 * Math.sin(ctx.frame * 0.9));
+    phone.visible = !ctx.state.period; // 1920s: the modern desk phone goes
   };
   return { root, update };
 };

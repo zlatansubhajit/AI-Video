@@ -1,0 +1,166 @@
+{
+ "total_frames": 1700,
+ "shots": [
+  {
+   "id": "date",
+   "start": 0,
+   "end": 61,
+   "firstWord": 0,
+   "lastWord": 2
+  },
+  {
+   "id": "announce",
+   "start": 61,
+   "end": 143,
+   "firstWord": 3,
+   "lastWord": 11
+  },
+  {
+   "id": "invest",
+   "start": 143,
+   "end": 247,
+   "firstWord": 12,
+   "lastWord": 26
+  },
+  {
+   "id": "circle",
+   "start": 247,
+   "end": 311,
+   "firstWord": 27,
+   "lastWord": 33
+  },
+  {
+   "id": "genius",
+   "start": 311,
+   "end": 361,
+   "firstWord": 34,
+   "lastWord": 38
+  },
+  {
+   "id": "bubble",
+   "start": 361,
+   "end": 399,
+   "firstWord": 39,
+   "lastWord": 43
+  },
+  {
+   "id": "question",
+   "start": 399,
+   "end": 492,
+   "firstWord": 44,
+   "lastWord": 57
+  },
+  {
+   "id": "stand",
+   "start": 492,
+   "end": 552,
+   "firstWord": 58,
+   "lastWord": 64
+  },
+  {
+   "id": "lenny",
+   "start": 552,
+   "end": 642,
+   "firstWord": 65,
+   "lastWord": 71
+  },
+  {
+   "id": "slow",
+   "start": 642,
+   "end": 746,
+   "firstWord": 72,
+   "lastWord": 82
+  },
+  {
+   "id": "shout",
+   "start": 746,
+   "end": 812,
+   "firstWord": 83,
+   "lastWord": 87
+  },
+  {
+   "id": "across",
+   "start": 812,
+   "end": 873,
+   "firstWord": 88,
+   "lastWord": 95
+  },
+  {
+   "id": "recipe",
+   "start": 873,
+   "end": 949,
+   "firstWord": 96,
+   "lastWord": 103
+  },
+  {
+   "id": "offer",
+   "start": 949,
+   "end": 1032,
+   "firstWord": 104,
+   "lastWord": 115
+  },
+  {
+   "id": "what",
+   "start": 1032,
+   "end": 1085,
+   "firstWord": 116,
+   "lastWord": 122
+  },
+  {
+   "id": "buy",
+   "start": 1085,
+   "end": 1116,
+   "firstWord": 123,
+   "lastWord": 125
+  },
+  {
+   "id": "walks",
+   "start": 1116,
+   "end": 1209,
+   "firstWord": 126,
+   "lastWord": 136
+  },
+  {
+   "id": "notebook",
+   "start": 1209,
+   "end": 1299,
+   "firstWord": 137,
+   "lastWord": 145
+  },
+  {
+   "id": "booming",
+   "start": 1299,
+   "end": 1397,
+   "firstWord": 146,
+   "lastWord": 152
+  },
+  {
+   "id": "doubles",
+   "start": 1397,
+   "end": 1505,
+   "firstWord": 153,
+   "lastWord": 164
+  },
+  {
+   "id": "count",
+   "start": 1505,
+   "end": 1554,
+   "firstWord": 165,
+   "lastWord": 171
+  },
+  {
+   "id": "same_bill",
+   "start": 1554,
+   "end": 1604,
+   "firstWord": 172,
+   "lastWord": 176
+  },
+  {
+   "id": "nobody",
+   "start": 1604,
+   "end": 1700,
+   "firstWord": 177,
+   "lastWord": 185
+  }
+ ]
+}

@@ -1,0 +1,863 @@
+[
+ {
+  "idx": 0,
+  "word": "Nvidia",
+  "start_s": 0.0,
+  "end_s": 0.46,
+  "duration_s": 0.46
+ },
+ {
+  "idx": 1,
+  "word": "says",
+  "start_s": 0.46,
+  "end_s": 0.8,
+  "duration_s": 0.34
+ },
+ {
+  "idx": 2,
+  "word": "this",
+  "start_s": 0.8,
+  "end_s": 1.06,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 3,
+  "word": "time",
+  "start_s": 1.06,
+  "end_s": 1.32,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 4,
+  "word": "is",
+  "start_s": 1.32,
+  "end_s": 1.5,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 5,
+  "word": "different.",
+  "start_s": 1.5,
+  "end_s": 1.8,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 6,
+  "word": "And",
+  "start_s": 2.1,
+  "end_s": 2.34,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 7,
+  "word": "it",
+  "start_s": 2.34,
+  "end_s": 2.44,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 8,
+  "word": "has",
+  "start_s": 2.44,
+  "end_s": 2.58,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 9,
+  "word": "a",
+  "start_s": 2.58,
+  "end_s": 2.74,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 10,
+  "word": "real",
+  "start_s": 2.74,
+  "end_s": 2.92,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 11,
+  "word": "argument.",
+  "start_s": 2.92,
+  "end_s": 3.38,
+  "duration_s": 0.46
+ },
+ {
+  "idx": 12,
+  "word": "First,",
+  "start_s": 3.94,
+  "end_s": 4.12,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 13,
+  "word": "look",
+  "start_s": 4.46,
+  "end_s": 4.58,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 14,
+  "word": "at",
+  "start_s": 4.58,
+  "end_s": 4.78,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 15,
+  "word": "who's",
+  "start_s": 4.78,
+  "end_s": 4.96,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 16,
+  "word": "buying.",
+  "start_s": 4.96,
+  "end_s": 5.24,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 17,
+  "word": "More",
+  "start_s": 5.68,
+  "end_s": 5.8,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 18,
+  "word": "than",
+  "start_s": 5.8,
+  "end_s": 5.96,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 19,
+  "word": "half",
+  "start_s": 5.96,
+  "end_s": 6.16,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 20,
+  "word": "of",
+  "start_s": 6.16,
+  "end_s": 6.34,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 21,
+  "word": "its",
+  "start_s": 6.34,
+  "end_s": 6.48,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 22,
+  "word": "data",
+  "start_s": 6.48,
+  "end_s": 6.66,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 23,
+  "word": "center",
+  "start_s": 6.66,
+  "end_s": 6.9,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 24,
+  "word": "sales",
+  "start_s": 6.9,
+  "end_s": 7.24,
+  "duration_s": 0.34
+ },
+ {
+  "idx": 25,
+  "word": "go",
+  "start_s": 7.24,
+  "end_s": 7.48,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 26,
+  "word": "to",
+  "start_s": 7.48,
+  "end_s": 7.6,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 27,
+  "word": "the",
+  "start_s": 7.6,
+  "end_s": 7.74,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 28,
+  "word": "giant",
+  "start_s": 7.74,
+  "end_s": 7.98,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 29,
+  "word": "cloud",
+  "start_s": 7.98,
+  "end_s": 8.2,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 30,
+  "word": "companies.",
+  "start_s": 8.2,
+  "end_s": 8.64,
+  "duration_s": 0.44
+ },
+ {
+  "idx": 31,
+  "word": "They",
+  "start_s": 9.14,
+  "end_s": 9.22,
+  "duration_s": 0.08
+ },
+ {
+  "idx": 32,
+  "word": "made",
+  "start_s": 9.22,
+  "end_s": 9.4,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 33,
+  "word": "billions",
+  "start_s": 9.4,
+  "end_s": 9.7,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 34,
+  "word": "from",
+  "start_s": 9.7,
+  "end_s": 9.96,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 35,
+  "word": "software,",
+  "start_s": 9.96,
+  "end_s": 10.4,
+  "duration_s": 0.44
+ },
+ {
+  "idx": 36,
+  "word": "shopping",
+  "start_s": 10.66,
+  "end_s": 10.82,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 37,
+  "word": "and",
+  "start_s": 10.82,
+  "end_s": 11.02,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 38,
+  "word": "ads",
+  "start_s": 11.02,
+  "end_s": 11.26,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 39,
+  "word": "long",
+  "start_s": 11.26,
+  "end_s": 11.5,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 40,
+  "word": "before",
+  "start_s": 11.5,
+  "end_s": 11.84,
+  "duration_s": 0.34
+ },
+ {
+  "idx": 41,
+  "word": "AI.",
+  "start_s": 11.84,
+  "end_s": 12.08,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 42,
+  "word": "Second,",
+  "start_s": 12.7,
+  "end_s": 12.9,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 43,
+  "word": "Nvidia",
+  "start_s": 13.28,
+  "end_s": 13.5,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 44,
+  "word": "says",
+  "start_s": 13.5,
+  "end_s": 13.88,
+  "duration_s": 0.38
+ },
+ {
+  "idx": 45,
+  "word": "its",
+  "start_s": 13.88,
+  "end_s": 14.08,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 46,
+  "word": "investments",
+  "start_s": 14.08,
+  "end_s": 14.46,
+  "duration_s": 0.38
+ },
+ {
+  "idx": 47,
+  "word": "are",
+  "start_s": 14.46,
+  "end_s": 14.7,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 48,
+  "word": "small",
+  "start_s": 14.7,
+  "end_s": 15.0,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 49,
+  "word": "next",
+  "start_s": 15.0,
+  "end_s": 15.24,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 50,
+  "word": "to",
+  "start_s": 15.24,
+  "end_s": 15.4,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 51,
+  "word": "the",
+  "start_s": 15.4,
+  "end_s": 15.5,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 52,
+  "word": "business",
+  "start_s": 15.5,
+  "end_s": 15.72,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 53,
+  "word": "they",
+  "start_s": 15.72,
+  "end_s": 15.94,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 54,
+  "word": "create.",
+  "start_s": 15.94,
+  "end_s": 16.24,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 55,
+  "word": "Its",
+  "start_s": 16.6,
+  "end_s": 16.76,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 56,
+  "word": "chief",
+  "start_s": 16.76,
+  "end_s": 16.98,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 57,
+  "word": "executive",
+  "start_s": 16.98,
+  "end_s": 17.44,
+  "duration_s": 0.46
+ },
+ {
+  "idx": 58,
+  "word": "put",
+  "start_s": 17.44,
+  "end_s": 17.66,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 59,
+  "word": "it",
+  "start_s": 17.66,
+  "end_s": 17.76,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 60,
+  "word": "like",
+  "start_s": 17.76,
+  "end_s": 17.88,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 61,
+  "word": "this:",
+  "start_s": 17.88,
+  "end_s": 18.14,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 62,
+  "word": "We",
+  "start_s": 18.26,
+  "end_s": 18.36,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 63,
+  "word": "put",
+  "start_s": 18.36,
+  "end_s": 18.52,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 64,
+  "word": "in",
+  "start_s": 18.52,
+  "end_s": 18.62,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 65,
+  "word": "one,",
+  "start_s": 18.62,
+  "end_s": 18.84,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 66,
+  "word": "and",
+  "start_s": 18.98,
+  "end_s": 19.08,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 67,
+  "word": "a",
+  "start_s": 19.08,
+  "end_s": 19.16,
+  "duration_s": 0.08
+ },
+ {
+  "idx": 68,
+  "word": "hundred",
+  "start_s": 19.16,
+  "end_s": 19.32,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 69,
+  "word": "comes",
+  "start_s": 19.32,
+  "end_s": 19.58,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 70,
+  "word": "back",
+  "start_s": 19.58,
+  "end_s": 19.82,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 71,
+  "word": "in.",
+  "start_s": 19.82,
+  "end_s": 20.06,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 72,
+  "word": "And",
+  "start_s": 20.38,
+  "end_s": 20.52,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 73,
+  "word": "third,",
+  "start_s": 20.52,
+  "end_s": 20.78,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 74,
+  "word": "these",
+  "start_s": 21.1,
+  "end_s": 21.28,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 75,
+  "word": "chips",
+  "start_s": 21.28,
+  "end_s": 21.5,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 76,
+  "word": "aren't",
+  "start_s": 21.5,
+  "end_s": 21.8,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 77,
+  "word": "sitting",
+  "start_s": 21.8,
+  "end_s": 22.02,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 78,
+  "word": "in",
+  "start_s": 22.02,
+  "end_s": 22.18,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 79,
+  "word": "a",
+  "start_s": 22.18,
+  "end_s": 22.26,
+  "duration_s": 0.08
+ },
+ {
+  "idx": 80,
+  "word": "warehouse.",
+  "start_s": 22.26,
+  "end_s": 22.56,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 81,
+  "word": "About",
+  "start_s": 23.2,
+  "end_s": 23.44,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 82,
+  "word": "1.2",
+  "start_s": 23.44,
+  "end_s": 24.2,
+  "duration_s": 0.76
+ },
+ {
+  "idx": 83,
+  "word": "billion",
+  "start_s": 24.2,
+  "end_s": 24.42,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 84,
+  "word": "people",
+  "start_s": 24.42,
+  "end_s": 24.86,
+  "duration_s": 0.44
+ },
+ {
+  "idx": 85,
+  "word": "use",
+  "start_s": 24.86,
+  "end_s": 25.24,
+  "duration_s": 0.38
+ },
+ {
+  "idx": 86,
+  "word": "ChatGPT",
+  "start_s": 25.24,
+  "end_s": 26.04,
+  "duration_s": 0.8
+ },
+ {
+  "idx": 87,
+  "word": "every",
+  "start_s": 26.04,
+  "end_s": 26.42,
+  "duration_s": 0.38
+ },
+ {
+  "idx": 88,
+  "word": "week.",
+  "start_s": 26.42,
+  "end_s": 26.72,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 89,
+  "word": "\"Next,",
+  "start_s": 27.2,
+  "end_s": 27.54,
+  "duration_s": 0.34
+ },
+ {
+  "idx": 90,
+  "word": "please!\"",
+  "start_s": 28.02,
+  "end_s": 28.26,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 91,
+  "word": "So",
+  "start_s": 28.26,
+  "end_s": 29.0,
+  "duration_s": 0.74
+ },
+ {
+  "idx": 92,
+  "word": "there",
+  "start_s": 29.0,
+  "end_s": 29.22,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 93,
+  "word": "is",
+  "start_s": 29.22,
+  "end_s": 29.38,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 94,
+  "word": "lemonade",
+  "start_s": 29.38,
+  "end_s": 29.8,
+  "duration_s": 0.42
+ },
+ {
+  "idx": 95,
+  "word": "now.",
+  "start_s": 29.8,
+  "end_s": 30.08,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 96,
+  "word": "And",
+  "start_s": 30.4,
+  "end_s": 30.5,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 97,
+  "word": "people",
+  "start_s": 30.5,
+  "end_s": 30.74,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 98,
+  "word": "love",
+  "start_s": 30.74,
+  "end_s": 30.96,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 99,
+  "word": "it.",
+  "start_s": 30.96,
+  "end_s": 31.18,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 100,
+  "word": "Lucent's",
+  "start_s": 31.58,
+  "end_s": 31.96,
+  "duration_s": 0.38
+ },
+ {
+  "idx": 101,
+  "word": "boxes",
+  "start_s": 31.96,
+  "end_s": 32.24,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 102,
+  "word": "never",
+  "start_s": 32.24,
+  "end_s": 32.56,
+  "duration_s": 0.32
+ },
+ {
+  "idx": 103,
+  "word": "had",
+  "start_s": 32.56,
+  "end_s": 32.8,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 104,
+  "word": "a",
+  "start_s": 32.8,
+  "end_s": 32.92,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 105,
+  "word": "queue",
+  "start_s": 32.92,
+  "end_s": 33.04,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 106,
+  "word": "like",
+  "start_s": 33.04,
+  "end_s": 33.22,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 107,
+  "word": "this.",
+  "start_s": 33.22,
+  "end_s": 33.5,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 108,
+  "word": "\"Look",
+  "start_s": 33.94,
+  "end_s": 34.06,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 109,
+  "word": "at",
+  "start_s": 34.06,
+  "end_s": 34.24,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 110,
+  "word": "all",
+  "start_s": 34.24,
+  "end_s": 34.44,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 111,
+  "word": "those",
+  "start_s": 34.44,
+  "end_s": 34.64,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 112,
+  "word": "customers!\"",
+  "start_s": 34.64,
+  "end_s": 35.04,
+  "duration_s": 0.4
+ },
+ {
+  "idx": 113,
+  "word": "\"Oh,",
+  "start_s": 35.64,
+  "end_s": 35.9,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 114,
+  "word": "most",
+  "start_s": 36.32,
+  "end_s": 36.64,
+  "duration_s": 0.32
+ },
+ {
+  "idx": 115,
+  "word": "of",
+  "start_s": 36.64,
+  "end_s": 36.86,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 116,
+  "word": "them",
+  "start_s": 36.86,
+  "end_s": 37.06,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 117,
+  "word": "are",
+  "start_s": 37.06,
+  "end_s": 37.28,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 118,
+  "word": "here",
+  "start_s": 37.28,
+  "end_s": 37.6,
+  "duration_s": 0.32
+ },
+ {
+  "idx": 119,
+  "word": "for",
+  "start_s": 37.6,
+  "end_s": 37.86,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 120,
+  "word": "the",
+  "start_s": 37.86,
+  "end_s": 37.98,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 121,
+  "word": "free",
+  "start_s": 37.98,
+  "end_s": 38.22,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 122,
+  "word": "samples.\"",
+  "start_s": 38.22,
+  "end_s": 38.64,
+  "duration_s": 0.42
+ }
+]

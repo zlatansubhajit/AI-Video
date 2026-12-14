@@ -23,7 +23,7 @@ export const partEase = (u: number, style: PartStyle): number => {
 };
 
 /** named hand targets, HD from the hip point (x = forward, y = up) */
-export const HAND_GESTURES = ["hip", "chest", "chin", "mouth", "temple", "raise", "point", "point_up", "offer", "forward", "behind", "low"] as const;
+export const HAND_GESTURES = ["hip", "chest", "chin", "mouth", "temple", "raise", "point", "point_up", "offer", "forward", "behind", "low", "ear", "cross"] as const;
 export type HandGesture = (typeof HAND_GESTURES)[number];
 /** a named gesture, a point [x, y] in HD from the hip, or a gesture shifted by [dx, dy] HD */
 export type HandTarget = HandGesture | [number, number] | [HandGesture, number, number];
@@ -43,6 +43,8 @@ const gesturePoint = (g: HandGesture, geom: RigGeom): [number, number] => {
     case "forward": return [0.95, sy - 0.1];
     case "behind": return [-0.42, 0.28];
     case "low": return [0.55, -0.15];
+    case "ear": return [0.62, hy - 0.05]; // a phone held beside the head, at the ear
+    case "cross": return [0.3, sy - 0.46]; // arms folded: both hands (handF and handB) to the opposite elbow
   }
 };
 
@@ -122,6 +124,10 @@ export type PartTracks = {
 
 export const emptyParts = (): PartTracks => ({ lean: [], tilt: [], nod: [], turn: [], handF: [], handB: [], eyes: [], brows: [], mouth: [], blink: [], propHand: [], propTilt: [], propBehind: [] });
 
+/** eyes lead the head (MOTION.md): how far the head turn will have moved LEAD frames from now, in faceDx units */
+export const EYE_LEAD = 3;
+export const eyeLeadAt = (t: PartTracks, frame: number) => 0.16 * (numAt(t.turn, frame + EYE_LEAD) - numAt(t.turn, frame));
+
 /** apply the body channels to a pose (in place) */
 export const applyParts = (p: Pose, t: PartTracks, frame: number, geom: RigGeom) => {
   p.lean += numAt(t.lean, frame) * D;
@@ -140,7 +146,8 @@ export const applyParts = (p: Pose, t: PartTracks, frame: number, geom: RigGeom)
   arm(t.handF, "front");
   arm(t.handB, "back");
   if (t.propHand.length || t.propTilt.length || t.propBehind.length) {
-    const base = p.prop ?? { hand: "front" as const, angle: -Math.PI / 2 };
+    // no prop pose: tilt from the asset's own default hold (Cutout2D), not a fixed -90 that turned papers sideways
+    const base = p.prop ?? { hand: "front" as const, angle: 0, rel: true };
     p.prop = {
       ...base,
       hand: stepAt(t.propHand, frame) ?? base.hand,
@@ -150,8 +157,8 @@ export const applyParts = (p: Pose, t: PartTracks, frame: number, geom: RigGeom)
   }
 };
 
-/** apply feature overrides ("id" or "left/right") and keyed blinks to a face (in place) */
-export const applyFaceParts = (f: FaceState, t: PartTracks, frame: number, blinkFrames: readonly string[]) => {
+/** apply feature overrides ("id" or "left/right") to a face (in place); blinks come after, from blinkFace */
+export const applyFaceParts = (f: FaceState, t: PartTracks, frame: number) => {
   const pair = (v: string) => { const [a, b] = v.split("/"); return [a, b ?? a, b === undefined] as const; };
   const eyes = stepAt(t.eyes, frame);
   if (eyes) { const [l, r, mirror] = pair(eyes); f.eyeL = l; f.eyeR = r; f.mirrorEyeR = mirror; }
@@ -159,8 +166,4 @@ export const applyFaceParts = (f: FaceState, t: PartTracks, frame: number, blink
   if (brows) { const [l, r, mirror] = pair(brows); f.browL = l; f.browR = r; f.mirrorBrowR = mirror; }
   const mouth = stepAt(t.mouth, frame);
   if (mouth) f.mouth = mouth;
-  for (const b of t.blink) {
-    const d = frame - b;
-    if (d >= 0 && d < blinkFrames.length) { f.eyeL = f.eyeR = blinkFrames[d]; f.mirrorEyeR = true; }
-  }
 };

@@ -1,0 +1,1122 @@
+[
+ {
+  "idx": 0,
+  "word": "And",
+  "start_s": 0.0,
+  "end_s": 0.38,
+  "duration_s": 0.38
+ },
+ {
+  "idx": 1,
+  "word": "Nvidia",
+  "start_s": 0.38,
+  "end_s": 0.64,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 2,
+  "word": "wasn't",
+  "start_s": 0.64,
+  "end_s": 1.18,
+  "duration_s": 0.54
+ },
+ {
+  "idx": 3,
+  "word": "alone.",
+  "start_s": 1.18,
+  "end_s": 1.52,
+  "duration_s": 0.34
+ },
+ {
+  "idx": 4,
+  "word": "AMD,",
+  "start_s": 2.06,
+  "end_s": 2.28,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 5,
+  "word": "its",
+  "start_s": 2.54,
+  "end_s": 2.62,
+  "duration_s": 0.08
+ },
+ {
+  "idx": 6,
+  "word": "rival,",
+  "start_s": 2.62,
+  "end_s": 2.92,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 7,
+  "word": "agreed",
+  "start_s": 3.32,
+  "end_s": 3.36,
+  "duration_s": 0.04
+ },
+ {
+  "idx": 8,
+  "word": "to",
+  "start_s": 3.353,
+  "end_s": 3.54,
+  "duration_s": 0.187
+ },
+ {
+  "idx": 9,
+  "word": "supply",
+  "start_s": 3.54,
+  "end_s": 3.86,
+  "duration_s": 0.32
+ },
+ {
+  "idx": 10,
+  "word": "OpenAI",
+  "start_s": 3.86,
+  "end_s": 4.4,
+  "duration_s": 0.54
+ },
+ {
+  "idx": 11,
+  "word": "with",
+  "start_s": 4.4,
+  "end_s": 4.74,
+  "duration_s": 0.34
+ },
+ {
+  "idx": 12,
+  "word": "chips.",
+  "start_s": 4.74,
+  "end_s": 4.98,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 13,
+  "word": "In",
+  "start_s": 5.5,
+  "end_s": 5.58,
+  "duration_s": 0.08
+ },
+ {
+  "idx": 14,
+  "word": "return,",
+  "start_s": 5.58,
+  "end_s": 5.92,
+  "duration_s": 0.34
+ },
+ {
+  "idx": 15,
+  "word": "OpenAI",
+  "start_s": 6.18,
+  "end_s": 6.68,
+  "duration_s": 0.5
+ },
+ {
+  "idx": 16,
+  "word": "can",
+  "start_s": 6.68,
+  "end_s": 6.94,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 17,
+  "word": "earn",
+  "start_s": 6.94,
+  "end_s": 7.12,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 18,
+  "word": "up",
+  "start_s": 7.12,
+  "end_s": 7.3,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 19,
+  "word": "to",
+  "start_s": 7.3,
+  "end_s": 7.46,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 20,
+  "word": "160",
+  "start_s": 7.46,
+  "end_s": 8.14,
+  "duration_s": 0.68
+ },
+ {
+  "idx": 21,
+  "word": "million",
+  "start_s": 8.14,
+  "end_s": 8.56,
+  "duration_s": 0.42
+ },
+ {
+  "idx": 22,
+  "word": "AMD",
+  "start_s": 8.56,
+  "end_s": 9.1,
+  "duration_s": 0.54
+ },
+ {
+  "idx": 23,
+  "word": "shares,",
+  "start_s": 9.1,
+  "end_s": 9.42,
+  "duration_s": 0.32
+ },
+ {
+  "idx": 24,
+  "word": "for",
+  "start_s": 9.42,
+  "end_s": 9.8,
+  "duration_s": 0.38
+ },
+ {
+  "idx": 25,
+  "word": "one",
+  "start_s": 9.8,
+  "end_s": 10.0,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 26,
+  "word": "cent",
+  "start_s": 10.0,
+  "end_s": 10.22,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 27,
+  "word": "each.",
+  "start_s": 10.22,
+  "end_s": 10.56,
+  "duration_s": 0.34
+ },
+ {
+  "idx": 28,
+  "word": "\"One",
+  "start_s": 11.08,
+  "end_s": 11.24,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 29,
+  "word": "cent?\"",
+  "start_s": 11.24,
+  "end_s": 11.64,
+  "duration_s": 0.4
+ },
+ {
+  "idx": 30,
+  "word": "\"Just",
+  "start_s": 12.1,
+  "end_s": 12.34,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 31,
+  "word": "keep",
+  "start_s": 12.34,
+  "end_s": 12.58,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 32,
+  "word": "buying",
+  "start_s": 12.58,
+  "end_s": 12.98,
+  "duration_s": 0.4
+ },
+ {
+  "idx": 33,
+  "word": "squeezers.\"",
+  "start_s": 12.98,
+  "end_s": 13.46,
+  "duration_s": 0.48
+ },
+ {
+  "idx": 34,
+  "word": "Then",
+  "start_s": 13.94,
+  "end_s": 14.12,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 35,
+  "word": "Microsoft",
+  "start_s": 14.12,
+  "end_s": 14.6,
+  "duration_s": 0.48
+ },
+ {
+  "idx": 36,
+  "word": "and",
+  "start_s": 14.6,
+  "end_s": 14.86,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 37,
+  "word": "Nvidia",
+  "start_s": 14.86,
+  "end_s": 15.2,
+  "duration_s": 0.34
+ },
+ {
+  "idx": 38,
+  "word": "said",
+  "start_s": 15.2,
+  "end_s": 15.54,
+  "duration_s": 0.34
+ },
+ {
+  "idx": 39,
+  "word": "they",
+  "start_s": 15.54,
+  "end_s": 15.68,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 40,
+  "word": "would",
+  "start_s": 15.68,
+  "end_s": 15.78,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 41,
+  "word": "put",
+  "start_s": 15.78,
+  "end_s": 15.92,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 42,
+  "word": "up",
+  "start_s": 15.92,
+  "end_s": 16.02,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 43,
+  "word": "to",
+  "start_s": 16.02,
+  "end_s": 16.2,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 44,
+  "word": "fifteen",
+  "start_s": 16.2,
+  "end_s": 16.58,
+  "duration_s": 0.38
+ },
+ {
+  "idx": 45,
+  "word": "billion",
+  "start_s": 16.58,
+  "end_s": 16.9,
+  "duration_s": 0.32
+ },
+ {
+  "idx": 46,
+  "word": "dollars",
+  "start_s": 16.9,
+  "end_s": 17.38,
+  "duration_s": 0.48
+ },
+ {
+  "idx": 47,
+  "word": "into",
+  "start_s": 17.38,
+  "end_s": 17.66,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 48,
+  "word": "Anthropic,",
+  "start_s": 17.66,
+  "end_s": 18.2,
+  "duration_s": 0.54
+ },
+ {
+  "idx": 49,
+  "word": "which",
+  "start_s": 18.46,
+  "end_s": 18.54,
+  "duration_s": 0.08
+ },
+ {
+  "idx": 50,
+  "word": "makes",
+  "start_s": 18.54,
+  "end_s": 18.76,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 51,
+  "word": "Claude.",
+  "start_s": 18.76,
+  "end_s": 19.04,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 52,
+  "word": "And",
+  "start_s": 19.48,
+  "end_s": 19.6,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 53,
+  "word": "Anthropic",
+  "start_s": 19.6,
+  "end_s": 20.14,
+  "duration_s": 0.54
+ },
+ {
+  "idx": 54,
+  "word": "agreed",
+  "start_s": 20.14,
+  "end_s": 20.4,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 55,
+  "word": "to",
+  "start_s": 20.4,
+  "end_s": 20.66,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 56,
+  "word": "buy",
+  "start_s": 20.66,
+  "end_s": 20.84,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 57,
+  "word": "thirty",
+  "start_s": 20.84,
+  "end_s": 21.14,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 58,
+  "word": "billion",
+  "start_s": 21.14,
+  "end_s": 21.46,
+  "duration_s": 0.32
+ },
+ {
+  "idx": 59,
+  "word": "dollars",
+  "start_s": 21.46,
+  "end_s": 21.82,
+  "duration_s": 0.36
+ },
+ {
+  "idx": 60,
+  "word": "of",
+  "start_s": 21.82,
+  "end_s": 22.0,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 61,
+  "word": "computing",
+  "start_s": 22.0,
+  "end_s": 22.3,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 62,
+  "word": "from",
+  "start_s": 22.3,
+  "end_s": 22.62,
+  "duration_s": 0.32
+ },
+ {
+  "idx": 63,
+  "word": "Microsoft.",
+  "start_s": 22.62,
+  "end_s": 23.08,
+  "duration_s": 0.46
+ },
+ {
+  "idx": 64,
+  "word": "Running",
+  "start_s": 23.54,
+  "end_s": 23.74,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 65,
+  "word": "on",
+  "start_s": 23.74,
+  "end_s": 23.96,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 66,
+  "word": "Nvidia",
+  "start_s": 23.96,
+  "end_s": 24.32,
+  "duration_s": 0.36
+ },
+ {
+  "idx": 67,
+  "word": "chips.",
+  "start_s": 24.32,
+  "end_s": 24.66,
+  "duration_s": 0.34
+ },
+ {
+  "idx": 68,
+  "word": "The",
+  "start_s": 25.14,
+  "end_s": 25.24,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 69,
+  "word": "strangest",
+  "start_s": 25.24,
+  "end_s": 25.64,
+  "duration_s": 0.4
+ },
+ {
+  "idx": 70,
+  "word": "circle",
+  "start_s": 25.64,
+  "end_s": 25.94,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 71,
+  "word": "belongs",
+  "start_s": 25.94,
+  "end_s": 26.32,
+  "duration_s": 0.38
+ },
+ {
+  "idx": 72,
+  "word": "to",
+  "start_s": 26.32,
+  "end_s": 26.62,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 73,
+  "word": "Rita.",
+  "start_s": 26.62,
+  "end_s": 26.76,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 74,
+  "word": "She",
+  "start_s": 26.76,
+  "end_s": 27.28,
+  "duration_s": 0.52
+ },
+ {
+  "idx": 75,
+  "word": "buys",
+  "start_s": 27.28,
+  "end_s": 27.58,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 76,
+  "word": "ten",
+  "start_s": 27.58,
+  "end_s": 27.9,
+  "duration_s": 0.32
+ },
+ {
+  "idx": 77,
+  "word": "squeezers",
+  "start_s": 27.9,
+  "end_s": 28.34,
+  "duration_s": 0.44
+ },
+ {
+  "idx": 78,
+  "word": "from",
+  "start_s": 28.34,
+  "end_s": 28.56,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 79,
+  "word": "Lenny,",
+  "start_s": 28.56,
+  "end_s": 28.74,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 80,
+  "word": "and",
+  "start_s": 28.74,
+  "end_s": 29.08,
+  "duration_s": 0.34
+ },
+ {
+  "idx": 81,
+  "word": "rents",
+  "start_s": 29.08,
+  "end_s": 29.26,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 82,
+  "word": "them",
+  "start_s": 29.26,
+  "end_s": 29.4,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 83,
+  "word": "out",
+  "start_s": 29.4,
+  "end_s": 29.54,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 84,
+  "word": "by",
+  "start_s": 29.54,
+  "end_s": 29.66,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 85,
+  "word": "the",
+  "start_s": 29.66,
+  "end_s": 29.78,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 86,
+  "word": "hour.",
+  "start_s": 29.78,
+  "end_s": 29.96,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 87,
+  "word": "\"What",
+  "start_s": 30.58,
+  "end_s": 30.62,
+  "duration_s": 0.04
+ },
+ {
+  "idx": 88,
+  "word": "if",
+  "start_s": 30.613,
+  "end_s": 30.78,
+  "duration_s": 0.167
+ },
+ {
+  "idx": 89,
+  "word": "nobody",
+  "start_s": 30.78,
+  "end_s": 31.12,
+  "duration_s": 0.34
+ },
+ {
+  "idx": 90,
+  "word": "rents",
+  "start_s": 31.12,
+  "end_s": 31.42,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 91,
+  "word": "them?\"",
+  "start_s": 31.42,
+  "end_s": 31.7,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 92,
+  "word": "\"Then",
+  "start_s": 32.14,
+  "end_s": 32.34,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 93,
+  "word": "I",
+  "start_s": 32.34,
+  "end_s": 32.56,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 94,
+  "word": "will.\"",
+  "start_s": 32.56,
+  "end_s": 32.76,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 95,
+  "word": "\"You'd",
+  "start_s": 33.2,
+  "end_s": 33.38,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 96,
+  "word": "rent",
+  "start_s": 33.38,
+  "end_s": 33.54,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 97,
+  "word": "your",
+  "start_s": 33.54,
+  "end_s": 33.74,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 98,
+  "word": "own",
+  "start_s": 33.74,
+  "end_s": 33.92,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 99,
+  "word": "squeezers?\"",
+  "start_s": 33.92,
+  "end_s": 34.38,
+  "duration_s": 0.46
+ },
+ {
+  "idx": 100,
+  "word": "\"I",
+  "start_s": 34.86,
+  "end_s": 35.08,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 101,
+  "word": "believe",
+  "start_s": 35.08,
+  "end_s": 35.36,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 102,
+  "word": "in",
+  "start_s": 35.36,
+  "end_s": 35.54,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 103,
+  "word": "the",
+  "start_s": 35.54,
+  "end_s": 35.64,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 104,
+  "word": "product.\"",
+  "start_s": 35.64,
+  "end_s": 35.92,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 105,
+  "word": "The",
+  "start_s": 36.4,
+  "end_s": 36.52,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 106,
+  "word": "real",
+  "start_s": 36.52,
+  "end_s": 36.72,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 107,
+  "word": "Rita",
+  "start_s": 36.72,
+  "end_s": 36.94,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 108,
+  "word": "is",
+  "start_s": 36.94,
+  "end_s": 37.22,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 109,
+  "word": "a",
+  "start_s": 37.22,
+  "end_s": 37.32,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 110,
+  "word": "company",
+  "start_s": 37.32,
+  "end_s": 37.5,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 111,
+  "word": "called",
+  "start_s": 37.5,
+  "end_s": 37.88,
+  "duration_s": 0.38
+ },
+ {
+  "idx": 112,
+  "word": "CoreWeave.",
+  "start_s": 37.88,
+  "end_s": 38.38,
+  "duration_s": 0.5
+ },
+ {
+  "idx": 113,
+  "word": "It",
+  "start_s": 38.66,
+  "end_s": 38.8,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 114,
+  "word": "rents",
+  "start_s": 38.8,
+  "end_s": 38.96,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 115,
+  "word": "out",
+  "start_s": 38.96,
+  "end_s": 39.12,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 116,
+  "word": "computers",
+  "start_s": 39.12,
+  "end_s": 39.48,
+  "duration_s": 0.36
+ },
+ {
+  "idx": 117,
+  "word": "full",
+  "start_s": 39.48,
+  "end_s": 39.78,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 118,
+  "word": "of",
+  "start_s": 39.78,
+  "end_s": 39.98,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 119,
+  "word": "Nvidia",
+  "start_s": 39.98,
+  "end_s": 40.22,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 120,
+  "word": "chips.",
+  "start_s": 40.22,
+  "end_s": 40.58,
+  "duration_s": 0.36
+ },
+ {
+  "idx": 121,
+  "word": "Nvidia",
+  "start_s": 41.1,
+  "end_s": 41.32,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 122,
+  "word": "owns",
+  "start_s": 41.32,
+  "end_s": 41.66,
+  "duration_s": 0.34
+ },
+ {
+  "idx": 123,
+  "word": "part",
+  "start_s": 41.66,
+  "end_s": 41.94,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 124,
+  "word": "of",
+  "start_s": 41.94,
+  "end_s": 42.06,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 125,
+  "word": "it,",
+  "start_s": 42.06,
+  "end_s": 42.2,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 126,
+  "word": "and",
+  "start_s": 42.2,
+  "end_s": 42.54,
+  "duration_s": 0.34
+ },
+ {
+  "idx": 127,
+  "word": "agreed",
+  "start_s": 42.54,
+  "end_s": 42.8,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 128,
+  "word": "to",
+  "start_s": 42.8,
+  "end_s": 43.0,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 129,
+  "word": "buy",
+  "start_s": 43.0,
+  "end_s": 43.18,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 130,
+  "word": "the",
+  "start_s": 43.18,
+  "end_s": 43.32,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 131,
+  "word": "computing",
+  "start_s": 43.32,
+  "end_s": 43.68,
+  "duration_s": 0.36
+ },
+ {
+  "idx": 132,
+  "word": "power",
+  "start_s": 43.68,
+  "end_s": 44.04,
+  "duration_s": 0.36
+ },
+ {
+  "idx": 133,
+  "word": "CoreWeave",
+  "start_s": 44.04,
+  "end_s": 44.5,
+  "duration_s": 0.46
+ },
+ {
+  "idx": 134,
+  "word": "can't",
+  "start_s": 44.5,
+  "end_s": 44.84,
+  "duration_s": 0.34
+ },
+ {
+  "idx": 135,
+  "word": "sell.",
+  "start_s": 44.84,
+  "end_s": 45.0,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 136,
+  "word": "The",
+  "start_s": 45.36,
+  "end_s": 45.48,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 137,
+  "word": "first",
+  "start_s": 45.48,
+  "end_s": 45.7,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 138,
+  "word": "order",
+  "start_s": 45.7,
+  "end_s": 45.92,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 139,
+  "word": "was",
+  "start_s": 45.92,
+  "end_s": 46.16,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 140,
+  "word": "worth",
+  "start_s": 46.16,
+  "end_s": 46.34,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 141,
+  "word": "6.3",
+  "start_s": 46.34,
+  "end_s": 47.14,
+  "duration_s": 0.8
+ },
+ {
+  "idx": 142,
+  "word": "billion",
+  "start_s": 47.14,
+  "end_s": 47.34,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 143,
+  "word": "dollars.",
+  "start_s": 47.34,
+  "end_s": 47.82,
+  "duration_s": 0.48
+ },
+ {
+  "idx": 144,
+  "word": "So",
+  "start_s": 48.22,
+  "end_s": 48.52,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 145,
+  "word": "the",
+  "start_s": 48.52,
+  "end_s": 48.66,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 146,
+  "word": "same",
+  "start_s": 48.66,
+  "end_s": 48.86,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 147,
+  "word": "company",
+  "start_s": 48.86,
+  "end_s": 49.14,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 148,
+  "word": "can",
+  "start_s": 49.14,
+  "end_s": 49.36,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 149,
+  "word": "be",
+  "start_s": 49.36,
+  "end_s": 49.48,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 150,
+  "word": "the",
+  "start_s": 49.48,
+  "end_s": 49.62,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 151,
+  "word": "seller,",
+  "start_s": 49.62,
+  "end_s": 49.9,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 152,
+  "word": "the",
+  "start_s": 50.22,
+  "end_s": 50.28,
+  "duration_s": 0.06
+ },
+ {
+  "idx": 153,
+  "word": "investor,",
+  "start_s": 50.28,
+  "end_s": 50.6,
+  "duration_s": 0.32
+ },
+ {
+  "idx": 154,
+  "word": "and",
+  "start_s": 50.94,
+  "end_s": 51.04,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 155,
+  "word": "the",
+  "start_s": 51.04,
+  "end_s": 51.16,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 156,
+  "word": "customer",
+  "start_s": 51.16,
+  "end_s": 51.46,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 157,
+  "word": "of",
+  "start_s": 51.46,
+  "end_s": 51.72,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 158,
+  "word": "last",
+  "start_s": 51.72,
+  "end_s": 51.96,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 159,
+  "word": "resort.",
+  "start_s": 51.96,
+  "end_s": 52.2,
+  "duration_s": 0.24
+ }
+]

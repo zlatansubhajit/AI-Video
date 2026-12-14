@@ -237,7 +237,7 @@ const lamps = () => {
     disc.position.set(x, y, z);
     root.add(disc);
   }
-  const key = new THREE.PointLight("#ffe2bd", 30, 14, 1.4);
+  const key = new THREE.PointLight("#ffe2bd", 20, 14, 1.4); // calibrated on V3WorldTest 7 (WORLD.md indoor light)
   key.position.set(0.3, 3.9, -0.8);
   const alarm = new THREE.PointLight("#ff2a1a", 0, 16, 1.2);
   alarm.position.set(-0.5, 3.6, -1.5);
@@ -246,7 +246,7 @@ const lamps = () => {
     const on = !!ctx.state.alarm;
     const pulse = 0.55 + 0.45 * Math.cos((ctx.frame / 30) * Math.PI * 2);
     alarm.intensity = on ? 55 * pulse : 0;
-    key.intensity = on ? 6 : 30;
+    key.intensity = on ? 6 : 20;
     if (on) lampMat.color.setRGB(2.6 * pulse + 0.4, 0.25, 0.2);
     else lampMat.color.setRGB(2.2, 2.0, 1.6);
   };

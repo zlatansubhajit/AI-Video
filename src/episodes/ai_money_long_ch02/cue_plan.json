@@ -1,0 +1,20 @@
+{"music": [
+["../../music/incompetech/Sneaky Snitch.mp3",0,7.17,-4,{"own_level":true,"off":0,"fin":0.3,"fout":0.4}],
+["../../music/incompetech/Merry Go Slower.mp3",6.92,25.71,1,{"own_level":true,"off":0,"fin":0.03,"fout":0.4}],
+["../../music/incompetech/Carefree.mp3",25.46,29.12,1,{"own_level":true,"off":0,"fin":0.03,"fout":0.05}],
+["../../music/incompetech/Scheming Weasel slower.mp3",34.26,35.46,-2,{"own_level":true,"off":0.4,"fin":0.03,"fout":0.84}]
+],
+"sfx": [
+["street",0,6.9,-32,{"fin":0.4,"fout":0.4}],
+["calendar_set",6.97,null,-16,{"sync":true}],
+["street",10.13,20.73,-32,{"fin":0.4,"fout":0.4}],
+["swish_1",15.77,null,-22,{"sync":true}],
+["car_start",17.53,null,-22,{"sync":true}],
+["swish_1",19.53,null,-22,{"sync":true}],
+["coin_clink",20,null,-18,{"sync":true}],
+["swish_1",22.03,null,-22,{"sync":true}],
+["notes_slide",22.5,null,-18,{"sync":true}],
+["swish_1",23.43,null,-22,{"sync":true}],
+["coin_clink",24.47,null,-18,{"sync":true}],
+["street",25.43,37.3,-32,{"fin":0.4,"fout":0.4}]
+]}

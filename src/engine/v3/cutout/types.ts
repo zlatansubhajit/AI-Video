@@ -4,6 +4,9 @@
 /** metres per head diameter for an adult (1.80 m = 3.65 HD) */
 export const HD = 0.493;
 
+/** which side of a composed card the lens sees; "side" looks the way the character faces */
+export type View = "front" | "side" | "back";
+
 export type Build = "adult" | "stout" | "kid";
 
 export type CharacterDef = {
@@ -21,10 +24,16 @@ export type CharacterDef = {
   maskShowsFace?: boolean;
   /** extra uniform scale on top of the build */
   scale?: number;
+  /** moustache size multiplier (a wide one hides the eyes on a wide-eyed face) */
+  mstScale?: number;
   /** eye (and brow) spacing multiplier, e.g. to keep the eyes in the holes of a wide mask */
   eyeSpread?: number;
   /** composed cards: swap the hat for another hat part (e.g. "v42_soldier__hat"), or null for bare-headed */
   hat?: string | null;
+  /** the torso art carries lettering ("SWAT" on a vest): it is never drawn mirrored when the rig faces left */
+  torsoNoMirror?: boolean;
+  /** arms and legs: width multiplier and fill colour (the black ink outline stays); "gauntlet" draws each hand as a small steel fist */
+  limbs?: { width: number; color: string; hand?: "gauntlet" };
 };
 
 export type ActionName =
@@ -38,6 +47,8 @@ export type PoseParams = {
   angle?: number;
   /** megaphone_yell: local frames on which the free arm pumps */
   pumps?: number[];
+  /** walk: set by the stage while the actor faces the lens (facing 0): legs lift in place instead of scissoring */
+  frontal?: boolean;
   /** sit_rock / count_coins: false keeps the character standing */
   seated?: boolean;
   /** count_coins / hold: hand height above the hip in HD (default about 0.45; raise it to work on a table) */
@@ -66,6 +77,8 @@ export type PropHold = {
   /** world angle of the prop axis in the rig plane, radians counter-clockwise from "forward" */
   angle: number;
   behind?: boolean;
+  /** `angle` is an offset from the asset's default hold angle (a propTilt key on an action with no prop pose) */
+  rel?: boolean;
   /** grip resting at this point (HD from the hip) instead of in the hand: an instrument on the lap */
   at?: [number, number];
 };
@@ -85,6 +98,8 @@ export type Pose = {
   rock: number;
   /** hip height in HD when seated, otherwise null (lowest foot stays on the ground) */
   seatHip: number | null;
+  /** half the distance between the hip joints in HD (default 0.16); a side-view walk narrows it so the legs make a V, not an X */
+  hipX?: number;
   /** 0..1 progress of lifting the mask off */
   maskLift: number;
   /** ink arms hidden */
@@ -120,7 +135,7 @@ export type AssetRec = {
   file: string;
   w: number;
   h: number;
-  kind: "bust" | "extra" | "prop" | "feature" | "texture" | "part";
+  kind: "bust" | "extra" | "prop" | "feature" | "texture" | "part" | "model";
   url: string;
   // bust
   build?: Build;
@@ -133,7 +148,7 @@ export type AssetRec = {
   face?: { eyesY: number; browsY: number; mouthY: number; featureScale: number } | null;
   extras?: string[];
   /** v4.2 composed cards (scripts/v4/compose_card.py): part asset ids drawn separately, so the head and hat move */
-  parts?: { torso: string; head: string; hat?: string; /** the head with hair tufts trimmed, used under a swapped-in hat */ headc?: string };
+  parts?: { torso: string; head: string; /** side (profile) and back views of both, drawn on the same canvas as the front ones */ views?: Partial<Record<"side" | "back", { torso: string; head: string }>>; hat?: string; /** the head with hair tufts trimmed, used under a swapped-in hat */ headc?: string };
   // part: image px per head radius; image centre in head radii from the head centre (+y down; a hat's y is from the
   // head's top, so any hat fits any head); a head part also records its top
   r?: number;
@@ -147,6 +162,8 @@ export type AssetRec = {
   anchor?: { x: number; y: number };
   /** centres of the two see-through eye holes (glasses slot), image px left to right: the eyes are spaced to them */
   holes?: [number, number][];
+  /** a mask's mouth slot (image px; w = its width): the drawn mouth is moved into it */
+  mouthHole?: { x: number; y: number; w: number };
   // prop
   axis?: "diagonal" | "upright_top" | "center";
   grip?: { x: number; y: number };

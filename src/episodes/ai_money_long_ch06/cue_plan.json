@@ -1,0 +1,28 @@
+{"music": [
+["../../music/incompetech/Local Forecast - Elevator.mp3",0,27.41,1,{"own_level":true,"off":0,"fin":0.3,"fout":0.4}],
+["../../music/incompetech/Carefree.mp3",27.16,37.82,3,{"own_level":true,"off":0,"fin":0.03,"fout":0.05}]
+],
+"sfx": [
+["street",3.87,5.6,-32,{"fin":0.4,"fout":0.4}],
+["page_rustle",5.7,null,-20,{"sync":true}],
+["server_hum",7.17,9.07,-34,{"fin":0.4,"fout":0.4}],
+["pop_1",9.97,null,-18,{"sync":true}],
+["pop_1",10.67,null,-18,{"sync":true}],
+["pop_1",11.03,null,-18,{"sync":true}],
+["notes_slide",14.07,null,-18,{"sync":true}],
+["heavy_pile",15.5,null,-16,{"sync":true}],
+["key_tick_1",18.2,null,-20,{"sync":true}],
+["key_tick_2",18.37,null,-20,{"sync":true}],
+["key_tick_3",18.53,null,-20,{"sync":true}],
+["key_tick_4",18.7,null,-20,{"sync":true}],
+["key_tick_5",18.87,null,-20,{"sync":true}],
+["key_tick_1",19.03,null,-20,{"sync":true}],
+["key_tick_2",19.2,null,-20,{"sync":true}],
+["key_tick_3",19.37,null,-20,{"sync":true}],
+["key_tick_4",19.53,null,-20,{"sync":true}],
+["key_tick_5",19.7,null,-20,{"sync":true}],
+["server_hum",20.3,23.13,-34,{"fin":0.4,"fout":0.4}],
+["street",23.13,39.47,-32,{"fin":0.4,"fout":0.4}],
+["chat_blip_1",25.23,null,-20,{"sync":true}],
+["sign_tap",37.97,null,-18,{"sync":true}]
+]}

@@ -15,7 +15,8 @@ import sys
 from common import (ENGINE, PACE_WPS, ROOT, die, episode_dir, library, norm_word, parse_anchor, read_text, rel,
                     tokenize, write_json)
 
-LOCATIONS = ["farm", "porch", "macro_ground", "town_square", "macro_tabletop", "mars_surface", "hab_interior", "mission_control", "bank_lobby", "fbi_office", "mailroom", "plane_cabin", "cockpit", "bank_lobby_b", "cliff_top", "city_wall", "city_plain", "dark_alley"]
+LOCATIONS = ["tower_base", "hotel_salon", "harbour_ny", "farm", "porch", "macro_ground", "town_square", "macro_tabletop", "mars_surface", "hab_interior", "mission_control", "bank_lobby", "fbi_office", "mailroom", "plane_cabin", "cockpit", "bank_lobby_b", "cliff_top", "city_wall", "city_plain", "dark_alley", "village_street", "casino_booth", "casino_doors", "vault", "vault_replica",
+"getaway_van", "desert", "phulera"]
 DIRECTION_FIELDS = {
     "acting": "each action verb -> whose hand does it on which prop, with wind-up and recoil; the face chain",
     "sightlines": "who looks at whom or what (facing, look, head.turn); 'lens' only for a deliberate wink",
@@ -162,6 +163,24 @@ def parse_beats(where, body, n_words, cast):
     if out and not any(b["track"] == "CAM" for b in out):
         warn(where, "the beats have no CAM row: every setup's camera moves (MOTION.md)")
     return out
+
+
+def talk_warnings(shot, secs_per_word):
+    """a spoken line acts with the eyes and brows; its mouth is the engine's lip sync (CHARACTERS.md "Faces")"""
+    def word(anchor):
+        m = re.match(r"w(\d+)", anchor)
+        return int(m.group(1)) if m else None
+
+    for s in shot["speaks"]:
+        who, (a, b) = s["id"], s["words"]
+        where = f"Shot {shot['id']}"
+        rows = {p: [word(x["at"]) for x in shot["beats"] if x["track"] == f"{who}.{p}"] for p in ("eyes", "brows", "mouth")}
+        faces = [word(at) for line in shot["cast"] if line.split()[0].rstrip(":,") == who for at in re.findall(r"[a-z_]+@([\w+-]+)", line)]
+        if any(w is not None and a <= w <= b for w in rows["mouth"]):
+            warn(where, f"{who}.mouth row inside the spoken words w{a}-w{b}: speech moves the mouth by itself, key eyes or brows")
+        d = sum(secs_per_word[a:b + 1])
+        if d > 1.5 and not any(w is not None and a < w <= b for w in rows["eyes"] + rows["brows"] + faces):
+            warn(where, f"{who} speaks for {d:.1f} s (w{a}-w{b}) with one look: change the eyes or brows on the key word")
 
 
 def parse_callouts(where, text, n_words):
@@ -502,13 +521,22 @@ def build(slug):
         a, b = s["words"]
         d = sum(secs_per_word[a:b + 1])
         lengths.append(d)
+        talk_warnings(s, secs_per_word)
         if d * 30 < MIN_FRAMES:
             warn(f"Shot {s['id']}", f"about {d * 30:.0f} frames: under {MIN_FRAMES}, build_timeline would merge it")
-        elif d > 6.0:
-            warn(f"Shot {s['id']}", f"about {d:.1f} s: long setup: glide to a new framing inside it (MOTION.md)")
-    mean = sum(lengths) / len(lengths)
-    if not 2.2 <= mean <= 4.5:
-        warn("Rhythm", f"mean shot {mean:.2f} s (aim for 2.5-4 s setups, MOTION.md)")
+        else:
+            # reference: 1.8-3.7 eased moves per 10 s (LOOK_TARGETS "Camera")
+            eased = len(re.findall(r"\b(GLIDE|FLY_THROUGH|CRANE_UP|CRANE_DOWN|REVEAL_OUT|SNAP_IN|TRAVEL)\b", one(by_id[s["id"]], "camera")))
+            if d > 5.0 and eased < d / 5:
+                warn(f"Shot {s['id']}", f"about {d:.1f} s with {eased} eased moves: aim for about 3 per 10 s (MOTION.md)")
+            elif eased > max(1, d / 2):
+                warn(f"Shot {s['id']}", f"about {d:.1f} s with {eased} eased moves: busier than the reference (about 3 per 10 s)")
+            arc = re.search(r"\bARC\s+(-?\d+(?:\.\d+)?)", one(by_id[s["id"]], "camera"))
+            if not arc or abs(float(arc.group(1))) < 3 * d:
+                warn(f"Shot {s['id']}", f"base drift {'missing' if not arc else 'ARC ' + arc.group(1)}: use ARC about {5 * d:.0f} (5 deg per second of setup) + HOLD_PUSH 0.004 (MOTION.md)")
+    # every setup after the first is a hard cut: one camera travels between beats instead (CAMERA.md, LOOK_TARGETS.md)
+    if len(shots) - 1 > 6:
+        warn("Rhythm", f"{len(shots) - 1} hard cuts (max 6): join places with a FLY_THROUGH travel and reframe with GLIDEs inside a setup")
 
     header = lambda k, d="": one(head, k, d)  # noqa: E731
     default_cards = {c["id"]: c for c in lib["characters"]}

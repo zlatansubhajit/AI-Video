@@ -9,6 +9,7 @@ Writes public/audio/<slug>_timeline.json.
 """
 import argparse
 import math
+import wave
 
 from common import FPS, audio_path, die, episode_dir, read_json, rel, write_json
 
@@ -18,6 +19,7 @@ MIN_FRAMES = 12
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--slug", required=True)
+    ap.add_argument("--tail", type=float, default=0.6, help="seconds after the last word (loop videos: under 0.2)")
     args = ap.parse_args()
 
     script = read_json(f"{episode_dir(args.slug)}/script.json")
@@ -40,7 +42,10 @@ def main():
         a, b = s["words"]
         start = 0 if i == 0 else max(0, round(by_idx[a]["start_s"] * FPS) - 2)
         out.append({"id": s["id"], "start": start, "firstWord": a, "lastWord": b})
-    total = math.ceil((by_idx[expect - 1]["end_s"] + 0.6) * FPS)
+    # a voice file padded past the last word (scripts/v4/voice_gaps.py --tail) keeps its silent tail
+    with wave.open(audio_path(args.slug, "voice.wav")) as w:
+        voice_s = w.getnframes() / w.getframerate()
+    total = math.ceil(max(by_idx[expect - 1]["end_s"] + args.tail, voice_s) * FPS)
     for i, s in enumerate(out):
         s["end"] = out[i + 1]["start"] if i + 1 < len(out) else total
 

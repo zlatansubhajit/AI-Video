@@ -1,0 +1,3279 @@
+[
+ {
+  "idx": 0,
+  "word": "Now",
+  "start_s": 0.1,
+  "end_s": 0.297,
+  "duration_s": 0.197,
+  "letters": "now",
+  "letter_s": [
+   0.1,
+   0.193,
+   0.251
+  ]
+ },
+ {
+  "idx": 1,
+  "word": "swap",
+  "start_s": 0.425,
+  "end_s": 0.773,
+  "duration_s": 0.348,
+  "letters": "swap",
+  "letter_s": [
+   0.425,
+   0.518,
+   0.611,
+   0.692
+  ]
+ },
+ {
+  "idx": 2,
+  "word": "the",
+  "start_s": 0.831,
+  "end_s": 0.901,
+  "duration_s": 0.07,
+  "letters": "the",
+  "letter_s": [
+   0.831,
+   0.854,
+   0.878
+  ]
+ },
+ {
+  "idx": 3,
+  "word": "squeezers",
+  "start_s": 0.936,
+  "end_s": 1.342,
+  "duration_s": 0.406,
+  "letters": "squeezers",
+  "letter_s": [
+   0.936,
+   0.982,
+   1.029,
+   1.063,
+   1.122,
+   1.156,
+   1.214,
+   1.261,
+   1.296
+  ]
+ },
+ {
+  "idx": 4,
+  "word": "for",
+  "start_s": 1.389,
+  "end_s": 1.493,
+  "duration_s": 0.104,
+  "letters": "for",
+  "letter_s": [
+   1.389,
+   1.423,
+   1.458
+  ]
+ },
+ {
+  "idx": 5,
+  "word": "computer",
+  "start_s": 1.539,
+  "end_s": 1.946,
+  "duration_s": 0.407,
+  "letters": "computer",
+  "letter_s": [
+   1.539,
+   1.574,
+   1.609,
+   1.667,
+   1.748,
+   1.818,
+   1.876,
+   1.923
+  ]
+ },
+ {
+  "idx": 6,
+  "word": "chips.",
+  "start_s": 1.992,
+  "end_s": 2.306,
+  "duration_s": 0.314,
+  "letters": "chips",
+  "letter_s": [
+   1.992,
+   2.027,
+   2.062,
+   2.132,
+   2.213
+  ]
+ },
+ {
+  "idx": 7,
+  "word": "Nvidia",
+  "start_s": 3.405,
+  "end_s": 3.861,
+  "duration_s": 0.456,
+  "letters": "nvidia",
+  "letter_s": [
+   3.405,
+   3.536,
+   3.617,
+   3.687,
+   3.733,
+   3.803
+  ]
+ },
+ {
+  "idx": 8,
+  "word": "makes",
+  "start_s": 3.931,
+  "end_s": 4.151,
+  "duration_s": 0.22,
+  "letters": "makes",
+  "letter_s": [
+   3.931,
+   3.965,
+   4.024,
+   4.07,
+   4.116
+  ]
+ },
+ {
+  "idx": 9,
+  "word": "the",
+  "start_s": 4.198,
+  "end_s": 4.279,
+  "duration_s": 0.081,
+  "letters": "the",
+  "letter_s": [
+   4.198,
+   4.221,
+   4.244
+  ]
+ },
+ {
+  "idx": 10,
+  "word": "chips.",
+  "start_s": 4.325,
+  "end_s": 4.778,
+  "duration_s": 0.453,
+  "letters": "chips",
+  "letter_s": [
+   4.325,
+   4.372,
+   4.43,
+   4.558,
+   4.65
+  ]
+ },
+ {
+  "idx": 11,
+  "word": "OpenAI",
+  "start_s": 5.533,
+  "end_s": 6.206,
+  "duration_s": 0.673,
+  "letters": "openai",
+  "letter_s": [
+   5.533,
+   5.695,
+   5.765,
+   5.835,
+   5.893,
+   5.986
+  ]
+ },
+ {
+  "idx": 12,
+  "word": "makes",
+  "start_s": 6.299,
+  "end_s": 6.52,
+  "duration_s": 0.221,
+  "letters": "makes",
+  "letter_s": [
+   6.299,
+   6.346,
+   6.392,
+   6.438,
+   6.485
+  ]
+ },
+ {
+  "idx": 13,
+  "word": "ChatGPT.",
+  "start_s": 6.601,
+  "end_s": 7.402,
+  "duration_s": 0.801,
+  "letters": "chatgpt",
+  "letter_s": [
+   6.601,
+   6.671,
+   6.752,
+   6.81,
+   6.868,
+   6.996,
+   7.181
+  ]
+ },
+ {
+  "idx": 14,
+  "word": "That",
+  "start_s": 8.598,
+  "end_s": 8.83,
+  "duration_s": 0.232,
+  "letters": "that",
+  "letter_s": [
+   8.598,
+   8.644,
+   8.726,
+   8.784
+  ]
+ },
+ {
+  "idx": 15,
+  "word": "hundred-billion-dollar",
+  "start_s": 8.9,
+  "end_s": 9.875,
+  "duration_s": 0.975,
+  "letters": "hundredbilliondollar",
+  "letter_s": [
+   8.9,
+   8.958,
+   9.016,
+   9.051,
+   9.097,
+   9.144,
+   9.202,
+   9.283,
+   9.329,
+   9.387,
+   9.434,
+   9.48,
+   9.527,
+   9.573,
+   9.643,
+   9.678,
+   9.724,
+   9.759,
+   9.805,
+   9.852
+  ]
+ },
+ {
+  "idx": 16,
+  "word": "plan",
+  "start_s": 9.933,
+  "end_s": 10.223,
+  "duration_s": 0.29,
+  "letters": "plan",
+  "letter_s": [
+   9.933,
+   9.979,
+   10.049,
+   10.177
+  ]
+ },
+ {
+  "idx": 17,
+  "word": "was",
+  "start_s": 10.281,
+  "end_s": 10.409,
+  "duration_s": 0.128,
+  "letters": "was",
+  "letter_s": [
+   10.281,
+   10.316,
+   10.374
+  ]
+ },
+ {
+  "idx": 18,
+  "word": "only",
+  "start_s": 10.467,
+  "end_s": 10.664,
+  "duration_s": 0.197,
+  "letters": "only",
+  "letter_s": [
+   10.467,
+   10.502,
+   10.572,
+   10.618
+  ]
+ },
+ {
+  "idx": 19,
+  "word": "a",
+  "start_s": 10.711,
+  "end_s": 10.751,
+  "duration_s": 0.04,
+  "letters": "a",
+  "letter_s": [
+   10.711
+  ]
+ },
+ {
+  "idx": 20,
+  "word": "letter",
+  "start_s": 10.815,
+  "end_s": 11.059,
+  "duration_s": 0.244,
+  "letters": "letter",
+  "letter_s": [
+   10.815,
+   10.862,
+   10.908,
+   10.955,
+   10.99,
+   11.036
+  ]
+ },
+ {
+  "idx": 21,
+  "word": "of",
+  "start_s": 11.129,
+  "end_s": 11.187,
+  "duration_s": 0.058,
+  "letters": "of",
+  "letter_s": [
+   11.129,
+   11.152
+  ]
+ },
+ {
+  "idx": 22,
+  "word": "intent,",
+  "start_s": 11.245,
+  "end_s": 11.663,
+  "duration_s": 0.418,
+  "letters": "intent",
+  "letter_s": [
+   11.245,
+   11.268,
+   11.326,
+   11.407,
+   11.489,
+   11.535
+  ]
+ },
+ {
+  "idx": 23,
+  "word": "and",
+  "start_s": 12.127,
+  "end_s": 12.267,
+  "duration_s": 0.14,
+  "letters": "and",
+  "letter_s": [
+   12.127,
+   12.185,
+   12.232
+  ]
+ },
+ {
+  "idx": 24,
+  "word": "it",
+  "start_s": 12.325,
+  "end_s": 12.394,
+  "duration_s": 0.069,
+  "letters": "it",
+  "letter_s": [
+   12.325,
+   12.36
+  ]
+ },
+ {
+  "idx": 25,
+  "word": "never",
+  "start_s": 12.464,
+  "end_s": 12.708,
+  "duration_s": 0.244,
+  "letters": "never",
+  "letter_s": [
+   12.464,
+   12.522,
+   12.592,
+   12.638,
+   12.685
+  ]
+ },
+ {
+  "idx": 26,
+  "word": "happened",
+  "start_s": 12.766,
+  "end_s": 13.114,
+  "duration_s": 0.348,
+  "letters": "happened",
+  "letter_s": [
+   12.766,
+   12.801,
+   12.859,
+   12.905,
+   12.952,
+   12.998,
+   13.033,
+   13.079
+  ]
+ },
+ {
+  "idx": 27,
+  "word": "as",
+  "start_s": 13.172,
+  "end_s": 13.288,
+  "duration_s": 0.116,
+  "letters": "as",
+  "letter_s": [
+   13.172,
+   13.253
+  ]
+ },
+ {
+  "idx": 28,
+  "word": "announced.",
+  "start_s": 13.335,
+  "end_s": 13.788,
+  "duration_s": 0.453,
+  "letters": "announced",
+  "letter_s": [
+   13.335,
+   13.37,
+   13.416,
+   13.451,
+   13.509,
+   13.544,
+   13.602,
+   13.648,
+   13.706
+  ]
+ },
+ {
+  "idx": 29,
+  "word": "Nvidia",
+  "start_s": 14.774,
+  "end_s": 15.181,
+  "duration_s": 0.407,
+  "letters": "nvidia",
+  "letter_s": [
+   14.774,
+   14.902,
+   14.972,
+   15.03,
+   15.076,
+   15.134
+  ]
+ },
+ {
+  "idx": 30,
+  "word": "reportedly",
+  "start_s": 15.25,
+  "end_s": 15.773,
+  "duration_s": 0.523,
+  "letters": "reportedly",
+  "letter_s": [
+   15.25,
+   15.285,
+   15.343,
+   15.413,
+   15.483,
+   15.529,
+   15.575,
+   15.622,
+   15.668,
+   15.726
+  ]
+ },
+ {
+  "idx": 31,
+  "word": "agreed",
+  "start_s": 15.831,
+  "end_s": 16.133,
+  "duration_s": 0.302,
+  "letters": "agreed",
+  "letter_s": [
+   15.831,
+   15.901,
+   15.959,
+   16.005,
+   16.051,
+   16.11
+  ]
+ },
+ {
+  "idx": 32,
+  "word": "to",
+  "start_s": 16.156,
+  "end_s": 16.202,
+  "duration_s": 0.046,
+  "letters": "to",
+  "letter_s": [
+   16.156,
+   16.179
+  ]
+ },
+ {
+  "idx": 33,
+  "word": "put",
+  "start_s": 16.26,
+  "end_s": 16.411,
+  "duration_s": 0.151,
+  "letters": "put",
+  "letter_s": [
+   16.26,
+   16.307,
+   16.365
+  ]
+ },
+ {
+  "idx": 34,
+  "word": "in",
+  "start_s": 16.446,
+  "end_s": 16.493,
+  "duration_s": 0.047,
+  "letters": "in",
+  "letter_s": [
+   16.446,
+   16.469
+  ]
+ },
+ {
+  "idx": 35,
+  "word": "about",
+  "start_s": 16.527,
+  "end_s": 16.725,
+  "duration_s": 0.198,
+  "letters": "about",
+  "letter_s": [
+   16.527,
+   16.562,
+   16.597,
+   16.644,
+   16.678
+  ]
+ },
+ {
+  "idx": 36,
+  "word": "thirty",
+  "start_s": 16.783,
+  "end_s": 17.038,
+  "duration_s": 0.255,
+  "letters": "thirty",
+  "letter_s": [
+   16.783,
+   16.806,
+   16.853,
+   16.899,
+   16.957,
+   17.003
+  ]
+ },
+ {
+  "idx": 37,
+  "word": "billion",
+  "start_s": 17.085,
+  "end_s": 17.352,
+  "duration_s": 0.267,
+  "letters": "billion",
+  "letter_s": [
+   17.085,
+   17.12,
+   17.166,
+   17.201,
+   17.236,
+   17.282,
+   17.329
+  ]
+ },
+ {
+  "idx": 38,
+  "word": "instead.",
+  "start_s": 17.398,
+  "end_s": 17.863,
+  "duration_s": 0.465,
+  "letters": "instead",
+  "letter_s": [
+   17.398,
+   17.421,
+   17.479,
+   17.549,
+   17.619,
+   17.688,
+   17.735
+  ]
+ },
+ {
+  "idx": 39,
+  "word": "Then,",
+  "start_s": 18.536,
+  "end_s": 18.873,
+  "duration_s": 0.337,
+  "letters": "then",
+  "letter_s": [
+   18.536,
+   18.582,
+   18.652,
+   18.745
+  ]
+ },
+ {
+  "idx": 40,
+  "word": "in",
+  "start_s": 19.128,
+  "end_s": 19.267,
+  "duration_s": 0.139,
+  "letters": "in",
+  "letter_s": [
+   19.128,
+   19.209
+  ]
+ },
+ {
+  "idx": 41,
+  "word": "August",
+  "start_s": 19.36,
+  "end_s": 19.697,
+  "duration_s": 0.337,
+  "letters": "august",
+  "letter_s": [
+   19.36,
+   19.43,
+   19.5,
+   19.558,
+   19.616,
+   19.662
+  ]
+ },
+ {
+  "idx": 42,
+  "word": "2026,",
+  "start_s": 19.755,
+  "end_s": 20.568,
+  "duration_s": 0.813,
+  "letters": "2026",
+  "letter_s": [
+   19.755,
+   19.79,
+   20.254,
+   20.277
+  ]
+ },
+ {
+  "idx": 43,
+  "word": "Nvidia",
+  "start_s": 20.939,
+  "end_s": 21.392,
+  "duration_s": 0.453,
+  "letters": "nvidia",
+  "letter_s": [
+   20.939,
+   21.067,
+   21.148,
+   21.218,
+   21.264,
+   21.322
+  ]
+ },
+ {
+  "idx": 44,
+  "word": "agreed",
+  "start_s": 21.462,
+  "end_s": 21.763,
+  "duration_s": 0.301,
+  "letters": "agreed",
+  "letter_s": [
+   21.462,
+   21.531,
+   21.589,
+   21.636,
+   21.682,
+   21.74
+  ]
+ },
+ {
+  "idx": 45,
+  "word": "to",
+  "start_s": 21.787,
+  "end_s": 21.845,
+  "duration_s": 0.058,
+  "letters": "to",
+  "letter_s": [
+   21.787,
+   21.821
+  ]
+ },
+ {
+  "idx": 46,
+  "word": "back",
+  "start_s": 21.914,
+  "end_s": 22.135,
+  "duration_s": 0.221,
+  "letters": "back",
+  "letter_s": [
+   21.914,
+   21.972,
+   22.042,
+   22.088
+  ]
+ },
+ {
+  "idx": 47,
+  "word": "up",
+  "start_s": 22.193,
+  "end_s": 22.286,
+  "duration_s": 0.093,
+  "letters": "up",
+  "letter_s": [
+   22.193,
+   22.239
+  ]
+ },
+ {
+  "idx": 48,
+  "word": "to",
+  "start_s": 22.344,
+  "end_s": 22.402,
+  "duration_s": 0.058,
+  "letters": "to",
+  "letter_s": [
+   22.344,
+   22.367
+  ]
+ },
+ {
+  "idx": 49,
+  "word": "a",
+  "start_s": 22.53,
+  "end_s": 22.576,
+  "duration_s": 0.046,
+  "letters": "a",
+  "letter_s": [
+   22.53
+  ]
+ },
+ {
+  "idx": 50,
+  "word": "hundred",
+  "start_s": 22.739,
+  "end_s": 23.075,
+  "duration_s": 0.336,
+  "letters": "hundred",
+  "letter_s": [
+   22.739,
+   22.82,
+   22.878,
+   22.913,
+   22.959,
+   23.006,
+   23.052
+  ]
+ },
+ {
+  "idx": 51,
+  "word": "and",
+  "start_s": 23.099,
+  "end_s": 23.168,
+  "duration_s": 0.069,
+  "letters": "and",
+  "letter_s": [
+   23.099,
+   23.122,
+   23.145
+  ]
+ },
+ {
+  "idx": 52,
+  "word": "five",
+  "start_s": 23.238,
+  "end_s": 23.517,
+  "duration_s": 0.279,
+  "letters": "five",
+  "letter_s": [
+   23.238,
+   23.296,
+   23.424,
+   23.482
+  ]
+ },
+ {
+  "idx": 53,
+  "word": "billion",
+  "start_s": 23.575,
+  "end_s": 23.934,
+  "duration_s": 0.359,
+  "letters": "billion",
+  "letter_s": [
+   23.575,
+   23.633,
+   23.702,
+   23.749,
+   23.795,
+   23.853,
+   23.9
+  ]
+ },
+ {
+  "idx": 54,
+  "word": "dollars",
+  "start_s": 23.981,
+  "end_s": 24.318,
+  "duration_s": 0.337,
+  "letters": "dollars",
+  "letter_s": [
+   23.981,
+   24.027,
+   24.097,
+   24.143,
+   24.178,
+   24.225,
+   24.26
+  ]
+ },
+ {
+  "idx": 55,
+  "word": "of",
+  "start_s": 24.364,
+  "end_s": 24.434,
+  "duration_s": 0.07,
+  "letters": "of",
+  "letter_s": [
+   24.364,
+   24.399
+  ]
+ },
+ {
+  "idx": 56,
+  "word": "OpenAI's",
+  "start_s": 24.561,
+  "end_s": 25.27,
+  "duration_s": 0.709,
+  "letters": "openais",
+  "letter_s": [
+   24.561,
+   24.689,
+   24.759,
+   24.817,
+   24.875,
+   25.003,
+   25.235
+  ]
+ },
+ {
+  "idx": 57,
+  "word": "data",
+  "start_s": 25.339,
+  "end_s": 25.571,
+  "duration_s": 0.232,
+  "letters": "data",
+  "letter_s": [
+   25.339,
+   25.386,
+   25.467,
+   25.513
+  ]
+ },
+ {
+  "idx": 58,
+  "word": "center",
+  "start_s": 25.618,
+  "end_s": 25.873,
+  "duration_s": 0.255,
+  "letters": "center",
+  "letter_s": [
+   25.618,
+   25.653,
+   25.711,
+   25.757,
+   25.804,
+   25.85
+  ]
+ },
+ {
+  "idx": 59,
+  "word": "leases.",
+  "start_s": 25.931,
+  "end_s": 26.338,
+  "duration_s": 0.407,
+  "letters": "leases",
+  "letter_s": [
+   25.931,
+   25.966,
+   26.001,
+   26.047,
+   26.117,
+   26.245
+  ]
+ },
+ {
+  "idx": 60,
+  "word": "But",
+  "start_s": 27.455,
+  "end_s": 27.554,
+  "duration_s": 0.099,
+  "letters": "but",
+  "letter_s": [
+   27.455,
+   27.473,
+   27.531
+  ]
+ },
+ {
+  "idx": 61,
+  "word": "the",
+  "start_s": 27.589,
+  "end_s": 27.659,
+  "duration_s": 0.07,
+  "letters": "the",
+  "letter_s": [
+   27.589,
+   27.612,
+   27.635
+  ]
+ },
+ {
+  "idx": 62,
+  "word": "circles",
+  "start_s": 27.717,
+  "end_s": 28.065,
+  "duration_s": 0.348,
+  "letters": "circles",
+  "letter_s": [
+   27.717,
+   27.775,
+   27.833,
+   27.868,
+   27.937,
+   27.984,
+   28.03
+  ]
+ },
+ {
+  "idx": 63,
+  "word": "kept",
+  "start_s": 28.123,
+  "end_s": 28.344,
+  "duration_s": 0.221,
+  "letters": "kept",
+  "letter_s": [
+   28.123,
+   28.169,
+   28.251,
+   28.297
+  ]
+ },
+ {
+  "idx": 64,
+  "word": "coming.",
+  "start_s": 28.413,
+  "end_s": 28.762,
+  "duration_s": 0.349,
+  "letters": "coming",
+  "letter_s": [
+   28.413,
+   28.46,
+   28.529,
+   28.611,
+   28.657,
+   28.68
+  ]
+ },
+ {
+  "idx": 65,
+  "word": "AMD,",
+  "start_s": 29.621,
+  "end_s": 30.062,
+  "duration_s": 0.441,
+  "letters": "amd",
+  "letter_s": [
+   29.621,
+   29.806,
+   29.934
+  ]
+ },
+ {
+  "idx": 66,
+  "word": "Nvidia's",
+  "start_s": 30.294,
+  "end_s": 30.77,
+  "duration_s": 0.476,
+  "letters": "nvidias",
+  "letter_s": [
+   30.294,
+   30.422,
+   30.48,
+   30.538,
+   30.596,
+   30.654,
+   30.735
+  ]
+ },
+ {
+  "idx": 67,
+  "word": "rival,",
+  "start_s": 30.84,
+  "end_s": 31.211,
+  "duration_s": 0.371,
+  "letters": "rival",
+  "letter_s": [
+   30.84,
+   30.898,
+   30.991,
+   31.049,
+   31.118
+  ]
+ },
+ {
+  "idx": 68,
+  "word": "agreed",
+  "start_s": 31.571,
+  "end_s": 31.885,
+  "duration_s": 0.314,
+  "letters": "agreed",
+  "letter_s": [
+   31.571,
+   31.664,
+   31.722,
+   31.769,
+   31.803,
+   31.861
+  ]
+ },
+ {
+  "idx": 69,
+  "word": "to",
+  "start_s": 31.908,
+  "end_s": 31.954,
+  "duration_s": 0.046,
+  "letters": "to",
+  "letter_s": [
+   31.908,
+   31.931
+  ]
+ },
+ {
+  "idx": 70,
+  "word": "supply",
+  "start_s": 32.001,
+  "end_s": 32.337,
+  "duration_s": 0.336,
+  "letters": "supply",
+  "letter_s": [
+   32.001,
+   32.036,
+   32.082,
+   32.128,
+   32.175,
+   32.256
+  ]
+ },
+ {
+  "idx": 71,
+  "word": "OpenAI",
+  "start_s": 32.465,
+  "end_s": 32.988,
+  "duration_s": 0.523,
+  "letters": "openai",
+  "letter_s": [
+   32.465,
+   32.546,
+   32.616,
+   32.663,
+   32.732,
+   32.825
+  ]
+ },
+ {
+  "idx": 72,
+  "word": "with",
+  "start_s": 33.034,
+  "end_s": 33.162,
+  "duration_s": 0.128,
+  "letters": "with",
+  "letter_s": [
+   33.034,
+   33.069,
+   33.092,
+   33.127
+  ]
+ },
+ {
+  "idx": 73,
+  "word": "chips.",
+  "start_s": 33.22,
+  "end_s": 33.615,
+  "duration_s": 0.395,
+  "letters": "chips",
+  "letter_s": [
+   33.22,
+   33.266,
+   33.324,
+   33.406,
+   33.487
+  ]
+ },
+ {
+  "idx": 74,
+  "word": "In",
+  "start_s": 34.439,
+  "end_s": 34.578,
+  "duration_s": 0.139,
+  "letters": "in",
+  "letter_s": [
+   34.439,
+   34.52
+  ]
+ },
+ {
+  "idx": 75,
+  "word": "return,",
+  "start_s": 34.648,
+  "end_s": 35.112,
+  "duration_s": 0.464,
+  "letters": "return",
+  "letter_s": [
+   34.648,
+   34.683,
+   34.741,
+   34.81,
+   34.903,
+   34.973
+  ]
+ },
+ {
+  "idx": 76,
+  "word": "OpenAI",
+  "start_s": 35.461,
+  "end_s": 36.041,
+  "duration_s": 0.58,
+  "letters": "openai",
+  "letter_s": [
+   35.461,
+   35.588,
+   35.646,
+   35.704,
+   35.762,
+   35.855
+  ]
+ },
+ {
+  "idx": 77,
+  "word": "can",
+  "start_s": 36.099,
+  "end_s": 36.215,
+  "duration_s": 0.116,
+  "letters": "can",
+  "letter_s": [
+   36.099,
+   36.134,
+   36.18
+  ]
+ },
+ {
+  "idx": 78,
+  "word": "earn",
+  "start_s": 36.285,
+  "end_s": 36.447,
+  "duration_s": 0.162,
+  "letters": "earn",
+  "letter_s": [
+   36.285,
+   36.331,
+   36.366,
+   36.413
+  ]
+ },
+ {
+  "idx": 79,
+  "word": "up",
+  "start_s": 36.482,
+  "end_s": 36.563,
+  "duration_s": 0.081,
+  "letters": "up",
+  "letter_s": [
+   36.482,
+   36.517
+  ]
+ },
+ {
+  "idx": 80,
+  "word": "to",
+  "start_s": 36.61,
+  "end_s": 36.656,
+  "duration_s": 0.046,
+  "letters": "to",
+  "letter_s": [
+   36.61,
+   36.633
+  ]
+ },
+ {
+  "idx": 81,
+  "word": "160",
+  "start_s": 36.784,
+  "end_s": 37.574,
+  "duration_s": 0.79,
+  "letters": "160",
+  "letter_s": [
+   36.784,
+   36.807,
+   37.446
+  ]
+ },
+ {
+  "idx": 82,
+  "word": "million",
+  "start_s": 37.701,
+  "end_s": 38.084,
+  "duration_s": 0.383,
+  "letters": "million",
+  "letter_s": [
+   37.701,
+   37.759,
+   37.829,
+   37.875,
+   37.922,
+   37.992,
+   38.038
+  ]
+ },
+ {
+  "idx": 83,
+  "word": "AMD",
+  "start_s": 38.212,
+  "end_s": 38.653,
+  "duration_s": 0.441,
+  "letters": "amd",
+  "letter_s": [
+   38.212,
+   38.398,
+   38.526
+  ]
+ },
+ {
+  "idx": 84,
+  "word": "shares,",
+  "start_s": 38.793,
+  "end_s": 39.222,
+  "duration_s": 0.429,
+  "letters": "shares",
+  "letter_s": [
+   38.793,
+   38.839,
+   38.92,
+   38.99,
+   39.06,
+   39.141
+  ]
+ },
+ {
+  "idx": 85,
+  "word": "for",
+  "start_s": 39.57,
+  "end_s": 39.721,
+  "duration_s": 0.151,
+  "letters": "for",
+  "letter_s": [
+   39.57,
+   39.64,
+   39.687
+  ]
+ },
+ {
+  "idx": 86,
+  "word": "one",
+  "start_s": 39.791,
+  "end_s": 39.977,
+  "duration_s": 0.186,
+  "letters": "one",
+  "letter_s": [
+   39.791,
+   39.861,
+   39.93
+  ]
+ },
+ {
+  "idx": 87,
+  "word": "cent",
+  "start_s": 40.023,
+  "end_s": 40.244,
+  "duration_s": 0.221,
+  "letters": "cent",
+  "letter_s": [
+   40.023,
+   40.07,
+   40.151,
+   40.197
+  ]
+ },
+ {
+  "idx": 88,
+  "word": "each.",
+  "start_s": 40.302,
+  "end_s": 40.534,
+  "duration_s": 0.232,
+  "letters": "each",
+  "letter_s": [
+   40.302,
+   40.36,
+   40.406,
+   40.464
+  ]
+ },
+ {
+  "idx": 89,
+  "word": "\"One",
+  "start_s": 41.386,
+  "end_s": 41.595,
+  "duration_s": 0.209,
+  "letters": "one",
+  "letter_s": [
+   41.386,
+   41.479,
+   41.549
+  ]
+ },
+ {
+  "idx": 90,
+  "word": "cent?\"",
+  "start_s": 41.63,
+  "end_s": 41.885,
+  "duration_s": 0.255,
+  "letters": "cent",
+  "letter_s": [
+   41.63,
+   41.665,
+   41.758,
+   41.804
+  ]
+ },
+ {
+  "idx": 91,
+  "word": "\"Just",
+  "start_s": 42.663,
+  "end_s": 42.872,
+  "duration_s": 0.209,
+  "letters": "just",
+  "letter_s": [
+   42.663,
+   42.721,
+   42.791,
+   42.837
+  ]
+ },
+ {
+  "idx": 92,
+  "word": "keep",
+  "start_s": 42.918,
+  "end_s": 43.104,
+  "duration_s": 0.186,
+  "letters": "keep",
+  "letter_s": [
+   42.918,
+   42.953,
+   43.011,
+   43.058
+  ]
+ },
+ {
+  "idx": 93,
+  "word": "buying",
+  "start_s": 43.162,
+  "end_s": 43.476,
+  "duration_s": 0.314,
+  "letters": "buying",
+  "letter_s": [
+   43.162,
+   43.209,
+   43.29,
+   43.371,
+   43.418,
+   43.441
+  ]
+ },
+ {
+  "idx": 94,
+  "word": "chips.\"",
+  "start_s": 43.545,
+  "end_s": 43.952,
+  "duration_s": 0.407,
+  "letters": "chips",
+  "letter_s": [
+   43.545,
+   43.592,
+   43.662,
+   43.743,
+   43.824
+  ]
+ },
+ {
+  "idx": 95,
+  "word": "Then",
+  "start_s": 44.88,
+  "end_s": 45.007,
+  "duration_s": 0.127,
+  "letters": "then",
+  "letter_s": [
+   44.88,
+   44.891,
+   44.926,
+   44.973
+  ]
+ },
+ {
+  "idx": 96,
+  "word": "there's",
+  "start_s": 45.042,
+  "end_s": 45.263,
+  "duration_s": 0.221,
+  "letters": "theres",
+  "letter_s": [
+   45.042,
+   45.065,
+   45.089,
+   45.123,
+   45.147,
+   45.228
+  ]
+ },
+ {
+  "idx": 97,
+  "word": "CoreWeave,",
+  "start_s": 45.332,
+  "end_s": 45.936,
+  "duration_s": 0.604,
+  "letters": "coreweave",
+  "letter_s": [
+   45.332,
+   45.402,
+   45.565,
+   45.623,
+   45.681,
+   45.727,
+   45.797,
+   45.855,
+   45.901
+  ]
+ },
+ {
+  "idx": 98,
+  "word": "which",
+  "start_s": 45.983,
+  "end_s": 46.134,
+  "duration_s": 0.151,
+  "letters": "which",
+  "letter_s": [
+   45.983,
+   46.006,
+   46.041,
+   46.064,
+   46.099
+  ]
+ },
+ {
+  "idx": 99,
+  "word": "rents",
+  "start_s": 46.192,
+  "end_s": 46.401,
+  "duration_s": 0.209,
+  "letters": "rents",
+  "letter_s": [
+   46.192,
+   46.238,
+   46.284,
+   46.319,
+   46.366
+  ]
+ },
+ {
+  "idx": 100,
+  "word": "out",
+  "start_s": 46.435,
+  "end_s": 46.54,
+  "duration_s": 0.105,
+  "letters": "out",
+  "letter_s": [
+   46.435,
+   46.47,
+   46.505
+  ]
+ },
+ {
+  "idx": 101,
+  "word": "computers",
+  "start_s": 46.586,
+  "end_s": 47.028,
+  "duration_s": 0.442,
+  "letters": "computers",
+  "letter_s": [
+   46.586,
+   46.61,
+   46.644,
+   46.702,
+   46.772,
+   46.842,
+   46.9,
+   46.935,
+   46.981
+  ]
+ },
+ {
+  "idx": 102,
+  "word": "full",
+  "start_s": 47.109,
+  "end_s": 47.376,
+  "duration_s": 0.267,
+  "letters": "full",
+  "letter_s": [
+   47.109,
+   47.19,
+   47.271,
+   47.329
+  ]
+ },
+ {
+  "idx": 103,
+  "word": "of",
+  "start_s": 47.434,
+  "end_s": 47.48,
+  "duration_s": 0.046,
+  "letters": "of",
+  "letter_s": [
+   47.434,
+   47.457
+  ]
+ },
+ {
+  "idx": 104,
+  "word": "Nvidia",
+  "start_s": 47.55,
+  "end_s": 47.887,
+  "duration_s": 0.337,
+  "letters": "nvidia",
+  "letter_s": [
+   47.55,
+   47.62,
+   47.678,
+   47.736,
+   47.782,
+   47.84
+  ]
+ },
+ {
+  "idx": 105,
+  "word": "chips.",
+  "start_s": 47.945,
+  "end_s": 48.305,
+  "duration_s": 0.36,
+  "letters": "chips",
+  "letter_s": [
+   47.945,
+   47.98,
+   48.026,
+   48.107,
+   48.177
+  ]
+ },
+ {
+  "idx": 106,
+  "word": "Nvidia",
+  "start_s": 49.106,
+  "end_s": 49.512,
+  "duration_s": 0.406,
+  "letters": "nvidia",
+  "letter_s": [
+   49.106,
+   49.233,
+   49.291,
+   49.35,
+   49.396,
+   49.454
+  ]
+ },
+ {
+  "idx": 107,
+  "word": "owns",
+  "start_s": 49.582,
+  "end_s": 49.779,
+  "duration_s": 0.197,
+  "letters": "owns",
+  "letter_s": [
+   49.582,
+   49.628,
+   49.663,
+   49.733
+  ]
+ },
+ {
+  "idx": 108,
+  "word": "part",
+  "start_s": 49.849,
+  "end_s": 50.058,
+  "duration_s": 0.209,
+  "letters": "part",
+  "letter_s": [
+   49.849,
+   49.907,
+   49.965,
+   50.011
+  ]
+ },
+ {
+  "idx": 109,
+  "word": "of",
+  "start_s": 50.093,
+  "end_s": 50.151,
+  "duration_s": 0.058,
+  "letters": "of",
+  "letter_s": [
+   50.093,
+   50.116
+  ]
+ },
+ {
+  "idx": 110,
+  "word": "it,",
+  "start_s": 50.209,
+  "end_s": 50.336,
+  "duration_s": 0.127,
+  "letters": "it",
+  "letter_s": [
+   50.209,
+   50.243
+  ]
+ },
+ {
+  "idx": 111,
+  "word": "and",
+  "start_s": 50.638,
+  "end_s": 50.766,
+  "duration_s": 0.128,
+  "letters": "and",
+  "letter_s": [
+   50.638,
+   50.685,
+   50.731
+  ]
+ },
+ {
+  "idx": 112,
+  "word": "agreed",
+  "start_s": 50.812,
+  "end_s": 51.079,
+  "duration_s": 0.267,
+  "letters": "agreed",
+  "letter_s": [
+   50.812,
+   50.859,
+   50.917,
+   50.963,
+   51.01,
+   51.056
+  ]
+ },
+ {
+  "idx": 113,
+  "word": "to",
+  "start_s": 51.103,
+  "end_s": 51.149,
+  "duration_s": 0.046,
+  "letters": "to",
+  "letter_s": [
+   51.103,
+   51.126
+  ]
+ },
+ {
+  "idx": 114,
+  "word": "buy",
+  "start_s": 51.195,
+  "end_s": 51.323,
+  "duration_s": 0.128,
+  "letters": "buy",
+  "letter_s": [
+   51.195,
+   51.23,
+   51.277
+  ]
+ },
+ {
+  "idx": 115,
+  "word": "the",
+  "start_s": 51.37,
+  "end_s": 51.439,
+  "duration_s": 0.069,
+  "letters": "the",
+  "letter_s": [
+   51.37,
+   51.393,
+   51.416
+  ]
+ },
+ {
+  "idx": 116,
+  "word": "computing",
+  "start_s": 51.474,
+  "end_s": 51.846,
+  "duration_s": 0.372,
+  "letters": "computing",
+  "letter_s": [
+   51.474,
+   51.497,
+   51.532,
+   51.579,
+   51.648,
+   51.718,
+   51.764,
+   51.799,
+   51.822
+  ]
+ },
+ {
+  "idx": 117,
+  "word": "power",
+  "start_s": 51.892,
+  "end_s": 52.124,
+  "duration_s": 0.232,
+  "letters": "power",
+  "letter_s": [
+   51.892,
+   51.927,
+   51.985,
+   52.043,
+   52.089
+  ]
+ },
+ {
+  "idx": 118,
+  "word": "CoreWeave",
+  "start_s": 52.206,
+  "end_s": 52.693,
+  "duration_s": 0.487,
+  "letters": "coreweave",
+  "letter_s": [
+   52.206,
+   52.252,
+   52.38,
+   52.426,
+   52.473,
+   52.519,
+   52.565,
+   52.612,
+   52.658
+  ]
+ },
+ {
+  "idx": 119,
+  "word": "can't",
+  "start_s": 52.74,
+  "end_s": 53.007,
+  "duration_s": 0.267,
+  "letters": "cant",
+  "letter_s": [
+   52.74,
+   52.798,
+   52.879,
+   52.96
+  ]
+ },
+ {
+  "idx": 120,
+  "word": "sell.",
+  "start_s": 53.053,
+  "end_s": 53.367,
+  "duration_s": 0.314,
+  "letters": "sell",
+  "letter_s": [
+   53.053,
+   53.1,
+   53.192,
+   53.239
+  ]
+ },
+ {
+  "idx": 121,
+  "word": "The",
+  "start_s": 54.365,
+  "end_s": 54.481,
+  "duration_s": 0.116,
+  "letters": "the",
+  "letter_s": [
+   54.365,
+   54.411,
+   54.458
+  ]
+ },
+ {
+  "idx": 122,
+  "word": "first",
+  "start_s": 54.539,
+  "end_s": 54.795,
+  "duration_s": 0.256,
+  "letters": "first",
+  "letter_s": [
+   54.539,
+   54.574,
+   54.632,
+   54.69,
+   54.748
+  ]
+ },
+ {
+  "idx": 123,
+  "word": "order",
+  "start_s": 54.853,
+  "end_s": 55.062,
+  "duration_s": 0.209,
+  "letters": "order",
+  "letter_s": [
+   54.853,
+   54.911,
+   54.957,
+   54.992,
+   55.027
+  ]
+ },
+ {
+  "idx": 124,
+  "word": "was",
+  "start_s": 55.12,
+  "end_s": 55.236,
+  "duration_s": 0.116,
+  "letters": "was",
+  "letter_s": [
+   55.12,
+   55.154,
+   55.201
+  ]
+ },
+ {
+  "idx": 125,
+  "word": "worth",
+  "start_s": 55.294,
+  "end_s": 55.514,
+  "duration_s": 0.22,
+  "letters": "worth",
+  "letter_s": [
+   55.294,
+   55.329,
+   55.375,
+   55.422,
+   55.468
+  ]
+ },
+ {
+  "idx": 126,
+  "word": "6.3",
+  "start_s": 55.7,
+  "end_s": 56.548,
+  "duration_s": 0.848,
+  "letters": "63",
+  "letter_s": [
+   55.7,
+   56.327
+  ]
+ },
+ {
+  "idx": 127,
+  "word": "billion",
+  "start_s": 56.675,
+  "end_s": 57.024,
+  "duration_s": 0.349,
+  "letters": "billion",
+  "letter_s": [
+   56.675,
+   56.722,
+   56.791,
+   56.838,
+   56.884,
+   56.954,
+   56.989
+  ]
+ },
+ {
+  "idx": 128,
+  "word": "dollars.",
+  "start_s": 57.07,
+  "end_s": 57.5,
+  "duration_s": 0.43,
+  "letters": "dollars",
+  "letter_s": [
+   57.07,
+   57.105,
+   57.175,
+   57.221,
+   57.267,
+   57.326,
+   57.372
+  ]
+ },
+ {
+  "idx": 129,
+  "word": "We've",
+  "start_s": 58.58,
+  "end_s": 58.782,
+  "duration_s": 0.202,
+  "letters": "weve",
+  "letter_s": [
+   58.58,
+   58.608,
+   58.712,
+   58.747
+  ]
+ },
+ {
+  "idx": 130,
+  "word": "seen",
+  "start_s": 58.805,
+  "end_s": 59.003,
+  "duration_s": 0.198,
+  "letters": "seen",
+  "letter_s": [
+   58.805,
+   58.84,
+   58.898,
+   58.968
+  ]
+ },
+ {
+  "idx": 131,
+  "word": "something",
+  "start_s": 59.061,
+  "end_s": 59.351,
+  "duration_s": 0.29,
+  "letters": "something",
+  "letter_s": [
+   59.061,
+   59.095,
+   59.142,
+   59.177,
+   59.212,
+   59.246,
+   59.27,
+   59.304,
+   59.328
+  ]
+ },
+ {
+  "idx": 132,
+  "word": "like",
+  "start_s": 59.397,
+  "end_s": 59.537,
+  "duration_s": 0.14,
+  "letters": "like",
+  "letter_s": [
+   59.397,
+   59.421,
+   59.455,
+   59.502
+  ]
+ },
+ {
+  "idx": 133,
+  "word": "this",
+  "start_s": 59.56,
+  "end_s": 59.699,
+  "duration_s": 0.139,
+  "letters": "this",
+  "letter_s": [
+   59.56,
+   59.583,
+   59.618,
+   59.664
+  ]
+ },
+ {
+  "idx": 134,
+  "word": "before.",
+  "start_s": 59.769,
+  "end_s": 60.245,
+  "duration_s": 0.476,
+  "letters": "before",
+  "letter_s": [
+   59.769,
+   59.804,
+   59.885,
+   59.955,
+   60.024,
+   60.082
+  ]
+ },
+ {
+  "idx": 135,
+  "word": "In",
+  "start_s": 61.046,
+  "end_s": 61.185,
+  "duration_s": 0.139,
+  "letters": "in",
+  "letter_s": [
+   61.046,
+   61.127
+  ]
+ },
+ {
+  "idx": 136,
+  "word": "the",
+  "start_s": 61.22,
+  "end_s": 61.29,
+  "duration_s": 0.07,
+  "letters": "the",
+  "letter_s": [
+   61.22,
+   61.243,
+   61.267
+  ]
+ },
+ {
+  "idx": 137,
+  "word": "nineties,",
+  "start_s": 61.336,
+  "end_s": 61.719,
+  "duration_s": 0.383,
+  "letters": "nineties",
+  "letter_s": [
+   61.336,
+   61.394,
+   61.452,
+   61.487,
+   61.534,
+   61.568,
+   61.615,
+   61.673
+  ]
+ },
+ {
+  "idx": 138,
+  "word": "Lucent",
+  "start_s": 61.801,
+  "end_s": 62.172,
+  "duration_s": 0.371,
+  "letters": "lucent",
+  "letter_s": [
+   61.801,
+   61.87,
+   61.952,
+   62.033,
+   62.102,
+   62.126
+  ]
+ },
+ {
+  "idx": 139,
+  "word": "sold",
+  "start_s": 62.219,
+  "end_s": 62.52,
+  "duration_s": 0.301,
+  "letters": "sold",
+  "letter_s": [
+   62.219,
+   62.265,
+   62.393,
+   62.474
+  ]
+ },
+ {
+  "idx": 140,
+  "word": "phone",
+  "start_s": 62.567,
+  "end_s": 62.776,
+  "duration_s": 0.209,
+  "letters": "phone",
+  "letter_s": [
+   62.567,
+   62.602,
+   62.66,
+   62.706,
+   62.753
+  ]
+ },
+ {
+  "idx": 141,
+  "word": "equipment,",
+  "start_s": 62.799,
+  "end_s": 63.194,
+  "duration_s": 0.395,
+  "letters": "equipment",
+  "letter_s": [
+   62.799,
+   62.834,
+   62.892,
+   62.927,
+   62.973,
+   63.02,
+   63.078,
+   63.113,
+   63.147
+  ]
+ },
+ {
+  "idx": 142,
+  "word": "and",
+  "start_s": 63.263,
+  "end_s": 63.38,
+  "duration_s": 0.117,
+  "letters": "and",
+  "letter_s": [
+   63.263,
+   63.298,
+   63.345
+  ]
+ },
+ {
+  "idx": 143,
+  "word": "lent",
+  "start_s": 63.449,
+  "end_s": 63.635,
+  "duration_s": 0.186,
+  "letters": "lent",
+  "letter_s": [
+   63.449,
+   63.484,
+   63.554,
+   63.589
+  ]
+ },
+ {
+  "idx": 144,
+  "word": "its",
+  "start_s": 63.681,
+  "end_s": 63.798,
+  "duration_s": 0.117,
+  "letters": "its",
+  "letter_s": [
+   63.681,
+   63.716,
+   63.763
+  ]
+ },
+ {
+  "idx": 145,
+  "word": "customers",
+  "start_s": 63.844,
+  "end_s": 64.32,
+  "duration_s": 0.476,
+  "letters": "customers",
+  "letter_s": [
+   63.844,
+   63.89,
+   63.983,
+   64.041,
+   64.088,
+   64.134,
+   64.192,
+   64.227,
+   64.274
+  ]
+ },
+ {
+  "idx": 146,
+  "word": "the",
+  "start_s": 64.355,
+  "end_s": 64.424,
+  "duration_s": 0.069,
+  "letters": "the",
+  "letter_s": [
+   64.355,
+   64.378,
+   64.401
+  ]
+ },
+ {
+  "idx": 147,
+  "word": "money",
+  "start_s": 64.459,
+  "end_s": 64.622,
+  "duration_s": 0.163,
+  "letters": "money",
+  "letter_s": [
+   64.459,
+   64.494,
+   64.529,
+   64.564,
+   64.587
+  ]
+ },
+ {
+  "idx": 148,
+  "word": "to",
+  "start_s": 64.668,
+  "end_s": 64.715,
+  "duration_s": 0.047,
+  "letters": "to",
+  "letter_s": [
+   64.668,
+   64.692
+  ]
+ },
+ {
+  "idx": 149,
+  "word": "buy",
+  "start_s": 64.773,
+  "end_s": 64.959,
+  "duration_s": 0.186,
+  "letters": "buy",
+  "letter_s": [
+   64.773,
+   64.819,
+   64.9
+  ]
+ },
+ {
+  "idx": 150,
+  "word": "it.",
+  "start_s": 65.017,
+  "end_s": 65.156,
+  "duration_s": 0.139,
+  "letters": "it",
+  "letter_s": [
+   65.017,
+   65.063
+  ]
+ },
+ {
+  "idx": 151,
+  "word": "Then",
+  "start_s": 66.317,
+  "end_s": 66.526,
+  "duration_s": 0.209,
+  "letters": "then",
+  "letter_s": [
+   66.317,
+   66.375,
+   66.421,
+   66.479
+  ]
+ },
+ {
+  "idx": 152,
+  "word": "some",
+  "start_s": 66.584,
+  "end_s": 66.746,
+  "duration_s": 0.162,
+  "letters": "some",
+  "letter_s": [
+   66.584,
+   66.619,
+   66.665,
+   66.712
+  ]
+ },
+ {
+  "idx": 153,
+  "word": "of",
+  "start_s": 66.781,
+  "end_s": 66.828,
+  "duration_s": 0.047,
+  "letters": "of",
+  "letter_s": [
+   66.781,
+   66.805
+  ]
+ },
+ {
+  "idx": 154,
+  "word": "those",
+  "start_s": 66.863,
+  "end_s": 67.014,
+  "duration_s": 0.151,
+  "letters": "those",
+  "letter_s": [
+   66.863,
+   66.886,
+   66.909,
+   66.955,
+   66.99
+  ]
+ },
+ {
+  "idx": 155,
+  "word": "customers",
+  "start_s": 67.048,
+  "end_s": 67.49,
+  "duration_s": 0.442,
+  "letters": "customers",
+  "letter_s": [
+   67.048,
+   67.095,
+   67.176,
+   67.222,
+   67.269,
+   67.315,
+   67.362,
+   67.408,
+   67.443
+  ]
+ },
+ {
+  "idx": 156,
+  "word": "went",
+  "start_s": 67.536,
+  "end_s": 67.687,
+  "duration_s": 0.151,
+  "letters": "went",
+  "letter_s": [
+   67.536,
+   67.571,
+   67.617,
+   67.652
+  ]
+ },
+ {
+  "idx": 157,
+  "word": "broke.",
+  "start_s": 67.733,
+  "end_s": 68.105,
+  "duration_s": 0.372,
+  "letters": "broke",
+  "letter_s": [
+   67.733,
+   67.78,
+   67.838,
+   67.919,
+   67.966
+  ]
+ },
+ {
+  "idx": 158,
+  "word": "By",
+  "start_s": 68.709,
+  "end_s": 68.883,
+  "duration_s": 0.174,
+  "letters": "by",
+  "letter_s": [
+   68.709,
+   68.801
+  ]
+ },
+ {
+  "idx": 159,
+  "word": "2002,",
+  "start_s": 68.952,
+  "end_s": 69.765,
+  "duration_s": 0.813,
+  "letters": "2002",
+  "letter_s": [
+   68.952,
+   69.092,
+   69.347,
+   69.51
+  ]
+ },
+ {
+  "idx": 160,
+  "word": "Lucent",
+  "start_s": 70.171,
+  "end_s": 70.555,
+  "duration_s": 0.384,
+  "letters": "lucent",
+  "letter_s": [
+   70.171,
+   70.253,
+   70.346,
+   70.427,
+   70.485,
+   70.52
+  ]
+ },
+ {
+  "idx": 161,
+  "word": "had",
+  "start_s": 70.589,
+  "end_s": 70.682,
+  "duration_s": 0.093,
+  "letters": "had",
+  "letter_s": [
+   70.589,
+   70.613,
+   70.647
+  ]
+ },
+ {
+  "idx": 162,
+  "word": "lost",
+  "start_s": 70.74,
+  "end_s": 70.996,
+  "duration_s": 0.256,
+  "letters": "lost",
+  "letter_s": [
+   70.74,
+   70.787,
+   70.88,
+   70.949
+  ]
+ },
+ {
+  "idx": 163,
+  "word": "more",
+  "start_s": 71.077,
+  "end_s": 71.274,
+  "duration_s": 0.197,
+  "letters": "more",
+  "letter_s": [
+   71.077,
+   71.135,
+   71.193,
+   71.24
+  ]
+ },
+ {
+  "idx": 164,
+  "word": "than",
+  "start_s": 71.321,
+  "end_s": 71.449,
+  "duration_s": 0.128,
+  "letters": "than",
+  "letter_s": [
+   71.321,
+   71.344,
+   71.367,
+   71.402
+  ]
+ },
+ {
+  "idx": 165,
+  "word": "half",
+  "start_s": 71.53,
+  "end_s": 71.762,
+  "duration_s": 0.232,
+  "letters": "half",
+  "letter_s": [
+   71.53,
+   71.588,
+   71.657,
+   71.716
+  ]
+ },
+ {
+  "idx": 166,
+  "word": "its",
+  "start_s": 71.832,
+  "end_s": 71.959,
+  "duration_s": 0.127,
+  "letters": "its",
+  "letter_s": [
+   71.832,
+   71.866,
+   71.925
+  ]
+ },
+ {
+  "idx": 167,
+  "word": "sales.",
+  "start_s": 71.994,
+  "end_s": 72.389,
+  "duration_s": 0.395,
+  "letters": "sales",
+  "letter_s": [
+   71.994,
+   72.041,
+   72.18,
+   72.261,
+   72.308
+  ]
+ },
+ {
+  "idx": 168,
+  "word": "Nvidia",
+  "start_s": 73.48,
+  "end_s": 73.88,
+  "duration_s": 0.4,
+  "letters": "nvidia",
+  "letter_s": [
+   73.48,
+   73.589,
+   73.659,
+   73.717,
+   73.763,
+   73.822
+  ]
+ },
+ {
+  "idx": 169,
+  "word": "says",
+  "start_s": 73.926,
+  "end_s": 74.1,
+  "duration_s": 0.174,
+  "letters": "says",
+  "letter_s": [
+   73.926,
+   73.961,
+   74.007,
+   74.054
+  ]
+ },
+ {
+  "idx": 170,
+  "word": "this",
+  "start_s": 74.158,
+  "end_s": 74.286,
+  "duration_s": 0.128,
+  "letters": "this",
+  "letter_s": [
+   74.158,
+   74.181,
+   74.216,
+   74.263
+  ]
+ },
+ {
+  "idx": 171,
+  "word": "time",
+  "start_s": 74.344,
+  "end_s": 74.553,
+  "duration_s": 0.209,
+  "letters": "time",
+  "letter_s": [
+   74.344,
+   74.39,
+   74.46,
+   74.507
+  ]
+ },
+ {
+  "idx": 172,
+  "word": "is",
+  "start_s": 74.588,
+  "end_s": 74.669,
+  "duration_s": 0.081,
+  "letters": "is",
+  "letter_s": [
+   74.588,
+   74.634
+  ]
+ },
+ {
+  "idx": 173,
+  "word": "different.",
+  "start_s": 74.727,
+  "end_s": 75.122,
+  "duration_s": 0.395,
+  "letters": "different",
+  "letter_s": [
+   74.727,
+   74.762,
+   74.808,
+   74.855,
+   74.901,
+   74.936,
+   74.971,
+   75.006,
+   75.041
+  ]
+ },
+ {
+  "idx": 174,
+  "word": "It",
+  "start_s": 75.668,
+  "end_s": 75.795,
+  "duration_s": 0.127,
+  "letters": "it",
+  "letter_s": [
+   75.668,
+   75.749
+  ]
+ },
+ {
+  "idx": 175,
+  "word": "says",
+  "start_s": 75.842,
+  "end_s": 76.039,
+  "duration_s": 0.197,
+  "letters": "says",
+  "letter_s": [
+   75.842,
+   75.876,
+   75.935,
+   75.981
+  ]
+ },
+ {
+  "idx": 176,
+  "word": "its",
+  "start_s": 76.097,
+  "end_s": 76.213,
+  "duration_s": 0.116,
+  "letters": "its",
+  "letter_s": [
+   76.097,
+   76.132,
+   76.178
+  ]
+ },
+ {
+  "idx": 177,
+  "word": "investments",
+  "start_s": 76.26,
+  "end_s": 76.77,
+  "duration_s": 0.51,
+  "letters": "investments",
+  "letter_s": [
+   76.26,
+   76.283,
+   76.352,
+   76.422,
+   76.492,
+   76.538,
+   76.596,
+   76.654,
+   76.689,
+   76.712,
+   76.747
+  ]
+ },
+ {
+  "idx": 178,
+  "word": "are",
+  "start_s": 76.805,
+  "end_s": 76.91,
+  "duration_s": 0.105,
+  "letters": "are",
+  "letter_s": [
+   76.805,
+   76.84,
+   76.887
+  ]
+ },
+ {
+  "idx": 179,
+  "word": "small",
+  "start_s": 76.945,
+  "end_s": 77.235,
+  "duration_s": 0.29,
+  "letters": "small",
+  "letter_s": [
+   76.945,
+   77.003,
+   77.072,
+   77.142,
+   77.188
+  ]
+ },
+ {
+  "idx": 180,
+  "word": "next",
+  "start_s": 77.293,
+  "end_s": 77.467,
+  "duration_s": 0.174,
+  "letters": "next",
+  "letter_s": [
+   77.293,
+   77.328,
+   77.386,
+   77.432
+  ]
+ },
+ {
+  "idx": 181,
+  "word": "to",
+  "start_s": 77.502,
+  "end_s": 77.548,
+  "duration_s": 0.046,
+  "letters": "to",
+  "letter_s": [
+   77.502,
+   77.525
+  ]
+ },
+ {
+  "idx": 182,
+  "word": "the",
+  "start_s": 77.595,
+  "end_s": 77.664,
+  "duration_s": 0.069,
+  "letters": "the",
+  "letter_s": [
+   77.595,
+   77.618,
+   77.641
+  ]
+ },
+ {
+  "idx": 183,
+  "word": "business",
+  "start_s": 77.711,
+  "end_s": 78.024,
+  "duration_s": 0.313,
+  "letters": "business",
+  "letter_s": [
+   77.711,
+   77.746,
+   77.804,
+   77.85,
+   77.885,
+   77.92,
+   77.955,
+   77.99
+  ]
+ },
+ {
+  "idx": 184,
+  "word": "they",
+  "start_s": 78.048,
+  "end_s": 78.164,
+  "duration_s": 0.116,
+  "letters": "they",
+  "letter_s": [
+   78.048,
+   78.071,
+   78.094,
+   78.117
+  ]
+ },
+ {
+  "idx": 185,
+  "word": "create.",
+  "start_s": 78.21,
+  "end_s": 78.686,
+  "duration_s": 0.476,
+  "letters": "create",
+  "letter_s": [
+   78.21,
+   78.268,
+   78.338,
+   78.407,
+   78.489,
+   78.547
+  ]
+ },
+ {
+  "idx": 186,
+  "word": "And",
+  "start_s": 79.278,
+  "end_s": 79.441,
+  "duration_s": 0.163,
+  "letters": "and",
+  "letter_s": [
+   79.278,
+   79.348,
+   79.406
+  ]
+ },
+ {
+  "idx": 187,
+  "word": "many",
+  "start_s": 79.51,
+  "end_s": 79.708,
+  "duration_s": 0.198,
+  "letters": "many",
+  "letter_s": [
+   79.51,
+   79.557,
+   79.603,
+   79.661
+  ]
+ },
+ {
+  "idx": 188,
+  "word": "of",
+  "start_s": 79.754,
+  "end_s": 79.801,
+  "duration_s": 0.047,
+  "letters": "of",
+  "letter_s": [
+   79.754,
+   79.777
+  ]
+ },
+ {
+  "idx": 189,
+  "word": "its",
+  "start_s": 79.847,
+  "end_s": 79.975,
+  "duration_s": 0.128,
+  "letters": "its",
+  "letter_s": [
+   79.847,
+   79.882,
+   79.928
+  ]
+ },
+ {
+  "idx": 190,
+  "word": "biggest",
+  "start_s": 80.033,
+  "end_s": 80.335,
+  "duration_s": 0.302,
+  "letters": "biggest",
+  "letter_s": [
+   80.033,
+   80.068,
+   80.126,
+   80.161,
+   80.207,
+   80.253,
+   80.3
+  ]
+ },
+ {
+  "idx": 191,
+  "word": "buyers",
+  "start_s": 80.393,
+  "end_s": 80.811,
+  "duration_s": 0.418,
+  "letters": "buyers",
+  "letter_s": [
+   80.393,
+   80.451,
+   80.544,
+   80.637,
+   80.695,
+   80.741
+  ]
+ },
+ {
+  "idx": 192,
+  "word": "do",
+  "start_s": 80.88,
+  "end_s": 81.008,
+  "duration_s": 0.128,
+  "letters": "do",
+  "letter_s": [
+   80.88,
+   80.927
+  ]
+ },
+ {
+  "idx": 193,
+  "word": "pay",
+  "start_s": 81.089,
+  "end_s": 81.252,
+  "duration_s": 0.163,
+  "letters": "pay",
+  "letter_s": [
+   81.089,
+   81.147,
+   81.217
+  ]
+ },
+ {
+  "idx": 194,
+  "word": "with",
+  "start_s": 81.287,
+  "end_s": 81.403,
+  "duration_s": 0.116,
+  "letters": "with",
+  "letter_s": [
+   81.287,
+   81.322,
+   81.345,
+   81.38
+  ]
+ },
+ {
+  "idx": 195,
+  "word": "their",
+  "start_s": 81.438,
+  "end_s": 81.589,
+  "duration_s": 0.151,
+  "letters": "their",
+  "letter_s": [
+   81.438,
+   81.461,
+   81.484,
+   81.519,
+   81.554
+  ]
+ },
+ {
+  "idx": 196,
+  "word": "own",
+  "start_s": 81.635,
+  "end_s": 81.751,
+  "duration_s": 0.116,
+  "letters": "own",
+  "letter_s": [
+   81.635,
+   81.658,
+   81.705
+  ]
+ },
+ {
+  "idx": 197,
+  "word": "cash.",
+  "start_s": 81.809,
+  "end_s": 82.216,
+  "duration_s": 0.407,
+  "letters": "cash",
+  "letter_s": [
+   81.809,
+   81.867,
+   82.053,
+   82.123
+  ]
+ },
+ {
+  "idx": 198,
+  "word": "So,",
+  "start_s": 83.295,
+  "end_s": 83.62,
+  "duration_s": 0.325,
+  "letters": "so",
+  "letter_s": [
+   83.295,
+   83.399
+  ]
+ },
+ {
+  "idx": 199,
+  "word": "is",
+  "start_s": 83.887,
+  "end_s": 84.003,
+  "duration_s": 0.116,
+  "letters": "is",
+  "letter_s": [
+   83.887,
+   83.968
+  ]
+ },
+ {
+  "idx": 200,
+  "word": "it",
+  "start_s": 84.05,
+  "end_s": 84.108,
+  "duration_s": 0.058,
+  "letters": "it",
+  "letter_s": [
+   84.05,
+   84.073
+  ]
+ },
+ {
+  "idx": 201,
+  "word": "a",
+  "start_s": 84.131,
+  "end_s": 84.171,
+  "duration_s": 0.04,
+  "letters": "a",
+  "letter_s": [
+   84.131
+  ]
+ },
+ {
+  "idx": 202,
+  "word": "bubble?",
+  "start_s": 84.212,
+  "end_s": 84.584,
+  "duration_s": 0.372,
+  "letters": "bubble",
+  "letter_s": [
+   84.212,
+   84.247,
+   84.305,
+   84.34,
+   84.398,
+   84.444
+  ]
+ },
+ {
+  "idx": 203,
+  "word": "Go",
+  "start_s": 85.025,
+  "end_s": 85.129,
+  "duration_s": 0.104,
+  "letters": "go",
+  "letter_s": [
+   85.025,
+   85.083
+  ]
+ },
+ {
+  "idx": 204,
+  "word": "back",
+  "start_s": 85.176,
+  "end_s": 85.292,
+  "duration_s": 0.116,
+  "letters": "back",
+  "letter_s": [
+   85.176,
+   85.199,
+   85.222,
+   85.257
+  ]
+ },
+ {
+  "idx": 205,
+  "word": "to",
+  "start_s": 85.327,
+  "end_s": 85.373,
+  "duration_s": 0.046,
+  "letters": "to",
+  "letter_s": [
+   85.327,
+   85.35
+  ]
+ },
+ {
+  "idx": 206,
+  "word": "the",
+  "start_s": 85.408,
+  "end_s": 85.478,
+  "duration_s": 0.07,
+  "letters": "the",
+  "letter_s": [
+   85.408,
+   85.431,
+   85.454
+  ]
+ },
+ {
+  "idx": 207,
+  "word": "lemonade",
+  "start_s": 85.513,
+  "end_s": 85.872,
+  "duration_s": 0.359,
+  "letters": "lemonade",
+  "letter_s": [
+   85.513,
+   85.547,
+   85.594,
+   85.64,
+   85.675,
+   85.721,
+   85.78,
+   85.838
+  ]
+ },
+ {
+  "idx": 208,
+  "word": "stand.",
+  "start_s": 85.896,
+  "end_s": 86.209,
+  "duration_s": 0.313,
+  "letters": "stand",
+  "letter_s": [
+   85.896,
+   85.93,
+   85.989,
+   86.081,
+   86.116
+  ]
+ },
+ {
+  "idx": 209,
+  "word": "The",
+  "start_s": 86.639,
+  "end_s": 86.766,
+  "duration_s": 0.127,
+  "letters": "the",
+  "letter_s": [
+   86.639,
+   86.685,
+   86.732
+  ]
+ },
+ {
+  "idx": 210,
+  "word": "circle",
+  "start_s": 86.824,
+  "end_s": 87.15,
+  "duration_s": 0.326,
+  "letters": "circle",
+  "letter_s": [
+   86.824,
+   86.882,
+   86.941,
+   86.987,
+   87.057,
+   87.115
+  ]
+ },
+ {
+  "idx": 211,
+  "word": "isn't",
+  "start_s": 87.184,
+  "end_s": 87.37,
+  "duration_s": 0.186,
+  "letters": "isnt",
+  "letter_s": [
+   87.184,
+   87.231,
+   87.266,
+   87.335
+  ]
+ },
+ {
+  "idx": 212,
+  "word": "the",
+  "start_s": 87.405,
+  "end_s": 87.475,
+  "duration_s": 0.07,
+  "letters": "the",
+  "letter_s": [
+   87.405,
+   87.428,
+   87.451
+  ]
+ },
+ {
+  "idx": 213,
+  "word": "problem.",
+  "start_s": 87.509,
+  "end_s": 87.939,
+  "duration_s": 0.43,
+  "letters": "problem",
+  "letter_s": [
+   87.509,
+   87.556,
+   87.626,
+   87.695,
+   87.765,
+   87.811,
+   87.869
+  ]
+ },
+ {
+  "idx": 214,
+  "word": "It",
+  "start_s": 88.508,
+  "end_s": 88.624,
+  "duration_s": 0.116,
+  "letters": "it",
+  "letter_s": [
+   88.508,
+   88.578
+  ]
+ },
+ {
+  "idx": 215,
+  "word": "works",
+  "start_s": 88.659,
+  "end_s": 88.856,
+  "duration_s": 0.197,
+  "letters": "works",
+  "letter_s": [
+   88.659,
+   88.694,
+   88.717,
+   88.752,
+   88.81
+  ]
+ },
+ {
+  "idx": 216,
+  "word": "perfectly,",
+  "start_s": 88.914,
+  "end_s": 89.39,
+  "duration_s": 0.476,
+  "letters": "perfectly",
+  "letter_s": [
+   88.914,
+   88.972,
+   89.03,
+   89.077,
+   89.135,
+   89.181,
+   89.216,
+   89.274,
+   89.344
+  ]
+ },
+ {
+  "idx": 217,
+  "word": "as",
+  "start_s": 89.448,
+  "end_s": 89.518,
+  "duration_s": 0.07,
+  "letters": "as",
+  "letter_s": [
+   89.448,
+   89.495
+  ]
+ },
+ {
+  "idx": 218,
+  "word": "long",
+  "start_s": 89.576,
+  "end_s": 89.727,
+  "duration_s": 0.151,
+  "letters": "long",
+  "letter_s": [
+   89.576,
+   89.611,
+   89.669,
+   89.704
+  ]
+ },
+ {
+  "idx": 219,
+  "word": "as",
+  "start_s": 89.762,
+  "end_s": 89.82,
+  "duration_s": 0.058,
+  "letters": "as",
+  "letter_s": [
+   89.762,
+   89.785
+  ]
+ },
+ {
+  "idx": 220,
+  "word": "somebody,",
+  "start_s": 89.855,
+  "end_s": 90.215,
+  "duration_s": 0.36,
+  "letters": "somebody",
+  "letter_s": [
+   89.855,
+   89.889,
+   89.936,
+   89.971,
+   90.006,
+   90.052,
+   90.087,
+   90.133
+  ]
+ },
+ {
+  "idx": 221,
+  "word": "someday,",
+  "start_s": 90.435,
+  "end_s": 90.9,
+  "duration_s": 0.465,
+  "letters": "someday",
+  "letter_s": [
+   90.435,
+   90.505,
+   90.563,
+   90.621,
+   90.679,
+   90.725,
+   90.807
+  ]
+ },
+ {
+  "idx": 222,
+  "word": "buys",
+  "start_s": 91.085,
+  "end_s": 91.306,
+  "duration_s": 0.221,
+  "letters": "buys",
+  "letter_s": [
+   91.085,
+   91.155,
+   91.201,
+   91.259
+  ]
+ },
+ {
+  "idx": 223,
+  "word": "the",
+  "start_s": 91.341,
+  "end_s": 91.41,
+  "duration_s": 0.069,
+  "letters": "the",
+  "letter_s": [
+   91.341,
+   91.364,
+   91.387
+  ]
+ },
+ {
+  "idx": 224,
+  "word": "lemonade.",
+  "start_s": 91.457,
+  "end_s": 91.91,
+  "duration_s": 0.453,
+  "letters": "lemonade",
+  "letter_s": [
+   91.457,
+   91.492,
+   91.538,
+   91.585,
+   91.619,
+   91.677,
+   91.735,
+   91.782
+  ]
+ }
+]

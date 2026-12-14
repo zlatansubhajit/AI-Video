@@ -4,8 +4,9 @@ import { cancelRender, continueRender, delayRender, staticFile } from "remotion"
 import { loadAssetSet } from "../cutout/manifest";
 import { loadTextures, TextureBank } from "../cutout/textures";
 import type { AssetSet } from "../cutout/types";
+import { loadModels, ModelBank } from "../world/models";
 
-export type V3Assets = { set: AssetSet; bank: TextureBank };
+export type V3Assets = { set: AssetSet; bank: TextureBank; models: ModelBank };
 
 const FONTS: [string, string, string][] = [
   ["Fredoka", "fonts/fredoka-latin-600-normal.woff2", "600"],
@@ -36,8 +37,10 @@ export const useV3Assets = (slug: string | undefined, need: (set: AssetSet) => s
     let alive = true;
     (async () => {
       const set = await loadAssetSet(slug);
-      const [bank] = await Promise.all([loadTextures(set, need(set)), loadFonts()]);
-      if (alive) setData({ set, bank });
+      const ids = need(set);
+      const isModel = (id: string) => set.assets[id]?.kind === "model";
+      const [bank, models] = await Promise.all([loadTextures(set, ids.filter((id) => !isModel(id))), loadModels(set, ids.filter(isModel)), loadFonts()]);
+      if (alive) setData({ set, bank, models });
     })().catch((e) => cancelRender(e));
     return () => {
       alive = false;

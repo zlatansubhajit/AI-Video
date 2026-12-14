@@ -1,0 +1,1045 @@
+[
+ {
+  "idx": 0,
+  "word": "Now",
+  "start_s": 0.0,
+  "end_s": 0.32,
+  "duration_s": 0.32
+ },
+ {
+  "idx": 1,
+  "word": "swap",
+  "start_s": 0.32,
+  "end_s": 0.62,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 2,
+  "word": "the",
+  "start_s": 0.62,
+  "end_s": 0.82,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 3,
+  "word": "squeezers",
+  "start_s": 0.82,
+  "end_s": 1.16,
+  "duration_s": 0.34
+ },
+ {
+  "idx": 4,
+  "word": "for",
+  "start_s": 1.16,
+  "end_s": 1.4,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 5,
+  "word": "computer",
+  "start_s": 1.4,
+  "end_s": 1.76,
+  "duration_s": 0.36
+ },
+ {
+  "idx": 6,
+  "word": "chips.",
+  "start_s": 1.76,
+  "end_s": 2.1,
+  "duration_s": 0.34
+ },
+ {
+  "idx": 7,
+  "word": "Nvidia",
+  "start_s": 2.74,
+  "end_s": 2.86,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 8,
+  "word": "makes",
+  "start_s": 2.86,
+  "end_s": 3.22,
+  "duration_s": 0.36
+ },
+ {
+  "idx": 9,
+  "word": "the",
+  "start_s": 3.22,
+  "end_s": 3.46,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 10,
+  "word": "chips.",
+  "start_s": 3.46,
+  "end_s": 3.76,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 11,
+  "word": "OpenAI",
+  "start_s": 4.26,
+  "end_s": 4.7,
+  "duration_s": 0.44
+ },
+ {
+  "idx": 12,
+  "word": "makes",
+  "start_s": 4.7,
+  "end_s": 5.12,
+  "duration_s": 0.42
+ },
+ {
+  "idx": 13,
+  "word": "ChatGPT.",
+  "start_s": 5.12,
+  "end_s": 5.78,
+  "duration_s": 0.66
+ },
+ {
+  "idx": 14,
+  "word": "That",
+  "start_s": 6.3,
+  "end_s": 6.42,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 15,
+  "word": "hundred-billion-dollar",
+  "start_s": 6.42,
+  "end_s": 7.1,
+  "duration_s": 0.68
+ },
+ {
+  "idx": 16,
+  "word": "plan",
+  "start_s": 7.1,
+  "end_s": 7.6,
+  "duration_s": 0.5
+ },
+ {
+  "idx": 17,
+  "word": "was",
+  "start_s": 7.6,
+  "end_s": 7.82,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 18,
+  "word": "only",
+  "start_s": 7.82,
+  "end_s": 8.14,
+  "duration_s": 0.32
+ },
+ {
+  "idx": 19,
+  "word": "a",
+  "start_s": 8.14,
+  "end_s": 8.3,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 20,
+  "word": "letter",
+  "start_s": 8.3,
+  "end_s": 8.48,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 21,
+  "word": "of",
+  "start_s": 8.48,
+  "end_s": 8.62,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 22,
+  "word": "intent,",
+  "start_s": 8.62,
+  "end_s": 8.92,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 23,
+  "word": "and",
+  "start_s": 9.22,
+  "end_s": 9.32,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 24,
+  "word": "it",
+  "start_s": 9.32,
+  "end_s": 9.42,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 25,
+  "word": "never",
+  "start_s": 9.42,
+  "end_s": 9.62,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 26,
+  "word": "happened",
+  "start_s": 9.62,
+  "end_s": 9.96,
+  "duration_s": 0.34
+ },
+ {
+  "idx": 27,
+  "word": "as",
+  "start_s": 9.96,
+  "end_s": 10.14,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 28,
+  "word": "announced.",
+  "start_s": 10.14,
+  "end_s": 10.46,
+  "duration_s": 0.32
+ },
+ {
+  "idx": 29,
+  "word": "Nvidia",
+  "start_s": 10.98,
+  "end_s": 11.26,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 30,
+  "word": "reportedly",
+  "start_s": 11.26,
+  "end_s": 11.74,
+  "duration_s": 0.48
+ },
+ {
+  "idx": 31,
+  "word": "agreed",
+  "start_s": 11.74,
+  "end_s": 12.12,
+  "duration_s": 0.38
+ },
+ {
+  "idx": 32,
+  "word": "to",
+  "start_s": 12.12,
+  "end_s": 12.3,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 33,
+  "word": "put",
+  "start_s": 12.3,
+  "end_s": 12.42,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 34,
+  "word": "in",
+  "start_s": 12.42,
+  "end_s": 12.52,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 35,
+  "word": "about",
+  "start_s": 12.52,
+  "end_s": 12.7,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 36,
+  "word": "thirty",
+  "start_s": 12.7,
+  "end_s": 12.96,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 37,
+  "word": "billion",
+  "start_s": 12.96,
+  "end_s": 13.22,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 38,
+  "word": "instead.",
+  "start_s": 13.22,
+  "end_s": 13.7,
+  "duration_s": 0.48
+ },
+ {
+  "idx": 39,
+  "word": "That",
+  "start_s": 14.08,
+  "end_s": 14.26,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 40,
+  "word": "sounds",
+  "start_s": 14.26,
+  "end_s": 14.52,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 41,
+  "word": "like",
+  "start_s": 14.52,
+  "end_s": 14.74,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 42,
+  "word": "the",
+  "start_s": 14.74,
+  "end_s": 14.88,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 43,
+  "word": "careful",
+  "start_s": 14.88,
+  "end_s": 15.14,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 44,
+  "word": "version.",
+  "start_s": 15.14,
+  "end_s": 15.52,
+  "duration_s": 0.38
+ },
+ {
+  "idx": 45,
+  "word": "But",
+  "start_s": 15.86,
+  "end_s": 16.0,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 46,
+  "word": "in",
+  "start_s": 16.0,
+  "end_s": 16.16,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 47,
+  "word": "August",
+  "start_s": 16.16,
+  "end_s": 16.38,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 48,
+  "word": "2026",
+  "start_s": 16.38,
+  "end_s": 17.58,
+  "duration_s": 1.2
+ },
+ {
+  "idx": 49,
+  "word": "came",
+  "start_s": 17.58,
+  "end_s": 17.88,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 50,
+  "word": "a",
+  "start_s": 17.88,
+  "end_s": 18.06,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 51,
+  "word": "much",
+  "start_s": 18.06,
+  "end_s": 18.22,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 52,
+  "word": "bigger",
+  "start_s": 18.22,
+  "end_s": 18.54,
+  "duration_s": 0.32
+ },
+ {
+  "idx": 53,
+  "word": "promise.",
+  "start_s": 18.54,
+  "end_s": 18.9,
+  "duration_s": 0.36
+ },
+ {
+  "idx": 54,
+  "word": "And",
+  "start_s": 19.4,
+  "end_s": 19.5,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 55,
+  "word": "to",
+  "start_s": 19.5,
+  "end_s": 19.6,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 56,
+  "word": "see",
+  "start_s": 19.6,
+  "end_s": 19.78,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 57,
+  "word": "how",
+  "start_s": 19.78,
+  "end_s": 19.94,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 58,
+  "word": "it",
+  "start_s": 19.94,
+  "end_s": 20.04,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 59,
+  "word": "works,",
+  "start_s": 20.04,
+  "end_s": 20.28,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 60,
+  "word": "Mia",
+  "start_s": 20.74,
+  "end_s": 20.82,
+  "duration_s": 0.08
+ },
+ {
+  "idx": 61,
+  "word": "needs",
+  "start_s": 20.82,
+  "end_s": 21.18,
+  "duration_s": 0.36
+ },
+ {
+  "idx": 62,
+  "word": "a",
+  "start_s": 21.18,
+  "end_s": 21.36,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 63,
+  "word": "landlord.",
+  "start_s": 21.36,
+  "end_s": 21.68,
+  "duration_s": 0.32
+ },
+ {
+  "idx": 64,
+  "word": "\"She's",
+  "start_s": 22.2,
+  "end_s": 22.4,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 65,
+  "word": "never",
+  "start_s": 22.4,
+  "end_s": 22.6,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 66,
+  "word": "run",
+  "start_s": 22.6,
+  "end_s": 22.84,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 67,
+  "word": "a",
+  "start_s": 22.84,
+  "end_s": 22.98,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 68,
+  "word": "shop.",
+  "start_s": 22.98,
+  "end_s": 23.2,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 69,
+  "word": "What",
+  "start_s": 23.62,
+  "end_s": 23.7,
+  "duration_s": 0.08
+ },
+ {
+  "idx": 70,
+  "word": "if",
+  "start_s": 23.7,
+  "end_s": 23.8,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 71,
+  "word": "she",
+  "start_s": 23.8,
+  "end_s": 23.92,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 72,
+  "word": "can't",
+  "start_s": 23.92,
+  "end_s": 24.22,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 73,
+  "word": "pay",
+  "start_s": 24.22,
+  "end_s": 24.4,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 74,
+  "word": "the",
+  "start_s": 24.4,
+  "end_s": 24.56,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 75,
+  "word": "rent?\"",
+  "start_s": 24.56,
+  "end_s": 24.76,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 76,
+  "word": "\"Then",
+  "start_s": 25.26,
+  "end_s": 25.42,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 77,
+  "word": "send",
+  "start_s": 25.42,
+  "end_s": 25.6,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 78,
+  "word": "me",
+  "start_s": 25.6,
+  "end_s": 25.78,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 79,
+  "word": "the",
+  "start_s": 25.78,
+  "end_s": 25.9,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 80,
+  "word": "bill.\"",
+  "start_s": 25.9,
+  "end_s": 26.1,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 81,
+  "word": "Lenny",
+  "start_s": 26.78,
+  "end_s": 26.82,
+  "duration_s": 0.04
+ },
+ {
+  "idx": 82,
+  "word": "hasn't",
+  "start_s": 26.813,
+  "end_s": 27.24,
+  "duration_s": 0.427
+ },
+ {
+  "idx": 83,
+  "word": "spent",
+  "start_s": 27.24,
+  "end_s": 27.38,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 84,
+  "word": "a",
+  "start_s": 27.38,
+  "end_s": 27.6,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 85,
+  "word": "dollar.",
+  "start_s": 27.6,
+  "end_s": 27.82,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 86,
+  "word": "But",
+  "start_s": 28.28,
+  "end_s": 28.48,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 87,
+  "word": "his",
+  "start_s": 28.48,
+  "end_s": 28.62,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 88,
+  "word": "name",
+  "start_s": 28.62,
+  "end_s": 28.84,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 89,
+  "word": "is",
+  "start_s": 28.84,
+  "end_s": 29.02,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 90,
+  "word": "on",
+  "start_s": 29.02,
+  "end_s": 29.2,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 91,
+  "word": "the",
+  "start_s": 29.2,
+  "end_s": 29.32,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 92,
+  "word": "lease",
+  "start_s": 29.32,
+  "end_s": 29.52,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 93,
+  "word": "now.",
+  "start_s": 29.52,
+  "end_s": 29.84,
+  "duration_s": 0.32
+ },
+ {
+  "idx": 94,
+  "word": "That's",
+  "start_s": 30.0,
+  "end_s": 30.4,
+  "duration_s": 0.4
+ },
+ {
+  "idx": 95,
+  "word": "called",
+  "start_s": 30.4,
+  "end_s": 30.64,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 96,
+  "word": "a",
+  "start_s": 30.64,
+  "end_s": 30.78,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 97,
+  "word": "guarantee.",
+  "start_s": 30.78,
+  "end_s": 31.24,
+  "duration_s": 0.46
+ },
+ {
+  "idx": 98,
+  "word": "Nvidia",
+  "start_s": 31.78,
+  "end_s": 31.98,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 99,
+  "word": "agreed",
+  "start_s": 31.98,
+  "end_s": 32.44,
+  "duration_s": 0.46
+ },
+ {
+  "idx": 100,
+  "word": "to",
+  "start_s": 32.44,
+  "end_s": 32.66,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 101,
+  "word": "stand",
+  "start_s": 32.66,
+  "end_s": 32.9,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 102,
+  "word": "behind",
+  "start_s": 32.9,
+  "end_s": 33.24,
+  "duration_s": 0.34
+ },
+ {
+  "idx": 103,
+  "word": "up",
+  "start_s": 33.24,
+  "end_s": 33.48,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 104,
+  "word": "to",
+  "start_s": 33.48,
+  "end_s": 33.68,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 105,
+  "word": "a",
+  "start_s": 33.68,
+  "end_s": 33.741,
+  "duration_s": 0.061
+ },
+ {
+  "idx": 106,
+  "word": "hundred",
+  "start_s": 33.741,
+  "end_s": 33.985,
+  "duration_s": 0.244
+ },
+ {
+  "idx": 107,
+  "word": "and",
+  "start_s": 33.985,
+  "end_s": 34.107,
+  "duration_s": 0.122
+ },
+ {
+  "idx": 108,
+  "word": "five",
+  "start_s": 34.107,
+  "end_s": 34.26,
+  "duration_s": 0.153
+ },
+ {
+  "idx": 109,
+  "word": "billion",
+  "start_s": 34.26,
+  "end_s": 35.06,
+  "duration_s": 0.8
+ },
+ {
+  "idx": 110,
+  "word": "dollars",
+  "start_s": 35.06,
+  "end_s": 35.14,
+  "duration_s": 0.08
+ },
+ {
+  "idx": 111,
+  "word": "of",
+  "start_s": 35.093,
+  "end_s": 35.62,
+  "duration_s": 0.527
+ },
+ {
+  "idx": 112,
+  "word": "OpenAI's",
+  "start_s": 35.62,
+  "end_s": 36.34,
+  "duration_s": 0.72
+ },
+ {
+  "idx": 113,
+  "word": "data",
+  "start_s": 36.34,
+  "end_s": 36.48,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 114,
+  "word": "center",
+  "start_s": 36.48,
+  "end_s": 36.82,
+  "duration_s": 0.34
+ },
+ {
+  "idx": 115,
+  "word": "leases.",
+  "start_s": 36.82,
+  "end_s": 37.1,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 116,
+  "word": "By",
+  "start_s": 37.64,
+  "end_s": 37.74,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 117,
+  "word": "its",
+  "start_s": 37.74,
+  "end_s": 37.86,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 118,
+  "word": "December",
+  "start_s": 37.86,
+  "end_s": 38.2,
+  "duration_s": 0.34
+ },
+ {
+  "idx": 119,
+  "word": "report,",
+  "start_s": 38.2,
+  "end_s": 38.66,
+  "duration_s": 0.46
+ },
+ {
+  "idx": 120,
+  "word": "it",
+  "start_s": 38.92,
+  "end_s": 39.02,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 121,
+  "word": "hadn't",
+  "start_s": 39.02,
+  "end_s": 39.24,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 122,
+  "word": "paid",
+  "start_s": 39.24,
+  "end_s": 39.38,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 123,
+  "word": "a",
+  "start_s": 39.38,
+  "end_s": 39.52,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 124,
+  "word": "cent",
+  "start_s": 39.52,
+  "end_s": 39.7,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 125,
+  "word": "on",
+  "start_s": 39.7,
+  "end_s": 39.88,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 126,
+  "word": "that",
+  "start_s": 39.88,
+  "end_s": 40.04,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 127,
+  "word": "promise.",
+  "start_s": 40.04,
+  "end_s": 40.36,
+  "duration_s": 0.32
+ },
+ {
+  "idx": 128,
+  "word": "And",
+  "start_s": 40.96,
+  "end_s": 41.08,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 129,
+  "word": "maybe",
+  "start_s": 41.08,
+  "end_s": 41.24,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 130,
+  "word": "it",
+  "start_s": 41.24,
+  "end_s": 41.42,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 131,
+  "word": "never",
+  "start_s": 41.42,
+  "end_s": 41.6,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 132,
+  "word": "will.",
+  "start_s": 41.6,
+  "end_s": 41.86,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 133,
+  "word": "But",
+  "start_s": 42.2,
+  "end_s": 42.32,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 134,
+  "word": "you",
+  "start_s": 42.32,
+  "end_s": 42.42,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 135,
+  "word": "won't",
+  "start_s": 42.42,
+  "end_s": 42.62,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 136,
+  "word": "find",
+  "start_s": 42.62,
+  "end_s": 42.78,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 137,
+  "word": "it",
+  "start_s": 42.78,
+  "end_s": 42.9,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 138,
+  "word": "in",
+  "start_s": 42.9,
+  "end_s": 43.0,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 139,
+  "word": "the",
+  "start_s": 43.0,
+  "end_s": 43.1,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 140,
+  "word": "sales",
+  "start_s": 43.1,
+  "end_s": 43.32,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 141,
+  "word": "notebook.",
+  "start_s": 43.32,
+  "end_s": 43.66,
+  "duration_s": 0.34
+ },
+ {
+  "idx": 142,
+  "word": "You",
+  "start_s": 44.06,
+  "end_s": 44.18,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 143,
+  "word": "have",
+  "start_s": 44.18,
+  "end_s": 44.32,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 144,
+  "word": "to",
+  "start_s": 44.32,
+  "end_s": 44.46,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 145,
+  "word": "read",
+  "start_s": 44.46,
+  "end_s": 44.6,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 146,
+  "word": "the",
+  "start_s": 44.6,
+  "end_s": 44.74,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 147,
+  "word": "small",
+  "start_s": 44.74,
+  "end_s": 44.96,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 148,
+  "word": "print.",
+  "start_s": 44.96,
+  "end_s": 45.2,
+  "duration_s": 0.24
+ }
+]

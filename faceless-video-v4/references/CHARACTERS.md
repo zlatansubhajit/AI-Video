@@ -64,6 +64,12 @@ Mix at least two in every cast so a line-up never looks cloned. Legs vary too: t
 standing height, 0.3-0.45, stored as the card's `legHD`), or per cast entry `legs` in `cast.ts`, which wins.
 The head always sits directly on the torso: a card with a neck or a gap is regenerated.
 
+Standing height (feet to head top, in head diameters): the reference figures stand about 3.5-4 heads. The engine
+lengthens a card's legs to at least 3.3 heads for adults and 3.1 for stout builds (`MIN_HD`, `cutout/Cutout2D.tsx`);
+kids are left alone. With a torso of about 2 heads (hip to head top) that means legs of 1.3-1.5 heads, a `legs`
+share of about 0.4-0.45 in a request; ask for that, not 0.3. A cast entry's own `legs` is used as written, so
+set it only for a deliberately short character.
+
 ## Library outfits
 
 | card | look |
@@ -76,7 +82,7 @@ The head always sits directly on the torso: a card with a neck or a gap is regen
 | boater_gent, redcoat_townsman, flatcap_man, blacksmith, oldman_bald | teal jacket and boater; red jacket; flat cap; leather apron; bald with side tufts |
 | kid_ginger, girl_pigtails | kids |
 
-Extras (drawn on top): `mst_*` moustaches, `glasses_round`, `beard_white`, `sack_mask_head`, `sack_mask_hand`.
+Extras (drawn on top): `mst_*` moustaches, `glasses_round`, `beard_white`, `sack_mask_head`, `sack_mask_hand`. A short solid beard that joins the sideburns is painted with the hair (`hair_thin_beard`), open round the mouth, so the drawn mouth stays visible. Code-drawn parts (`torso_sweater_argyle`, `hair_thin_beard`) have no part sheet: they live only in `assets_src/v4/lib/parts/`.
 The full list with prompts is `prompts/library.json`.
 
 ## Cast (`cast.ts`)
@@ -113,7 +119,7 @@ export const CAST: Record<string, CharacterDef> = {
 | `prop` | library prop id, or `null` for none |
 | `mask` | `false` removes the head mask |
 | `keys` | changes at anchors (any of the fields above) |
-| `speaks` | `[[wA, wB]]` word ranges this character says aloud (mouth flap) |
+| `speaks` | `[[wA, wB]]` word ranges this character says aloud: the engine lip-syncs them (see Faces) |
 | `lantern` / `lit` | carries a light / is lit by one (night) |
 | `fx` | `false` stops this actor's automatic particles |
 | `seed` | changes idle motion and blink timing |
@@ -141,7 +147,7 @@ its anchor after `ease` frames (so write the anchor of the moment the move lands
 | `handF` / `handB` | a gesture name, `[x, y]` HD from the hip (x forward, y up), `[gesture, dx, dy]`, or `null` (back to the action's arm) | 8 f, gesture |
 | `head` | `{ tilt: deg (+ back), nod: -1..1 (+ down), turn: -1..1 (face slides toward screen right) }` | 6 f, smooth |
 | `lean` | degrees forward, on top of the action | 6 f, smooth |
-| `eyes` / `brows` / `mouth` | a feature id, or `"left/right"` (`brows: "brow_flat/brow_raised"` = one brow up); `null` clears | instant |
+| `eyes` / `brows` / `mouth` | a feature id, or `"left/right"` (`brows: "brow_flat/brow_raised"` = one brow up); the next `expr` clears it, so does `null`. `mouth` is for silent moments only: while the character speaks, speech wins | instant |
 | `blink` | `true`: one blink starting at the key | |
 | `prop` + `propHand` / `propTilt` / `propBehind` | which hand holds it, tilt in degrees (+ tips forward, eased), drawn behind the body | instant / 6 f |
 | `ease`, `style` | frames to arrive; `gesture` (2-3 f anticipation, ease-out, 1-2 f overshoot, settle), `smooth`, `snap` | |
@@ -189,8 +195,33 @@ eyes.
 
 ## Faces
 
-Expressions swap instantly. Land them 0-2 frames before the stressed word (`at: "w13-2"`); change them on every
-phrase (about every 1-1.5 s for the speaker), never mid-word. Override single features with part keys. Blinks and breathing are automatic. The narrator is off screen: only `speaks` flaps a mouth.
+The eyes and the mouth are two separate channels (LOOK_TARGETS.md "Faces").
+
+- **The expression owns the eyes, brows, emote and body**, plus the resting mouth of a silent character. Land it 0-2
+  frames before the key word (`at: "w13-2"`), never mid-word, and hold it for the phrase: one to three changes in a
+  spoken line, each on the word that turns the feeling ("explode", "dead"), not on every word.
+- **Speech owns the mouth.** Inside `speaks` the engine draws the mouth from the letters of the words
+  (`cutout/visemes.ts`, `cutout/mouth.ts`): shut on m/b/p, pucker, O, wide open, clenched, lip bite. Never key
+  `mouth` to fake talking. Changing `expr` in the middle of a line is safe: the mouth goes on talking.
+- **The mood colours the spoken mouth** (`moods` and `mood` in expressions.json): flat, smile, smirk, frown, snarl
+  (wide, teeth, corners down), gasp. A new expression needs a row in `mood`.
+- After a line the speaker keeps a closed mouth until the next `expr` or `mouth` key, so key the face that follows.
+- **Blinks** are automatic, four frames, and never touch the mouth. A calm change hides behind a blink (brows and
+  eyes swap while the lids are shut); the expressions in `snap` (shock, scared, small_surprise, angry_yell,
+  yell_happy) hit on their frame without one.
+- Silent characters act with the same two channels: keep `eyes`/`brows` and change only `mouth` (a smirk, a
+  swallow), or the other way round, instead of swapping the whole `expr`.
+- A feature sprite is drawn for the **screen-left** eye (its nose side is the right edge); the engine mirrors it for
+  the other one. A sprite drawn the other way turns anger into sorrow.
+- The narrator is off screen: only `speaks` moves a mouth to words.
+
+```ts
+// "A bomb that doesn't even explode? Get out of my tent." Two changes; the mouth needs no key at all.
+{ id: "captain", expr: "smug", speaks: [[40, 50]], keys: [
+  { at: "w45-1", expr: "shock" },        // "explode?": eyes snap wide
+  { at: "w46-1", expr: "angry_yell" },   // "Get out": brows slam down
+] }
+```
 
 | expr | eyes | brows | mouth | emote |
 |---|---|---|---|---|
@@ -202,6 +233,7 @@ phrase (about every 1-1.5 s for the speaker), never mid-word. Override single fe
 | wink | one arc, one dot | one raised | wide smile | |
 | calm_closed | closed lines | flat | smile | |
 | skeptical | sideways | one raised | dash | |
+| curious | wide dots | one high arc | small o | leans in 6: a puzzled question, not anger |
 | small_surprise | dots | raised | small o | |
 | shock | big white circles | high arcs | big O | |
 | scared | big, small pupils | worried | gritted teeth | sweat drop |
@@ -240,6 +272,11 @@ Crowd actions: dig, spoon_dig, swing_pick. Rebake after adding a library charact
 `docker compose run --rm remotion python3 scripts/v3/bake_crowd.py`.
 
 Keep the far draft crowd at or below about 80 for render time.
+
+Crowds and armies sit in the same light as the cast (`cutout/crowdShade.ts`): the scene tint with the cards'
+normalisation, the shadow floor where a cast shadow falls on them (they receive shadows, so rear army rows sit in the
+front rows' shade), the torso gradient toward the sun side and the lavender far side. Banners take the same light.
+Never tint a crowd by hand in a shot. Check: V3WorldTest 4 (aerial diggers) and 9 (army in golden light).
 
 ## New characters
 

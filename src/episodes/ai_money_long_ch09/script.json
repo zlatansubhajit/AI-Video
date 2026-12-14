@@ -1,0 +1,186 @@
+{
+ "slug": "ai_money_long_ch09",
+ "voice": {
+  "elevenlabs": {
+   "speed": 0.95,
+   "voices": {
+    "stranger": "Xb7hH8MSUJpSbSDYk0k2",
+    "mia": "cgSgspJ2msm6clMCkdW9",
+    "lenny": "iP95p4xoKVk53GoZ742B"
+   }
+  },
+  "voicestudio": {
+   "voice": "expr-voice-4-m",
+   "speed": 1.3,
+   "voices": {
+    "stranger": "expr-voice-5-f",
+    "mia": "expr-voice-2-f",
+    "lenny": "expr-voice-2-m"
+   }
+  },
+  "GAP": 0.35,
+  "QUOTE_GAP": 0.35,
+  "PAUSE_MAX": 0.4,
+  "PAUSE_TO": 0.32,
+  "PACE_MIN": 2.1,
+  "PACE_MAX": 4.2,
+  "PACE_TARGET": 3
+ },
+ "narration": "So, is it genius, or a bubble? Here's the question I promised you. Is any of this money coming from outside the circle?\n\nYou can check it in three places. Are customers paying with money they earned, or money the seller gave them? Is the lemonade growing faster than the bill? And whose name is on the lease?\n\nThat last one may get easier to see. In Washington, senators from both parties want companies to show how all this building is paid for. For now, it's only a proposal.\n\nBack on the street, the rain has stopped. And somebody new walks around the corner.\n\n[voice:stranger] \"One lemonade, please.\"\n\n[voice:mia] \"That's one dollar.\"\n\n[voice:lenny] \"One dollar? That's it?\"\n\nBut look at that dollar. It didn't come from Lenny. It didn't come from Rita. It's the smallest bill in this whole story, and it's the one everybody has been waiting for.\n\nThe circle isn't the problem. It works perfectly, as long as somebody, someday, buys the lemonade.",
+ "shots": [
+  {
+   "id": "genius",
+   "words": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "question",
+   "words": [
+    7,
+    12
+   ]
+  },
+  {
+   "id": "outside",
+   "words": [
+    13,
+    22
+   ]
+  },
+  {
+   "id": "three",
+   "words": [
+    23,
+    29
+   ]
+  },
+  {
+   "id": "earned",
+   "words": [
+    30,
+    42
+   ]
+  },
+  {
+   "id": "growing",
+   "words": [
+    43,
+    50
+   ]
+  },
+  {
+   "id": "whose_name",
+   "words": [
+    51,
+    57
+   ]
+  },
+  {
+   "id": "easier",
+   "words": [
+    58,
+    65
+   ]
+  },
+  {
+   "id": "washington",
+   "words": [
+    66,
+    82
+   ]
+  },
+  {
+   "id": "proposal",
+   "words": [
+    83,
+    88
+   ]
+  },
+  {
+   "id": "stopped",
+   "words": [
+    89,
+    96
+   ]
+  },
+  {
+   "id": "corner",
+   "words": [
+    97,
+    103
+   ]
+  },
+  {
+   "id": "one_please",
+   "words": [
+    104,
+    106
+   ]
+  },
+  {
+   "id": "one_dollar",
+   "words": [
+    107,
+    109
+   ]
+  },
+  {
+   "id": "thats_it",
+   "words": [
+    110,
+    113
+   ]
+  },
+  {
+   "id": "look",
+   "words": [
+    114,
+    118
+   ]
+  },
+  {
+   "id": "not_lenny",
+   "words": [
+    119,
+    123
+   ]
+  },
+  {
+   "id": "not_rita",
+   "words": [
+    124,
+    128
+   ]
+  },
+  {
+   "id": "smallest",
+   "words": [
+    129,
+    136
+   ]
+  },
+  {
+   "id": "waiting",
+   "words": [
+    137,
+    145
+   ]
+  },
+  {
+   "id": "works",
+   "words": [
+    146,
+    153
+   ]
+  },
+  {
+   "id": "someday",
+   "words": [
+    154,
+    161
+   ]
+  }
+ ]
+}

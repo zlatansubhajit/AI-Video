@@ -18,6 +18,8 @@ services:
       - ./out:/app/out
       - ./build:/app/build
       - remotion_tmp:/tmp/remotion
+      # the user's 3D model library (faceless-video-v4/references/MODELS.md), read by scripts/v4/models.mjs
+      - ${MODEL_LIB:-../Temp/assets/models}:/modellib:ro
     working_dir: /app
 
   # Hardware-accelerated NVIDIA GPU renderer (GTX 1650 via WSL2).
@@ -61,6 +63,8 @@ services:
       - ./out:/app/out
       - ./build:/app/build
       - remotion_tmp:/tmp/remotion
+      # the user's 3D model library (faceless-video-v4/references/MODELS.md), read by scripts/v4/models.mjs
+      - ${MODEL_LIB:-../Temp/assets/models}:/modellib:ro
       - /usr/lib/wsl:/usr/lib/wsl:ro
     working_dir: /app
 

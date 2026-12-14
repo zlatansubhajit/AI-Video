@@ -82,6 +82,42 @@ export const CITY = {
 /** dark alley: half lane width, the street lamp (arm end 0.3 m toward -x) and the spot of light on the ground */
 export const ALLEY = { halfWidth: 1.5, lamp: [0.6, 3.2, -1] as [number, number, number], bill: [0, 0, 0] as [number, number, number] };
 
+/** casino (casino_booth, casino_doors): desk top y, leather chair, monitor wall face x, centre screen, staff door, front glass doors (z), push-bar side of the right leaf */
+export const BOOTH = { deskY: 0.78, chair: [0.35, 0, 0.45] as [number, number, number], wallX: -1.7, screen: [-1.69, 1.6, 0.9] as [number, number, number], glassZ: -1.6 };
+export const CASINO = { staffDoor: [-4.4, 0, -13] as [number, number, number], doorZ: -13, door: [0.66, 0, -13] as [number, number, number], aisle: -11 };
+/** vault set: gold floor logo (vault only), the CCTV corner camera, round door z; the replica's film camera on a tripod */
+export const VAULT = { logo: [0, 0, -1.5] as [number, number, number], cctv: [2.4, 2.8, -5.6] as [number, number, number], doorZ: -6, front: 3 };
+export const REPLICA = { camera: [1.4, 0, 6.2] as [number, number, number], table: [-4.8, 0, 4.6] as [number, number, number] };
+/** getaway van interior: benches at x +-0.65, rear windows at z -2.2 */
+export const VAN = { benchX: 0.45, rearZ: -2.2 };
+
+/** tower base: near pier's front corner, far pier corner, bolt plate, rust, axis z, café kiosk and tables [x,z] */
+export const TOWER = { pier: [-2.4, 0, -1.2] as [number, number, number], pierR: [38.4, 0, -1.2] as [number, number, number], bolt: [-2.3, 1.3, -1.0] as [number, number, number], rust: [-3, 6, -3] as [number, number, number], axisZ: -22, kiosk: [7.5, 0, -0.5] as [number, number, number], cafeA: [5.6, 3.0] as [number, number], cafeB: [7.0, 1.6] as [number, number], cafeChairs: [[5.0, 3.0, 1], [6.2, 3.0, -1], [6.75, 1.15, 1]] as [number, number, number][] };
+/** hotel salon: room x -4.5..4.5, z -5..3; long table x 0.6, z -3.6..0.6; doors x 3.0 on the back wall */
+export const SALON = { x0: -4.5, x1: 4.5, z0: -5, z1: 3, h: 4.2, deskX: -2.2, deskZ: -3.35, deskSeatZ: -4.45, seatL: -0.45, seatR: 1.65, winL: -2.6, winR: 0.6, doorX: 3.0, tableX: 0.6, tableZ0: -3.6, tableZ1: 0.6, tableY: 0.76 };
+/** harbour: dock edge z, ship hull side z, lower deck rail */
+export const HARBOUR = { dockZ: -3.5, hullZ: -4.2, railY: 4.2, railAt: [0.4, 4.2, -4.6] as [number, number, number] };
+
+/** phulera panchayat yard (doom_lands_in_phulera): road z 0.5..4.5, yard z -5.5..0.5, office front wall z -5.5 (x -5..5),
+ *  table and three red plastic chairs (seated actors stand at the chair points at floor level), tank stand, neem, pump, streetlight */
+export const PHULERA = {
+  roadMark: [0, 0, 1.4] as [number, number, number],
+  table: [0, 0.75, -1.4] as [number, number, number],
+  tableSize: [0.95, 0.6] as [number, number],
+  chairSachiv: [0, 0, -2.0] as [number, number, number],
+  chairPradhan: [-0.8, 0, -1.3] as [number, number, number],
+  chairVikas: [0.8, 0, -1.5] as [number, number, number],
+  seatY: 0.47,
+  officeZ: -5.5,
+  tank: [4.5, 0, -9] as [number, number, number],
+  tankTop: [4.5, 11, -9] as [number, number, number],
+  neem: [-4.8, 0, -2.5] as [number, number, number],
+  pump: [-2.8, 0, -0.6] as [number, number, number],
+  streetlight: [2.0, 0, 0.9] as [number, number, number],
+  peepal: [4.5, 0, 10] as [number, number, number],
+  houses: [[-7, 0, 13], [8, 0, 16]] as [number, number, number][],
+};
+
 export const ANCHORS: Record<string, [number, number, number]> = {
   sign: [0, 0, 0],
   porch_chair: [PORCH_AT.x + CHAIR.x, DECK_Y, PORCH_AT.z + CHAIR.z],
@@ -128,4 +164,36 @@ export const ANCHORS: Record<string, [number, number, number]> = {
   sweep_spot: CITY.sweep,
   commander_spot: CITY.commander,
   bill_spot: ALLEY.bill,
+  /** tower base */
+  tower_bolt: TOWER.bolt,
+  tower_rust: TOWER.rust,
+  limo_spot: [1.4, 0, -3.4],
+  limo_exit: [-14, 0, -6],
+  cafe_table_a: [TOWER.cafeA[0], 0, TOWER.cafeA[1]],
+  cafe_table_b: [TOWER.cafeB[0], 0, TOWER.cafeB[1]],
+  /** hotel salon */
+  salon_desk: [SALON.deskX, 0, SALON.deskSeatZ], // behind the desk: the seated card (drawn 0.45 m toward the lens) stays behind its back edge
+  salon_doors: [SALON.doorX, 0, -4.4],
+  salon_head: [0.6, 0, -4.1],
+  salon_seat_1: [SALON.seatL, 0, -2.8],
+  salon_seat_2: [SALON.seatL, 0, -1.5],
+  salon_seat_3: [SALON.seatL, 0, -0.2],
+  salon_seat_4: [SALON.seatR, 0, -2.8],
+  salon_seat_5: [SALON.seatR, 0, -1.5],
+  salon_seat_6: [SALON.seatR, 0, -0.2],
+  salon_phone: [3.8, 0, -2.6],
+  /** harbour */
+  ship_rail: HARBOUR.railAt,
+  dock_lamp: [2.6, 0, 0.6],
+  fish_crate: [-0.4, 0, 2.0],
+  /** desert: where the thumper stands */
+  thumper_spot: [-0.9, 0, 0],
+  /** phulera */
+  road_mark: PHULERA.roadMark,
+  phulera_table: PHULERA.table,
+  chair_sachiv: PHULERA.chairSachiv,
+  chair_pradhan: PHULERA.chairPradhan,
+  chair_vikas: PHULERA.chairVikas,
+  streetlight: PHULERA.streetlight,
+  tank_top: PHULERA.tankTop,
 };

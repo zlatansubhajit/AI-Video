@@ -1,0 +1,5 @@
+{"sounds": [
+{"name":"tiny_step","want":"one small footstep","sound":"step/heels","events":1},
+{"name":"page_rustle","want":"a sheet of paper turned","sound":"paper/page"},
+{"name":"flutter","want":"a sheet of paper crumpled lightly","sound":"paper/ball","seed":2}
+]}

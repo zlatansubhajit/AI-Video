@@ -2,14 +2,14 @@
  "BASE_BRANCH": "u/subhajit/faceless-v4",
  "engine": "elevenlabs",
  "fps": 30,
- "pace": 3.3,
+ "pace": 3.7,
  "voice": {
   "elevenlabs": {
    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
    "model_id": "eleven_multilingual_v2",
    "speed": 1.08,
    "quote_model": null,
-   "voices": {}
+   "voices": {"device": "XrExE9yKIg1WjnnlVkGX"}
   },
   "chatterbox": {
    "reference": null,
