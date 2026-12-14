@@ -103,12 +103,12 @@ Stills: frames 470 to 1190, every 60 (`bash scratch/look3.sh` in Docker, local f
 
 - `STORY_LONG.md`: 9 chapters, 1,389 words, about 9 minutes at the pilot's pace, with a storyboard and sources. Chapter 1 is the pilot's with one new line; the rest of the pilot text is spread over chapters 3 to 9.
 - Tools looked at: `explainer-video-skills` gave the method (one idea, one analogy, one stage; made for 30-90 s, so applied per chapter). `claude-animation-skills` is 9:16 and tested on macOS/Linux; the engine already has its whips, shake and Kokoro voice. Worth copying by hand: burst, dust puff, stars. `comfyui-mcp` needs a ComfyUI with more than this PC's 4 GB of video memory: not used.
-- Episodes `ai_money_long_ch01` to `_ch09`, art from `src/flat2d/art.mjs`. After a change in STORY_LONG.md run `node src/episodes/ai_money_circle/split_story.mjs` (writes each script.json; it drops the shots of a chapter whose words changed).
-- **Voice (the user's choice, 2026-12-14):** KittenTTS stock voices in the user's VoiceStudio (Docker, `C:\Users\subha\source\repos\VoiceStudio`). Narrator `expr-voice-3-m`; each character has another of the eight (`split_story.mjs`).
+- Episodes `ai_money_long_ch01` to `_ch09`, art from `src/flat2d/art.mjs`. After a change in STORY_LONG.md run `node crayon-explainer/scripts/split_story.mjs ai_money_circle` (writes each script.json; it drops the shots of a chapter whose words changed).
+- **Voice (the user's choice, 2026-12-14):** KittenTTS stock voices in the user's VoiceStudio (Docker, `C:\Users\subha\source\repos\VoiceStudio`). Narrator `expr-voice-3-m`; each character has another of the eight (`explainer.json`).
   Engine `voicestudio` in `tts_engines.py`: it sends respelled names ("Open AI", "Chat Gee Pee Tee") and curly apostrophes, or KittenTTS garbles them; check new names by transcribing the result.
   `bash scratch/vsloop.sh [chapters]` starts the server, records, restarts it after a crash (it segfaults now and then; finished clips are kept in `.tts_cache/voicestudio`) and stops it. Never clone the ElevenLabs voices: real people, no permission.
-- **After a new voice take:** align_words, build_timeline `--tail 0.8`, `node src/episodes/ai_money_circle/auto_cues.mjs <n>` (remotion container), cue_mix with `--cues public/audio/cues/ai_money_long`, render.
-- **Sound** is a draft made from the shots by `auto_cues.mjs`: the pilot's Earshot effects plus rain, knock, gavel, boo; music = the pilot's two loops.
+- **After a new voice take:** align_words, build_timeline `--tail 0.8`, `bash crayon-explainer/scripts/sound.sh ai_money_circle <n>` (remotion container), cue_mix with `--cues public/audio/cues/ai_money_long`, render.
+- **Sound** is a draft made from the shots by `crayon-explainer/scripts/cues.mjs`: the pilot's Earshot effects plus rain, knock, gavel, boo; music = the pilot's two loops.
 - The pilot's voice and music loops were made on the free ElevenLabs plan (no commercial use): make them again on the paid plan before publishing.
 - **Render on the GPU**, one chapter per call: `docker compose --profile gpu run --rm remotion-gpu npx remotion render ./build/site ai-money-long-ch0N[Draft] out/long_ch0N.mp4 --gl=angle-egl --concurrency=2`. A draft chapter takes about 80 s (CPU: 5 minutes or more).
   GPU files are limited-range bt601 without a label, CPU files full-range bt601: when joining, convert each chapter to bt709 and label it (the draft's chapters 1-6 are CPU, 7-9 GPU). Render the final all on the GPU.
@@ -125,13 +125,15 @@ Stills: frames 470 to 1190, every 60 (`bash scratch/look3.sh` in Docker, local f
 ## Draft 2 (2026-12-14)
 
 - Built for all nine chapters: voice, mascots, the two chapter 4 lines, music, mixes. The user approved chapter 1 and its music, then ordered the final: **`out/ai_money_circle_final.mp4`** (1920x1080, 7:07, -14.3 LUFS, all chapters on the GPU). To render again: delete the changed `out/long_final/ch0N.mp4` and run `bash scratch/final.sh` (local). `PUBLISH.md` and three thumbnails (`out/thumbnails/`, the last three shots of `ai-money-circle-look`) are made; the user chose `2_its_a_circle.png`. The user approved the text too. Huang is chief executive again and Nvidia is 5.06 % of the S&P 500 (both checked 2026-12-14). Next: the checks for publishing day (Huang's post, the facts), then `fv-promote`.
-- Voice: all nine chapters together are about 7:07, shorter than the 8 minutes planned. The speed (1.3) and pauses are in `split_story.mjs` and apply to every voice. Checked by transcription: no garbled words.
+- Voice: all nine chapters together are about 7:07, shorter than the 8 minutes planned. The speed (1.3) and pauses are in `explainer.json` and apply to every voice. Checked by transcription: no garbled words.
 - The pilot episodes keep the hats; the long chapters use `huang altman su amodei nadella`.
-- Music: the `TRACK` and `MUSIC` tables in `auto_cues.mjs` (mood, word where it starts, level, `null` = dead stop). New options in `cue_mix.py`: `rate`, `swell`, `own_level`, and mp3 names. The user likes it (heard in chapter 1).
+- Music: `music` in `explainer.json` and `crayon-explainer/scripts/moods.json` (mood, word where it starts, level, `null` = dead stop). New options in `cue_mix.py`: `rate`, `swell`, `own_level`, and mp3 names. The user likes it (heard in chapter 1).
 - Credits: `MUSIC_CREDITS.md`. No ElevenLabs sound is left in the long version.
 - Old scripts, shots and voice files of draft 1: `scratch/d1bak` (local).
 
 - **Flat art library (2026-12-14, the user's decision):** it lives on its own in `src/flat2d/` (drawing code, kit, README), separate from the cut-out library and the faceless skill. Do not add it to either, and do not run `fv-promote` for this video.
+
+- **The method is now the skill `crayon-explainer`** (folder of that name in the repo). Its scripts replace this video's own and `scratch/*.sh`; they rebuild all nine chapters byte for byte. Settings: `explainer.json`.
 
 Later: `script_build.py` and `story_lint.py` enforce Shorts limits (words, 6 cuts). `config.json` pace is 3.7 words/s and speed 1.08; this video needs about 2.47. Chapters are separate episodes, joined by a new `scripts/v4/stitch_chapters.py`.
 

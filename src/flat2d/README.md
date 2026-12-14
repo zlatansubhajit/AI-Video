@@ -1,7 +1,7 @@
 # Flat 2D library
 
 The flat cartoon look of "The AI Money Circle" (16:9). Everything is drawn in code, so it is separate from the cut-out library
-(`public/assets/v3/lib`) and from the faceless skill. The worked example is `src/episodes/ai_money_long_ch01`.
+(`public/assets/v3/lib`) and from the faceless skill. The `crayon-explainer` skill makes whole videos with it. The worked example is `src/episodes/ai_money_long_ch01`.
 
 ## Use it in a new video
 
@@ -27,4 +27,4 @@ The flat cartoon look of "The AI Money Circle" (16:9). Everything is drawn in co
 ## Sounds
 
 - Effects, all Earshot: `public/audio/cues/ai_money_long/`: angry, bar_fall, bar_rise, bar_tick, bubble, bulb_ding, calendar_set, car_start, chat_blip_1, coin_clink, gavel, glass_tap, heavy_pile, key_tick_1, key_tick_2, key_tick_3, key_tick_4, key_tick_5, knock, notes_slide, page_rustle, paper_thump, pass_steps, pop_1, pop_2, rain, server_hum, sign_tap, stamp_press, street, swish_1, swish_2.
-- Music by mood: the `TRACK` table in `src/episodes/ai_money_circle/auto_cues.mjs`, files in `public/audio/music/incompetech/` (git-ignored). Credit lines are required: `MUSIC_CREDITS.md` there.
+- Music by mood: `crayon-explainer/scripts/moods.json`, files in `public/audio/music/incompetech/` (git-ignored). Credit lines are required: `sound.sh` of the skill prints them.

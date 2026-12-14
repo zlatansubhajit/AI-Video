@@ -1,13 +1,6 @@
 {
  "slug": "ai_money_long_ch03",
  "voice": {
-  "elevenlabs": {
-   "speed": 0.95,
-   "voices": {
-    "landlord": "JBFqnCBsd6RMkjVDRZzb",
-    "lenny": "iP95p4xoKVk53GoZ742B"
-   }
-  },
   "voicestudio": {
    "voice": "expr-voice-4-m",
    "speed": 1.3,
