@@ -1,0 +1,184 @@
+{
+ "slug": "ai_money_long_ch03",
+ "voice": {
+  "elevenlabs": {
+   "speed": 0.95,
+   "voices": {
+    "landlord": "JBFqnCBsd6RMkjVDRZzb",
+    "lenny": "iP95p4xoKVk53GoZ742B"
+   }
+  },
+  "voicestudio": {
+   "voice": "expr-voice-4-m",
+   "speed": 1.3,
+   "voices": {
+    "landlord": "expr-voice-3-m",
+    "lenny": "expr-voice-2-m"
+   }
+  },
+  "GAP": 0.35,
+  "QUOTE_GAP": 0.35,
+  "PAUSE_MAX": 0.4,
+  "PAUSE_TO": 0.32,
+  "PACE_MIN": 2.1,
+  "PACE_MAX": 4.2,
+  "PACE_TARGET": 3
+ },
+ "narration": "Now swap the squeezers for computer chips. Nvidia makes the chips. OpenAI makes ChatGPT.\n\nThat hundred-billion-dollar plan was only a letter of intent, and it never happened as announced. Nvidia reportedly agreed to put in about thirty billion instead.\n\nThat sounds like the careful version. But in August 2026 came a much bigger promise. And to see how it works, Mia needs a landlord.\n\n[voice:landlord] \"She's never run a shop. What if she can't pay the rent?\"\n\n[voice:lenny] \"Then send me the bill.\"\n\nLenny hasn't spent a dollar. But his name is on the lease now.\n\nThat's called a guarantee. Nvidia agreed to stand behind up to a hundred and five billion dollars of OpenAI's data center leases.\n\nBy its December report, it hadn't paid a cent on that promise. And maybe it never will. But you won't find it in the sales notebook. You have to read the small print.",
+ "shots": [
+  {
+   "id": "swap_a",
+   "words": [
+    0,
+    3
+   ]
+  },
+  {
+   "id": "swap_b",
+   "words": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "nvidia",
+   "words": [
+    7,
+    10
+   ]
+  },
+  {
+   "id": "chatgpt",
+   "words": [
+    11,
+    13
+   ]
+  },
+  {
+   "id": "letter",
+   "words": [
+    14,
+    22
+   ]
+  },
+  {
+   "id": "never",
+   "words": [
+    23,
+    28
+   ]
+  },
+  {
+   "id": "thirty",
+   "words": [
+    29,
+    38
+   ]
+  },
+  {
+   "id": "careful",
+   "words": [
+    39,
+    44
+   ]
+  },
+  {
+   "id": "august",
+   "words": [
+    45,
+    48
+   ]
+  },
+  {
+   "id": "bigger",
+   "words": [
+    49,
+    53
+   ]
+  },
+  {
+   "id": "landlord",
+   "words": [
+    54,
+    63
+   ]
+  },
+  {
+   "id": "cant_pay",
+   "words": [
+    64,
+    75
+   ]
+  },
+  {
+   "id": "send_me",
+   "words": [
+    76,
+    80
+   ]
+  },
+  {
+   "id": "not_spent",
+   "words": [
+    81,
+    85
+   ]
+  },
+  {
+   "id": "signed",
+   "words": [
+    86,
+    93
+   ]
+  },
+  {
+   "id": "guarantee",
+   "words": [
+    94,
+    97
+   ]
+  },
+  {
+   "id": "behind",
+   "words": [
+    98,
+    108
+   ]
+  },
+  {
+   "id": "leases",
+   "words": [
+    109,
+    115
+   ]
+  },
+  {
+   "id": "not_a_cent",
+   "words": [
+    116,
+    127
+   ]
+  },
+  {
+   "id": "maybe",
+   "words": [
+    128,
+    132
+   ]
+  },
+  {
+   "id": "notebook",
+   "words": [
+    133,
+    141
+   ]
+  },
+  {
+   "id": "small_print",
+   "words": [
+    142,
+    148
+   ]
+  }
+ ]
+}

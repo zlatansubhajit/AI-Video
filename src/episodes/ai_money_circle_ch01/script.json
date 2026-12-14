@@ -1,0 +1,177 @@
+{
+ "slug": "ai_money_circle_ch01",
+ "voice": {
+  "speed": 0.95,
+  "voices": {
+   "lenny": "iP95p4xoKVk53GoZ742B",
+   "mia": "cgSgspJ2msm6clMCkdW9",
+   "neighbour": "FGY2WhTYpPnrIDTdsKH5",
+   "robot": "SAz9YHcvj6GT2YYXdXww",
+   "seller": "N2lVS1w4EtoT3dr4eOWO"
+  },
+  "GAP": 1,
+  "QUOTE_GAP": 0.75,
+  "PAUSE_MAX": 1.2,
+  "PAUSE_TO": 0.5,
+  "PACE_MIN": 2.1,
+  "PACE_MAX": 3,
+  "PACE_TARGET": 2.5
+ },
+ "narration": "In September 2025, the world's most valuable chip maker announced a plan. It would invest up to a hundred billion dollars in one of its own customers. And that customer would buy its chips.\n\nSome people call that genius. Others call it a bubble. To see why, let's open a lemonade stand.\n\nThis is Lenny. Lenny sells lemon squeezers. Business is slow, because nobody on his street can afford one.\n\n[voice:lenny] \"Squeezers! Only a hundred dollars!\"\n\nAcross the road, Mia wants to sell lemonade. She has a great recipe, and no money.\n\n[voice:lenny] \"I'll give you a hundred dollars, for a slice of your stand.\"\n\n[voice:mia] \"And what do I do with it?\"\n\n[voice:lenny] \"Buy a squeezer.\"\n\nSo the same hundred dollars walks straight back across the road.\n\nNow look at Lenny's notebook. Sales: one hundred dollars. The neighbours are amazed.\n\n[voice:neighbour] \"Squeezers are booming!\"\n\nSuddenly everyone wants a piece of Lenny's shop, and its price doubles.\n\nBut count the money on the table. It's the same hundred-dollar bill. And nobody has sold a single glass of lemonade.",
+ "shots": [
+  {
+   "id": "date",
+   "words": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "announce",
+   "words": [
+    3,
+    11
+   ]
+  },
+  {
+   "id": "invest",
+   "words": [
+    12,
+    26
+   ]
+  },
+  {
+   "id": "circle",
+   "words": [
+    27,
+    33
+   ]
+  },
+  {
+   "id": "genius",
+   "words": [
+    34,
+    38
+   ]
+  },
+  {
+   "id": "bubble",
+   "words": [
+    39,
+    43
+   ]
+  },
+  {
+   "id": "stand",
+   "words": [
+    44,
+    51
+   ]
+  },
+  {
+   "id": "lenny",
+   "words": [
+    52,
+    58
+   ]
+  },
+  {
+   "id": "slow",
+   "words": [
+    59,
+    69
+   ]
+  },
+  {
+   "id": "shout",
+   "words": [
+    70,
+    74
+   ]
+  },
+  {
+   "id": "across",
+   "words": [
+    75,
+    82
+   ]
+  },
+  {
+   "id": "recipe",
+   "words": [
+    83,
+    90
+   ]
+  },
+  {
+   "id": "offer",
+   "words": [
+    91,
+    102
+   ]
+  },
+  {
+   "id": "what",
+   "words": [
+    103,
+    109
+   ]
+  },
+  {
+   "id": "buy",
+   "words": [
+    110,
+    112
+   ]
+  },
+  {
+   "id": "walks",
+   "words": [
+    113,
+    123
+   ]
+  },
+  {
+   "id": "notebook",
+   "words": [
+    124,
+    132
+   ]
+  },
+  {
+   "id": "booming",
+   "words": [
+    133,
+    139
+   ]
+  },
+  {
+   "id": "doubles",
+   "words": [
+    140,
+    151
+   ]
+  },
+  {
+   "id": "count",
+   "words": [
+    152,
+    158
+   ]
+  },
+  {
+   "id": "same_bill",
+   "words": [
+    159,
+    163
+   ]
+  },
+  {
+   "id": "nobody",
+   "words": [
+    164,
+    172
+   ]
+  }
+ ]
+}

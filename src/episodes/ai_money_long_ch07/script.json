@@ -1,0 +1,156 @@
+{
+ "slug": "ai_money_long_ch07",
+ "voice": {
+  "elevenlabs": {
+   "speed": 0.95,
+   "voices": {
+    "neighbour": "FGY2WhTYpPnrIDTdsKH5",
+    "mia": "cgSgspJ2msm6clMCkdW9"
+   }
+  },
+  "voicestudio": {
+   "voice": "expr-voice-4-m",
+   "speed": 1.3,
+   "voices": {
+    "neighbour": "expr-voice-3-f",
+    "mia": "expr-voice-2-f"
+   }
+  },
+  "GAP": 0.35,
+  "QUOTE_GAP": 0.35,
+  "PAUSE_MAX": 0.4,
+  "PAUSE_TO": 0.32,
+  "PACE_MIN": 2.1,
+  "PACE_MAX": 4.2,
+  "PACE_TARGET": 3
+ },
+ "narration": "Roughly one in twelve of those people pays. That's still a lot of lemonade. In November, OpenAI was reportedly bringing in money at a pace of fifty billion dollars a year.\n\nBut it has also reportedly signed up for around 750 billion dollars of computing, by the end of 2030.\n\nPut that on our street. Mia sells fifty dollars of lemonade a year. And she's ordered 750 dollars of squeezers, lemons and rent.\n\n[voice:neighbour] \"How long will that take to pay off?\"\n\n[voice:mia] \"At this speed? Fifteen years.\"\n\n[voice:neighbour] \"And how long have you got?\"\n\n[voice:mia] \"Four.\"\n\nSo she has to grow, and fast. OpenAI says it is growing fast. But in December, the Wall Street Journal reported that its sales pace had been flat for two months.\n\nMaybe that's a pause. Maybe it's a ceiling. Nobody outside the company knows. And it matters, because a circle can also run backwards.",
+ "shots": [
+  {
+   "id": "one_in_twelve",
+   "words": [
+    0,
+    7
+   ]
+  },
+  {
+   "id": "a_lot",
+   "words": [
+    8,
+    13
+   ]
+  },
+  {
+   "id": "november",
+   "words": [
+    14,
+    21
+   ]
+  },
+  {
+   "id": "pace",
+   "words": [
+    22,
+    30
+   ]
+  },
+  {
+   "id": "signed",
+   "words": [
+    31,
+    49
+   ]
+  },
+  {
+   "id": "street",
+   "words": [
+    50,
+    54
+   ]
+  },
+  {
+   "id": "fifty",
+   "words": [
+    55,
+    62
+   ]
+  },
+  {
+   "id": "tower",
+   "words": [
+    63,
+    72
+   ]
+  },
+  {
+   "id": "how_long",
+   "words": [
+    73,
+    80
+   ]
+  },
+  {
+   "id": "fifteen",
+   "words": [
+    81,
+    85
+   ]
+  },
+  {
+   "id": "how_long_got",
+   "words": [
+    86,
+    91
+   ]
+  },
+  {
+   "id": "four",
+   "words": [
+    92,
+    92
+   ]
+  },
+  {
+   "id": "grow",
+   "words": [
+    93,
+    99
+   ]
+  },
+  {
+   "id": "says",
+   "words": [
+    100,
+    105
+   ]
+  },
+  {
+   "id": "journal",
+   "words": [
+    106,
+    123
+   ]
+  },
+  {
+   "id": "pause",
+   "words": [
+    124,
+    131
+   ]
+  },
+  {
+   "id": "nobody_knows",
+   "words": [
+    132,
+    136
+   ]
+  },
+  {
+   "id": "backwards",
+   "words": [
+    137,
+    146
+   ]
+  }
+ ]
+}

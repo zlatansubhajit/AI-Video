@@ -1,0 +1,247 @@
+{
+ "slug": "ai_money_circle_ch02",
+ "voice": {
+  "speed": 0.95,
+  "voices": {
+   "lenny": "iP95p4xoKVk53GoZ742B",
+   "mia": "cgSgspJ2msm6clMCkdW9",
+   "neighbour": "FGY2WhTYpPnrIDTdsKH5",
+   "robot": "SAz9YHcvj6GT2YYXdXww",
+   "seller": "N2lVS1w4EtoT3dr4eOWO"
+  },
+  "GAP": 1,
+  "QUOTE_GAP": 0.75,
+  "PAUSE_MAX": 1.2,
+  "PAUSE_TO": 0.5,
+  "PACE_MIN": 2.1,
+  "PACE_MAX": 3,
+  "PACE_TARGET": 2.5
+ },
+ "narration": "Now swap the squeezers for computer chips.\n\nNvidia makes the chips. OpenAI makes ChatGPT. That hundred-billion-dollar plan was only a letter of intent, and it never happened as announced. Nvidia reportedly agreed to put in about thirty billion instead. Then, in August 2026, Nvidia agreed to back up to a hundred and five billion dollars of OpenAI's data center leases.\n\nBut the circles kept coming. AMD, Nvidia's rival, agreed to supply OpenAI with chips. In return, OpenAI can earn up to 160 million AMD shares, for one cent each.\n\n[voice:robot style:robot] \"One cent?\"\n\n[voice:seller] \"Just keep buying chips.\"\n\nThen there's CoreWeave, which rents out computers full of Nvidia chips. Nvidia owns part of it, and agreed to buy the computing power CoreWeave can't sell. The first order was worth 6.3 billion dollars.\n\nWe've seen something like this before. In the nineties, Lucent sold phone equipment, and lent its customers the money to buy it. Then some of those customers went broke. By 2002, Lucent had lost more than half its sales.\n\nNvidia says this time is different. It says its investments are small next to the business they create. And many of its biggest buyers do pay with their own cash.\n\nSo, is it a bubble? Go back to the lemonade stand. The circle isn't the problem. It works perfectly, as long as somebody, someday, buys the lemonade.",
+ "shots": [
+  {
+   "id": "swap_a",
+   "words": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "swap_b",
+   "words": [
+    3,
+    6
+   ]
+  },
+  {
+   "id": "nvidia",
+   "words": [
+    7,
+    10
+   ]
+  },
+  {
+   "id": "chatgpt",
+   "words": [
+    11,
+    13
+   ]
+  },
+  {
+   "id": "letter",
+   "words": [
+    14,
+    22
+   ]
+  },
+  {
+   "id": "never",
+   "words": [
+    23,
+    28
+   ]
+  },
+  {
+   "id": "thirty",
+   "words": [
+    29,
+    38
+   ]
+  },
+  {
+   "id": "august",
+   "words": [
+    39,
+    42
+   ]
+  },
+  {
+   "id": "back",
+   "words": [
+    43,
+    54
+   ]
+  },
+  {
+   "id": "leases",
+   "words": [
+    55,
+    59
+   ]
+  },
+  {
+   "id": "circles",
+   "words": [
+    60,
+    64
+   ]
+  },
+  {
+   "id": "amd",
+   "words": [
+    65,
+    73
+   ]
+  },
+  {
+   "id": "shares",
+   "words": [
+    74,
+    84
+   ]
+  },
+  {
+   "id": "cent",
+   "words": [
+    85,
+    88
+   ]
+  },
+  {
+   "id": "one_cent",
+   "words": [
+    89,
+    90
+   ]
+  },
+  {
+   "id": "keep",
+   "words": [
+    91,
+    94
+   ]
+  },
+  {
+   "id": "coreweave",
+   "words": [
+    95,
+    105
+   ]
+  },
+  {
+   "id": "owns",
+   "words": [
+    106,
+    110
+   ]
+  },
+  {
+   "id": "unsold",
+   "words": [
+    111,
+    120
+   ]
+  },
+  {
+   "id": "order",
+   "words": [
+    121,
+    128
+   ]
+  },
+  {
+   "id": "before",
+   "words": [
+    129,
+    134
+   ]
+  },
+  {
+   "id": "nineties",
+   "words": [
+    135,
+    141
+   ]
+  },
+  {
+   "id": "lent",
+   "words": [
+    142,
+    150
+   ]
+  },
+  {
+   "id": "broke",
+   "words": [
+    151,
+    157
+   ]
+  },
+  {
+   "id": "sales",
+   "words": [
+    158,
+    167
+   ]
+  },
+  {
+   "id": "different",
+   "words": [
+    168,
+    173
+   ]
+  },
+  {
+   "id": "small",
+   "words": [
+    174,
+    185
+   ]
+  },
+  {
+   "id": "own_cash",
+   "words": [
+    186,
+    197
+   ]
+  },
+  {
+   "id": "bubble",
+   "words": [
+    198,
+    202
+   ]
+  },
+  {
+   "id": "stand",
+   "words": [
+    203,
+    208
+   ]
+  },
+  {
+   "id": "works",
+   "words": [
+    209,
+    219
+   ]
+  },
+  {
+   "id": "buys",
+   "words": [
+    220,
+    224
+   ]
+  }
+ ]
+}

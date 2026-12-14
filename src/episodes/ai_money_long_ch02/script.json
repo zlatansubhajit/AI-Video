@@ -1,0 +1,146 @@
+{
+ "slug": "ai_money_long_ch02",
+ "voice": {
+  "elevenlabs": {
+   "speed": 0.95,
+   "voices": {
+    "buyer": "bIHbv24MWmeRgasZH58o",
+    "dealer": "nPczCjzI2devNBz1zQrb",
+    "lenny": "iP95p4xoKVk53GoZ742B",
+    "mia": "cgSgspJ2msm6clMCkdW9"
+   }
+  },
+  "voicestudio": {
+   "voice": "expr-voice-4-m",
+   "speed": 1.3,
+   "voices": {
+    "buyer": "expr-voice-5-m",
+    "dealer": "expr-voice-3-m",
+    "lenny": "expr-voice-2-m",
+    "mia": "expr-voice-2-f"
+   }
+  },
+  "GAP": 0.35,
+  "QUOTE_GAP": 0.35,
+  "PAUSE_MAX": 0.4,
+  "PAUSE_TO": 0.32,
+  "PACE_MIN": 2.1,
+  "PACE_MAX": 4.2,
+  "PACE_TARGET": 3
+ },
+ "narration": "So is Lenny cheating? Not really. The whole street watched him do it.\n\nAnd sellers have helped their customers pay for a very long time. In 1919, General Motors opened its own finance company, at a time when it was hard to get a loan for a car.\n\n[voice:buyer] \"I can't afford it.\"\n\n[voice:dealer] \"You can't afford it today.\"\n\nIt worked. People drove those cars to their jobs, earned their wages, and paid the money back.\n\nThat's the good version. The seller goes first. Then new money arrives from somewhere else.\n\nLenny is making the same bet. If Mia sells enough lemonade, everybody wins.\n\n[voice:lenny] \"So, how many glasses have you sold?\"\n\n[voice:mia] \"I'm still painting the sign.\"\n\nFor now, every dollar on this street is Lenny's.",
+ "shots": [
+  {
+   "id": "cheating",
+   "words": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "watched",
+   "words": [
+    6,
+    12
+   ]
+  },
+  {
+   "id": "long_time",
+   "words": [
+    13,
+    24
+   ]
+  },
+  {
+   "id": "gm",
+   "words": [
+    25,
+    33
+   ]
+  },
+  {
+   "id": "no_loan",
+   "words": [
+    34,
+    47
+   ]
+  },
+  {
+   "id": "cant",
+   "words": [
+    48,
+    51
+   ]
+  },
+  {
+   "id": "today",
+   "words": [
+    52,
+    56
+   ]
+  },
+  {
+   "id": "worked",
+   "words": [
+    57,
+    62
+   ]
+  },
+  {
+   "id": "wages",
+   "words": [
+    63,
+    73
+   ]
+  },
+  {
+   "id": "seller_first",
+   "words": [
+    74,
+    81
+   ]
+  },
+  {
+   "id": "new_money",
+   "words": [
+    82,
+    88
+   ]
+  },
+  {
+   "id": "same_bet",
+   "words": [
+    89,
+    94
+   ]
+  },
+  {
+   "id": "wins",
+   "words": [
+    95,
+    101
+   ]
+  },
+  {
+   "id": "how_many",
+   "words": [
+    102,
+    108
+   ]
+  },
+  {
+   "id": "painting",
+   "words": [
+    109,
+    113
+   ]
+  },
+  {
+   "id": "lennys",
+   "words": [
+    114,
+    122
+   ]
+  }
+ ]
+}

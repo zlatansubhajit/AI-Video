@@ -1,0 +1,4 @@
+{"sounds": [
+{"name":"sign_tap","want":"a wooden tap on a table","sound":"tap/table"},
+{"name":"heavy_pile","want":"a heavy book shut on a table","sound":"book/shut"}
+]}

@@ -1,0 +1,863 @@
+[
+ {
+  "idx": 0,
+  "word": "So",
+  "start_s": 0.0,
+  "end_s": 0.26,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 1,
+  "word": "is",
+  "start_s": 0.26,
+  "end_s": 0.48,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 2,
+  "word": "Lenny",
+  "start_s": 0.48,
+  "end_s": 0.7,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 3,
+  "word": "cheating?",
+  "start_s": 0.7,
+  "end_s": 0.96,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 4,
+  "word": "Not",
+  "start_s": 1.3,
+  "end_s": 1.4,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 5,
+  "word": "really.",
+  "start_s": 1.4,
+  "end_s": 1.7,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 6,
+  "word": "The",
+  "start_s": 2.12,
+  "end_s": 2.2,
+  "duration_s": 0.08
+ },
+ {
+  "idx": 7,
+  "word": "whole",
+  "start_s": 2.2,
+  "end_s": 2.36,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 8,
+  "word": "street",
+  "start_s": 2.36,
+  "end_s": 2.62,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 9,
+  "word": "watched",
+  "start_s": 2.62,
+  "end_s": 2.96,
+  "duration_s": 0.34
+ },
+ {
+  "idx": 10,
+  "word": "him",
+  "start_s": 2.96,
+  "end_s": 3.16,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 11,
+  "word": "do",
+  "start_s": 3.16,
+  "end_s": 3.3,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 12,
+  "word": "it.",
+  "start_s": 3.3,
+  "end_s": 3.54,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 13,
+  "word": "And",
+  "start_s": 3.82,
+  "end_s": 3.98,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 14,
+  "word": "sellers",
+  "start_s": 3.98,
+  "end_s": 4.22,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 15,
+  "word": "have",
+  "start_s": 4.22,
+  "end_s": 4.46,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 16,
+  "word": "helped",
+  "start_s": 4.46,
+  "end_s": 4.62,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 17,
+  "word": "their",
+  "start_s": 4.62,
+  "end_s": 4.78,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 18,
+  "word": "customers",
+  "start_s": 4.78,
+  "end_s": 5.18,
+  "duration_s": 0.4
+ },
+ {
+  "idx": 19,
+  "word": "pay",
+  "start_s": 5.18,
+  "end_s": 5.48,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 20,
+  "word": "for",
+  "start_s": 5.48,
+  "end_s": 5.7,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 21,
+  "word": "a",
+  "start_s": 5.7,
+  "end_s": 5.84,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 22,
+  "word": "very",
+  "start_s": 5.84,
+  "end_s": 6.02,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 23,
+  "word": "long",
+  "start_s": 6.02,
+  "end_s": 6.26,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 24,
+  "word": "time.",
+  "start_s": 6.26,
+  "end_s": 6.58,
+  "duration_s": 0.32
+ },
+ {
+  "idx": 25,
+  "word": "In",
+  "start_s": 6.96,
+  "end_s": 7.06,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 26,
+  "word": "1919,",
+  "start_s": 7.06,
+  "end_s": 7.64,
+  "duration_s": 0.58
+ },
+ {
+  "idx": 27,
+  "word": "General",
+  "start_s": 7.64,
+  "end_s": 8.3,
+  "duration_s": 0.66
+ },
+ {
+  "idx": 28,
+  "word": "Motors",
+  "start_s": 8.3,
+  "end_s": 8.62,
+  "duration_s": 0.32
+ },
+ {
+  "idx": 29,
+  "word": "opened",
+  "start_s": 8.62,
+  "end_s": 9.02,
+  "duration_s": 0.4
+ },
+ {
+  "idx": 30,
+  "word": "its",
+  "start_s": 9.02,
+  "end_s": 9.2,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 31,
+  "word": "own",
+  "start_s": 9.2,
+  "end_s": 9.42,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 32,
+  "word": "finance",
+  "start_s": 9.42,
+  "end_s": 9.84,
+  "duration_s": 0.42
+ },
+ {
+  "idx": 33,
+  "word": "company,",
+  "start_s": 9.84,
+  "end_s": 10.2,
+  "duration_s": 0.36
+ },
+ {
+  "idx": 34,
+  "word": "at",
+  "start_s": 10.2,
+  "end_s": 10.6,
+  "duration_s": 0.4
+ },
+ {
+  "idx": 35,
+  "word": "a",
+  "start_s": 10.6,
+  "end_s": 10.74,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 36,
+  "word": "time",
+  "start_s": 10.74,
+  "end_s": 10.9,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 37,
+  "word": "when",
+  "start_s": 10.9,
+  "end_s": 11.06,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 38,
+  "word": "it",
+  "start_s": 11.06,
+  "end_s": 11.14,
+  "duration_s": 0.08
+ },
+ {
+  "idx": 39,
+  "word": "was",
+  "start_s": 11.14,
+  "end_s": 11.24,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 40,
+  "word": "hard",
+  "start_s": 11.24,
+  "end_s": 11.42,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 41,
+  "word": "to",
+  "start_s": 11.42,
+  "end_s": 11.56,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 42,
+  "word": "get",
+  "start_s": 11.56,
+  "end_s": 11.64,
+  "duration_s": 0.08
+ },
+ {
+  "idx": 43,
+  "word": "a",
+  "start_s": 11.64,
+  "end_s": 11.72,
+  "duration_s": 0.08
+ },
+ {
+  "idx": 44,
+  "word": "loan",
+  "start_s": 11.72,
+  "end_s": 11.88,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 45,
+  "word": "for",
+  "start_s": 11.88,
+  "end_s": 12.08,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 46,
+  "word": "a",
+  "start_s": 12.08,
+  "end_s": 12.22,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 47,
+  "word": "car.",
+  "start_s": 12.22,
+  "end_s": 12.46,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 48,
+  "word": "\"I",
+  "start_s": 13.04,
+  "end_s": 13.08,
+  "duration_s": 0.04
+ },
+ {
+  "idx": 49,
+  "word": "can't",
+  "start_s": 13.073,
+  "end_s": 13.48,
+  "duration_s": 0.407
+ },
+ {
+  "idx": 50,
+  "word": "afford",
+  "start_s": 13.48,
+  "end_s": 13.72,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 51,
+  "word": "it.\"",
+  "start_s": 13.72,
+  "end_s": 13.98,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 52,
+  "word": "\"You",
+  "start_s": 14.26,
+  "end_s": 14.48,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 53,
+  "word": "can't",
+  "start_s": 14.48,
+  "end_s": 14.84,
+  "duration_s": 0.36
+ },
+ {
+  "idx": 54,
+  "word": "afford",
+  "start_s": 14.84,
+  "end_s": 14.98,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 55,
+  "word": "it",
+  "start_s": 14.98,
+  "end_s": 15.12,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 56,
+  "word": "today.\"",
+  "start_s": 15.12,
+  "end_s": 15.4,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 57,
+  "word": "It",
+  "start_s": 15.84,
+  "end_s": 15.94,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 58,
+  "word": "worked.",
+  "start_s": 15.94,
+  "end_s": 16.14,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 59,
+  "word": "People",
+  "start_s": 16.58,
+  "end_s": 16.82,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 60,
+  "word": "drove",
+  "start_s": 16.82,
+  "end_s": 17.1,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 61,
+  "word": "those",
+  "start_s": 17.1,
+  "end_s": 17.38,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 62,
+  "word": "cars",
+  "start_s": 17.38,
+  "end_s": 17.6,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 63,
+  "word": "to",
+  "start_s": 17.6,
+  "end_s": 17.8,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 64,
+  "word": "their",
+  "start_s": 17.8,
+  "end_s": 17.92,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 65,
+  "word": "jobs,",
+  "start_s": 17.92,
+  "end_s": 18.26,
+  "duration_s": 0.34
+ },
+ {
+  "idx": 66,
+  "word": "earned",
+  "start_s": 18.48,
+  "end_s": 18.62,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 67,
+  "word": "their",
+  "start_s": 18.62,
+  "end_s": 18.8,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 68,
+  "word": "wages,",
+  "start_s": 18.8,
+  "end_s": 19.1,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 69,
+  "word": "and",
+  "start_s": 19.38,
+  "end_s": 19.52,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 70,
+  "word": "paid",
+  "start_s": 19.52,
+  "end_s": 19.7,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 71,
+  "word": "the",
+  "start_s": 19.7,
+  "end_s": 19.84,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 72,
+  "word": "money",
+  "start_s": 19.84,
+  "end_s": 20.0,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 73,
+  "word": "back.",
+  "start_s": 20.0,
+  "end_s": 20.3,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 74,
+  "word": "That's",
+  "start_s": 20.8,
+  "end_s": 21.06,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 75,
+  "word": "the",
+  "start_s": 21.06,
+  "end_s": 21.16,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 76,
+  "word": "good",
+  "start_s": 21.16,
+  "end_s": 21.28,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 77,
+  "word": "version.",
+  "start_s": 21.28,
+  "end_s": 21.56,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 78,
+  "word": "The",
+  "start_s": 21.94,
+  "end_s": 22.04,
+  "duration_s": 0.1
+ },
+ {
+  "idx": 79,
+  "word": "seller",
+  "start_s": 22.04,
+  "end_s": 22.24,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 80,
+  "word": "goes",
+  "start_s": 22.24,
+  "end_s": 22.5,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 81,
+  "word": "first.",
+  "start_s": 22.5,
+  "end_s": 22.88,
+  "duration_s": 0.38
+ },
+ {
+  "idx": 82,
+  "word": "Then",
+  "start_s": 23.32,
+  "end_s": 23.44,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 83,
+  "word": "new",
+  "start_s": 23.44,
+  "end_s": 23.7,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 84,
+  "word": "money",
+  "start_s": 23.7,
+  "end_s": 23.9,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 85,
+  "word": "arrives",
+  "start_s": 23.9,
+  "end_s": 24.26,
+  "duration_s": 0.36
+ },
+ {
+  "idx": 86,
+  "word": "from",
+  "start_s": 24.26,
+  "end_s": 24.48,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 87,
+  "word": "somewhere",
+  "start_s": 24.48,
+  "end_s": 24.76,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 88,
+  "word": "else.",
+  "start_s": 24.76,
+  "end_s": 25.1,
+  "duration_s": 0.34
+ },
+ {
+  "idx": 89,
+  "word": "Lenny",
+  "start_s": 25.5,
+  "end_s": 25.78,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 90,
+  "word": "is",
+  "start_s": 25.78,
+  "end_s": 25.94,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 91,
+  "word": "making",
+  "start_s": 25.94,
+  "end_s": 26.1,
+  "duration_s": 0.16
+ },
+ {
+  "idx": 92,
+  "word": "the",
+  "start_s": 26.1,
+  "end_s": 26.3,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 93,
+  "word": "same",
+  "start_s": 26.3,
+  "end_s": 26.5,
+  "duration_s": 0.2
+ },
+ {
+  "idx": 94,
+  "word": "bet.",
+  "start_s": 26.5,
+  "end_s": 26.74,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 95,
+  "word": "If",
+  "start_s": 27.08,
+  "end_s": 27.2,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 96,
+  "word": "Mia",
+  "start_s": 27.2,
+  "end_s": 27.38,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 97,
+  "word": "sells",
+  "start_s": 27.38,
+  "end_s": 27.64,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 98,
+  "word": "enough",
+  "start_s": 27.64,
+  "end_s": 27.94,
+  "duration_s": 0.3
+ },
+ {
+  "idx": 99,
+  "word": "lemonade,",
+  "start_s": 27.94,
+  "end_s": 28.4,
+  "duration_s": 0.46
+ },
+ {
+  "idx": 100,
+  "word": "everybody",
+  "start_s": 28.6,
+  "end_s": 28.74,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 101,
+  "word": "wins.",
+  "start_s": 28.74,
+  "end_s": 29.16,
+  "duration_s": 0.42
+ },
+ {
+  "idx": 102,
+  "word": "\"So,",
+  "start_s": 29.16,
+  "end_s": 29.88,
+  "duration_s": 0.72
+ },
+ {
+  "idx": 103,
+  "word": "how",
+  "start_s": 29.88,
+  "end_s": 30.34,
+  "duration_s": 0.46
+ },
+ {
+  "idx": 104,
+  "word": "many",
+  "start_s": 30.34,
+  "end_s": 30.52,
+  "duration_s": 0.18
+ },
+ {
+  "idx": 105,
+  "word": "glasses",
+  "start_s": 30.52,
+  "end_s": 30.8,
+  "duration_s": 0.28
+ },
+ {
+  "idx": 106,
+  "word": "have",
+  "start_s": 30.8,
+  "end_s": 31.06,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 107,
+  "word": "you",
+  "start_s": 31.06,
+  "end_s": 31.2,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 108,
+  "word": "sold?\"",
+  "start_s": 31.2,
+  "end_s": 31.46,
+  "duration_s": 0.26
+ },
+ {
+  "idx": 109,
+  "word": "\"I'm",
+  "start_s": 31.98,
+  "end_s": 32.12,
+  "duration_s": 0.14
+ },
+ {
+  "idx": 110,
+  "word": "still",
+  "start_s": 32.12,
+  "end_s": 32.48,
+  "duration_s": 0.36
+ },
+ {
+  "idx": 111,
+  "word": "painting",
+  "start_s": 32.48,
+  "end_s": 33.08,
+  "duration_s": 0.6
+ },
+ {
+  "idx": 112,
+  "word": "the",
+  "start_s": 33.08,
+  "end_s": 33.44,
+  "duration_s": 0.36
+ },
+ {
+  "idx": 113,
+  "word": "sign.\"",
+  "start_s": 33.44,
+  "end_s": 33.76,
+  "duration_s": 0.32
+ },
+ {
+  "idx": 114,
+  "word": "For",
+  "start_s": 34.3,
+  "end_s": 34.34,
+  "duration_s": 0.04
+ },
+ {
+  "idx": 115,
+  "word": "now,",
+  "start_s": 34.333,
+  "end_s": 34.58,
+  "duration_s": 0.247
+ },
+ {
+  "idx": 116,
+  "word": "every",
+  "start_s": 34.68,
+  "end_s": 35.0,
+  "duration_s": 0.32
+ },
+ {
+  "idx": 117,
+  "word": "dollar",
+  "start_s": 35.0,
+  "end_s": 35.22,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 118,
+  "word": "on",
+  "start_s": 35.22,
+  "end_s": 35.46,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 119,
+  "word": "this",
+  "start_s": 35.46,
+  "end_s": 35.58,
+  "duration_s": 0.12
+ },
+ {
+  "idx": 120,
+  "word": "street",
+  "start_s": 35.58,
+  "end_s": 35.82,
+  "duration_s": 0.24
+ },
+ {
+  "idx": 121,
+  "word": "is",
+  "start_s": 35.82,
+  "end_s": 36.04,
+  "duration_s": 0.22
+ },
+ {
+  "idx": 122,
+  "word": "Lenny's.",
+  "start_s": 36.04,
+  "end_s": 36.5,
+  "duration_s": 0.46
+ }
+]

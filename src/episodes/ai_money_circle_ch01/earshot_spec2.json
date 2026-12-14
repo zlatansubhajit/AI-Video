@@ -1,0 +1,17 @@
+{"sounds": [
+{"name":"calendar_set","want":"a paper card set down on a desk","sound":"paper/card"},
+{"name":"murmur","want":"murmuring voices","sound":"cafe/busy","dur":9},
+{"name":"claps","want":"a small audience applauding, 1.5 seconds","sound":"applause/audience","dur":1.5},
+{"name":"notes_slide","want":"a sheet of paper sliding across a desk","sound":"slide/paper"},
+{"name":"paper_thump","want":"a soft thump of paper on a table","sound":"book/close"},
+{"name":"bubble","want":"a soft rounded pop","sound":"ui_pop/blip"},
+{"name":"squeezer_click","want":"a small click","sound":"pen/click"},
+{"name":"squeezer_clack","want":"two clicks","sound":"pen/click","events":2,"seed":1},
+{"name":"pass_steps","want":"footsteps on concrete, 3 seconds","sound":"step/concrete","dur":3},
+{"name":"jar_set","want":"a glass set down on a wooden table","sound":"glass/set"},
+{"name":"tiny_steps","want":"tiny quick footsteps, 14 events, 2.3 seconds","sound":"step/heels","events":14,"dur":2.3},
+{"name":"notebook_set","want":"a book closing with a soft thump","sound":"book/close","seed":1},
+{"name":"note_laid","want":"a card dealt onto a table","sound":"paper/card","seed":1},
+{"name":"shop_bell","want":"a small shop door bell","sound":"bell/shop"},
+{"name":"glass_tap","want":"a glass set down on a table","sound":"glass/set","seed":1}
+]}

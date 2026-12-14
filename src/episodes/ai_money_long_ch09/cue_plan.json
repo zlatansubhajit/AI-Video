@@ -1,0 +1,31 @@
+{"music": [
+["../../music/incompetech/Dark Walk.mp3",1.74,4.74,-4,{"own_level":true,"off":24,"fin":0.03,"fout":2.0999999999999996}],
+["../../music/incompetech/Investigations.mp3",6.08,24.29,1,{"own_level":true,"off":0,"fin":0.03,"fout":0.4}],
+["../../music/incompetech/Heartwarming.mp3",24.04,31.44,1,{"own_level":true,"off":0,"fin":0.03,"fout":0.05,"swell":[-12,1]}],
+["../../music/incompetech/Heartwarming.mp3",32.96,41.05,1,{"own_level":true,"off":30,"fin":0.03,"fout":0.4}],
+["../../music/incompetech/Carefree.mp3",40.8,46.5,3,{"own_level":true,"off":0,"fin":0.03,"fout":1}]
+],
+"sfx": [
+["bulb_ding",0.53,null,-16,{"sync":true}],
+["bubble",1.23,null,-18,{"sync":true}],
+["pop_2",2.03,null,-14,{"sync":true}],
+["swish_1",3.62,null,-20,{"sync":true}],
+["swish_2",3.95,null,-20,{"sync":true}],
+["swish_1",4.27,null,-22,{"sync":true}],
+["coin_clink",5.37,null,-18,{"sync":true}],
+["paper_thump",6.17,null,-20,{"sync":true}],
+["notes_slide",10.37,null,-20,{"sync":true}],
+["street",11.07,13.3,-32,{"fin":0.4,"fout":0.4}],
+["paper_thump",13.4,null,-20,{"sync":true}],
+["paper_thump",14.97,null,-20,{"sync":true}],
+["street",16.93,22.17,-32,{"fin":0.4,"fout":0.4}],
+["paper_thump",22.27,null,-20,{"sync":true}],
+["street",24,36.37,-32,{"fin":0.4,"fout":0.4}],
+["pass_steps",26,27.97,-26,{"fin":0.1,"fout":0.3}],
+["coin_clink",36.43,null,-18,{"sync":true}],
+["street",38.17,46.5,-32,{"fin":0.4,"fout":0.4}],
+["swish_1",40.88,null,-20,{"sync":true}],
+["swish_2",41.42,null,-20,{"sync":true}],
+["glass_tap",44.7,null,-20,{"sync":true}],
+["coin_clink",44.7,null,-20,{"sync":true}]
+]}

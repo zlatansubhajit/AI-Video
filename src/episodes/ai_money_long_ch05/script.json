@@ -1,0 +1,212 @@
+{
+ "slug": "ai_money_long_ch05",
+ "voice": {
+  "elevenlabs": {
+   "speed": 0.95,
+   "voices": {
+    "winstar": "cjVigY5qzO86Huf0OWal",
+    "lucent": "pqHfZKP75CvOlQylNhV4"
+   }
+  },
+  "voicestudio": {
+   "voice": "expr-voice-4-m",
+   "speed": 1.3,
+   "voices": {
+    "winstar": "expr-voice-5-m",
+    "lucent": "expr-voice-3-m"
+   }
+  },
+  "GAP": 0.35,
+  "QUOTE_GAP": 0.35,
+  "PAUSE_MAX": 0.4,
+  "PAUSE_TO": 0.32,
+  "PACE_MIN": 2.1,
+  "PACE_MAX": 4.2,
+  "PACE_TARGET": 3
+ },
+ "narration": "We've seen something like this before. In the nineties, the next big thing was the internet. And Lucent sold the equipment to build it. At its peak, it was worth more than 250 billion dollars.\n\nOne of its customers was a young phone company called Winstar. Winstar had big plans, and not enough money. So Lucent offered it a credit line of up to two billion dollars. To buy equipment from Lucent.\n\n[voice:winstar] \"We don't need all this yet.\"\n\n[voice:lucent] \"Think of it as planning ahead.\"\n\nA court later found that Lucent had pushed Winstar to buy equipment long before it was needed. Some was never needed at all. And often, the boxes never even left Lucent's own warehouse.\n\nIn the notebook, those were sales. In the warehouse, they were just boxes.\n\nIn April 2001, Winstar went bankrupt. So did other customers. The loans weren't Lucent's only problem, but in two years it lost more than half its sales. Its shares fell from around eighty dollars to less than one. Tens of thousands of people lost their jobs.\n\nAnd here's the strange part. Lucent was right. The internet really did change everything. It just didn't change fast enough to pay the bills.",
+ "shots": [
+  {
+   "id": "before",
+   "words": [
+    0,
+    5
+   ]
+  },
+  {
+   "id": "internet",
+   "words": [
+    6,
+    15
+   ]
+  },
+  {
+   "id": "sold",
+   "words": [
+    16,
+    23
+   ]
+  },
+  {
+   "id": "peak",
+   "words": [
+    24,
+    34
+   ]
+  },
+  {
+   "id": "customer",
+   "words": [
+    35,
+    45
+   ]
+  },
+  {
+   "id": "plans",
+   "words": [
+    46,
+    53
+   ]
+  },
+  {
+   "id": "credit",
+   "words": [
+    54,
+    66
+   ]
+  },
+  {
+   "id": "to_buy",
+   "words": [
+    67,
+    71
+   ]
+  },
+  {
+   "id": "yet",
+   "words": [
+    72,
+    77
+   ]
+  },
+  {
+   "id": "ahead",
+   "words": [
+    78,
+    83
+   ]
+  },
+  {
+   "id": "court",
+   "words": [
+    84,
+    91
+   ]
+  },
+  {
+   "id": "pushed",
+   "words": [
+    92,
+    100
+   ]
+  },
+  {
+   "id": "never_needed",
+   "words": [
+    101,
+    106
+   ]
+  },
+  {
+   "id": "never_left",
+   "words": [
+    107,
+    116
+   ]
+  },
+  {
+   "id": "notebook",
+   "words": [
+    117,
+    122
+   ]
+  },
+  {
+   "id": "boxes",
+   "words": [
+    123,
+    129
+   ]
+  },
+  {
+   "id": "april",
+   "words": [
+    130,
+    132
+   ]
+  },
+  {
+   "id": "bankrupt",
+   "words": [
+    133,
+    139
+   ]
+  },
+  {
+   "id": "loans",
+   "words": [
+    140,
+    146
+   ]
+  },
+  {
+   "id": "half",
+   "words": [
+    147,
+    156
+   ]
+  },
+  {
+   "id": "shares",
+   "words": [
+    157,
+    167
+   ]
+  },
+  {
+   "id": "jobs",
+   "words": [
+    168,
+    175
+   ]
+  },
+  {
+   "id": "strange",
+   "words": [
+    176,
+    180
+   ]
+  },
+  {
+   "id": "right",
+   "words": [
+    181,
+    183
+   ]
+  },
+  {
+   "id": "changed",
+   "words": [
+    184,
+    189
+   ]
+  },
+  {
+   "id": "bills",
+   "words": [
+    190,
+    199
+   ]
+  }
+ ]
+}

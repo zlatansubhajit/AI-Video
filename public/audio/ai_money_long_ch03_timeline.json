@@ -1,0 +1,159 @@
+{
+ "total_frames": 1380,
+ "shots": [
+  {
+   "id": "swap_a",
+   "start": 0,
+   "end": 33,
+   "firstWord": 0,
+   "lastWord": 3
+  },
+  {
+   "id": "swap_b",
+   "start": 33,
+   "end": 80,
+   "firstWord": 4,
+   "lastWord": 6
+  },
+  {
+   "id": "nvidia",
+   "start": 80,
+   "end": 126,
+   "firstWord": 7,
+   "lastWord": 10
+  },
+  {
+   "id": "chatgpt",
+   "start": 126,
+   "end": 187,
+   "firstWord": 11,
+   "lastWord": 13
+  },
+  {
+   "id": "letter",
+   "start": 187,
+   "end": 275,
+   "firstWord": 14,
+   "lastWord": 22
+  },
+  {
+   "id": "never",
+   "start": 275,
+   "end": 327,
+   "firstWord": 23,
+   "lastWord": 28
+  },
+  {
+   "id": "thirty",
+   "start": 327,
+   "end": 420,
+   "firstWord": 29,
+   "lastWord": 38
+  },
+  {
+   "id": "careful",
+   "start": 420,
+   "end": 474,
+   "firstWord": 39,
+   "lastWord": 44
+  },
+  {
+   "id": "august",
+   "start": 474,
+   "end": 525,
+   "firstWord": 45,
+   "lastWord": 48
+  },
+  {
+   "id": "bigger",
+   "start": 525,
+   "end": 580,
+   "firstWord": 49,
+   "lastWord": 53
+  },
+  {
+   "id": "landlord",
+   "start": 580,
+   "end": 664,
+   "firstWord": 54,
+   "lastWord": 63
+  },
+  {
+   "id": "cant_pay",
+   "start": 664,
+   "end": 756,
+   "firstWord": 64,
+   "lastWord": 75
+  },
+  {
+   "id": "send_me",
+   "start": 756,
+   "end": 801,
+   "firstWord": 76,
+   "lastWord": 80
+  },
+  {
+   "id": "not_spent",
+   "start": 801,
+   "end": 846,
+   "firstWord": 81,
+   "lastWord": 85
+  },
+  {
+   "id": "signed",
+   "start": 846,
+   "end": 898,
+   "firstWord": 86,
+   "lastWord": 93
+  },
+  {
+   "id": "guarantee",
+   "start": 898,
+   "end": 951,
+   "firstWord": 94,
+   "lastWord": 97
+  },
+  {
+   "id": "behind",
+   "start": 951,
+   "end": 1026,
+   "firstWord": 98,
+   "lastWord": 108
+  },
+  {
+   "id": "leases",
+   "start": 1026,
+   "end": 1127,
+   "firstWord": 109,
+   "lastWord": 115
+  },
+  {
+   "id": "not_a_cent",
+   "start": 1127,
+   "end": 1227,
+   "firstWord": 116,
+   "lastWord": 127
+  },
+  {
+   "id": "maybe",
+   "start": 1227,
+   "end": 1264,
+   "firstWord": 128,
+   "lastWord": 132
+  },
+  {
+   "id": "notebook",
+   "start": 1264,
+   "end": 1320,
+   "firstWord": 133,
+   "lastWord": 141
+  },
+  {
+   "id": "small_print",
+   "start": 1320,
+   "end": 1380,
+   "firstWord": 142,
+   "lastWord": 148
+  }
+ ]
+}

@@ -1,0 +1,229 @@
+{
+ "total_frames": 2824,
+ "shots": [
+  {
+   "id": "swap_a",
+   "start": 0,
+   "end": 26,
+   "firstWord": 0,
+   "lastWord": 2
+  },
+  {
+   "id": "swap_b",
+   "start": 26,
+   "end": 100,
+   "firstWord": 3,
+   "lastWord": 6
+  },
+  {
+   "id": "nvidia",
+   "start": 100,
+   "end": 164,
+   "firstWord": 7,
+   "lastWord": 10
+  },
+  {
+   "id": "chatgpt",
+   "start": 164,
+   "end": 256,
+   "firstWord": 11,
+   "lastWord": 13
+  },
+  {
+   "id": "letter",
+   "start": 256,
+   "end": 362,
+   "firstWord": 14,
+   "lastWord": 22
+  },
+  {
+   "id": "never",
+   "start": 362,
+   "end": 441,
+   "firstWord": 23,
+   "lastWord": 28
+  },
+  {
+   "id": "thirty",
+   "start": 441,
+   "end": 554,
+   "firstWord": 29,
+   "lastWord": 38
+  },
+  {
+   "id": "august",
+   "start": 554,
+   "end": 626,
+   "firstWord": 39,
+   "lastWord": 42
+  },
+  {
+   "id": "back",
+   "start": 626,
+   "end": 729,
+   "firstWord": 43,
+   "lastWord": 54
+  },
+  {
+   "id": "leases",
+   "start": 729,
+   "end": 822,
+   "firstWord": 55,
+   "lastWord": 59
+  },
+  {
+   "id": "circles",
+   "start": 822,
+   "end": 887,
+   "firstWord": 60,
+   "lastWord": 64
+  },
+  {
+   "id": "amd",
+   "start": 887,
+   "end": 1031,
+   "firstWord": 65,
+   "lastWord": 73
+  },
+  {
+   "id": "shares",
+   "start": 1031,
+   "end": 1185,
+   "firstWord": 74,
+   "lastWord": 84
+  },
+  {
+   "id": "cent",
+   "start": 1185,
+   "end": 1240,
+   "firstWord": 85,
+   "lastWord": 88
+  },
+  {
+   "id": "one_cent",
+   "start": 1240,
+   "end": 1278,
+   "firstWord": 89,
+   "lastWord": 90
+  },
+  {
+   "id": "keep",
+   "start": 1278,
+   "end": 1344,
+   "firstWord": 91,
+   "lastWord": 94
+  },
+  {
+   "id": "coreweave",
+   "start": 1344,
+   "end": 1471,
+   "firstWord": 95,
+   "lastWord": 105
+  },
+  {
+   "id": "owns",
+   "start": 1471,
+   "end": 1517,
+   "firstWord": 106,
+   "lastWord": 110
+  },
+  {
+   "id": "unsold",
+   "start": 1517,
+   "end": 1629,
+   "firstWord": 111,
+   "lastWord": 120
+  },
+  {
+   "id": "order",
+   "start": 1629,
+   "end": 1755,
+   "firstWord": 121,
+   "lastWord": 128
+  },
+  {
+   "id": "before",
+   "start": 1755,
+   "end": 1829,
+   "firstWord": 129,
+   "lastWord": 134
+  },
+  {
+   "id": "nineties",
+   "start": 1829,
+   "end": 1896,
+   "firstWord": 135,
+   "lastWord": 141
+  },
+  {
+   "id": "lent",
+   "start": 1896,
+   "end": 1988,
+   "firstWord": 142,
+   "lastWord": 150
+  },
+  {
+   "id": "broke",
+   "start": 1988,
+   "end": 2059,
+   "firstWord": 151,
+   "lastWord": 157
+  },
+  {
+   "id": "sales",
+   "start": 2059,
+   "end": 2202,
+   "firstWord": 158,
+   "lastWord": 167
+  },
+  {
+   "id": "different",
+   "start": 2202,
+   "end": 2268,
+   "firstWord": 168,
+   "lastWord": 173
+  },
+  {
+   "id": "small",
+   "start": 2268,
+   "end": 2376,
+   "firstWord": 174,
+   "lastWord": 185
+  },
+  {
+   "id": "own_cash",
+   "start": 2376,
+   "end": 2497,
+   "firstWord": 186,
+   "lastWord": 197
+  },
+  {
+   "id": "bubble",
+   "start": 2497,
+   "end": 2549,
+   "firstWord": 198,
+   "lastWord": 202
+  },
+  {
+   "id": "stand",
+   "start": 2549,
+   "end": 2597,
+   "firstWord": 203,
+   "lastWord": 208
+  },
+  {
+   "id": "works",
+   "start": 2597,
+   "end": 2694,
+   "firstWord": 209,
+   "lastWord": 219
+  },
+  {
+   "id": "buys",
+   "start": 2694,
+   "end": 2824,
+   "firstWord": 220,
+   "lastWord": 224
+  }
+ ]
+}

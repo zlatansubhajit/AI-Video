@@ -1,0 +1,124 @@
+{
+ "total_frames": 1184,
+ "shots": [
+  {
+   "id": "different",
+   "start": 0,
+   "end": 61,
+   "firstWord": 0,
+   "lastWord": 5
+  },
+  {
+   "id": "argument",
+   "start": 61,
+   "end": 116,
+   "firstWord": 6,
+   "lastWord": 11
+  },
+  {
+   "id": "who",
+   "start": 116,
+   "end": 168,
+   "firstWord": 12,
+   "lastWord": 16
+  },
+  {
+   "id": "half",
+   "start": 168,
+   "end": 215,
+   "firstWord": 17,
+   "lastWord": 24
+  },
+  {
+   "id": "giants",
+   "start": 215,
+   "end": 272,
+   "firstWord": 25,
+   "lastWord": 30
+  },
+  {
+   "id": "long_before",
+   "start": 272,
+   "end": 379,
+   "firstWord": 31,
+   "lastWord": 41
+  },
+  {
+   "id": "small",
+   "start": 379,
+   "end": 496,
+   "firstWord": 42,
+   "lastWord": 54
+  },
+  {
+   "id": "chief",
+   "start": 496,
+   "end": 546,
+   "firstWord": 55,
+   "lastWord": 61
+  },
+  {
+   "id": "quote",
+   "start": 546,
+   "end": 609,
+   "firstWord": 62,
+   "lastWord": 71
+  },
+  {
+   "id": "third",
+   "start": 609,
+   "end": 694,
+   "firstWord": 72,
+   "lastWord": 80
+  },
+  {
+   "id": "users",
+   "start": 694,
+   "end": 814,
+   "firstWord": 81,
+   "lastWord": 88
+  },
+  {
+   "id": "next",
+   "start": 814,
+   "end": 846,
+   "firstWord": 89,
+   "lastWord": 90
+  },
+  {
+   "id": "lemonade",
+   "start": 846,
+   "end": 910,
+   "firstWord": 91,
+   "lastWord": 95
+  },
+  {
+   "id": "love",
+   "start": 910,
+   "end": 945,
+   "firstWord": 96,
+   "lastWord": 99
+  },
+  {
+   "id": "queue",
+   "start": 945,
+   "end": 1016,
+   "firstWord": 100,
+   "lastWord": 107
+  },
+  {
+   "id": "look",
+   "start": 1016,
+   "end": 1067,
+   "firstWord": 108,
+   "lastWord": 112
+  },
+  {
+   "id": "samples",
+   "start": 1067,
+   "end": 1184,
+   "firstWord": 113,
+   "lastWord": 122
+  }
+ ]
+}

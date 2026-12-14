@@ -1,0 +1,159 @@
+{
+ "total_frames": 1395,
+ "shots": [
+  {
+   "id": "genius",
+   "start": 0,
+   "end": 51,
+   "firstWord": 0,
+   "lastWord": 6
+  },
+  {
+   "id": "question",
+   "start": 51,
+   "end": 102,
+   "firstWord": 7,
+   "lastWord": 12
+  },
+  {
+   "id": "outside",
+   "start": 102,
+   "end": 182,
+   "firstWord": 13,
+   "lastWord": 22
+  },
+  {
+   "id": "three",
+   "start": 182,
+   "end": 235,
+   "firstWord": 23,
+   "lastWord": 29
+  },
+  {
+   "id": "earned",
+   "start": 235,
+   "end": 332,
+   "firstWord": 30,
+   "lastWord": 42
+  },
+  {
+   "id": "growing",
+   "start": 332,
+   "end": 399,
+   "firstWord": 43,
+   "lastWord": 50
+  },
+  {
+   "id": "whose_name",
+   "start": 399,
+   "end": 446,
+   "firstWord": 51,
+   "lastWord": 57
+  },
+  {
+   "id": "easier",
+   "start": 446,
+   "end": 508,
+   "firstWord": 58,
+   "lastWord": 65
+  },
+  {
+   "id": "washington",
+   "start": 508,
+   "end": 665,
+   "firstWord": 66,
+   "lastWord": 82
+  },
+  {
+   "id": "proposal",
+   "start": 665,
+   "end": 720,
+   "firstWord": 83,
+   "lastWord": 88
+  },
+  {
+   "id": "stopped",
+   "start": 720,
+   "end": 780,
+   "firstWord": 89,
+   "lastWord": 96
+  },
+  {
+   "id": "corner",
+   "start": 780,
+   "end": 839,
+   "firstWord": 97,
+   "lastWord": 103
+  },
+  {
+   "id": "one_please",
+   "start": 839,
+   "end": 879,
+   "firstWord": 104,
+   "lastWord": 106
+  },
+  {
+   "id": "one_dollar",
+   "start": 879,
+   "end": 942,
+   "firstWord": 107,
+   "lastWord": 109
+  },
+  {
+   "id": "thats_it",
+   "start": 942,
+   "end": 988,
+   "firstWord": 110,
+   "lastWord": 113
+  },
+  {
+   "id": "look",
+   "start": 988,
+   "end": 1021,
+   "firstWord": 114,
+   "lastWord": 118
+  },
+  {
+   "id": "not_lenny",
+   "start": 1021,
+   "end": 1055,
+   "firstWord": 119,
+   "lastWord": 123
+  },
+  {
+   "id": "not_rita",
+   "start": 1055,
+   "end": 1091,
+   "firstWord": 124,
+   "lastWord": 128
+  },
+  {
+   "id": "smallest",
+   "start": 1091,
+   "end": 1145,
+   "firstWord": 129,
+   "lastWord": 136
+  },
+  {
+   "id": "waiting",
+   "start": 1145,
+   "end": 1223,
+   "firstWord": 137,
+   "lastWord": 145
+  },
+  {
+   "id": "works",
+   "start": 1223,
+   "end": 1295,
+   "firstWord": 146,
+   "lastWord": 153
+  },
+  {
+   "id": "someday",
+   "start": 1295,
+   "end": 1395,
+   "firstWord": 154,
+   "lastWord": 161
+  }
+ ]
+}

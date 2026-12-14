@@ -1,0 +1,24 @@
+{"music": [
+["../../music/incompetech/Thinking Music.mp3",0,17.13,1,{"own_level":true,"off":0,"fin":0.3,"fout":0.4}],
+["../../music/incompetech/Rising Tide.mp3",16.88,28.66,1,{"own_level":true,"off":0,"fin":0.03,"fout":0.05,"swell":[-5,4]}],
+["../../music/incompetech/Rising Tide.mp3",30.48,43.45,1,{"own_level":true,"off":0,"fin":0.03,"fout":0.4,"swell":[-4,1]}],
+["../../music/incompetech/Dark Walk.mp3",43.2,46.37,1,{"own_level":true,"off":24,"fin":0.03,"fout":1}]
+],
+"sfx": [
+["pop_1",0.07,null,-18,{"sync":true}],
+["street",2.37,3.97,-32,{"fin":0.4,"fout":0.4}],
+["swish_1",5.27,null,-22,{"sync":true}],
+["notes_slide",6.57,null,-18,{"sync":true}],
+["heavy_pile",6.77,null,-16,{"sync":true}],
+["bar_rise",9.08,null,-20,{"sync":true}],
+["bar_tick",9.43,null,-20,{"sync":true}],
+["bar_rise",11.35,null,-20,{"sync":true}],
+["bar_tick",11.7,null,-20,{"sync":true}],
+["street",15.27,32.17,-32,{"fin":0.4,"fout":0.4}],
+["heavy_pile",17.33,null,-16,{"sync":true}],
+["heavy_pile",19.97,null,-16,{"sync":true}],
+["pass_steps",30.07,32.17,-26,{"fin":0.1,"fout":0.3}],
+["paper_thump",34.3,null,-20,{"sync":true}],
+["swish_1",44.38,null,-20,{"sync":true}],
+["swish_2",44.92,null,-20,{"sync":true}]
+]}

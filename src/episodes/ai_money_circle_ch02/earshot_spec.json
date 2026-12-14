@@ -1,0 +1,17 @@
+{"sounds": [
+{"name":"chat_blip","want":"a soft friendly message notification blip","n":2},
+{"name":"server_hum","want":"a quiet computer server room fan hum, 10 seconds","dur":10},
+{"name":"office_steps","want":"one person's footsteps on a tile floor, 4 steps, 2 seconds","sound":"step/tile","dur":2},
+{"name":"pave_steps","want":"one person's footsteps on concrete, 4 steps, 3 seconds","sound":"step/concrete","dur":3},
+{"name":"bar_rise","want":"a short soft rising swoosh, 0.5 seconds","sound":"slide/paper"},
+{"name":"bar_tick","want":"a small dry tick","sound":"tick/key"},
+{"name":"robot_beep","want":"a tiny friendly robot beep boop"},
+{"name":"phone_ring","want":"an old desk telephone ringing once"},
+{"name":"sign_tap","want":"a small wooden sign swinging and tapping"},
+{"name":"heavy_pile","want":"a heavy pile of paper dropped on a table"},
+{"name":"gulp","want":"a person swallowing a sip of a drink"},
+{"name":"bubble_round","want":"a large round soft pop","sound":"pro_pop_in/round"},
+{"name":"wink_ting","want":"a tiny ting"},
+{"name":"slap","want":"a small sticker slapped on a wall"},
+{"name":"crumple","want":"dry old paper crumpling softly","sound":"paper/ball","seed":3}
+]}

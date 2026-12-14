@@ -1,0 +1,117 @@
+{
+ "total_frames": 1119,
+ "shots": [
+  {
+   "id": "cheating",
+   "start": 0,
+   "end": 62,
+   "firstWord": 0,
+   "lastWord": 5
+  },
+  {
+   "id": "watched",
+   "start": 62,
+   "end": 113,
+   "firstWord": 6,
+   "lastWord": 12
+  },
+  {
+   "id": "long_time",
+   "start": 113,
+   "end": 207,
+   "firstWord": 13,
+   "lastWord": 24
+  },
+  {
+   "id": "gm",
+   "start": 207,
+   "end": 304,
+   "firstWord": 25,
+   "lastWord": 33
+  },
+  {
+   "id": "no_loan",
+   "start": 304,
+   "end": 389,
+   "firstWord": 34,
+   "lastWord": 47
+  },
+  {
+   "id": "cant",
+   "start": 389,
+   "end": 426,
+   "firstWord": 48,
+   "lastWord": 51
+  },
+  {
+   "id": "today",
+   "start": 426,
+   "end": 473,
+   "firstWord": 52,
+   "lastWord": 56
+  },
+  {
+   "id": "worked",
+   "start": 473,
+   "end": 526,
+   "firstWord": 57,
+   "lastWord": 62
+  },
+  {
+   "id": "wages",
+   "start": 526,
+   "end": 622,
+   "firstWord": 63,
+   "lastWord": 73
+  },
+  {
+   "id": "seller_first",
+   "start": 622,
+   "end": 698,
+   "firstWord": 74,
+   "lastWord": 81
+  },
+  {
+   "id": "new_money",
+   "start": 698,
+   "end": 763,
+   "firstWord": 82,
+   "lastWord": 88
+  },
+  {
+   "id": "same_bet",
+   "start": 763,
+   "end": 810,
+   "firstWord": 89,
+   "lastWord": 94
+  },
+  {
+   "id": "wins",
+   "start": 810,
+   "end": 873,
+   "firstWord": 95,
+   "lastWord": 101
+  },
+  {
+   "id": "how_many",
+   "start": 873,
+   "end": 957,
+   "firstWord": 102,
+   "lastWord": 108
+  },
+  {
+   "id": "painting",
+   "start": 957,
+   "end": 1027,
+   "firstWord": 109,
+   "lastWord": 113
+  },
+  {
+   "id": "lennys",
+   "start": 1027,
+   "end": 1119,
+   "firstWord": 114,
+   "lastWord": 122
+  }
+ ]
+}

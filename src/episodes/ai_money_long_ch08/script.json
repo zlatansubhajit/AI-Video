@@ -1,0 +1,140 @@
+{
+ "slug": "ai_money_long_ch08",
+ "voice": {
+  "elevenlabs": {
+   "speed": 0.95,
+   "voices": {
+    "landlord": "JBFqnCBsd6RMkjVDRZzb"
+   }
+  },
+  "voicestudio": {
+   "voice": "expr-voice-4-m",
+   "speed": 1.3,
+   "voices": {
+    "landlord": "expr-voice-3-m"
+   }
+  },
+  "GAP": 0.35,
+  "QUOTE_GAP": 0.35,
+  "PAUSE_MAX": 0.4,
+  "PAUSE_TO": 0.32,
+  "PACE_MIN": 2.1,
+  "PACE_MAX": 4.2,
+  "PACE_TARGET": 3
+ },
+ "narration": "So let's make it rain. This is a story, not a forecast.\n\nNobody wants lemonade in the rain, so Mia can't pay her rent. The landlord crosses the road and knocks on Lenny's door.\n\n[voice:landlord] \"You said to send you the bill.\"\n\nMia stops buying squeezers. Rita's squeezers sit empty, and Lenny promised to rent those too. His slice of Mia's stand is worth nothing. And all the neighbours want their money back, on the same afternoon.\n\nOn the way up, one hundred-dollar bill looked like an investment, a sale, and a boom. On the way down, Lenny loses a customer, an investment, and a promise. All at once.\n\nAnd you might be one of the neighbours. In December, Nvidia alone was about five percent of the S&P 500. So if your savings follow that index, about five cents of every dollar already live on this street.",
+ "shots": [
+  {
+   "id": "rain",
+   "words": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "story",
+   "words": [
+    5,
+    11
+   ]
+  },
+  {
+   "id": "nobody",
+   "words": [
+    12,
+    23
+   ]
+  },
+  {
+   "id": "crosses",
+   "words": [
+    24,
+    33
+   ]
+  },
+  {
+   "id": "the_bill",
+   "words": [
+    34,
+    40
+   ]
+  },
+  {
+   "id": "stops",
+   "words": [
+    41,
+    44
+   ]
+  },
+  {
+   "id": "ritas",
+   "words": [
+    45,
+    55
+   ]
+  },
+  {
+   "id": "slice",
+   "words": [
+    56,
+    63
+   ]
+  },
+  {
+   "id": "neighbours",
+   "words": [
+    64,
+    75
+   ]
+  },
+  {
+   "id": "way_up",
+   "words": [
+    76,
+    91
+   ]
+  },
+  {
+   "id": "way_down",
+   "words": [
+    92,
+    104
+   ]
+  },
+  {
+   "id": "at_once",
+   "words": [
+    105,
+    107
+   ]
+  },
+  {
+   "id": "you",
+   "words": [
+    108,
+    115
+   ]
+  },
+  {
+   "id": "index",
+   "words": [
+    116,
+    127
+   ]
+  },
+  {
+   "id": "savings",
+   "words": [
+    128,
+    134
+   ]
+  },
+  {
+   "id": "five_cents",
+   "words": [
+    135,
+    145
+   ]
+  }
+ ]
+}
