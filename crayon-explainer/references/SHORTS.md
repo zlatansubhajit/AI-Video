@@ -67,6 +67,7 @@ Record nothing, render nothing, change no code. Send me the video and both thumb
   This needs the channel's "advanced features". The link shows under the channel name, where the end card's arrow points.
 - Title under 60 characters with the searched phrase first (from `PUBLISH.md`), no payoff. One sentence, one question, `#Shorts` last,
   and the credit line that the script listing prints.
+- Tags, one per line: the long video's researched tags that this Short delivers. A pinned comment with a one-word answer, and which thumbnail.
 - A custom 9:16 thumbnail needs a verified account.
 - One Short every day or two. After a week compare "viewed vs swiped away" and the clicks on the related video, and copy the best one's shape.
 

@@ -5,19 +5,72 @@
     "end": "1.question",
     "crop": {
       "8.way_up": [0.54, 1400],
-      "1.lenny": 0.63, "1.shout": [0.58, 1400], "1.across": 0.42, "1.recipe": 0.44, "1.offer": [0.49, 1400], "1.what": [0.66, 860], "1.buy": [0.52, 1350],
-      "1.walks": [[0.6, 0.44], 800], "1.notebook": 0.62, "1.doubles": [0.5, 1700], "1.count": [0.49, 950], "1.same_bill": [0.5, 900], "1.nobody": [0.53, 1400],
-      "3.swap_a": [0.205, 760], "3.swap_b": [0.205, 760], "3.nvidia": 0.47, "3.chatgpt": [0.56, 1100], "1.genius": [0.6, 800], "1.bubble": [0.42, 800]
+      "1.lenny": 0.63,
+      "1.shout": [0.58, 1400],
+      "1.across": 0.42,
+      "1.recipe": 0.44,
+      "1.offer": [0.49, 1400],
+      "1.what": [0.66, 860],
+      "1.buy": [0.52, 1350],
+      "1.walks": [
+        [0.6, 0.44],
+        800
+      ],
+      "1.notebook": 0.62,
+      "1.doubles": [0.5, 1700],
+      "1.count": [0.49, 950],
+      "1.same_bill": [0.5, 900],
+      "1.nobody": [0.53, 1400],
+      "3.swap_a": [0.205, 760],
+      "3.swap_b": [0.205, 760],
+      "3.nvidia": 0.47,
+      "3.chatgpt": [0.56, 1100],
+      "1.genius": [0.6, 800],
+      "1.bubble": [0.42, 800]
     },
     "thumbs": [
-      { "from": "8.way_up+49", "x": 0.325, "w": 440, "text": "HE PAID|HIMSELF?" },
-      { "from": "1.what+45", "x": 0.57, "w": 420, "y": 0.655, "text": "WHO PAYS|WHO?" }
+      {
+        "from": "8.way_up+49",
+        "x": 0.325,
+        "w": 440,
+        "text": "HE PAID|HIMSELF?"
+      },
+      {
+        "from": "1.what+45",
+        "x": 0.57,
+        "w": 420,
+        "y": 0.655,
+        "text": "WHO PAYS|WHO?"
+      }
     ]
   },
   "s2": {
     "hook": "RIGHT,|TOO EARLY",
     "play": ["5.right..bills", "5.internet..shares"],
-    "end": "6.different"
+    "end": "6.different",
+    "crop": {
+      "5.right": 0.33,
+      "5.bills": [0.55, 1400],
+      "5.sold": [0.43, 900],
+      "5.never_needed": [0.5, 900],
+      "5.loans": 0.38
+    },
+    "thumbs": [
+      {
+        "from": "5.never_needed+45",
+        "x": 0.53,
+        "w": 640,
+        "y": 0.55,
+        "text": "WHO NEEDS|THIS?"
+      },
+      {
+        "from": "5.right+20",
+        "x": 0.33,
+        "w": 460,
+        "y": 0.5,
+        "text": "RIGHT|AND RUINED?"
+      }
+    ]
   },
   "s3": {
     "hook": "CAN SHE|PAY THIS?",

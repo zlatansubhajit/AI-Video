@@ -5,7 +5,7 @@ Made 2026-12-14. The scripts: `node crayon-explainer/scripts/short.mjs ai_money_
 | Short | Story | The long video answers | State |
 |---|---|---|---|
 | s1 | Lenny's $100 comes straight back (55 s) | the one question that tells genius from bubble | built and approved 2026-12-14 |
-| s2 | Lucent was right and still crashed (55 s) | why Nvidia says this time is different | cut list only |
+| s2 | Lucent was right and still crashed (55 s) | why Nvidia says this time is different | built 2026-12-15 |
 | s3 | Mia needs 15 years and has 4 (41 s) | what happens when the circle runs backwards | cut list only |
 
 ## Prompt for Short 1
@@ -54,6 +54,23 @@ Not financial advice.
 #Nvidia #AIBubble #OpenAI #Shorts
 ```
 
+Tags (one per line):
+```
+nvidia circular financing
+circular financing ai
+openai circular financing
+circular ai deals
+nvidia openai
+ai bubble explained
+is ai a bubble
+ai bubble animation
+vendor financing
+ai explained
+economics explained
+```
+Pinned comment: Lenny got his $100 back and called it a sale. Genius or bubble?
+Thumbnail: `out/ai_money_circle_s1_thumb1.png` (HE PAID HIMSELF?)
+
 **s2** AI Bubble vs Dot-Com Bubble: The Boxes That Never Left 📦
 
 ```
@@ -64,6 +81,21 @@ Not financial advice.
 
 #AIBubble #DotComBubble #Nvidia #Shorts
 ```
+
+Tags (one per line):
+```
+ai bubble vs dot com bubble
+dot com bubble
+lucent winstar
+vendor financing
+ai bubble explained
+is ai a bubble
+nvidia circular financing
+ai bubble animation
+economics explained
+```
+Pinned comment: Lucent was right about the internet and still crashed. Is AI different this time: yes or no?
+Thumbnail: `out/ai_money_circle_s2_thumb1.png` (WHO NEEDS THIS?)
 
 **s3** Is AI a Bubble? Mia Has 4 Years to Pay This 🍋
 
