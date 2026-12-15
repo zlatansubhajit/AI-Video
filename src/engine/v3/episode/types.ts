@@ -51,6 +51,10 @@ export type ActorChange = {
   brows?: string | null;
   /** a resting mouth override on top of expr; while the character speaks, the lip sync draws instead (and a key setting expr clears it) */
   mouth?: string | null;
+  /** blue eye glow 0..1 (halos over both eyes); key 0/1 with ease 0 and style snap for a flicker */
+  glow?: number;
+  /** front-leg kick 0..1: the thigh snaps up to hip height (key 1 with ease 4, then 0 with ease 6) */
+  kick?: number;
   /** a blink starting at this key */
   blink?: boolean;
   /** the held prop: in which hand, tilted by degrees (+ = tips forward, eased), drawn behind the body */
@@ -108,7 +112,7 @@ export type ObjectDef =
    *  (world vector), swinging to `toDir` over `turnFrames` from `turnAt`; fades over the last 3 f */
   | { type: "beam"; actor: string; hand?: "front" | "back"; chargeFrom?: Anchor; from: Anchor; until: Anchor; dir: V3; toDir?: V3; turnAt?: Anchor; turnFrames?: number; color?: string; length?: number; r?: number }
   | { type: "gold_rock"; at: Place; scale?: number; peelAt?: Anchor }
-  | { type: "coin_rain"; at: Place; from?: Anchor; count?: number; height?: number; /** pile radius, metres */ spread?: number }
+  | { type: "coin_rain"; at: Place; from?: Anchor; count?: number; height?: number; /** pile radius, metres */ spread?: number; /** plain red masala boxes instead of coins */ boxes?: boolean }
   | { type: "plow"; at: Place; facing?: -1 | 1; /** follows this actor */ with?: string; breakAt?: Anchor; bounce?: boolean }
   /** a library prop standing or lying in the world; `length` in metres; `turn` degrees */
   | {
@@ -153,7 +157,21 @@ export type ObjectDef =
   /** desert: the worm_rise cut-out (camera-facing). Standing risen unless `riseAt`: then it climbs out of the sand in `riseFrames` (12) with a dust
    *  burst; `shake` = budget wobble amplitude after the rise (default 0.35, 1.0 while rising); `dropAt` drops the red cap + gold chain on its head
    *  (`dropFrames`, 5), `capAt` swaps to the capped art; `height` metres (default 9) */
-  | { type: "worm_rise"; at: Place; height?: number; riseAt?: Anchor; riseFrames?: number; shake?: number; capAt?: Anchor; dropAt?: Anchor; dropFrames?: number; /** start height of the drop in worm heights (default 1.2) */ dropFrom?: number };
+  | { type: "worm_rise"; at: Place; height?: number; riseAt?: Anchor; riseFrames?: number; shake?: number; capAt?: Anchor; dropAt?: Anchor; dropFrames?: number; /** start height of the drop in worm heights (default 1.2) */ dropFrom?: number;
+      /** a slap: tilts 15 deg away in 4 f, overshoots, dizzy wobble 30 f; slapDir +1 tips toward screen right */ slapAt?: Anchor; slapDir?: number }
+  // ---- dune_x_cid pieces (world/CidObjects.ts); every *At / from / until is an anchor
+  /** glowing orange-rust spice mound with a practical light; `dipAt` leaves a divot, `pulseAt` flares the glow */
+  | { type: "spice_heap"; at: Place; width?: number; dipAt?: Anchor; pulseAt?: Anchor }
+  /** white boxy MPV driving from `at` through `via` to `to` (ground height from the dunes) between `from` and `until`; `hopAt` a 6 f hop, `skidAt` the stop swing */
+  | { type: "qualis"; at: Place; via?: Place[]; to: Place; from: Anchor; until: Anchor; hopAt?: Anchor; skidAt?: Anchor }
+  /** rusty spice harvester hurled from `at` to `to` (`launchAt` -> `landAt`), two bounces and a floor crack; `scale` (default 1 = 3.2 m long) */
+  | { type: "harvester"; at: Place; to: Place; launchAt: Anchor; landAt: Anchor; scale?: number }
+  /** riveted steel door in a concrete frame (front toward +Z, `turn` degrees about Y); `open` at the start, `openAt`/`slamAt` swing, `kickAt` bursts it inward */
+  | { type: "bunker"; at: Place; turn?: number; open?: boolean; openAt?: Anchor; slamAt?: Anchor; kickAt?: Anchor }
+  /** the kicked door riding a sand geyser: from `at` up to `via[0]` (apex at `apexAt`) and away to `to` by `until` */
+  | { type: "door_fly"; at: Place; via: [Place]; to: Place; launchAt: Anchor; apexAt: Anchor; until: Anchor }
+  /** the sad worm cut-out (prop_worm_chair_sad) slumped on a metal chair; `sniffAt` 4 f shudders, `hurlAt` 14 f heaves */
+  | { type: "worm_chair"; at: Place; height?: number; sniffAt?: Anchor[]; hurlAt?: Anchor[] };
 
 /** desert world state with anchors (resolved to global frames in resolve.ts): ripples = anchor, bulge {from, to 0..1, dur, start?}, shadow {from, dur, x?} */
 export type DesertStateDef = { ripples?: Anchor; bulge?: { from: Anchor; to: number; dur?: number; start?: number }; shadow?: { from: Anchor; dur?: number; x?: [number, number] } };

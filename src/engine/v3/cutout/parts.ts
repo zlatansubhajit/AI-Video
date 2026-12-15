@@ -120,9 +120,13 @@ export type PartTracks = {
   propHand: PartKey<"front" | "back">[];
   propTilt: PartKey<number>[];
   propBehind: PartKey<boolean>[];
+  /** eye glow 0..1 (blue halos over the eyes) */
+  glow: PartKey<number>[];
+  /** front-leg kick 0..1 (thigh up to hip height, knee straight) */
+  kick: PartKey<number>[];
 };
 
-export const emptyParts = (): PartTracks => ({ lean: [], tilt: [], nod: [], turn: [], handF: [], handB: [], eyes: [], brows: [], mouth: [], blink: [], propHand: [], propTilt: [], propBehind: [] });
+export const emptyParts = (): PartTracks => ({ lean: [], tilt: [], nod: [], turn: [], handF: [], handB: [], eyes: [], brows: [], mouth: [], blink: [], propHand: [], propTilt: [], propBehind: [], glow: [], kick: [] });
 
 /** eyes lead the head (MOTION.md): how far the head turn will have moved LEAD frames from now, in faceDx units */
 export const EYE_LEAD = 3;
@@ -145,6 +149,8 @@ export const applyParts = (p: Pose, t: PartTracks, frame: number, geom: RigGeom)
   };
   arm(t.handF, "front");
   arm(t.handB, "back");
+  const kick = numAt(t.kick, frame);
+  if (kick > 0) p.leg.front = mixAngles(p.leg.front, [88 * D, 4 * D], Math.min(1, kick));
   if (t.propHand.length || t.propTilt.length || t.propBehind.length) {
     // no prop pose: tilt from the asset's own default hold (Cutout2D), not a fixed -90 that turned papers sideways
     const base = p.prop ?? { hand: "front" as const, angle: 0, rel: true };

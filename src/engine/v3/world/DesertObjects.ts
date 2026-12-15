@@ -19,7 +19,7 @@ export const buildDesertObject = (mats: Mats, o: ResolvedObject): Piece | null =
   }
   if (o.def.type === "worm_rise") {
     const d = o.def;
-    return buildWormRise(mats, () => ({ height: d.height ?? 9, riseAt: fr.riseAt, riseFrames: d.riseFrames ?? 12, shake: d.shake ?? 0.35, capAt: fr.capAt, dropAt: fr.dropAt, dropFrom: d.dropFrom ?? 1.2, dropFrames: d.dropFrames ?? (fr.capAt !== undefined && fr.dropAt !== undefined ? Math.max(1, fr.capAt - fr.dropAt) : 5) }));
+    return buildWormRise(mats, () => ({ height: d.height ?? 9, riseAt: fr.riseAt, riseFrames: d.riseFrames ?? 12, shake: d.shake ?? 0.35, capAt: fr.capAt, dropAt: fr.dropAt, dropFrom: d.dropFrom ?? 1.2, dropFrames: d.dropFrames ?? (fr.capAt !== undefined && fr.dropAt !== undefined ? Math.max(1, fr.capAt - fr.dropAt) : 5), slapAt: fr.slapAt, slapDir: d.slapDir }));
   }
   return null;
 };

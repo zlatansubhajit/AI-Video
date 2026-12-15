@@ -263,6 +263,8 @@ const resolveActor = (def: EpisodeV3Def, actor: ActorDef, span: TimelineShot, at
     num(P.tilt, k.head?.tilt);
     num(P.nod, k.head?.nod);
     num(P.turn, k.head?.turn);
+    num(P.glow, k.glow);
+    num(P.kick, k.kick);
     if (k.handF !== undefined) P.handF.push({ frame, value: k.handF, ease: ease(8), style: style("gesture") });
     if (k.handB !== undefined) P.handB.push({ frame, value: k.handB, ease: ease(8), style: style("gesture") });
     // a new expression drops the earlier feature overrides it did not set again
@@ -425,6 +427,21 @@ export const resolveEpisode = (def: EpisodeV3Def): ResolvedEpisode => {
         if (o.type === "thumper") {
           fr.until = at(o.until ?? "end", span, where);
           if (o.to) r.to = placeOf(o.to, holes, 0, where);
+        }
+        r.fr = fr;
+      }
+      if (["spice_heap", "qualis", "harvester", "bunker", "door_fly", "worm_chair", "worm_rise"].includes(o.type)) {
+        // every anchor field (a string, or a list of strings: sniffAt -> sniffAt0, sniffAt1 ...) to a global frame
+        const fr: Record<string, number> = { ...r.fr };
+        for (const [k, a] of Object.entries(o)) {
+          if (k === "type" || k === "at" || k === "to" || k === "via") continue;
+          if (typeof a === "string") fr[k] = at(a, span, where);
+          else if (Array.isArray(a) && a.every((x) => typeof x === "string")) a.forEach((x, i) => { fr[k + i] = at(x as string, span, where); });
+        }
+        const pl = o as { to?: Place; via?: Place[] };
+        if (pl.to) {
+          r.to = placeOf(pl.to, holes, 0, where);
+          r.path = [r.at, ...(pl.via ?? []).map((x) => placeOf(x, holes, 0, where)), r.to];
         }
         r.fr = fr;
       }

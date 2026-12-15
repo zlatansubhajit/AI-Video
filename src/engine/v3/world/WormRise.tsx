@@ -7,7 +7,7 @@ import { puffTexture } from "./Hab";
 import { placeholder } from "./WormSpin";
 
 export const RISE_TEX = "worm_rise", CAPCHAIN_TEX = "worm_rise_capchain", CAP_TEX = "prop_cap_red", CHAIN_TEX = "prop_chain_gold";
-export type RiseOpts = { height: number; riseAt?: number; riseFrames: number; shake: number; capAt?: number; dropAt?: number; dropFrames: number; dropFrom: number };
+export type RiseOpts = { height: number; riseAt?: number; riseFrames: number; shake: number; capAt?: number; dropAt?: number; dropFrames: number; dropFrom: number; /** slap: tilts away in 4 f, overshoots, then a 30 f dizzy wobble; dir +1 = tips toward screen right */ slapAt?: number; slapDir?: number };
 
 const SINK = 0.4; // metres of the cut-out kept below the sand
 const RW = 809, RH = 1200, CW = 767; // texture px
@@ -61,6 +61,12 @@ export const buildWormRise = (mats: Mats, opts: () => RiseOpts): Piece => {
       body.position.set(real ? (isCap ? (CW - RW) / 2 * px : 0) : 0, PH / 2 - SINK, 0);
       pivot.position.set(Math.sin(2 * Math.PI * 11 * f / 30 + 1.3) * 0.015 * H * amp, -PH * (1 - e), 0);
       pivot.rotation.z = Math.sin(2 * Math.PI * 6 * f / 30) * 0.07 * amp; // +-4 deg
+      if (o.slapAt !== undefined && f >= o.slapAt) {
+        const t = f - o.slapAt, D = Math.PI / 180, dir = -(o.slapDir ?? 1);
+        const hit = t < 4 ? (t / 4) * 15 : t < 8 ? 15 + 4 * Math.sin((Math.PI * (t - 4)) / 4) : 15 * Math.max(0, 1 - (t - 8) / 24);
+        const dizzy = t >= 8 && t < 38 ? 6 * Math.sin((t - 8) / 2.2) * (1 - (t - 8) / 30) : 0;
+        pivot.rotation.z += dir * (hit + dizzy) * D;
+      }
       // cap and chain fall onto the head, hide when the capped art takes over
       const spot = (fx: number, fy: number) => new THREE.Vector3((fx * CW - RW / 2) * px, PH * (1 - fy) - SINK, 0.02);
       const falling = (m: THREE.Mesh, to: THREE.Vector3, widthPx: number, aspect: number, tilt: number) => {

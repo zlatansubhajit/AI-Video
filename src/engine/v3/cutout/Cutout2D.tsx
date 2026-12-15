@@ -86,6 +86,8 @@ export type RigFrame = {
   look: number;
   /** the eyes ahead of the head turn (faceDx units, screen terms): they arrive EYE_LEAD frames before the face */
   eyeLead?: number;
+  /** blue eye glow 0..1 */
+  eyeGlow?: number;
   /** contact shadow strength */
   blob: number;
   /** flat look: the contact shadow has a hard edge */
@@ -360,6 +362,36 @@ export class CutoutRig {
   }
 
   /** feature sprite on the head, offsets in head radii (+y up) */
+  private halos: THREE.Mesh[] = [];
+  /** additive blue halos over the eyes (Paul's spice eyes); hidden at 0 */
+  private glowEyes(k: number, xs: number[], y: number, sc: number) {
+    if (!this.halos.length) {
+      const g = document.createElement("canvas");
+      g.width = g.height = 64;
+      const c = g.getContext("2d")!, rad = c.createRadialGradient(32, 32, 0, 32, 32, 32);
+      rad.addColorStop(0, "rgba(220,245,255,1)");
+      rad.addColorStop(0.25, "rgba(79,195,255,0.9)");
+      rad.addColorStop(1, "rgba(79,195,255,0)");
+      c.fillStyle = rad;
+      c.fillRect(0, 0, 64, 64);
+      const tex = new THREE.CanvasTexture(g);
+      for (let i = 0; i < 2; i++) {
+        const m = new THREE.Mesh(PLANE, new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+        m.renderOrder = 15;
+        m.frustumCulled = false;
+        this.halos.push(m);
+      }
+    }
+    const r = HD / 2;
+    this.halos.forEach((m, i) => {
+      if (m.parent !== this.head) this.head.add(m);
+      m.visible = k > 0.01 && xs[i] !== undefined;   // a side view has one eye
+      m.position.set((xs[i] ?? 0) * r, y * r, Z.emote + 0.002);
+      m.scale.setScalar(r * 0.42 * sc * (0.7 + 0.5 * k));
+      (m.material as THREE.MeshBasicMaterial).opacity = Math.min(1, k);
+    });
+  }
+
   private feature(slot: string, id: string, x: number, y: number, mirror: boolean, size = 1, z = Z.face, sx = 1) {
     const a = this.set.assets[id];
     // an unknown id (a typo like "eye_left") would silently draw no eyes at all
@@ -526,6 +558,7 @@ export class CutoutRig {
     this.propGap = null;
 
     for (const s of this.sprites.values()) s.mesh.visible = false;
+    for (const m of this.halos) m.visible = false;
     this.used.clear();
 
     // face
@@ -557,6 +590,7 @@ export class CutoutRig {
       const side = f.view === "side";
       if (!side) this.feature("eyeL", fs.eyeL, shift - spread + eyesX, eyeY, false, sc, Z.face, far(-1));
       this.feature("eyeR", fs.eyeR, shift + spread + eyesX + (side ? 0.16 : 0), eyeY, fs.mirrorEyeR, sc, Z.face, far(1));
+      this.glowEyes(f.eyeGlow ?? 0, side ? [shift + spread + eyesX + 0.16] : [shift - spread + eyesX, shift + spread + eyesX], eyeY, sc);
       if (!side) this.feature("browL", fs.browL, shift - spread, browY, false, sc, Z.face, far(-1));
       this.feature("browR", fs.browR, shift + spread + (side ? 0.16 : 0), browY, fs.mirrorBrowR, sc, Z.face, far(1));
       // a mask with a mouth slot: the drawn mouth moves into the slot (the mask is drawn over the face)

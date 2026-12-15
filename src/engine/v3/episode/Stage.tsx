@@ -12,7 +12,7 @@ import { ArmyField } from "../cutout/Army";
 import { blendPose, poseFor, speedOf, withCarry } from "../cutout/poses";
 import { blinkFace, faceAt } from "../cutout/face";
 import { moodMouth } from "../cutout/visemes";
-import { applyFaceParts, applyParts, eyeLeadAt } from "../cutout/parts";
+import { applyFaceParts, applyParts, eyeLeadAt, numAt } from "../cutout/parts";
 import { HD, AssetSet, Pose } from "../cutout/types";
 import { cardDepthMaterial } from "../cutout/materials";
 import { blobTexture, discTexture } from "../cutout/textures";
@@ -28,6 +28,7 @@ import { buildPlow } from "../world/Plow";
 import { buildDrip, buildFlame } from "../world/Flame";
 import { buildBomb } from "../world/Bomb";
 import { buildPortal } from "../world/Portal";
+import { buildCidObject, CID_TYPES } from "../world/CidObjects";
 import { buildBeam } from "../world/Beam";
 import { buildDesertObject, DESERT_TEXTURES } from "../world/DesertObjects";
 import { ANCHORS } from "../world/anchors";
@@ -55,6 +56,7 @@ export const episodeTextures = (ep: ResolvedEpisode, set: AssetSet): string[] =>
     for (const o of s.objects) if (o.def.type === "prop") ids.push(o.def.id, ...(o.def.swap ? [o.def.swap.id] : []));
     if (s.army) ids.push(...s.army.cards, ...(s.army.banners ? ["prop_banner"] : []));
     if (s.objects.some((o) => o.def.type === "lantern")) ids.push("prop_lantern");
+    if (s.objects.some((o) => o.def.type === "worm_chair")) ids.push("prop_worm_chair_sad");
     if (s.objects.some((o) => o.def.type === "worm_spin" || o.def.type === "worm_rise")) ids.push(...DESERT_TEXTURES);
   }
   return ids.filter((id) => set.assets[id]);
@@ -115,6 +117,7 @@ const actorState = (a: ResolvedActor, frame: number, rig: CutoutRig): ActorState
       prop,
       look: look + (glance.target - look) * glance.k,
       eyeLead: eyeLeadAt(a.parts, frame),
+      eyeGlow: numAt(a.parts.glow, frame),
       boost: null,
     },
   };
@@ -245,7 +248,7 @@ const buildStage = (ep: ResolvedEpisode, assets: V3Assets, atlas: CrowdAtlasData
         inner = buildGoldRock(() => ({ peelAt: o.frame }));
         inner.root.scale.setScalar(def.scale ?? 1);
       } else if (def.type === "coin_rain") {
-        inner = buildCoinRain(mats, () => ({ from: o.frame ?? shot.start, count: def.count, height: def.height, spread: def.spread }));
+        inner = buildCoinRain(mats, () => ({ from: o.frame ?? shot.start, count: def.count, height: def.height, spread: def.spread, boxes: def.boxes }));
       } else if (def.type === "plow") {
         inner = buildPlow(mats, () => ({ breakAt: o.frame, bounce: def.bounce }));
         root.scale.x = def.facing ?? 1;
@@ -300,6 +303,8 @@ const buildStage = (ep: ResolvedEpisode, assets: V3Assets, atlas: CrowdAtlasData
         inner = buildPortal(def, o.fr!, shot.end);
       } else if (def.type === "beam") {
         inner = buildBeam(def, o.fr!, () => (hands.get(def.actor) ? hands.get(def.actor)![def.hand ?? "front"] : null));
+      } else if ((CID_TYPES as readonly string[]).includes(def.type)) {
+        inner = buildCidObject(mats, o)!;
       } else if (def.type === "thumper" || def.type === "worm_spin" || def.type === "worm_rise") {
         inner = buildDesertObject(mats, o)!;
       } else {

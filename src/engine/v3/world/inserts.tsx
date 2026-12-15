@@ -112,14 +112,17 @@ export const buildGoldRock = (opts: () => RockOpts): Piece => {
   return { root, update };
 };
 
-export type CoinOpts = { from: number; count?: number; height?: number; spread?: number };
+export type CoinOpts = { from: number; count?: number; height?: number; spread?: number; boxes?: boolean };
 
 /** coins fall one per frame, bounce once and settle in a pile around the origin */
 export const buildCoinRain = (mats: Mats, opts: () => CoinOpts): Piece => {
   const root = new THREE.Group();
   const MAX = 80;
-  const geo = new THREE.CylinderGeometry(0.052, 0.052, 0.012, 22);
-  const mesh = new THREE.InstancedMesh(geo, mats.flat("#ffd04a", { metalness: 0.6, roughness: 0.32, emissive: "#9a6a00", emissiveIntensity: 0.6 }), MAX);
+  const boxes = !!opts().boxes;
+  // boxes: plain red masala boxes (no lettering, no logo), lying on their broad side
+  const geo = boxes ? new THREE.BoxGeometry(0.14, 0.06, 0.2) : new THREE.CylinderGeometry(0.052, 0.052, 0.012, 22);
+  const mat = boxes ? mats.flat("#c8231e", { roughness: 0.6, emissive: "#3a0606", emissiveIntensity: 0.4 }) : mats.flat("#ffd04a", { metalness: 0.6, roughness: 0.32, emissive: "#9a6a00", emissiveIntensity: 0.6 });
+  const mesh = new THREE.InstancedMesh(geo, mat, MAX);
   mesh.castShadow = true;
   mesh.receiveShadow = true;
   mesh.frustumCulled = false;
@@ -136,7 +139,7 @@ export const buildCoinRain = (mats: Mats, opts: () => CoinOpts): Piece => {
       const r = rng(100 + i);
       const spread = o.spread ?? 0.34;
       const a = r() * 6.28, d = Math.sqrt(r()) * spread;
-      const rest = 0.007 + (1 - d / spread) * 0.07 * (i / n);
+      const rest = (boxes ? 0.03 : 0.007) + (1 - d / spread) * 0.07 * (i / n);
       const H = (o.height ?? 1.0) * (0.85 + 0.3 * r());
       const fall = Math.sqrt((2 * (H - rest)) / G);
       const spin = 6 + r() * 10;

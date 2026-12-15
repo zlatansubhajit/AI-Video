@@ -25,6 +25,12 @@ export const duneH = (x: number, z: number) => {
 /** the dune hump that rises behind the play area (state.bulge) */
 export const BULGE = { x: 2, z: -6, h: 3.8 };
 const HUMP = 8; // half size of the hump patch, metres
+const SIGMA = 2.5;
+/** height of the fully risen hump (state.bulge 1) at (x, z) */
+export const humpH = (x: number, z: number, k = 1) => {
+  const d2 = (x - BULGE.x) ** 2 + (z - BULGE.z) ** 2;
+  return k * BULGE.h * Math.exp(-d2 / (2 * SIGMA * SIGMA)) * (1 - sm(5.5, HUMP - 0.3, Math.sqrt(d2)));
+};
 
 const ground = (mats: Mats) => {
   const g = new THREE.PlaneGeometry(520, 520, 260, 260);
@@ -156,11 +162,7 @@ const bulge = (mats: Mats): Piece => {
     root.add(s);
     return { s, a: r() * Math.PI * 2, ph: r(), size: 0.18 + r() * 0.3 };
   });
-  const sigma = 2.5;
-  const hump = (x: number, z: number, k: number) => {
-    const d2 = (x - BULGE.x) ** 2 + (z - BULGE.z) ** 2;
-    return k * BULGE.h * Math.exp(-d2 / (2 * sigma * sigma)) * (1 - sm(5.5, HUMP - 0.3, Math.sqrt(d2)));
-  };
+  const hump = humpH;
   let last = -1;
   return {
     root,
