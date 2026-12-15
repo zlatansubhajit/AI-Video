@@ -92,7 +92,7 @@ export const buildInterrogationRoom = (mats: Mats): Piece => {
   const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 12), new THREE.MeshBasicMaterial({ color: new THREE.Color("#fff1c4").multiplyScalar(3), toneMapped: false }));
   bulb.position.y = -cordLen - 0.05;
   swing.add(bulb);
-  const key = new THREE.PointLight("#ffcf8a", 22, 7, 1.6);
+  const key = new THREE.PointLight("#ffcf8a", 14, 7, 1.6);
   key.position.y = -cordLen - 0.08;
   key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024);
@@ -108,7 +108,7 @@ export const buildInterrogationRoom = (mats: Mats): Piece => {
     const f = ctx.frame;
     swing.rotation.z = 0.05 * Math.sin(f / 26);
     swing.rotation.x = 0.03 * Math.sin(f / 37 + 1);
-    key.intensity = 22 * (1 + 0.03 * Math.sin(f * 1.3));
+    key.intensity = 14 * (1 + 0.03 * Math.sin(f * 1.3));
   };
   return { root, update };
 };

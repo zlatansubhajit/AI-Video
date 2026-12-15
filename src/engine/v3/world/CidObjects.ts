@@ -216,7 +216,8 @@ export const buildHarvester = (mats: Mats, o: { from: THREE.Vector3; to: THREE.V
 /** steel door in a concrete frame, local front toward +Z (turn the root to face +X); hinge on local -X */
 export const buildBunker = (mats: Mats, o: { openAt?: number; slamAt?: number; kickAt?: number; open: boolean }): Piece => {
   const root = new THREE.Group();
-  const concrete = mats.flat("#9c968a", { roughness: 0.95 }), steel = mats.flat("#6f747c", { roughness: 0.45, metalness: 0.35 });
+  // warm light grey steel: a cool mid grey reads navy under the golden presets' violet fill
+  const concrete = mats.flat("#b8ad98", { roughness: 0.95 }), steel = mats.flat("#a8a49c", { roughness: 0.5, metalness: 0.2, emissive: "#3a3630" });
   const rivet = mats.flat("#a5aab2", { roughness: 0.35, metalness: 0.5 });
   const W = 1.1, H = 1.95;
   boxM(root, concrete, 0.3, H + 0.35, 0.5, -W / 2 - 0.15, (H + 0.35) / 2, 0);
@@ -265,7 +266,7 @@ export const buildBunker = (mats: Mats, o: { openAt?: number; slamAt?: number; k
 export const buildDoorFly = (mats: Mats, o: { at: THREE.Vector3; apex: THREE.Vector3; away: THREE.Vector3; launchAt: number; apexAt: number; until: number }): Piece => {
   const root = new THREE.Group(), door = new THREE.Group();
   root.add(door);
-  boxM(door, mats.flat("#6f747c", { roughness: 0.45, metalness: 0.35 }), 1.1, 0.08, 1.95, 0, 0, 0);
+  boxM(door, mats.flat("#a8a49c", { roughness: 0.5, metalness: 0.2, emissive: "#3a3630" }), 1.1, 0.08, 1.95, 0, 0, 0);
   const geyser = puffs(root, 26, "#e3b06a", 12);
   return {
     root,
