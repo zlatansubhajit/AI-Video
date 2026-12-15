@@ -55,7 +55,7 @@ export type ActorChange = {
   glow?: number;
   /** front-leg kick 0..1: the thigh snaps up to hip height (key 1 with ease 4, then 0 with ease 6) */
   kick?: number;
-  /** open front hand (a drawn cartoon hand, fingers spread): 0 hides it; 1 = palm to the viewer, 1.5 edge-on, 2 = back of the hand, 3 = palm again (key 1 -> 2 -> 1 for a wrist twist) */
+  /** front hand drawn in ink with fingers: 0 hides it (stick end); 1 = open palm to the viewer, about 1.5 = fingers curled edge-on, 2 = back of the hand, 3 = palm again (key 1 -> 2 -> 1 for a wrist twist); 4 = pointing index finger */
   palm?: number;
   /** a blink starting at this key */
   blink?: boolean;

@@ -28,48 +28,52 @@ const JOLT = new Set<string>(expressions.snap);
 const BUILD_SCALE: Record<Build, number> = { adult: 1, stout: 1, kid: 0.8 };
 const PLANE = new THREE.PlaneGeometry(1, 1);
 
-/** an open cartoon hand (white, ink outline, five spread fingers), wrist at the bottom */
-let palmTex: THREE.CanvasTexture | null = null;
-const palmTexture = () => {
-  if (!palmTex) {
+/** the drawn ink hand (white shapes, tinted with the limb ink): open (fingers spread), curl (gripping a bulb) and
+ *  point (fist, index finger up); wrist at the bottom centre, the same stroke weight as the stick arms */
+type HandShape = "open" | "curl" | "point";
+const handTex: Partial<Record<HandShape, THREE.CanvasTexture>> = {};
+const handTexture = (shape: HandShape) => {
+  if (!handTex[shape]) {
     const c = document.createElement("canvas");
     c.width = 128;
     c.height = 160;
     const g = c.getContext("2d")!;
-    const shape = () => {
-      g.beginPath();
-      g.ellipse(64, 104, 34, 36, 0, 0, Math.PI * 2); // palm
-      // fingers: [base x, base y, angle (rad from up), length]
-      for (const [x, y, a, l] of [[36, 86, -0.55, 40], [50, 74, -0.2, 52], [66, 70, 0.02, 56], [82, 74, 0.22, 50], [98, 96, 0.95, 36]]) {
-        const tx = x + Math.sin(a) * l, ty = y - Math.cos(a) * l;
-        g.moveTo(x, y);
-        g.lineTo(tx, ty);
-      }
-    };
+    g.fillStyle = g.strokeStyle = "#ffffff";
     g.lineCap = "round";
     g.lineJoin = "round";
-    g.strokeStyle = "#16121a";
-    g.lineWidth = 30;
-    shape();
-    g.stroke();
-    g.fillStyle = "#16121a";
-    g.fill();
-    g.strokeStyle = "#fbf6ee";
-    g.lineWidth = 18;
-    shape();
-    g.stroke();
-    g.fillStyle = "#fbf6ee";
-    g.fill();
-    // palm crease
-    g.strokeStyle = "rgba(22,18,26,0.55)";
-    g.lineWidth = 3;
+    const line = (w: number, ...pts: number[]) => {
+      g.lineWidth = w;
+      g.beginPath();
+      g.moveTo(pts[0], pts[1]);
+      for (let i = 2; i < pts.length; i += 2) g.lineTo(pts[i], pts[i + 1]);
+      g.stroke();
+    };
+    line(17, 64, 158, 64, 118); // wrist, joins the stick arm
     g.beginPath();
-    g.arc(70, 104, 18, Math.PI * 0.95, Math.PI * 1.5);
-    g.stroke();
-    palmTex = new THREE.CanvasTexture(c);
-    palmTex.colorSpace = THREE.SRGBColorSpace;
+    g.ellipse(64, 112, shape === "point" ? 23 : 20, shape === "point" ? 21 : 22, 0, 0, Math.PI * 2);
+    g.fill();
+    if (shape === "open") {
+      line(12, 46, 114, 24, 92); // thumb
+      line(12, 54, 98, 42, 46);
+      line(12, 64, 94, 64, 38);
+      line(12, 74, 98, 88, 46);
+      line(11, 82, 106, 106, 70);
+    } else if (shape === "curl") {
+      line(12, 46, 114, 30, 98, 36, 84); // thumb
+      line(12, 54, 98, 46, 66, 58, 56);
+      line(12, 64, 94, 66, 60, 78, 54);
+      line(12, 74, 98, 84, 68, 94, 64);
+      line(11, 82, 106, 98, 82, 104, 74);
+    } else {
+      line(13, 60, 100, 58, 28); // index up
+      for (const [x, y] of [[70, 96], [80, 102], [86, 112]]) line(12, x, y, x + 4, y - 8); // folded knuckles
+      line(12, 46, 116, 40, 104, 56, 100); // thumb tucked
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    handTex[shape] = t;
   }
-  return palmTex;
+  return handTex[shape]!;
 };
 
 /** the steel fist of a gauntlet hand: canvas art drawn once, wrist at the bottom (a darker cuff), knuckle plates on top */
@@ -132,7 +136,7 @@ export type RigFrame = {
   eyeLead?: number;
   /** blue eye glow 0..1 */
   eyeGlow?: number;
-  /** open front hand: 0 off, else the wrist twist (1 palm, 2 back) */
+  /** ink front hand with fingers: 0 off, 1-3 the wrist twist (1 palm, 2 back), 4 pointing index */
   palm?: number;
   /** contact shadow strength */
   blob: number;
@@ -598,20 +602,24 @@ export class CutoutRig {
     const palm = f.palm ?? 0;
     if (palm > 0.01 || this.palmMesh) {
       if (!this.palmMesh) {
-        this.palmMesh = new THREE.Mesh(PLANE, cardMaterial(palmTexture()));
+        const mat = cardMaterial(handTexture("open"));
+        mat.color.set("#121212"); // the limb ink
+        this.palmMesh = new THREE.Mesh(PLANE, mat);
         this.palmMesh.frustumCulled = false;
         this.upper.add(this.palmMesh);
       }
       const m = this.palmMesh, [ehx, ehy] = handPos(geom.shoulderX, geom.shoulderY, pose.arm.front, A);
       const ex = geom.shoulderX + A * Math.sin(pose.arm.front[0]), ey = geom.shoulderY - A * Math.cos(pose.arm.front[0]);
       const dx = ehx - ex, dy = ehy - ey, l = Math.hypot(dx, dy) || 1;
-      // the wrist twist: the hand narrows edge-on at 1.5 and shows its back (a touch darker) past it
-      const tw = Math.cos(Math.PI * (palm - 1)), w = 0.36 * HD;
+      // the wrist twist: narrows toward edge-on at 1.5 with the fingers curling (turning a bulb), the back past it (mirrored)
+      const pointing = palm >= 3.5, tw = pointing ? 1 : Math.cos(Math.PI * (palm - 1)), w = 0.34 * HD * (this.def.palmScale ?? 1);
+      const mat = m.material as THREE.MeshLambertMaterial, tex = handTexture(pointing ? "point" : Math.abs(tw) < 0.55 ? "curl" : "open");
+      if (mat.map !== tex) mat.map = tex;
       m.visible = palm > 0.01 && !pose.noArms && !behind;   // a back view hides the front hand's palm
-      m.position.set((ehx + (dx / l) * 0.12) * HD, (ehy + (dy / l) * 0.12) * HD, Z.frontArm + 0.0016);
+      m.position.set((ehx + (dx / l) * 0.1) * HD, (ehy + (dy / l) * 0.1) * HD, Z.frontArm + 0.0016);
       m.rotation.z = -Math.atan2(dx, dy);
-      m.scale.set(w * (Math.abs(tw) < 0.12 ? 0.12 * Math.sign(tw || 1) : tw), w * 1.25, 1);
-      (m.material as THREE.MeshLambertMaterial).color.setScalar(tw < 0 ? 0.82 : 1);
+      const sx = Math.max(0.35, Math.abs(tw)) * Math.sign(tw || 1);
+      m.scale.set(w * sx, w * 1.25, 1);
       m.renderOrder = 13;
     }
     this.limbs.backArm.mesh.visible = this.limbs.frontArm.mesh.visible = !pose.noArms;

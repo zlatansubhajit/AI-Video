@@ -124,7 +124,7 @@ export type PartTracks = {
   glow: PartKey<number>[];
   /** front-leg kick 0..1 (thigh up to hip height, knee straight) */
   kick: PartKey<number>[];
-  /** open front hand: 0 off, else the wrist twist (1 palm, 2 back) */
+  /** ink front hand: 0 off, 1-3 the wrist twist (1 palm, 2 back), 4 pointing */
   palm: PartKey<number>[];
 };
 

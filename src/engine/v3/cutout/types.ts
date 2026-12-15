@@ -30,6 +30,8 @@ export type CharacterDef = {
   eyeSpread?: number;
   /** eye colour (multiplies the eye art), e.g. "#4fa8ff" for spice-blue eyes */
   eyeTint?: string;
+  /** size of the drawn ink hand (part key palm), default 1 */
+  palmScale?: number;
   /** composed cards: swap the hat for another hat part (e.g. "v42_soldier__hat"), or null for bare-headed */
   hat?: string | null;
   /** the torso art carries lettering ("SWAT" on a vest): it is never drawn mirrored when the rig faces left */
