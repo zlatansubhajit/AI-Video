@@ -55,7 +55,7 @@ export const BarText: React.FC<{ text: string; at: number; frame: number }> = ({
   const parts = text.split("😭");
   return (
     <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: BAR_TOP * k, display: "flex", alignItems: "center", justifyContent: "center" }}>
-      <span style={{ fontFamily: "Fredoka, sans-serif", fontWeight: 700, fontSize: 42 * k, color: "#fff", letterSpacing: 1 * k, whiteSpace: "pre", textAlign: "center", lineHeight: 1.15, textTransform: "uppercase", transform: `scale(${popBack((frame - at) / 6)})` }}>
+      <span style={{ fontFamily: "Fredoka, sans-serif", fontWeight: 700, fontSize: 42 * k, color: "#fff", letterSpacing: 1 * k, whiteSpace: "pre", textAlign: "center", lineHeight: 1.15, textTransform: "uppercase", textShadow: `0 ${3 * k}px ${10 * k}px rgba(40,10,40,0.85)`, transform: `scale(${popBack((frame - at) / 6)})` }}>
         {parts.map((p, i) => <React.Fragment key={i}>{i ? <CryFace frame={frame} /> : null}{p.trimEnd()}</React.Fragment>)}
       </span>
     </div>

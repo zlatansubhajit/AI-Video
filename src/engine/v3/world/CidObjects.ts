@@ -167,7 +167,7 @@ const harvesterBody = (mats: Mats) => {
   return g;
 };
 
-export const buildHarvester = (mats: Mats, o: { from: THREE.Vector3; to: THREE.Vector3; launchAt: number; landAt: number; scale: number }): Piece => {
+export const buildHarvester = (mats: Mats, o: { from: THREE.Vector3; to: THREE.Vector3; launchAt: number; landAt: number; scale: number; grow?: number; peak?: number }): Piece => {
   const root = new THREE.Group(), body = harvesterBody(mats);
   body.scale.setScalar(o.scale);
   root.add(body);
@@ -197,7 +197,8 @@ export const buildHarvester = (mats: Mats, o: { from: THREE.Vector3; to: THREE.V
       if (!root.visible) return;
       const u = clamp01((f - o.launchAt) / Math.max(1, o.landAt - o.launchAt));
       const p = o.from.clone().lerp(o.to, u);
-      const peak = Math.max(1.2, o.from.distanceTo(o.to) * 0.35);
+      const peak = o.peak ?? Math.max(1.2, o.from.distanceTo(o.to) * 0.35);
+      body.scale.setScalar(o.scale * (o.grow ? 0.15 + 0.85 * smooth((f - o.launchAt) / o.grow) : 1));
       let y = p.y + 4 * peak * u * (1 - u);
       let rot = u < 1 ? u * Math.PI * 1.5 : 0;
       if (u >= 1) {
@@ -300,14 +301,14 @@ export const buildDoorFly = (mats: Mats, o: { at: THREE.Vector3; apex: THREE.Vec
 };
 
 // ---------------------------------------------------------------- the sad worm on a chair
-export const buildWormChair = (mats: Mats, o: { height: number; sniffAt: number[]; hurlAt: number[] }): Piece => {
+export const buildWormChair = (mats: Mats, o: { height: number; sniffAt: number[]; hurlAt: number[]; spitFrom?: number; spitUntil?: number; emptyFrom?: number }): Piece => {
   const root = new THREE.Group();
   const metal = mats.flat("#7d8289", { roughness: 0.5, metalness: 0.3 });
   const seatY = 0.47;
   boxM(root, metal, 0.5, 0.04, 0.48, 0, seatY, 0);
   for (const x of [-0.22, 0.22]) for (const z of [-0.21, 0.21]) add(root, new THREE.CylinderGeometry(0.015, 0.015, seatY, 6), metal, x, seatY / 2, z);
   boxM(root, metal, 0.5, 0.42, 0.03, 0, seatY + 0.38, -0.23);
-  const tex = mats.bank.get("prop_worm_chair_sad") ?? null;
+  const tex = mats.bank.get("prop_worm_chair_sad") ?? null, spitTex = mats.bank.get("prop_worm_chair_spit") ?? tex, emptyTex = mats.bank.get("prop_worm_chair_empty") ?? tex;
   const aspect = tex ? (tex.image as { width: number; height: number }).width / (tex.image as { width: number; height: number }).height : 1;
   const card = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({ map: tex, color: tex ? "#ffffff" : "#c9a070", transparent: true, alphaTest: 0.05, side: THREE.DoubleSide, roughness: 0.9 }));
   const pivot = new THREE.Group();
@@ -333,6 +334,12 @@ export const buildWormChair = (mats: Mats, o: { height: number; sniffAt: number[
         else if (u < 0.6) { const k = smooth((u - 0.35) / 0.25); sx = 1.1 - 0.2 * k; sy = 0.9 + 0.2 * k; rz += -0.12 + 0.3 * k; }
         else { const k = smooth((u - 0.6) / 0.4); sx = 0.9 + 0.1 * k; sy = 1.1 - 0.1 * k; rz += 0.18 * (1 - k); }
       }
+      // spitting: the mouth-open art, lunged toward the table (bigger, lower, tipped toward the mouth side)
+      const spit = o.spitFrom !== undefined && f >= o.spitFrom && f < (o.spitUntil ?? o.spitFrom + 30);
+      const empty = !spit && o.emptyFrom !== undefined && f >= o.emptyFrom;
+      const mat = card.material as THREE.MeshStandardMaterial, want = spit ? spitTex : empty ? emptyTex : tex;
+      if (want && mat.map !== want) { mat.map = want; mat.needsUpdate = true; }
+      if (spit) { const k = smooth((f - o.spitFrom!) / 4); sx *= 1 + 0.08 * k; sy *= 1 + 0.05 * k; rz += 0.1 * k; dy -= 0.04 * k; }
       card.scale.set(o.height * aspect * sx, o.height * sy, 1);
       card.position.y = (o.height * sy) / 2 + dy;
       card.rotation.z = rz;
@@ -351,10 +358,10 @@ export const buildCidObject = (mats: Mats, r: ResolvedObject): Piece | null => {
   switch (r.def.type) {
     case "spice_heap": return buildSpiceHeap(mats, { width: (d.width as number) ?? 1.3, dipAt: fr.dipAt, pulseAt: fr.pulseAt });
     case "qualis": return worldSpace(buildQualis(mats, { path: (r.path ?? [r.at]).map((p) => v([p[0], 0, p[2]])), from: fr.from, until: fr.until, hopAt: fr.hopAt, skidAt: fr.skidAt }), r.at);
-    case "harvester": return buildHarvester(mats, { from: v([0, 0, 0]), to: v((r.to ?? r.at).map((x, i) => x - r.at[i])), launchAt: fr.launchAt, landAt: fr.landAt, scale: (d.scale as number) ?? 1 });
+    case "harvester": return buildHarvester(mats, { from: v([0, 0, 0]), to: v((r.to ?? r.at).map((x, i) => x - r.at[i])), launchAt: fr.launchAt, landAt: fr.landAt, scale: (d.scale as number) ?? 1, grow: d.grow as number | undefined, peak: d.peak as number | undefined });
     case "door_fly": return worldSpace(buildDoorFly(mats, { at: v(r.at), apex: v(r.path?.[1] ?? r.at), away: v(r.path?.[2] ?? r.at), launchAt: fr.launchAt, apexAt: fr.apexAt, until: fr.until }), r.at);
     case "bunker": { const p = buildBunker(mats, { openAt: fr.openAt, slamAt: fr.slamAt, kickAt: fr.kickAt, open: !!d.open }); p.root.rotation.y = (((d.turn as number) ?? 0) * Math.PI) / 180; return p; }
-    case "worm_chair": return buildWormChair(mats, { height: (d.height as number) ?? 1.6, sniffAt: list("sniffAt"), hurlAt: list("hurlAt") });
+    case "worm_chair": return buildWormChair(mats, { height: (d.height as number) ?? 1.6, sniffAt: list("sniffAt"), hurlAt: list("hurlAt"), spitFrom: fr.spitFrom, spitUntil: fr.spitUntil, emptyFrom: fr.emptyFrom });
   }
   return null;
 };

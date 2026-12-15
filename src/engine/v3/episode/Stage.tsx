@@ -56,7 +56,7 @@ export const episodeTextures = (ep: ResolvedEpisode, set: AssetSet): string[] =>
     for (const o of s.objects) if (o.def.type === "prop") ids.push(o.def.id, ...(o.def.swap ? [o.def.swap.id] : []));
     if (s.army) ids.push(...s.army.cards, ...(s.army.banners ? ["prop_banner"] : []));
     if (s.objects.some((o) => o.def.type === "lantern")) ids.push("prop_lantern");
-    if (s.objects.some((o) => o.def.type === "worm_chair")) ids.push("prop_worm_chair_sad");
+    if (s.objects.some((o) => o.def.type === "worm_chair")) ids.push("prop_worm_chair_sad", "prop_worm_chair_spit", "prop_worm_chair_empty");
     if (s.objects.some((o) => o.def.type === "worm_spin" || o.def.type === "worm_rise")) ids.push(...DESERT_TEXTURES);
   }
   return ids.filter((id) => set.assets[id]);
@@ -118,6 +118,7 @@ const actorState = (a: ResolvedActor, frame: number, rig: CutoutRig): ActorState
       look: look + (glance.target - look) * glance.k,
       eyeLead: eyeLeadAt(a.parts, frame),
       eyeGlow: numAt(a.parts.glow, frame),
+      palm: numAt(a.parts.palm, frame),
       boost: null,
     },
   };
@@ -248,7 +249,7 @@ const buildStage = (ep: ResolvedEpisode, assets: V3Assets, atlas: CrowdAtlasData
         inner = buildGoldRock(() => ({ peelAt: o.frame }));
         inner.root.scale.setScalar(def.scale ?? 1);
       } else if (def.type === "coin_rain") {
-        inner = buildCoinRain(mats, () => ({ from: o.frame ?? shot.start, count: def.count, height: def.height, spread: def.spread, boxes: def.boxes }));
+        inner = buildCoinRain(mats, () => ({ from: o.frame ?? shot.start, count: def.count, height: def.height, spread: def.spread, boxes: def.boxes, mouth: def.mouth, every: def.every }));
       } else if (def.type === "plow") {
         inner = buildPlow(mats, () => ({ breakAt: o.frame, bounce: def.bounce }));
         root.scale.x = def.facing ?? 1;

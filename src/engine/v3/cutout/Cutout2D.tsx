@@ -28,6 +28,50 @@ const JOLT = new Set<string>(expressions.snap);
 const BUILD_SCALE: Record<Build, number> = { adult: 1, stout: 1, kid: 0.8 };
 const PLANE = new THREE.PlaneGeometry(1, 1);
 
+/** an open cartoon hand (white, ink outline, five spread fingers), wrist at the bottom */
+let palmTex: THREE.CanvasTexture | null = null;
+const palmTexture = () => {
+  if (!palmTex) {
+    const c = document.createElement("canvas");
+    c.width = 128;
+    c.height = 160;
+    const g = c.getContext("2d")!;
+    const shape = () => {
+      g.beginPath();
+      g.ellipse(64, 104, 34, 36, 0, 0, Math.PI * 2); // palm
+      // fingers: [base x, base y, angle (rad from up), length]
+      for (const [x, y, a, l] of [[36, 86, -0.55, 40], [50, 74, -0.2, 52], [66, 70, 0.02, 56], [82, 74, 0.22, 50], [98, 96, 0.95, 36]]) {
+        const tx = x + Math.sin(a) * l, ty = y - Math.cos(a) * l;
+        g.moveTo(x, y);
+        g.lineTo(tx, ty);
+      }
+    };
+    g.lineCap = "round";
+    g.lineJoin = "round";
+    g.strokeStyle = "#16121a";
+    g.lineWidth = 30;
+    shape();
+    g.stroke();
+    g.fillStyle = "#16121a";
+    g.fill();
+    g.strokeStyle = "#fbf6ee";
+    g.lineWidth = 18;
+    shape();
+    g.stroke();
+    g.fillStyle = "#fbf6ee";
+    g.fill();
+    // palm crease
+    g.strokeStyle = "rgba(22,18,26,0.55)";
+    g.lineWidth = 3;
+    g.beginPath();
+    g.arc(70, 104, 18, Math.PI * 0.95, Math.PI * 1.5);
+    g.stroke();
+    palmTex = new THREE.CanvasTexture(c);
+    palmTex.colorSpace = THREE.SRGBColorSpace;
+  }
+  return palmTex;
+};
+
 /** the steel fist of a gauntlet hand: canvas art drawn once, wrist at the bottom (a darker cuff), knuckle plates on top */
 let fistTex: THREE.CanvasTexture | null = null;
 const fistTexture = () => {
@@ -88,6 +132,8 @@ export type RigFrame = {
   eyeLead?: number;
   /** blue eye glow 0..1 */
   eyeGlow?: number;
+  /** open front hand: 0 off, else the wrist twist (1 palm, 2 back) */
+  palm?: number;
   /** contact shadow strength */
   blob: number;
   /** flat look: the contact shadow has a hard edge */
@@ -167,6 +213,7 @@ export class CutoutRig {
   private fill: Record<"backArm" | "frontArm" | "backLeg" | "frontLeg", Limb> | null = null;
   private lw = 1;
   private fists: { back: THREE.Mesh; front: THREE.Mesh } | null = null;
+  private palmMesh: THREE.Mesh | null = null;
   private blob: THREE.Mesh;
   private blobMat: THREE.MeshBasicMaterial;
   private sprites = new Map<string, Sprite>();
@@ -400,6 +447,8 @@ export class CutoutRig {
     const r = HD / 2;
     const per = (r * K[a.sheet!] * (size || 0)) / this.set.refSize[a.sheet!];
     const s = this.sprite(slot + ":" + id, id, this.head, z === Z.emote ? 14 : 6);
+    // eyeTint multiplies the eye art: white sclera takes the colour, the pupils stay dark
+    if (this.def.eyeTint && slot.startsWith("eye")) s.mat.color.set(this.def.eyeTint);
     s.mesh.position.set(x * r, y * r, z);
     s.mesh.scale.set(a.w * per * sx * (mirror ? -1 : 1), a.h * per, 1);
   }
@@ -546,6 +595,25 @@ export class CutoutRig {
     const handBack = arm("backArm", -geom.shoulderX, pose.arm.back, pose.backArmFront ? Z.frontArm - 0.001 : Z.backLimb);
     this.limbs.frontArm.mesh.renderOrder = behind ? 0 : 12;
     const handFront = arm("frontArm", geom.shoulderX, pose.arm.front, behind ? Z.backLimb : Z.frontArm);
+    const palm = f.palm ?? 0;
+    if (palm > 0.01 || this.palmMesh) {
+      if (!this.palmMesh) {
+        this.palmMesh = new THREE.Mesh(PLANE, cardMaterial(palmTexture()));
+        this.palmMesh.frustumCulled = false;
+        this.upper.add(this.palmMesh);
+      }
+      const m = this.palmMesh, [ehx, ehy] = handPos(geom.shoulderX, geom.shoulderY, pose.arm.front, A);
+      const ex = geom.shoulderX + A * Math.sin(pose.arm.front[0]), ey = geom.shoulderY - A * Math.cos(pose.arm.front[0]);
+      const dx = ehx - ex, dy = ehy - ey, l = Math.hypot(dx, dy) || 1;
+      // the wrist twist: the hand narrows edge-on at 1.5 and shows its back (a touch darker) past it
+      const tw = Math.cos(Math.PI * (palm - 1)), w = 0.36 * HD;
+      m.visible = palm > 0.01 && !pose.noArms && !behind;   // a back view hides the front hand's palm
+      m.position.set((ehx + (dx / l) * 0.12) * HD, (ehy + (dy / l) * 0.12) * HD, Z.frontArm + 0.0016);
+      m.rotation.z = -Math.atan2(dx, dy);
+      m.scale.set(w * (Math.abs(tw) < 0.12 ? 0.12 * Math.sign(tw || 1) : tw), w * 1.25, 1);
+      (m.material as THREE.MeshLambertMaterial).color.setScalar(tw < 0 ? 0.82 : 1);
+      m.renderOrder = 13;
+    }
     this.limbs.backArm.mesh.visible = this.limbs.frontArm.mesh.visible = !pose.noArms;
     if (this.fill) {
       this.fill.backArm.mesh.visible = this.fill.frontArm.mesh.visible = !pose.noArms;

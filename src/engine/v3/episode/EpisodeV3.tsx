@@ -74,8 +74,8 @@ export const EpisodeV3: React.FC<{ def: EpisodeV3Def }> = ({ def }) => {
       {shot.def.cctv ? <Cctv frame={frame} /> : null}
       {fx.freezeAt !== undefined && frame >= fx.freezeAt ? <AbsoluteFill style={{ backdropFilter: `grayscale(${fx.grey})`, background: `rgba(60,40,90,${fx.grey * 0.3})` }} /> : null}
       {fx.plate ? <Plate plate={fx.plate} start={shot.start} end={shot.end} /> : null}
-      {fx.letterbox && !fx.plate ? <Bars cover={barsAt(fx.letterbox, frame)} /> : null}
-      {fx.letterbox?.text && !fx.plate ? <BarText text={fx.letterbox.text.text} at={fx.letterbox.text.at} frame={frame} /> : null}
+      {fx.letterbox && fx.letterbox.bars !== false && !fx.plate ? <Bars cover={barsAt(fx.letterbox, frame)} /> : null}
+      {fx.letterbox?.text && !fx.plate && !(fx.letterbox.bars === false && fx.letterbox.out !== undefined && frame >= fx.letterbox.out) ? <BarText text={fx.letterbox.text.text} at={fx.letterbox.text.at} frame={frame} /> : null}
       {fx.flash === frame ? <AbsoluteFill style={{ background: "#fff" }} /> : null}
       </VhsWrap>
       {rewinding ? <VhsOverlay frame={frame} /> : null}

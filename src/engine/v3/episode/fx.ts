@@ -18,7 +18,7 @@ export type FxUi =
 
 export type ShotFx = {
   plate?: { src: string; from: number; scale: [number, number]; punchAt?: number; punchScale: number; flash?: number; topText?: { text: string; at: number } };
-  letterbox?: { in?: number; out?: number; frames: number; text?: { text: string; at: number } };
+  letterbox?: { in?: number; out?: number; frames: number; bars?: boolean; text?: { text: string; at: number } };
   flash?: number;
   freezeAt?: number;
   grey: number;
@@ -37,7 +37,7 @@ export const makeFx = (def: EpisodeV3Def) => {
     const lb = d.letterbox;
     return {
       plate: p && { src: p.src, from: p.from ?? 0, scale: p.scale ?? [1, 1], punchAt: p.punch && A(p.punch.at), punchScale: p.punch?.scale ?? 1, flash: p.flash ? A(p.flash) : undefined, topText: p.topText && { text: p.topText.text, at: A(p.topText.at) } },
-      letterbox: lb && { in: lb.in ? A(lb.in) : undefined, out: lb.out ? A(lb.out) : undefined, frames: lb.frames ?? 8, text: lb.text && { text: lb.text.text, at: A(lb.text.at) } },
+      letterbox: lb && { in: lb.in ? A(lb.in) : undefined, out: lb.out ? A(lb.out) : undefined, frames: lb.frames ?? 8, bars: lb.bars, text: lb.text && { text: lb.text.text, at: A(lb.text.at) } },
       flash: d.flash ? A(d.flash) : undefined,
       freezeAt: d.freeze ? A(d.freeze.at) : undefined,
       grey: d.freeze?.grey ?? 0.1,

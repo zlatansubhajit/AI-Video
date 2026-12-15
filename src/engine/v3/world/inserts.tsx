@@ -112,7 +112,7 @@ export const buildGoldRock = (opts: () => RockOpts): Piece => {
   return { root, update };
 };
 
-export type CoinOpts = { from: number; count?: number; height?: number; spread?: number; boxes?: boolean };
+export type CoinOpts = { from: number; count?: number; height?: number; spread?: number; boxes?: boolean; mouth?: [number, number, number]; every?: number };
 
 /** coins fall one per frame, bounce once and settle in a pile around the origin */
 export const buildCoinRain = (mats: Mats, opts: () => CoinOpts): Piece => {
@@ -134,7 +134,7 @@ export const buildCoinRain = (mats: Mats, opts: () => CoinOpts): Piece => {
     const n = Math.min(MAX, o.count ?? 40);
     let shown = 0;
     for (let i = 0; i < n; i++) {
-      const t = (ctx.frame - o.from - i) / 30;
+      const t = (ctx.frame - o.from - i * (o.every ?? 1)) / 30;
       if (t < 0) continue;
       const r = rng(100 + i);
       const spread = o.spread ?? 0.34;
@@ -144,6 +144,24 @@ export const buildCoinRain = (mats: Mats, opts: () => CoinOpts): Piece => {
       const fall = Math.sqrt((2 * (H - rest)) / G);
       const spin = 6 + r() * 10;
       let y: number, k: number;
+      if (o.mouth) {
+        // spat out: a 0.4 s arc from the mouth to the pile, then the one bounce below
+        const T = 0.4, u = Math.min(1, t / T), lx = Math.cos(a) * d, lz = Math.sin(a) * d;
+        if (u < 1) {
+          const [mx, my, mz] = o.mouth;
+          p.set(mx + (lx - mx) * u, my + (rest - my) * u + 0.35 * 4 * u * (1 - u), mz + (lz - mz) * u);
+          e.set(t * spin, a, t * spin * 0.6);
+          mesh.setMatrixAt(shown++, m.compose(p, q.setFromEuler(e), one));
+          continue;
+        }
+        const v = 0.18 * G * T, uu = t - T, air = (2 * v) / G;
+        y = uu < air ? rest + v * uu - 0.5 * G * uu * uu : rest;
+        k = uu < air ? 1 - uu / air : 0;
+        p.set(lx, y, lz);
+        e.set(k * (t * spin + r() * 3) + (r() - 0.5) * 0.35 * (1 - k), a, k * t * spin * 0.6 + (r() - 0.5) * 0.35 * (1 - k));
+        mesh.setMatrixAt(shown++, m.compose(p, q.setFromEuler(e), one));
+        continue;
+      }
       if (t < fall) {
         y = H - 0.5 * G * t * t;
         k = 1;

@@ -55,6 +55,8 @@ export type ActorChange = {
   glow?: number;
   /** front-leg kick 0..1: the thigh snaps up to hip height (key 1 with ease 4, then 0 with ease 6) */
   kick?: number;
+  /** open front hand (a drawn cartoon hand, fingers spread): 0 hides it; 1 = palm to the viewer, 1.5 edge-on, 2 = back of the hand, 3 = palm again (key 1 -> 2 -> 1 for a wrist twist) */
+  palm?: number;
   /** a blink starting at this key */
   blink?: boolean;
   /** the held prop: in which hand, tilted by degrees (+ = tips forward, eased), drawn behind the body */
@@ -112,7 +114,7 @@ export type ObjectDef =
    *  (world vector), swinging to `toDir` over `turnFrames` from `turnAt`; fades over the last 3 f */
   | { type: "beam"; actor: string; hand?: "front" | "back"; chargeFrom?: Anchor; from: Anchor; until: Anchor; dir: V3; toDir?: V3; turnAt?: Anchor; turnFrames?: number; color?: string; length?: number; r?: number }
   | { type: "gold_rock"; at: Place; scale?: number; peelAt?: Anchor }
-  | { type: "coin_rain"; at: Place; from?: Anchor; count?: number; height?: number; /** pile radius, metres */ spread?: number; /** plain red masala boxes instead of coins */ boxes?: boolean }
+  | { type: "coin_rain"; at: Place; from?: Anchor; count?: number; height?: number; /** pile radius, metres */ spread?: number; /** plain red masala boxes instead of coins */ boxes?: boolean; /** launch point (offset from `at`, metres): each item flies out of it on an arc onto the pile, e.g. a mouth */ mouth?: [number, number, number]; /** frames between items (default 1) */ every?: number }
   | { type: "plow"; at: Place; facing?: -1 | 1; /** follows this actor */ with?: string; breakAt?: Anchor; bounce?: boolean }
   /** a library prop standing or lying in the world; `length` in metres; `turn` degrees */
   | {
@@ -165,13 +167,13 @@ export type ObjectDef =
   /** white boxy MPV driving from `at` through `via` to `to` (ground height from the dunes) between `from` and `until`; `hopAt` a 6 f hop, `skidAt` the stop swing */
   | { type: "qualis"; at: Place; via?: Place[]; to: Place; from: Anchor; until: Anchor; hopAt?: Anchor; skidAt?: Anchor }
   /** rusty spice harvester hurled from `at` to `to` (`launchAt` -> `landAt`), two bounces and a floor crack; `scale` (default 1 = 3.2 m long) */
-  | { type: "harvester"; at: Place; to: Place; launchAt: Anchor; landAt: Anchor; scale?: number }
+  | { type: "harvester"; at: Place; to: Place; launchAt: Anchor; landAt: Anchor; scale?: number; /** frames to grow from 15 % to full size after launch (squeezing out of a mouth) */ grow?: number; /** arc height, metres (default max(1.2, distance x 0.35)) */ peak?: number }
   /** riveted steel door in a concrete frame (front toward +Z, `turn` degrees about Y); `open` at the start, `openAt`/`slamAt` swing, `kickAt` bursts it inward */
   | { type: "bunker"; at: Place; turn?: number; open?: boolean; openAt?: Anchor; slamAt?: Anchor; kickAt?: Anchor }
   /** the kicked door riding a sand geyser: from `at` up to `via[0]` (apex at `apexAt`) and away to `to` by `until` */
   | { type: "door_fly"; at: Place; via: [Place]; to: Place; launchAt: Anchor; apexAt: Anchor; until: Anchor }
   /** the sad worm cut-out (prop_worm_chair_sad) slumped on a metal chair; `sniffAt` 4 f shudders, `hurlAt` 14 f heaves */
-  | { type: "worm_chair"; at: Place; height?: number; sniffAt?: Anchor[]; hurlAt?: Anchor[] };
+  | { type: "worm_chair"; at: Place; height?: number; sniffAt?: Anchor[]; hurlAt?: Anchor[]; /** mouth-open art (prop_worm_chair_spit) and a forward lunge from spitFrom to spitUntil */ spitFrom?: Anchor; spitUntil?: Anchor; /** slumped, tongue-out art (prop_worm_chair_empty) from here on */ emptyFrom?: Anchor };
 
 /** desert world state with anchors (resolved to global frames in resolve.ts): ripples = anchor, bulge {from, to 0..1, dur, start?}, shadow {from, dur, x?} */
 export type DesertStateDef = { ripples?: Anchor; bulge?: { from: Anchor; to: number; dur?: number; start?: number }; shadow?: { from: Anchor; dur?: number; x?: [number, number] } };
@@ -267,7 +269,7 @@ export type ShotDef = {
    *  `src` is relative to public/ without extension; `from` = frames into the plate; `scale` = push start -> end */
   plate?: { src: string; from?: number; scale?: [number, number]; punch?: { at: Anchor; scale: number }; flash?: Anchor; topText?: { text: string; at: Anchor } };
   /** black bars (360 px top and bottom) slide in at `in` and out at `out` over `frames` (default 8) */
-  letterbox?: { in?: Anchor; out?: Anchor; frames?: number; /** top-bar text that pops in at `at` (like the plate topText) */ text?: { text: string; at: Anchor } };
+  letterbox?: { in?: Anchor; out?: Anchor; frames?: number; /** false: no black bars, only the text (over the picture) */ bars?: boolean; /** top-bar text that pops in at `at` (like the plate topText) */ text?: { text: string; at: Anchor } };
   /** one white frame at this anchor */
   flash?: Anchor;
   /** from `at` to the shot end every clock is pinned to that frame, with a grey-out of `grey` (default 0.1) */

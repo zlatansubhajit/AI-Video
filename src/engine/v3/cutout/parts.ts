@@ -124,9 +124,11 @@ export type PartTracks = {
   glow: PartKey<number>[];
   /** front-leg kick 0..1 (thigh up to hip height, knee straight) */
   kick: PartKey<number>[];
+  /** open front hand: 0 off, else the wrist twist (1 palm, 2 back) */
+  palm: PartKey<number>[];
 };
 
-export const emptyParts = (): PartTracks => ({ lean: [], tilt: [], nod: [], turn: [], handF: [], handB: [], eyes: [], brows: [], mouth: [], blink: [], propHand: [], propTilt: [], propBehind: [], glow: [], kick: [] });
+export const emptyParts = (): PartTracks => ({ lean: [], tilt: [], nod: [], turn: [], handF: [], handB: [], eyes: [], brows: [], mouth: [], blink: [], propHand: [], propTilt: [], propBehind: [], glow: [], kick: [], palm: [] });
 
 /** eyes lead the head (MOTION.md): how far the head turn will have moved LEAD frames from now, in faceDx units */
 export const EYE_LEAD = 3;

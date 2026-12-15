@@ -265,6 +265,7 @@ const resolveActor = (def: EpisodeV3Def, actor: ActorDef, span: TimelineShot, at
     num(P.turn, k.head?.turn);
     num(P.glow, k.glow);
     num(P.kick, k.kick);
+    num(P.palm, k.palm);
     if (k.handF !== undefined) P.handF.push({ frame, value: k.handF, ease: ease(8), style: style("gesture") });
     if (k.handB !== undefined) P.handB.push({ frame, value: k.handB, ease: ease(8), style: style("gesture") });
     // a new expression drops the earlier feature overrides it did not set again
