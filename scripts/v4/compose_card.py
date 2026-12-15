@@ -188,6 +188,27 @@ def head_shape(seed, lump=1.0):
     return f, ink
 
 
+def jaw_shape(jaw):
+    """A head with a jaw (recipe head.jaw, opt-in, head radii, +y down): the top half stays the round cranium; below,
+    a polyline from the circle's side through the cheekbone {"cheek": half width at y 0.3}, the jaw corner {"w", "y"}
+    and the chin corner {"chin": half width, "drop": its y} to the chin, mirrored, corners rounded (Chaikin).
+    -> g(t), the radius per angle that multiplies head_shape's f"""
+    right = [(np.cos(-0.2), np.sin(-0.2)), (1.0, 0.05), (jaw.get("cheek", 1.0), 0.3), (jaw["w"], jaw["y"]),
+             (jaw["chin"], jaw["drop"]), (0.0, jaw["drop"] + 0.02)]
+    pts = np.array(right + [(-x, y) for x, y in reversed(right[:-1])])
+    for _ in range(3):
+        q, r = pts[:-1] * 0.75 + pts[1:] * 0.25, pts[:-1] * 0.25 + pts[1:] * 0.75
+        pts = np.vstack([pts[:1], np.column_stack([q, r]).reshape(-1, 2), pts[-1:]])
+    ts = np.unwrap(np.arctan2(pts[:, 1], pts[:, 0]))                  # -0.2 .. pi + 0.2, rising (the outline is star-shaped)
+    rad = np.hypot(pts[:, 0], pts[:, 1])
+
+    def g(t):
+        t = np.asarray(t, float)
+        tw = np.where(t < -np.pi / 2, t + 2 * np.pi, t)
+        return np.where((tw > ts[0]) & (tw < ts[-1]), np.interp(tw, ts, rad), 1.0)
+    return g
+
+
 def polar(xs, ys, cx, cy, rx, ry):
     u, v = (xs - cx) / rx, (ys - cy) / ry
     return np.hypot(u, v), np.arctan2(v, u)
@@ -242,9 +263,9 @@ def shape_torso(t, shape, seed):
     return sample(t, ys, c + (xs - W / 2) / s)
 
 
-def head_layer(rx, ry, f, ink, box, hair=None, ss=3, clip=False):
-    """RGBA box x box centred on the head: white fill with a soft shade, painted hair, brush outline on top
-    (hidden only under a bun or tuft that sticks out past the outline)"""
+def head_layer(rx, ry, f, ink, box, hair=None, ss=3, clip=False, skin=SKIN):
+    """RGBA box x box centred on the head: skin fill (white unless the recipe sets "skin") with a soft shade, painted
+    hair, brush outline on top (hidden only under a bun or tuft that sticks out past the outline)"""
     c = box / 2
     ys, xs = (np.mgrid[: box * ss, : box * ss] + 0.5) / ss
     rho, t = polar(xs, ys, c, c, rx, ry)
@@ -254,7 +275,7 @@ def head_layer(rx, ry, f, ink, box, hair=None, ss=3, clip=False):
     rho2, t2 = polar(xs, ys, c - 0.1 * rx, c - 0.1 * ry, 0.97 * rx, 0.97 * ry)
     lit = cov(rho2 <= f(t2))[..., None]
     layer = np.zeros((box, box, 4), np.float32)
-    layer[..., :3] = np.array(SKIN) * lit + np.array(SHADE) * (1 - lit)
+    layer[..., :3] = np.array(skin) * lit + np.array(skin) * np.array(SHADE) / np.array(SKIN) * (1 - lit)
     layer[..., 3] = 255 * outer
     line = outer - inner
     if hair is not None:
@@ -328,6 +349,10 @@ def build_one(rc, parts, meta):
     hd = rc.get("head", {})
     rx, ry = R, R * hd.get("h", 1.0)
     f, ink = head_shape(hd.get("seed", 1), hd.get("lump", 1.0))
+    if hd.get("jaw"):
+        f0, g = f, jaw_shape(hd["jaw"])
+        f = lambda t: f0(t) * g(t)  # noqa: E731
+    skin = tuple(rc.get("skin", SKIN))
     t = im.load_rgba(part_path(parts, f"torso_{rc['torso']}.png"))
     if rc.get("torsoHue"):
         t = turn_hue(t, rc["torsoHue"])
@@ -351,9 +376,9 @@ def build_one(rc, parts, meta):
         m = meta[rc["hair"]]
         hair = warp_hair(im.load_rgba(part_path(parts, f"hw_{rc['hair']}.png")), m, rx, ry, f, box)
         brims.append(m["brim"] * f(UP))
-    layers["head"] = (head_layer(rx, ry, f, ink, box, hair), int(round(cx - box / 2)), int(round(cy - box / 2)))
+    layers["head"] = (head_layer(rx, ry, f, ink, box, hair, skin=skin), int(round(cx - box / 2)), int(round(cy - box / 2)))
     if hair is not None:                                            # the same head with tufts trimmed: worn under any hat
-        layers["headc"] = (head_layer(rx, ry, f, ink, box, hair, clip=True), layers["head"][1], layers["head"][2])
+        layers["headc"] = (head_layer(rx, ry, f, ink, box, hair, clip=True, skin=skin), layers["head"][1], layers["head"][2])
     head_top = cy - ry * f(UP)
     if rc.get("hat"):                                               # a hat is an object: not warped, it sits on the head's top
         m = meta[rc["hat"]]
@@ -408,7 +433,7 @@ def build(recipes_path, parts, out_dir):
         mouth = MOUSTACHE_MOUTH if any(e.startswith("mst_") for e in entry["extras"]) else eyes + (mouth - FACE[kind][0])
         rec["face"] = {"eyesY": round(eyes * hr, 3), "browsY": round((eyes - 0.28) * hr, 3), "mouthY": round(mouth * hr, 3),
                        "featureScale": 1.0}
-        rec["composed"] = {k: rc[k] for k in ("torso", "torsoShape", "hair", "hat", "head", "torsoW", "torsoH") if k in rc}
+        rec["composed"] = {k: rc[k] for k in ("torso", "torsoShape", "hair", "hat", "head", "torsoW", "torsoH", "skin") if k in rc}
         s = rec["head"]["r"] / rx                                   # card px -> ingested px
         rec["parts"] = {}
         for name, (l, x, y) in layers.items():
@@ -468,6 +493,9 @@ def selfcheck():
     t[:5, :, 3] = t[40, 40, 3] = 0                                                # empty above the silhouette, and a pinhole
     e = ink_edge(t, 6)
     assert e[5, 40, 0] < 40 and (e[30:50, 30:50, 0] == 255).all()                  # ink on the edge, none round the hole
+    g = jaw_shape({"w": 0.95, "y": 0.75, "chin": 0.45, "drop": 1.12})
+    assert g(UP) == 1.0 and abs(g(0.0) - 1.0) < 0.02 and 1.08 < g(DOWN) < 1.15     # round top, jaw only below
+    assert g(np.arctan2(0.75, 0.95)) > 1.1                                         # the jaw corner sticks out past the circle
     print("compose_card: ok")
 
 
