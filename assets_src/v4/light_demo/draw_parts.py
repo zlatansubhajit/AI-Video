@@ -1,5 +1,6 @@
-"""Drawn in code, nothing generated: the channel mascot's torso (crew-neck tee over shorts) and hair (Paul-style
-wavy curtains), plus a drawn bob for the demo cast. Same units and helpers as the dune_x_cid CID parts.
+"""Drawn in code, nothing generated: the channel mascot's torso (red crew-neck tee with the channel's ZZ logo over
+shorts) and hair (Paul Atreides' layered wavy curtains), plus a drawn bob for the demo cast. logo_zz.png is the
+user's channel logo with its red ground keyed out. Same units and helpers as the dune_x_cid CID parts.
 Run: docker compose run --rm remotion python3 assets_src/v4/light_demo/draw_parts.py assets_src/v4/light_demo/parts"""
 import json
 import os
@@ -34,7 +35,7 @@ def mirror(pts):
     return [(2 * CX - x, y) for x, y in pts]
 
 
-def tee_shorts(name, tee, tee_dark, shorts, shorts_dark, logo=True):
+def tee_shorts(name, tee, tee_dark, shorts, shorts_dark, logo=None):
     img = Image.new("RGBA", (W * SS, H * SS))
     d = ImageDraw.Draw(img)
     P = lambda pts: [(x * SS, y * SS) for x, y in pts]  # noqa: E731
@@ -69,13 +70,11 @@ def tee_shorts(name, tee, tee_dark, shorts, shorts_dark, logo=True):
         line(s([(30, 520), (40, 728)]), 3, shorts_dark)
         poly(s([(40, 700), (190, 700), (188, 742), (44, 744)]), shorts_dark, 3)
     if logo:
-        # a small crayon on the left chest (the channel's sign): wrapper, coloured bands, sharpened tip
-        cx, cy, a = 268, 196, np.radians(-35)
-        R = lambda pts: [(cx + x * np.cos(a) - y * np.sin(a), cy + x * np.sin(a) + y * np.cos(a)) for x, y in pts]  # noqa: E731
-        poly(R([(-46, -13), (30, -13), (30, 13), (-46, 13)]), (250, 248, 240, 255), 3)
-        poly(R([(30, -13), (54, 0), (30, 13)]), tee_dark, 3)
-        for x0 in (-36, 14):
-            poly(R([(x0, -13), (x0 + 8, -13), (x0 + 8, 13), (x0, 13)]), tee_dark, 0)
+        # the channel logo (ZZ, white with a black outline; its red ground keyed out) centred on the chest
+        lg = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), logo))
+        lw = 178 * SS
+        lg = lg.resize((lw, round(lg.height * lw / lg.width)), Image.LANCZOS)
+        img.alpha_composite(lg, (int(CX * SS - lw / 2), int(150 * SS)))
     img.putalpha(ImageChops.multiply(img.getchannel("A"), mask))
     d = ImageDraw.Draw(img)
     d.line(P(body + body[:2]), fill=INK, width=6 * SS, joint="curve")
@@ -116,21 +115,77 @@ def sym(half):
     return half + [(-x, y) for x, y in reversed(half) if x > 0]
 
 
+def lock(spine, w0, n=60, both=False):
+    """a tapered lock of hair: a wavy spine (head radii) widened to w0 at the root, narrowing to a point at the tip
+    (both: pointed at both ends, a shine streak)"""
+    c = np.array(curve(spine, n=n))
+    g = np.gradient(c, axis=0)
+    nrm = np.stack([-g[:, 1], g[:, 0]], 1) / np.maximum(np.hypot(g[:, 0], g[:, 1]), 1e-9)[:, None]
+    t = np.linspace(0, 1, n)[:, None]
+    w = w0 / 2 * (np.sin(np.pi * t) if both else (1 - t) ** 0.75 * (0.75 + 0.25 * np.sin(np.pi * np.minimum(t * 1.6, 1))))
+    left, right = c + nrm * w, c - nrm * w
+    return [tuple(q) for q in np.vstack([left, right[::-1]])], c, nrm, w
+
+
 def wavy_paul():
-    """Paul-style: parted in the centre (a dip in the crown), curtains falling into two lobes over the forehead,
-    wavy locks past the ears to the jaw, each side waving out and in, the ends flicked outward"""
-    outer = sym([(1.02, 0.70), (1.22, 0.62), (1.20, 0.46), (1.12, 0.30), (1.22, 0.06), (1.20, -0.30), (1.06, -0.74),
-                 (0.76, -1.08), (0.38, -1.24), (0.13, -1.20), (0.0, -1.11)])[::-1]
-    inner = sym([(0.90, 0.64), (0.96, 0.40), (0.92, 0.12), (0.90, -0.14), (0.78, -0.34), (0.58, -0.42), (0.36, -0.40),
-                 (0.18, -0.52), (0.0, -0.66)])
-    strokes = []
-    for s in (-1, 1):
-        strokes += [[(s * 0.06, -1.02), (s * 0.40, -0.98), (s * 0.78, -0.70), (s * 1.02, -0.20)],
-                    [(s * 0.10, -0.80), (s * 0.40, -0.74), (s * 0.70, -0.52), (s * 0.92, -0.06), (s * 1.0, 0.30)],
-                    [(s * 0.22, -0.60), (s * 0.44, -0.56), (s * 0.62, -0.44)],
-                    [(s * 1.10, -0.10), (s * 1.04, 0.20), (s * 1.12, 0.52)],
-                    [(s * 1.08, 0.50), (s * 1.16, 0.60)]]
-    hair("hair_wavy_paul", (44, 34, 32, 255), (96, 80, 74, 255), outer, inner, strokes, -0.40)
+    """Paul Atreides' hair, built from tapered locks: a tousled crown parted in the centre, curtains that curl down
+    into two lobes over the forehead, side locks past the ears, one hooking in toward the face, one flicking out.
+    Each lock has its own shade and a thin ink edge (layered clumps), two strands along it, and the top locks carry
+    a broken shine. The ink outline runs round the whole mass."""
+    name, brim = "hair_wavy_paul", -0.34
+    S2, C2 = 720, 360                                          # a taller canvas than the stand-in's: the crown stands high
+    P = lambda pts: [((C2 + x * RH) * SS, (C2 + y * RH) * SS) for x, y in pts]  # noqa: E731
+    # right half, drawn back to front: (spine, root width, fill)
+    R_ = [
+        ([(0.86, -0.50), (1.06, -0.20), (1.15, 0.16), (1.19, 0.40), (1.27, 0.52)], 0.30, (34, 26, 25)),     # outer flick
+        ([(0.70, -0.72), (0.98, -0.42), (1.11, -0.02), (1.08, 0.30), (0.96, 0.46), (0.83, 0.40)], 0.36, (40, 31, 29)),  # hook in
+        ([(0.04, -1.04), (0.40, -1.14), (0.78, -0.99), (1.05, -0.66), (1.15, -0.30), (1.13, -0.02)], 0.36, (52, 41, 38)),
+        ([(0.05, -0.95), (0.36, -0.98), (0.70, -0.83), (0.94, -0.52), (1.05, -0.16), (1.01, 0.16)], 0.30, (46, 36, 34)),
+        ([(0.40, -0.93), (0.66, -0.82), (0.81, -0.62), (0.81, -0.46), (0.72, -0.40)], 0.24, (42, 33, 31)),  # temple lobe
+        ([(0.04, -0.86), (0.25, -0.85), (0.46, -0.71), (0.58, -0.53), (0.55, -0.39), (0.45, -0.33)], 0.27, (48, 38, 35)),  # curtain
+        ([(0.01, -1.08), (0.17, -1.21), (0.38, -1.21), (0.52, -1.14)], 0.15, (58, 46, 42)),                 # crown tuft
+    ]
+    nudge = lambda pts, s, i: [(s * x, y + (0.018 * ((i % 3) - 1) if s < 0 else 0)) for x, y in pts]  # noqa: E731
+    locks = []
+    for i in range(len(R_)):                                   # interleave the sides so each side's layers stack alike
+        for s in (1, -1):
+            sp, w0, col = R_[i]
+            locks.append((nudge(sp, s, i), w0 * (0.95 if s < 0 else 1.0), col))
+    img = Image.new("RGBA", (S2 * SS, S2 * SS))
+    m = Image.new("L", img.size)
+    d, md = ImageDraw.Draw(img), ImageDraw.Draw(m)
+    # a base cap under the locks so no scalp shows between them; its hairline sits just above the curtains'
+    cap = sym([(0.90, 0.20), (0.92, -0.20), (0.80, -0.44), (0.56, -0.42), (0.36, -0.42), (0.16, -0.60), (0.0, -0.72)])
+    cap_top = sym([(0.90, 0.20), (1.08, -0.20), (1.06, -0.62), (0.80, -0.98), (0.40, -1.12), (0.0, -1.10)])[::-1]
+    poly = P(curve(cap_top) + curve(cap))
+    d.polygon(poly, fill=(30, 23, 22, 255))
+    md.polygon(poly, fill=255)
+    for sp, w0, col in locks:
+        shape, c, nrm, w = lock(sp, w0)
+        d.polygon(P(shape), fill=col + (255,))
+        md.polygon(P(shape), fill=255)
+        for off in (-0.35, 0.3):                              # two strands along the lock, short of root and tip
+            q = c + nrm * (w * off * 2)
+            d.line(P([tuple(x) for x in q[8:50]]), fill=(98, 82, 76, 255), width=int(2.0 * SS), joint="curve")
+        d.line(P(shape + shape[:1]), fill=(16, 11, 11, 255), width=int(2.8 * SS), joint="curve")
+    for sp, w0, col in locks:                                 # shine: two tapered streaks on each crown lock
+        if col not in ((52, 41, 38), (46, 36, 34)):
+            continue
+        _, c, nrm, w = lock(sp, w0)
+        for a, b, k in ((9, 24, 0.22), (26, 34, 0.3)):
+            q = c[a:b] + nrm[a:b] * (w[a:b] * k)
+            shine, *_ = lock([tuple(x) for x in q[:: max(1, (b - a) // 4)]], 0.07, n=30, both=True)
+            d.polygon(P(shine), fill=(128, 108, 98, 255))
+    d.line(P(curve([(0.0, -0.72), (0.012, -0.88), (-0.008, -1.0), (0.0, -1.1)], n=40)), fill=(16, 11, 11, 255), width=int(4 * SS))
+    img.putalpha(ImageChops.multiply(img.getchannel("A"), m))
+    dist = ndimage.distance_transform_edt(np.asarray(m) > 127)
+    band = Image.fromarray(((dist > 0) & (dist <= 6 * SS)).astype(np.uint8) * 255)
+    img.paste(Image.new("RGBA", m.size, INK), mask=band)
+    save(img, os.path.join(PARTS, f"hw_{name}.png"))
+    meta_path = os.path.join(PARTS, "headwear.json")
+    meta = json.load(open(meta_path)) if os.path.exists(meta_path) else {}
+    meta[name] = {"cx": C2, "cy": C2, "r": RH, "brim": brim}
+    json.dump(meta, open(meta_path, "w"), indent=1)
 
 
 def bob_auburn():
@@ -143,6 +198,6 @@ def bob_auburn():
 
 
 os.makedirs(PARTS, exist_ok=True)
-tee_shorts("tee_shorts_crayon", (232, 92, 52, 255), (176, 58, 34, 255), (44, 58, 92, 255), (30, 40, 66, 255))
+tee_shorts("tee_shorts_zz", (232, 39, 40, 255), (168, 22, 26, 255), (44, 58, 92, 255), (30, 40, 66, 255), logo="logo_zz.png")
 wavy_paul()
 bob_auburn()
