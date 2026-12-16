@@ -5,7 +5,7 @@ description: "Produce reference-quality vertical story Shorts (55-75 s): 2D stic
 
 # faceless-video-v4
 
-**Version 4.** The base branch is `u/subhajit/faceless-v4` (`config.json` → `BASE_BRANCH`).
+**Version 4.** The base branch is `main` (`config.json` → `BASE_BRANCH`).
 v4 adds the motion system: setups instead of fast cuts, a
 `#### Beats` table per setup, part-by-part character acting, eased camera glides and arcs, transitions, motion
 blur and scene lighting (`references/MOTION.md`). The worked v4 example is `src/episodes/two_cups_both_poisoned/`.

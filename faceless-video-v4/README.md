@@ -2,7 +2,7 @@
 
 Vertical story Shorts (40-60 s): 2D stick-figure cutout characters in a soft-shaded 3D world, a camera that keeps
 moving, characters acted part by part on the words, scene lighting, a natural narrator. Rendered with Remotion and
-three.js in Docker. Version 4 lives on the branch `u/subhajit/faceless-v4` (see `config.json`); the motion rules
+three.js in Docker. Version 4 lives on `main`; each video branches from it (see `config.json`); the motion rules
 are in `references/MOTION.md`.
 
 ## Use
@@ -21,7 +21,7 @@ copy), `fv-asset-gen` (images), `fv-audio` (sound), `fv-promote` (shared library
    stand-in art and a "PLACEHOLDER ART" watermark.
 2. **Voice.** Pick an engine (`references/AUDIO_VOICE.md`), set it in `config.json`, and for ElevenLabs add
    `ELEVENLABS_API_KEY=...` to `.env` (git-ignored). Build: `$env:TTS_ENGINE="<engine>"; docker compose build tts`.
-3. **Base branch.** `config.json` → `BASE_BRANCH` (change it to `main` once v3 is merged).
+3. **Base branch.** `config.json` → `BASE_BRANCH` (`main`): every video starts as `git switch main; git pull; git switch -c video/<slug>`.
 
 ## Layout
 

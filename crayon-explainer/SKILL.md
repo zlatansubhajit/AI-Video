@@ -36,7 +36,7 @@ library, and do not run `fv-promote`: reusable flat art goes into `src/flat2d/`.
 - **Keep `src/episodes/<base>/STATE.md` short and current**: what the user decided, what is done, what is next. A new session reads it first.
 - **You cannot hear.** Measure the sound, say that you measured it, and give the user two or three time stamps to listen to.
 - **The engine is shared with the vertical Shorts.** Before changing `src/engine`, run `scripts/check_shorts.sh before`; afterwards run it with `after`. Any difference is a bug.
-- One git branch per video. Commit named files when the user asks. Never push unless asked: the repository is public.
+- One git branch per video, cut from `main`: before any file is written, `git switch main`, `git pull`, then `git switch -c video/<slug>` (if it exists, ask: reuse it or use `video/<slug>-2`). Commit named files when the user asks. Never push unless asked: the repository is public.
 
 ## Phases
 

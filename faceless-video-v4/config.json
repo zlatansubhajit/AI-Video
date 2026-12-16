@@ -1,5 +1,5 @@
 {
- "BASE_BRANCH": "u/subhajit/faceless-v4",
+ "BASE_BRANCH": "main",
  "engine": "elevenlabs",
  "fps": 30,
  "pace": 3.7,
