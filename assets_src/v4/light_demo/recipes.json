@@ -1,0 +1,5 @@
+[
+ {"id": "mascot", "torso": "tee_shorts_crayon", "torsoShape": "can", "torsoSeed": 301, "hair": "hair_wavy_paul", "head": {"h": 1.0, "seed": 301, "lump": 0.4, "cleft": true, "jaw": {"cheek": 0.93, "w": 1.13, "y": 1.0, "chin": 0.72, "drop": 1.4}}, "torsoW": 1.22, "torsoH": 0.9, "sink": 0.28, "legs": 0.34},
+ {"id": "demo_woman", "torso": "blazer_black_blue", "torsoShape": "taper", "torsoSeed": 303, "hair": "hair_bob_auburn", "skin": [236, 200, 176], "head": {"h": 0.96, "seed": 303, "lump": 0.6, "jaw": {"cheek": 0.98, "w": 0.82, "y": 0.8, "chin": 0.34, "drop": 1.14}}, "torsoW": 0.86, "torsoH": 0.84, "legs": 0.4},
+ {"id": "demo_friend", "torso": "shirt_navy_plain", "torsoHue": 110, "torsoShape": "barrel", "torsoSeed": 305, "hair": "hair_swept_dark", "skin": [170, 120, 90], "head": {"h": 0.98, "seed": 305, "jaw": {"cheek": 1.02, "w": 0.96, "y": 0.86, "chin": 0.5, "drop": 1.24}}, "torsoW": 1.08, "torsoH": 0.84, "legs": 0.36}
+]
