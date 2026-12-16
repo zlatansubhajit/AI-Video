@@ -239,6 +239,11 @@ runs every test, judges and talks to the user.
 
 ## Phase 3: asset request (STOP until the files are in place)
 
+0. **Draw first** (user, 2026-12-16). Characters are drawn in code: torsos, hair, hats, moustaches and glasses go in
+   `assets_src/v4/<slug>/draw_parts.py` (pattern: `assets_src/v4/light_demo/draw_parts.py`; more on
+   branch `video/dune_x_cid`, `assets_src/v4/dune_x_cid/draw_parts.py`), faces with `skin`, `head.jaw` and `head.cleft` in the recipe
+   (references/CHARACTERS.md "Drawn characters"). Generate only what is really hard to draw: creatures (the
+   sandworm), realistic or photo-like props, a hero thumbnail. The request file then lists only those.
 1. `docker compose run --rm remotion python3 scripts/v3/assets_request.py --slug <slug>` writes
    `assets_src/v4/<slug>/ASSETS_REQUEST.md`: rules, then one entry per new asset (prompt, background, size, file
    name), then a checklist. New locations get a concept sheet (a layout and colour reference for you, never

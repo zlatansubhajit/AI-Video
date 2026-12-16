@@ -4,8 +4,8 @@
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { asset } from "./manifest";
-import { white, blobTexture, discTexture, TextureBank } from "./textures";
-import { cardMaterial, cardDepthMaterial, CardMaterial, CardZones } from "./materials";
+import { white, blobTexture, discTexture, TextureBank, normalMapOf, flatNormal } from "./textures";
+import { cardMaterial, cardDepthMaterial, cardDistanceMaterial, CardMaterial, CardZones } from "./materials";
 import { Limb } from "./limbs";
 import { handPos, poseFor } from "./poses";
 import type { FaceState } from "./face";
@@ -311,6 +311,9 @@ export class CutoutRig {
     });
     const mpp = HD / (2 * card.head!.r);
     const mesh = new THREE.Mesh(PLANE, mat);
+    // relight: one bevel for the whole card, about half the torso's half width
+    if (def.relight) mat.normalMap = normalMapOf(tex, 0.55 * (card.shoulders!.right - card.shoulders!.left) / 2 / card.w);
+    mesh.customDistanceMaterial = cardDistanceMaterial(tex);
     mesh.scale.set(card.w * mpp, card.h * mpp, 1);
     mesh.position.set((card.w / 2 - card.head!.cx) * mpp, (card.hipY! - card.h / 2) * mpp, Z.card);
     mesh.customDepthMaterial = cardDepthMaterial(tex);
@@ -335,18 +338,18 @@ export class CutoutRig {
     const t = asset(this.set, parts.torso);
     const sh = card.shoulders!;
     // the art is flat (no drawn shine): the torso gets the engine's light sheen, strength per light preset
-    const torso = this.partMesh(parts.torso, zonesOf(t, (sh.right - sh.left) / 2 / t.w, 1), 4);
+    const torso = this.partMesh(parts.torso, zonesOf(t, (sh.right - sh.left) / 2 / t.w, 1), 4, 0.6 * (sh.right - sh.left) / 2 / t.w);
     torso.mesh.position.set(t.x! * R, this.geom.headY * HD - t.y! * R, Z.card);
     const hatId = def.hat === undefined ? parts.hat : def.hat;
     const headId = hatId && parts.headc ? parts.headc : parts.head;
     const h = asset(this.set, headId);
-    this.headPart = this.partMesh(headId, { ...zonesOf(h, 100, 0), hairSheen: 1 }, 5);
+    this.headPart = this.partMesh(headId, { ...zonesOf(h, 100, 0), hairSheen: 1 }, 5, (0.95 * h.r!) / h.w);   // the head: a dome
     this.headPart.mesh.position.set(h.x! * R, -h.y! * R, Z.card + 0.001);
     this.head.add(this.headPart.mesh);
     if (hatId) {
       const a = asset(this.set, hatId);
       // a hat's y is from the head top: re-anchor it on the head centre so its light matches the head's
-      this.hatPart = this.partMesh(hatId, { ...zonesOf({ ...a, y: a.y! + h.top! }, 100, 0), hairSheen: 1 }, 9);
+      this.hatPart = this.partMesh(hatId, { ...zonesOf({ ...a, y: a.y! + h.top! }, 100, 0), hairSheen: 1 }, 9, (0.45 * a.r!) / a.w);
       this.hatPart.mesh.position.set(a.x! * R, -(h.top! + a.y!) * R, Z.extra + 0.0015);
       this.hatHome.copy(this.hatPart.mesh.position);
       this.head.add(this.hatPart.mesh);
@@ -361,15 +364,22 @@ export class CutoutRig {
     if (!v || !this.headPart) throw new Error(`card "${this.def.card}" has no ${view} view`);
     this.headPart.mat.map = this.texture(v.head);
     this.card.mat.map = this.texture(v.torso);
+    // relight: the other view's own silhouette normals, with the same bevel
+    for (const [sp, id] of [[this.headPart, v.head], [this.card, v.torso]] as const)
+      if (sp.mat.normalMap) sp.mat.normalMap = normalMapOf(this.texture(id), sp.mat.userData.bevel ?? 0.1);
   }
 
-  private partMesh(id: string, zones: CardZones | undefined, order: number): Sprite {
+  /** bevel: relight's rounding as a share of the image width (CharacterDef.relight) */
+  private partMesh(id: string, zones: CardZones | undefined, order: number, bevel = 0.1): Sprite {
     const a = asset(this.set, id);
     const tex = this.texture(id);
     const mat = cardMaterial(tex, zones);
+    if (this.def.relight) mat.normalMap = normalMapOf(tex, bevel);
+    mat.userData.bevel = bevel;
     const mesh = new THREE.Mesh(PLANE, mat);
     mesh.scale.set((a.w / a.r!) * (HD / 2), (a.h / a.r!) * (HD / 2), 1);
     mesh.customDepthMaterial = cardDepthMaterial(tex);
+    mesh.customDistanceMaterial = cardDistanceMaterial(tex);
     mesh.castShadow = true;
     mesh.renderOrder = order;
     if (zones) {
@@ -395,6 +405,20 @@ export class CutoutRig {
       const mesh = new THREE.Mesh(PLANE, mat);
       mesh.renderOrder = order;
       mesh.frustumCulled = false;
+      if (this.def.relight) {
+        // relight: a feature on the head (eye, mouth, moustache) takes the head dome's normal where it sits, so it
+        // falls into shade with the cheek under it; anything else faces the lens
+        mat.normalMap = flatNormal();
+        mesh.onBeforeRender = () => {
+          if (mesh.parent !== this.head) return void mat.normalScale.set(0, 0);
+          let x = mesh.position.x / (HD / 2), y = mesh.position.y / (HD / 2);
+          const l = Math.hypot(x, y);
+          if (l > 0.9) { x *= 0.9 / l; y *= 0.9 / l; }
+          const z = Math.sqrt(1 - x * x - y * y), c = Math.cos(mesh.rotation.z), sn = Math.sin(mesh.rotation.z);
+          // into the sprite's own frame: undo its turn and its mirror
+          mat.normalScale.set(((x * c + y * sn) / z) * (Math.sign(mesh.scale.x) || 1), (-x * sn + y * c) / z);
+        };
+      }
       s = { mesh, mat };
       this.sprites.set(key, s);
     }
@@ -497,6 +521,7 @@ export class CutoutRig {
       s.mesh.userData.pivot = pivot;
       s.mesh.castShadow = true;
       s.mesh.customDepthMaterial = cardDepthMaterial(this.texture(id));
+      s.mesh.customDistanceMaterial = cardDistanceMaterial(this.texture(id));
     }
     const pivot = s.mesh.userData.pivot as THREE.Group;
     s.mesh.visible = true;

@@ -38,6 +38,10 @@ export type CharacterDef = {
   torsoNoMirror?: boolean;
   /** arms and legs: width multiplier and fill colour (the black ink outline stays); "gauntlet" draws each hand as a small steel fist */
   limbs?: { width: number; color: string; hand?: "gauntlet" };
+  /** real light on the drawn parts: each part's normal is inferred from its silhouette (a rounded bevel, the head a
+   *  dome), so the sun, the moon and every lamp shade it from where they are, with a highlight on the edge facing
+   *  each light; lamps also cast its shadow. Usually set for the whole cast by EpisodeV3Def.relight */
+  relight?: boolean;
 };
 
 export type ActionName =

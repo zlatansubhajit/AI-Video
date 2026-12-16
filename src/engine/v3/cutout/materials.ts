@@ -10,7 +10,7 @@ export const V3K = { uTintK: { value: 0.55 }, uNorm: { value: 0.7 }, uGain: { va
 export type CardZones = { headU: number; headV: number; headHW: number; headHH: number; bodyHW: number; /** multiplies the torso sheen: 0 for art with its own drawn shine */ sheen?: number; /** v4.2 head and hat parts: the light streak on hair and hat paint (never on the white face or the outline) */ hairSheen?: number };
 const FLAT: CardZones = { headU: 0.5, headV: 0.5, headHW: 100, headHH: 100, bodyHW: 100 };
 
-export type CardMaterial = THREE.MeshLambertMaterial & { userData: { uPx: { value: number }; uBand: { value: number }; uTint: { value: THREE.Vector4 } } };
+export type CardMaterial = THREE.MeshLambertMaterial & { userData: { uPx: { value: number }; uBand: { value: number }; uTint: { value: THREE.Vector4 }; /** relight bevel of a part (Cutout2D.partMesh) */ bevel?: number } };
 
 const swap = (src: string, from: string, to: string) => {
   if (!src.includes(from)) throw new Error("v3 card shader: cardshade.ts changed, cannot patch " + from);
@@ -100,3 +100,7 @@ export const cardMaterial = (map: THREE.Texture, zones: CardZones = FLAT): CardM
 
 export const cardDepthMaterial = (map: THREE.Texture) =>
   new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map, alphaTest: 0.5, side: THREE.DoubleSide });
+
+/** point-light shadows (lamps, lanterns) of a card: the cut-out shape, not its square plane */
+export const cardDistanceMaterial = (map: THREE.Texture) =>
+  new THREE.MeshDistanceMaterial({ map, alphaTest: 0.5, side: THREE.DoubleSide });

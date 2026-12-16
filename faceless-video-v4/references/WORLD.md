@@ -149,6 +149,17 @@ against an empty void:
 3. **Distance fog** (the scene fog in `lights.ts`, a linear `THREE.Fog`: tune its colour and near/far) colour-matched to the lower horizon band so terrain, distant
    structures and clouds blend seamlessly.
 
+## Moving and practical lights (2026-12-16)
+
+- `keyTo: { az, el }` on a shot turns the key light from `key` to there over the setup, eased: a time-lapse sun
+  whose cast shadows swing (relit characters turn their lit side with it).
+- Object `{ type: "lamp", at, color, intensity, distance, shadow, post, to, via, from, until, swing, on, bulb }`
+  (`world/Lamp.ts`): a bulb, a halo and a point light that lights the set and the cast and (shadow, default true)
+  casts shadows; `post` stands a fixed lamp on a street-lamp post; `to`/`via` move it between `from` and
+  `until`; `swing` (radians) hangs it like a lantern; `on` switches it on with a stutter. A street lamp is
+  about 22 at 10 m, a sign light 14 at 7 m. Put lamps behind the cast so their shadows fall toward the lens.
+- An actor with `lantern: true` carries a moving warm light.
+
 ## Holes
 
 ```ts

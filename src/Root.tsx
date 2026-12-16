@@ -5,6 +5,7 @@ import { TALK_FRAMES, V3TalkTest } from "./engine/v3/qa/TalkTest";
 import { V3CamTest, V3StyleTest, V3WorldTest } from "./engine/v3/qa/WorldTests";
 import { V3CrowdAtlasBake, crowdBakeMetadata } from "./engine/v3/cutout/CrowdAtlasBake";
 import { EpisodeV3 } from "./engine/v3/episode/EpisodeV3";
+import { LIGHT_DEMO_FRAMES, V4LightDemo, V4LightDemoBefore } from "./engine/v3/qa/LightDemo";
 import { V3_EPISODES } from "./engine/v3/episode/registry";
 
 export const Root: React.FC = () => {
@@ -15,6 +16,8 @@ export const Root: React.FC = () => {
       <Composition id="V3WorldTest" component={V3WorldTest} durationInFrames={27} fps={30} width={1080} height={1920} />
       <Composition id="V3CamTest" component={V3CamTest} durationInFrames={600} fps={30} width={1080} height={1920} />
       <Composition id="V3PoseTest" component={V3PoseTest} durationInFrames={90} fps={30} width={1080} height={1920} />
+      <Composition id="V4LightDemo" component={V4LightDemo} durationInFrames={LIGHT_DEMO_FRAMES} fps={30} width={1920} height={1080} />
+      <Composition id="V4LightDemoBefore" component={V4LightDemoBefore} durationInFrames={LIGHT_DEMO_FRAMES} fps={30} width={1920} height={1080} />
       <Composition id="V3TalkTest" component={V3TalkTest} durationInFrames={TALK_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="V3CrowdAtlasBake" component={V3CrowdAtlasBake} durationInFrames={1} fps={30} width={2048} height={3456} calculateMetadata={crowdBakeMetadata} />
       {/* v3 episodes (src/engine/v3/episode/registry.ts): final and draft */}

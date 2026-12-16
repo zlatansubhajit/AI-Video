@@ -86,12 +86,64 @@ for ( int i = 0; i < NUM_SPOT_LIGHTS; i ++ ) {
 float lm = max( lamps.r, max( lamps.g, lamps.b ) );
 if ( lm > 0.25 ) lamps *= ( 0.25 + ( lm - 0.25 ) / ( 1.0 + ( lm - 0.25 ) / 0.35 ) ) / lm;
 outgoingLight += diffuseColor.rgb * lamps;
+#ifdef USE_NORMALMAP_TANGENTSPACE
+{
+  // RELIGHT (CharacterDef.relight): the part's inferred normal (textures.ts normalMapOf) meets every light, like the
+  // two-tone world: a cel terminator per light, a cool form shadow, cast shadow = form shadow, and a highlight on the
+  // edge that faces each light. Replaces the screen-space gradient, sheen and the lens-facing lamp term above.
+  vec3 N = normal;                                                    // view space, the map's normal
+  float edgeK = smoothstep( 0.25, 0.8, 1.0 - normalize( mapN ).z );   // 0 on the flat front, 1 where the form turns away
+  vec3 lit = diffuseColor.rgb * tintK * uGain;                        // the old fully lit card
+  vec3 shadeK = uSideTint * uRelitFloor;
+  float sunK = 1.0;
+  vec3 hi = vec3( 0.0 );
+  #if NUM_DIR_LIGHTS > 0
+  {
+    float ndl = dot( N, directionalLights[ 0 ].direction );
+    sunK = smoothstep( -0.12, 0.3, ndl ) * sunVis;
+    hi += uCharTint * edgeK * smoothstep( 0.3, 0.75, ndl ) * sunVis * uRelitRim;
+  }
+  #endif
+  vec3 rl = lit * mix( shadeK, vec3( 1.0 ), sunK );
+  vec3 lampsN = vec3( 0.0 );
+  #if NUM_POINT_LIGHTS > 0
+  for ( int i = 0; i < NUM_POINT_LIGHTS; i ++ ) {
+    vec3 lv = pointLights[ i ].position - geometryPosition;
+    vec3 ld = normalize( lv );
+    float ndl = dot( N, ld );
+    vec3 c = pointLights[ i ].color * min( getDistanceAttenuation( length( lv ), pointLights[ i ].distance, pointLights[ i ].decay ), 2.0 ) * ( RECIPROCAL_PI * uRelitLamp );
+    lampsN += c * smoothstep( -0.12, 0.3, ndl );
+    hi += c * edgeK * smoothstep( 0.3, 0.75, ndl ) * 2.4;
+  }
+  #endif
+  #if NUM_SPOT_LIGHTS > 0
+  for ( int i = 0; i < NUM_SPOT_LIGHTS; i ++ ) {
+    vec3 lv = spotLights[ i ].position - geometryPosition;
+    vec3 ld = normalize( lv );
+    float ndl = dot( N, ld );
+    float cone = getSpotAttenuation( spotLights[ i ].coneCos, spotLights[ i ].penumbraCos, dot( ld, spotLights[ i ].direction ) );
+    vec3 c = spotLights[ i ].color * cone * min( getDistanceAttenuation( length( lv ), spotLights[ i ].distance, spotLights[ i ].decay ), 2.0 ) * ( RECIPROCAL_PI * uRelitLamp );
+    lampsN += c * smoothstep( -0.12, 0.3, ndl );
+    hi += c * edgeK * smoothstep( 0.3, 0.75, ndl ) * 2.4;
+  }
+  #endif
+  // soft knee: unchanged up to 0.7 of the albedo, never above ~1.5 (a lantern at arm's length lights, not blows out)
+  float ln = max( lampsN.r, max( lampsN.g, lampsN.b ) );
+  if ( ln > 0.7 ) lampsN *= ( 0.7 + ( ln - 0.7 ) / ( 1.0 + ( ln - 0.7 ) / 0.8 ) ) / ln;
+  float hn = max( hi.r, max( hi.g, hi.b ) );
+  if ( hn > 0.45 ) hi *= ( 0.45 + ( hn - 0.45 ) / ( 1.0 + ( hn - 0.45 ) / 0.35 ) ) / hn;
+  outgoingLight = rl + diffuseColor.rgb * lampsN + hi * mix( vec3( 0.55 ), diffuseColor.rgb + 0.35, 0.5 );
+}
+#endif
 `;
 
 const DECL = "#include <common>\nuniform vec3 uCharTint; uniform float uCharShade; uniform float uGrad; uniform float uBodyGrad; uniform vec3 uSideTint; uniform vec3 uRimFar;"
-  + " uniform float uGradK; uniform float uGradKB; uniform float uTintK; uniform float uNorm; uniform float uGain; uniform float uPx;";
+  + " uniform float uGradK; uniform float uGradKB; uniform float uTintK; uniform float uNorm; uniform float uGain; uniform float uPx;"
+  + " uniform float uRelitFloor; uniform float uRelitRim; uniform float uRelitLamp;";
 /** card-only constants (not per light): gradient share, tint share, overall gain (calibrated: faces ~.93 V) */
-export const CARD_K = { uGradK: { value: GRAD_K }, uGradKB: { value: GRAD_KB }, uTintK: { value: TINT_K }, uNorm: { value: 0.7 }, uGain: { value: 1.03 }, uPx: { value: 0.5 } }; // uPx = render height / 1920 (set per draw in cast.ts)
+export const CARD_K = { uGradK: { value: GRAD_K }, uGradKB: { value: GRAD_KB }, uTintK: { value: TINT_K }, uNorm: { value: 0.7 }, uGain: { value: 1.03 }, uPx: { value: 0.5 },
+  /** relight: form-shadow share of the lit value, edge highlight strength, lamp gain */
+  uRelitFloor: { value: 0.55 }, uRelitRim: { value: 0.55 }, uRelitLamp: { value: 0.7 } }; // uPx = render height / 1920 (set per draw in cast.ts)
 
 /** MeshLambertMaterial -> lit card: no emissive, scene tint, bright floor, side gradient toward the sun. */
 export function cardShade(m: THREE.MeshLambertMaterial) {

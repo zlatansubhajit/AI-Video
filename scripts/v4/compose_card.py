@@ -23,7 +23,7 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "v3"))
@@ -291,6 +291,18 @@ def head_layer(rx, ry, f, ink, box, hair=None, ss=3, clip=False, skin=SKIN):
     return layer
 
 
+def chin_cleft(layer, box, ry, f, ss=4):
+    """recipe head.cleft (opt-in): a short ink crease up from the bottom of the chin, slightly bowed (a hero jaw)"""
+    c, y1 = box / 2, box / 2 + ry * f(DOWN) - 0.06 * ry
+    y0 = y1 - 0.2 * ry
+    m = Image.new("L", (box * ss, box * ss))
+    pts = [((c + dx * ry) * ss, y * ss) for dx, y in ((-0.035, y0), (0.0, (y0 + y1) / 2), (-0.012, y1))]
+    ImageDraw.Draw(m).line(pts, fill=255, width=max(2, int(INK_W * 0.65 * ss)), joint="curve")
+    a = np.asarray(m.resize((box, box), Image.LANCZOS)).astype(np.float32)[..., None] / 255 * (layer[..., 3:4] > 128)
+    layer[..., :3] = layer[..., :3] * (1 - a) + np.array(INK) * a
+    return layer
+
+
 def over(dst, src, x, y):
     """alpha-composite src onto dst at integer offset (x, y)"""
     h, w = src.shape[:2]
@@ -376,9 +388,10 @@ def build_one(rc, parts, meta):
         m = meta[rc["hair"]]
         hair = warp_hair(im.load_rgba(part_path(parts, f"hw_{rc['hair']}.png")), m, rx, ry, f, box)
         brims.append(m["brim"] * f(UP))
-    layers["head"] = (head_layer(rx, ry, f, ink, box, hair, skin=skin), int(round(cx - box / 2)), int(round(cy - box / 2)))
+    crease = (lambda l: chin_cleft(l, box, ry, f)) if hd.get("cleft") else (lambda l: l)  # noqa: E731
+    layers["head"] = (crease(head_layer(rx, ry, f, ink, box, hair, skin=skin)), int(round(cx - box / 2)), int(round(cy - box / 2)))
     if hair is not None:                                            # the same head with tufts trimmed: worn under any hat
-        layers["headc"] = (head_layer(rx, ry, f, ink, box, hair, clip=True, skin=skin), layers["head"][1], layers["head"][2])
+        layers["headc"] = (crease(head_layer(rx, ry, f, ink, box, hair, clip=True, skin=skin)), layers["head"][1], layers["head"][2])
     head_top = cy - ry * f(UP)
     if rc.get("hat"):                                               # a hat is an object: not warped, it sits on the head's top
         m = meta[rc["hat"]]

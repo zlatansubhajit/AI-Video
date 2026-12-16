@@ -431,6 +431,13 @@ export const resolveEpisode = (def: EpisodeV3Def): ResolvedEpisode => {
         }
         r.fr = fr;
       }
+      if (o.type === "lamp") {
+        r.fr = { from: at(o.from ?? "+0", span, where), until: at(o.until ?? "end", span, where), ...(o.on ? { on: at(o.on, span, where) } : {}) };
+        if (o.to) {
+          r.to = placeOf(o.to, holes, 0, where);
+          r.path = [r.at, ...(o.via ?? []).map((x) => placeOf(x, holes, 0, where)), r.to];
+        }
+      }
       if (["spice_heap", "qualis", "harvester", "bunker", "door_fly", "worm_chair", "worm_rise"].includes(o.type)) {
         // every anchor field (a string, or a list of strings: sniffAt -> sniffAt0, sniffAt1 ...) to a global frame
         const fr: Record<string, number> = { ...r.fr };

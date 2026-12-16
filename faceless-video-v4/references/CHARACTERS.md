@@ -278,6 +278,43 @@ normalisation, the shadow floor where a cast shadow falls on them (they receive 
 front rows' shade), the torso gradient toward the sun side and the lavender far side. Banners take the same light.
 Never tint a crowd by hand in a shot. Check: V3WorldTest 4 (aerial diggers) and 9 (army in golden light).
 
+### Drawn characters (the default since 2026-12-16)
+
+Generation costs time and tokens and the drawn CID cast of dune_x_cid read as well as the generated Paul, so the
+parts of a new character are drawn in code, in the episode's `assets_src/v4/<slug>/draw_parts.py`:
+
+- torso: `torso(name, paint)` on the 400 x 730 can outline, or your own silhouette (the mascot's tee over shorts
+  with two leg openings, 760 tall); flat costume paint, ink lines 3-6 units, no sleeves, no shine.
+- hair: `hair(name, colour, strand, outer, inner, strokes, brim)`: contours in head radii (+y down) on the 620 px
+  stand-in (head radius 260), strand strokes, the outline round the union; writes `headwear.json` meta.
+- moustaches and glasses: raw extras on magenta (`moustache`, `glasses_rect_black` in dune_x_cid's draw_parts.py, branch `video/dune_x_cid`), ingested by
+  `prepare_cutouts.py` like generated ones (request.json entries of type "extra").
+- the face in the recipe: `skin` [r, g, b] (default white), `head.jaw` {cheek, w, y, chin, drop} (the variable
+  jaw: hollow cheek 0.93 then a wide corner w 1.13 and a wide long chin is a hero jaw; w 0.82 chin 0.34 a soft
+  one), `head.cleft` true (a short chin crease).
+- bare arms and legs (a tee, shorts): `limbs: { width: 1.5, color: "#f4f3ef" }` in cast.ts.
+
+Run `python3 assets_src/v4/<slug>/draw_parts.py assets_src/v4/<slug>/parts`, then `compose_card.py make --slug <slug>`.
+Generated parts stay for what is hard to draw (creatures, realistic props).
+
+### The channel mascot
+
+`mascot` (assets_src/v4/light_demo: recipes.json, draw_parts.py): Paul-style wavy dark hair parted in the centre
+(`hair_wavy_paul`), the hero jaw with a cleft, an orange crew-neck tee with a small crayon on the chest
+(`tee_shorts_crayon`), navy shorts, bare white limbs (`limbs: { width: 1.5, color: "#f4f3ef" }`). He appears in
+every long-form video; promote him to the library with the next video's phase 11.
+
+### Relight (real light on drawn parts)
+
+`relight: true` on the episode (or `CharacterDef.relight`) gives every part a normal map inferred from its own
+silhouette when the art loads (`cutout/textures.ts normalMapOf`: a rounded bevel, the head a dome). The card
+shader (`look/cardshade.ts` RELIGHT) then shades each part from the sun or moon and from every lamp, lantern
+and spot, where they are: a cool form shadow away from each light (`uRelitFloor` 0.55), cast shadow = form
+shadow, a highlight on the edge that faces each light, and lamp light up to ~1.5 x the albedo. Eyes, mouth and
+moustache take the head dome's normal where they sit. Cards also cast their cut-out shadow from point lights
+(`cardDistanceMaterial`). Off by default, so older episodes render as before. Check: `V4LightDemo` vs
+`V4LightDemoBefore` (16:9, 5 s, day sun sweep and a night with a lamp post, a sign light and a lantern).
+
 ## New characters
 
 Add a `### character <id>` block under `## Assets` in SCRIPT.md (headwear, build, moustache, background,

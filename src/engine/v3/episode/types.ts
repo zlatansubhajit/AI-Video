@@ -173,6 +173,10 @@ export type ObjectDef =
   /** the kicked door riding a sand geyser: from `at` up to `via[0]` (apex at `apexAt`) and away to `to` by `until` */
   | { type: "door_fly"; at: Place; via: [Place]; to: Place; launchAt: Anchor; apexAt: Anchor; until: Anchor }
   /** the sad worm cut-out (prop_worm_chair_sad) slumped on a metal chair; `sniffAt` 4 f shudders, `hurlAt` 14 f heaves */
+  /** a practical light (world/Lamp.ts): bulb, halo and a point light that shades relit cards and, with shadow, casts
+   *  their shadows; on a post (street lamp), travelling to / via between from and until, swinging (radians), or
+   *  switching on at `on`. intensity in three units (a street lamp ~12, a lantern ~6), distance in metres */
+  | { type: "lamp"; at: Place; to?: Place; via?: Place[]; from?: Anchor; until?: Anchor; on?: Anchor; color?: string; intensity?: number; distance?: number; shadow?: boolean; swing?: number; bulb?: number; post?: boolean }
   | { type: "worm_chair"; at: Place; height?: number; sniffAt?: Anchor[]; hurlAt?: Anchor[]; /** mouth-open art (prop_worm_chair_spit) and a forward lunge from spitFrom to spitUntil */ spitFrom?: Anchor; spitUntil?: Anchor; /** slumped, tongue-out art (prop_worm_chair_empty) from here on */ emptyFrom?: Anchor };
 
 /** desert world state with anchors (resolved to global frames in resolve.ts): ripples = anchor, bulge {from, to 0..1, dur, start?}, shadow {from, dur, x?} */
@@ -237,6 +241,8 @@ export type ShotDef = {
    *  not swing it): az 0 = sun straight ahead (backlight), 90 = from screen right, 180 = behind the camera,
    *  negative = screen left; el = degrees above the horizon. Default: the light preset's own key. */
   key?: { az: number; el: number };
+  /** the key light turns from `key` to here over the setup, eased (a time-lapse sun) */
+  keyTo?: { az: number; el: number };
   /** blur radius at infinity in px at 1080 wide; 0 = everything sharp (default: by shot size, see defaultDof) */
   dof?: number;
   /** focus distance in metres (default: distance to the camera target) */
@@ -357,4 +363,6 @@ export type EpisodeV3Def = {
   captions?: boolean;
   /** the video loops (frame `total` = frame 0): the ambient clocks (wind, set motion, clouds) ping-pong on min(frame, total - frame) */
   loop?: boolean;
+  /** relight every cast member (CharacterDef.relight): the drawn parts take each light from its direction */
+  relight?: boolean;
 };

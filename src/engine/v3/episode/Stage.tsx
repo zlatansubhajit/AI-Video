@@ -30,6 +30,7 @@ import { buildBomb } from "../world/Bomb";
 import { buildPortal } from "../world/Portal";
 import { buildCidObject, CID_TYPES } from "../world/CidObjects";
 import { buildBeam } from "../world/Beam";
+import { buildLamp } from "../world/Lamp";
 import { buildDesertObject, DESERT_TEXTURES } from "../world/DesertObjects";
 import { ANCHORS } from "../world/anchors";
 import { evalCamera, placeCamera } from "../camera/moves";
@@ -194,7 +195,7 @@ const buildStage = (ep: ResolvedEpisode, assets: V3Assets, atlas: CrowdAtlasData
   const rig = (a: ResolvedActor) => {
     let r = rigs.get(a.id);
     if (!r) {
-      r = new CutoutRig(a.character, assets.set, assets.bank);
+      r = new CutoutRig(ep.def.relight && a.character.relight === undefined ? { ...a.character, relight: true } : a.character, assets.set, assets.bank);
       rigs.set(a.id, r);
       world.add(r.root);
     }
@@ -306,6 +307,13 @@ const buildStage = (ep: ResolvedEpisode, assets: V3Assets, atlas: CrowdAtlasData
         inner = buildBeam(def, o.fr!, () => (hands.get(def.actor) ? hands.get(def.actor)![def.hand ?? "front"] : null));
       } else if ((CID_TYPES as readonly string[]).includes(def.type)) {
         inner = buildCidObject(mats, o)!;
+      } else if (def.type === "lamp") {
+        const rel = (p: number[]) => new THREE.Vector3(p[0] - o.at[0], p[1] - o.at[1], p[2] - o.at[2]);
+        inner = buildLamp({
+          path: (o.path ?? [o.at]).map(rel), from: o.fr!.from, until: o.fr!.until, on: o.fr!.on,
+          color: def.color ?? "#ffcf8a", intensity: def.intensity ?? 12, distance: def.distance ?? 9, shadow: def.shadow ?? true,
+          swing: def.swing, bulb: def.bulb ?? 0.09, post: !!def.post && !def.to,
+        });
       } else if (def.type === "thumper" || def.type === "worm_spin" || def.type === "worm_rise") {
         inner = buildDesertObject(mats, o)!;
       } else {
@@ -335,7 +343,10 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
   const switched = def.then && shot.thenAt !== undefined && frame >= shot.thenAt ? def.then : null;
   if (!LIGHTS3[def.light]) throw new Error(`shot ${shot.id}: unknown light "${def.light}"`);
   // the key light is turned to this setup's base camera before any blend, so an orbit or a fade never swings it
-  const base = keyed(LIGHTS3[def.light], def.camera, def.key ?? LIGHTS3[def.light].key);
+  const key0 = def.key ?? LIGHTS3[def.light].key;
+  const kt = def.keyTo && key0 ? Math.min(1, Math.max(0, local / Math.max(1, shot.end - shot.start - 1))) : 0;
+  const key = def.keyTo && key0 ? { az: key0.az + (def.keyTo.az - key0.az) * kt * kt * (3 - 2 * kt), el: key0.el + (def.keyTo.el - key0.el) * kt * kt * (3 - 2 * kt) } : key0;
+  const base = keyed(LIGHTS3[def.light], def.camera, key);
   let preset = base;
   let nightK = base.night ? 1 : 0;
   let gradeTo: { light: typeof base.grade; t: number } | undefined;

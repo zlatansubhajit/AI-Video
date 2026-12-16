@@ -21,4 +21,6 @@ export const __CONST__: EpisodeV3Def = {
   cast: CAST,
   shots: SHOTS,
   holes: HOLES,
+  /** real light on the drawn cast: each part shades from the sun, the moon and every lamp (CHARACTERS.md "Relight") */
+  relight: true,
 };
