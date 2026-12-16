@@ -191,14 +191,18 @@ def head_shape(seed, lump=1.0):
 def jaw_shape(jaw):
     """A head with a jaw (recipe head.jaw, opt-in, head radii, +y down): the top half stays the round cranium; below,
     a polyline from the circle's side through the cheekbone {"cheek": half width at y 0.3}, the jaw corner {"w", "y"}
-    and the chin corner {"chin": half width, "drop": its y} to the chin, mirrored, corners rounded (Chaikin).
+    and the chin corner {"chin": half width, "drop": its y} to the chin, mirrored, corners rounded (Chaikin;
+    {"sharp": 1} rounds them once, a chiselled jaw with crisp corners; default 3, soft).
     -> g(t), the radius per angle that multiplies head_shape's f"""
     right = [(np.cos(-0.2), np.sin(-0.2)), (1.0, 0.05), (jaw.get("cheek", 1.0), 0.3), (jaw["w"], jaw["y"]),
              (jaw["chin"], jaw["drop"]), (0.0, jaw["drop"] + 0.02)]
     pts = np.array(right + [(-x, y) for x, y in reversed(right[:-1])])
-    for _ in range(3):
+    for _ in range(jaw.get("sharp", 3)):
         q, r = pts[:-1] * 0.75 + pts[1:] * 0.25, pts[:-1] * 0.25 + pts[1:] * 0.75
         pts = np.vstack([pts[:1], np.column_stack([q, r]).reshape(-1, 2), pts[-1:]])
+    # dense along every edge: radius is interpolated per angle, and a straight edge between far-apart points would
+    # bow into an arc (a flat chin read as a round one)
+    pts = np.vstack([np.linspace(pts[i], pts[i + 1], 24, endpoint=False) for i in range(len(pts) - 1)] + [pts[-1:]])
     ts = np.unwrap(np.arctan2(pts[:, 1], pts[:, 0]))                  # -0.2 .. pi + 0.2, rising (the outline is star-shaped)
     rad = np.hypot(pts[:, 0], pts[:, 1])
 
@@ -207,6 +211,27 @@ def jaw_shape(jaw):
         tw = np.where(t < -np.pi / 2, t + 2 * np.pi, t)
         return np.where((tw > ts[0]) & (tw < ts[-1]), np.interp(tw, ts, rad), 1.0)
     return g
+
+
+def outline_shape(half, cut=0.1):
+    """A head traced from a reference (recipe head.outline): the right half as points (x, y) in head radii (x by the
+    width, y by the height, +y down) from the top centre round to the bottom centre; mirrored, each corner cut by
+    `cut` of its edges (a crisp but not pointed corner), then made dense so straight edges stay straight.
+    -> f(t), the radius per angle (the outline must be star-shaped around the centre)"""
+    right = [tuple(q) for q in half]
+    pts = np.array(right + [(-x, y) for x, y in reversed(right[1:-1])])     # closed loop, clockwise on screen
+    loop = np.vstack([pts, pts[:1]])
+    q, r = loop[:-1] * (1 - cut) + loop[1:] * cut, loop[:-1] * cut + loop[1:] * (1 - cut)
+    pts = np.column_stack([q, r]).reshape(-1, 2)
+    loop = np.vstack([pts, pts[:1]])
+    pts = np.vstack([np.linspace(loop[i], loop[i + 1], 24, endpoint=False) for i in range(len(loop) - 1)])
+    ts, rad = np.arctan2(pts[:, 1], pts[:, 0]), np.hypot(pts[:, 0], pts[:, 1])
+    o = np.argsort(ts)
+    ts, rad = ts[o], rad[o]
+
+    def f(t):
+        return np.interp(np.asarray(t, float), ts, rad, period=2 * np.pi)
+    return f
 
 
 def polar(xs, ys, cx, cy, rx, ry):
@@ -303,6 +328,21 @@ def chin_cleft(layer, box, ry, f, ss=4):
     return layer
 
 
+def chin_block(layer, box, rx, ry, chin, ss=4):
+    """recipe head.chinLines (opt-in, needs head.jaw or head.outline): two short ink ticks that come down from inside
+    the face onto the chin corners (chin = the right chin corner, head radii), so the chin reads as a block (the
+    chiselled jaw of the mascot reference)"""
+    c, m = box / 2, Image.new("L", (box * ss, box * ss))
+    d = ImageDraw.Draw(m)
+    cx, cy = chin
+    for s in (-1, 1):
+        pts = [(s * (cx + 0.08), cy - 0.17), (s * (cx + 0.05), cy - 0.09), (s * (cx + 0.02), cy - 0.02)]
+        d.line([((c + x * rx) * ss, (c + y * ry) * ss) for x, y in pts], fill=255, width=max(2, int(INK_W * 0.6 * ss)), joint="curve")
+    a = np.asarray(m.resize((box, box), Image.LANCZOS)).astype(np.float32)[..., None] / 255 * (layer[..., 3:4] > 128)
+    layer[..., :3] = layer[..., :3] * (1 - a) + np.array(INK) * a
+    return layer
+
+
 def over(dst, src, x, y):
     """alpha-composite src onto dst at integer offset (x, y)"""
     h, w = src.shape[:2]
@@ -361,7 +401,9 @@ def build_one(rc, parts, meta):
     hd = rc.get("head", {})
     rx, ry = R, R * hd.get("h", 1.0)
     f, ink = head_shape(hd.get("seed", 1), hd.get("lump", 1.0))
-    if hd.get("jaw"):
+    if hd.get("outline"):                                           # traced from a reference: replaces circle and jaw
+        f = outline_shape(hd["outline"], hd.get("cut", 0.1))
+    elif hd.get("jaw"):
         f0, g = f, jaw_shape(hd["jaw"])
         f = lambda t: f0(t) * g(t)  # noqa: E731
     skin = tuple(rc.get("skin", SKIN))
@@ -388,7 +430,9 @@ def build_one(rc, parts, meta):
         m = meta[rc["hair"]]
         hair = warp_hair(im.load_rgba(part_path(parts, f"hw_{rc['hair']}.png")), m, rx, ry, f, box)
         brims.append(m["brim"] * f(UP))
-    crease = (lambda l: chin_cleft(l, box, ry, f)) if hd.get("cleft") else (lambda l: l)  # noqa: E731
+    cleft = (lambda l: chin_cleft(l, box, ry, f)) if hd.get("cleft") else (lambda l: l)  # noqa: E731
+    chin = tuple(hd["outline"][-2]) if hd.get("outline") else (hd["jaw"]["chin"], hd["jaw"]["drop"]) if hd.get("jaw") else None
+    crease = (lambda l: chin_block(cleft(l), box, rx, ry, chin)) if hd.get("chinLines") and chin else cleft  # noqa: E731
     layers["head"] = (crease(head_layer(rx, ry, f, ink, box, hair, skin=skin)), int(round(cx - box / 2)), int(round(cy - box / 2)))
     if hair is not None:                                            # the same head with tufts trimmed: worn under any hat
         layers["headc"] = (crease(head_layer(rx, ry, f, ink, box, hair, clip=True, skin=skin)), layers["head"][1], layers["head"][2])
@@ -509,6 +553,11 @@ def selfcheck():
     g = jaw_shape({"w": 0.95, "y": 0.75, "chin": 0.45, "drop": 1.12})
     assert g(UP) == 1.0 and abs(g(0.0) - 1.0) < 0.02 and 1.08 < g(DOWN) < 1.15     # round top, jaw only below
     assert g(np.arctan2(0.75, 0.95)) > 1.1                                         # the jaw corner sticks out past the circle
+    sharp = jaw_shape({"w": 1.0, "y": 0.75, "chin": 0.55, "drop": 1.13, "sharp": 1})
+    soft = jaw_shape({"w": 1.0, "y": 0.75, "chin": 0.55, "drop": 1.13})
+    assert sharp(np.arctan2(0.75, 1.0)) > soft(np.arctan2(0.75, 1.0))              # sharp keeps more of the corner
+    box_ = outline_shape([(0, -1.0), (1.0, -1.0), (1.0, 1.0), (0, 1.0)])
+    assert abs(box_(0.0) - 1.0) < 0.01 and abs(box_(UP) - 1.0) < 0.01 and 1.3 < box_(np.pi / 4) < 1.42   # a square
     print("compose_card: ok")
 
 

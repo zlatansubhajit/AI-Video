@@ -58,7 +58,7 @@ const def = (relight: boolean): EpisodeV3Def => ({
   words: [],
   env: [],
   cast: {
-    mascot: { card: "mascot", limbs: { width: 1.5, color: "#f4f3ef" } },
+    mascot: { card: "mascot", limbs: { width: 1.5, color: "#f4f3ef" }, torsoNoMirror: true },
     woman: { card: "demo_woman" },
     friend: { card: "demo_friend" },
   },

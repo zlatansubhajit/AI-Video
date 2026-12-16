@@ -286,12 +286,24 @@ parts of a new character are drawn in code, in the episode's `assets_src/v4/<slu
 - torso: `torso(name, paint)` on the 400 x 730 can outline, or your own silhouette (the mascot's tee over shorts
   with two leg openings, 760 tall); flat costume paint, ink lines 3-6 units, no sleeves, no shine.
 - hair: `hair(name, colour, strand, outer, inner, strokes, brim)`: contours in head radii (+y down) on the 620 px
-  stand-in (head radius 260), strand strokes, the outline round the union; writes `headwear.json` meta.
+  stand-in (head radius 260), strand strokes, the outline round the union; writes `headwear.json` meta. For
+  detailed hair build it from tapered locks (`lock(spine, width)`, as `wavy_paul`): each lock its own shade and a
+  thin ink edge, back to front, over a dark base cap; a canvas taller than 620 when the crown stands high.
 - moustaches and glasses: raw extras on magenta (`moustache`, `glasses_rect_black` in dune_x_cid's draw_parts.py, branch `video/dune_x_cid`), ingested by
   `prepare_cutouts.py` like generated ones (request.json entries of type "extra").
-- the face in the recipe: `skin` [r, g, b] (default white), `head.jaw` {cheek, w, y, chin, drop} (the variable
-  jaw: hollow cheek 0.93 then a wide corner w 1.13 and a wide long chin is a hero jaw; w 0.82 chin 0.34 a soft
-  one), `head.cleft` true (a short chin crease).
+- the face in the recipe: `skin` [r, g, b] (default white), `head.jaw` {cheek, w, y, chin, drop, sharp} (the
+  variable jaw, head radii; w 0.82 chin 0.34 is a soft one). A corner wider than the cheek (w > cheek) reads as
+  jowls, a fat face. A chiselled jaw (the mascot, from the user's reference): straight sides (cheek = w = 1.0), the
+  corner low (y 0.8), a short diagonal to a wide flat chin (chin 0.58, drop 1.15) and `sharp: 1` (crisp corners;
+  default 3 rounds them), with `head.h` 1.1 and a shallow `sink` 0.1 so the chin sits on the collar.
+  `head.cleft` true: a short chin crease; `head.chinLines` true: two ink ticks down onto the chin corners (the chin
+  reads as a block).
+- a head that must match a reference exactly: `head.outline`, the right half traced from the picture as points
+  (x by the head's half width, y by its half height, +y down) from the top centre round to the bottom centre, with
+  `head.h` = half height / half width (`cut`, default 0.1, crisps the corners). It replaces the circle and the
+  jaw. Measure the reference per row (the white face's extent plus the ink) rather than guessing; the mascot's head
+  was traced from the user's reference this way.
+- after recomposing cards, bundle again before rendering: the bundle carries its own copy of `public/`.
 - bare arms and legs (a tee, shorts): `limbs: { width: 1.5, color: "#f4f3ef" }` in cast.ts.
 
 Run `python3 assets_src/v4/<slug>/draw_parts.py assets_src/v4/<slug>/parts`, then `compose_card.py make --slug <slug>`.
@@ -299,10 +311,17 @@ Generated parts stay for what is hard to draw (creatures, realistic props).
 
 ### The channel mascot
 
-`mascot` (assets_src/v4/light_demo: recipes.json, draw_parts.py): Paul-style wavy dark hair parted in the centre
-(`hair_wavy_paul`), the hero jaw with a cleft, an orange crew-neck tee with a small crayon on the chest
-(`tee_shorts_crayon`), navy shorts, bare white limbs (`limbs: { width: 1.5, color: "#f4f3ef" }`). He appears in
-every long-form video; promote him to the library with the next video's phase 11.
+`mascot` (assets_src/v4/light_demo: recipes.json, draw_parts.py): Paul Atreides' hair (`hair_wavy_paul`, built
+from tapered locks by `lock()`: crown parted in the centre, curtains curling into two forehead lobes, side locks
+that hook in or flick out, a shade per lock, strands and shine streaks), a head traced from the user's
+reference (`head.outline`, h 1.16: widest at the cheekbones, near-straight sides, crisp corners low down, a long
+shallow diagonal to a wide flat chin, chin lines and a cleft) on the taller body the user prefers (`tee_shorts_zz`
+400 x 760 units, torsoW 1.15, torsoH 0.9, sink 0.1; the reference's short body was tried and turned down), a red crew-neck
+tee (#E82728, the channel red) with the channel's ZZ logo on the chest (`tee_shorts_zz`; `logo_zz.png` is the
+user's logo with its red keyed out), navy shorts, bare white limbs. Cast entry:
+`{ card: "mascot", limbs: { width: 1.5, color: "#f4f3ef" }, torsoNoMirror: true }` (torsoNoMirror keeps the
+logo readable when he faces left). He appears in every long-form video; promote him to the library with the next
+video's phase 11.
 
 ### Relight (real light on drawn parts)
 
