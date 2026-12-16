@@ -166,5 +166,35 @@
   "cy": 310.0,
   "r": 260,
   "brim": -0.78
+ },
+ "hair_receded_silver": {
+  "cx": 310.0,
+  "cy": 310.0,
+  "r": 260,
+  "brim": -0.9
+ },
+ "hair_crop_black": {
+  "cx": 310.0,
+  "cy": 310.0,
+  "r": 260,
+  "brim": -0.46
+ },
+ "hair_side_volume_black": {
+  "cx": 310.0,
+  "cy": 310.0,
+  "r": 260,
+  "brim": -0.46
+ },
+ "hair_swept_dark": {
+  "cx": 310.0,
+  "cy": 310.0,
+  "r": 260,
+  "brim": -0.56
+ },
+ "hair_wavy_dark": {
+  "cx": 216.5,
+  "cy": 217.2,
+  "r": 202.7,
+  "brim": -0.479
  }
 }

@@ -269,6 +269,27 @@
    "slot": "glasses",
    "widthFrac": 1.9,
    "text": "Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.\nbig round brass aviator goggles with riveted rims and a thick dark leather strap running off both sides; the two round lenses are empty holes (background colour shows through) so drawn eyes show inside them"
+  },
+  {
+   "id": "mst_droop_grey",
+   "bg": "magenta",
+   "slot": "moustache",
+   "widthFrac": 1.0,
+   "text": "short solid grey moustache with drooping ends (drawn in code)"
+  },
+  {
+   "id": "mst_wide_black",
+   "bg": "magenta",
+   "slot": "moustache",
+   "widthFrac": 1.05,
+   "text": "short solid wide black moustache (drawn in code)"
+  },
+  {
+   "id": "glasses_rect_black",
+   "bg": "magenta",
+   "slot": "glasses",
+   "widthFrac": 1.3,
+   "text": "black browline rectangular glasses, clear lenses (drawn in code)"
   }
  ],
  "sheets": [
@@ -1563,6 +1584,26 @@
     {
      "id": "hat_pagdi_saffron",
      "text": "a saffron-orange village turban (pagdi): wrapped cloth in four broad layered bands with one tucked end at the front, sitting low on the head"
+    }
+   ]
+  },
+  {
+   "id": "parts_torsos_10",
+   "kind": "torso",
+   "items": [
+    {
+     "id": "robe_imperial_black",
+     "text": "a young emperor's black imperial robe seen as a sleeveless can: a high stiff black collar edged in thin gold, a gold trim band running down the centre front and along the hem, a small round gold clasp at the collar, a wide black sash belt with a plain gold buckle; no emblem, no lettering"
+    }
+   ]
+  },
+  {
+   "id": "parts_hair_6",
+   "kind": "hair",
+   "items": [
+    {
+     "id": "hair_wavy_dark",
+     "text": "dark brown-black wavy hair with a loose middle parting, soft waves falling over the ears to the nape, two curls over the forehead, covering the top third"
     }
    ]
   }

@@ -34,6 +34,8 @@ Where the files live (git-ignored: the user's audio stays on disk; this catalog 
 | `comedy/village_harmonium_tabla.wav` | comedy | 20.0 s | ElevenLabs SFX endpoint: cheeky Indian village comedy, harmonium, tabla, bansuri, sitar; loops | Indian stories, village comedy | doom_lands_in_phulera |
 | `tension/dhol_showdown.wav` | tension | 16.0 s | ElevenLabs SFX endpoint: dhol-driven comic showdown | a mock-heroic entrance, an argument | doom_lands_in_phulera |
 | `tension/rise_to_loop.wav` | tension | 10.0 s | ElevenLabs SFX endpoint: rising tension (peak near 6.5 s) | a loop join, a build | doom_lands_in_phulera |
+| `tension/sitar_detective_tension.wav` | tension | 20.0 s | ElevenLabs sound-generation: tense comic Indian detective theme, plucked sitar riff, tabla, staccato strings; original, loops | an investigation, police arriving, an interrogation (low-pass for quiet) | dune_x_cid |
+| `triumph/tabla_brass_fanfare.wav` | triumph | 14.0 s | ElevenLabs sound-generation: comic Indian action fanfare, brass, dhol and tabla; loops | a mock-heroic break-in or victory | dune_x_cid |
 
 ## SFX
 
@@ -188,3 +190,30 @@ Where the files live (git-ignored: the user's audio stays on disk; this catalog 
 | `portal_hum` | - | ElevenLabs: swirling portal hum (loop) | doom_lands_in_phulera |
 | `glasses_off` | - | ElevenLabs: glasses taken off, a tiny click | doom_lands_in_phulera |
 | `amb_village_loop` | 18.1 s | ElevenLabs: Indian village afternoon: sparrows, goat bell, light wind (seamless loop; mix about -26 dB) | doom_lands_in_phulera |
+| `amb_interro_hum` | 8.0 s | ElevenLabs sound-generation: interrogation room tone, bare-lamp hum (loop) | dune_x_cid |
+| `boxes` | 2.5 s | ElevenLabs sound-generation: light cardboard boxes tumbling onto a metal table | dune_x_cid |
+| `bulb_buzz` | 1.0 s | ElevenLabs sound-generation: cheap bulb or LED buzz flickering | dune_x_cid |
+| `car_door_1` | 0.7 s | earshot `car_door/slam` (recording 1): a car door slammed | dune_x_cid |
+| `car_door_2` | 0.7 s | earshot `car_door/slam` (recording 2): a car door slammed | dune_x_cid |
+| `car_door_3` | 0.7 s | earshot `car_door/slam` (recording 3): a car door slammed | dune_x_cid |
+| `car_engine` | 3.6 s | earshot `car_engine/start`: a car engine starting | dune_x_cid |
+| `choir_swell` | 4.0 s | ElevenLabs sound-generation: low male choir drone swelling to a peak at the end | dune_x_cid |
+| `dhan_sting` | 2.0 s | ElevenLabs sound-generation: two heavy low stabs, "dun dun", a detective crime sting (original) | dune_x_cid |
+| `gush` | 1.5 s | ElevenLabs sound-generation: a huge wet liquid spray | dune_x_cid |
+| `knuckles_1` | 1.8 s | earshot `knuckles/crack` (recording 1): knuckles cracking | dune_x_cid |
+| `knuckles_2` | 0.6 s | earshot `knuckles/crack` (recording 2): one short knuckle crack | dune_x_cid |
+| `lick_smack` | 1.0 s | ElevenLabs sound-generation: a finger lick and lip smack, tasting | dune_x_cid |
+| `car_rev_sand` | 3.0 s | ElevenLabs sound-generation: a car engine revving with a rising whine, over sand | dune_x_cid |
+| `sand_land` | 1.1 s | earshot `land/heavy`: a heavy body landing | dune_x_cid |
+| `slap` | 0.2 s | earshot `hit/slap`: a hard hand slap on skin (stack with `hand_slap` + `sub_boom` for a comic big slap) | dune_x_cid |
+| `sniffle_a` | 0.8 s | ElevenLabs sound-generation: one small sad sniffle | dune_x_cid |
+| `sniffle_b` | 0.8 s | ElevenLabs sound-generation: a longer wet sniffle | dune_x_cid |
+| `steel_door` | 2.1 s | earshot, built from `door/shut` + `metal/drop`: a heavy steel door slam | dune_x_cid |
+| `step_heavy_1` | 0.3 s | earshot `step/gravel`: one heavy footstep (vary 1-4) | dune_x_cid |
+| `step_heavy_2` | 0.3 s | earshot `step/gravel`: one heavy footstep | dune_x_cid |
+| `step_heavy_3` | 0.3 s | earshot `step/gravel`: one heavy footstep | dune_x_cid |
+| `step_heavy_4` | 0.3 s | earshot `step/gravel`: one heavy footstep | dune_x_cid |
+| `steps_heavy` | 1.6 s | earshot `step/gravel`: a run of heavy footsteps | dune_x_cid |
+| `sub_boom` | 0.55 s | earshot `cut_hit/air`: a short deep sub hit with a kick | dune_x_cid |
+| `tyre_skid` | 2.1 s | earshot `tyres/screech`: car tyres skidding | dune_x_cid |
+| `whistle_fall` | 2.0 s | ElevenLabs sound-generation: a falling whistle, something dropping from the sky | dune_x_cid |

@@ -62,5 +62,6 @@
  {"id":"villager_pagdi","torso":"shirt_check_green","torsoShape":"barrel","torsoSeed":105,"hair":"hair_short","hat":"hat_pagdi_saffron","head":{"h":0.95,"seed":107},"torsoW":0.92,"torsoH":0.82,"torsoHue":150,"legs":0.35},
  {"id":"villager_jacket_old","torso":"kurta_nehru_jacket","torsoShape":"cup","torsoSeed":109,"hair":"hair_old_grey","head":{"h":0.97,"seed":111},"torsoW":0.88,"torsoH":0.74,"torsoHue":-40,"legs":0.35},
  {"id":"villager_tshirt","torso":"tshirt_maroon","torsoShape":"taper","torsoSeed":113,"hair":"hair_side_part_black","head":{"h":0.99,"seed":115},"torsoW":0.76,"torsoH":0.75,"torsoHue":200,"legs":0.37},
- {"id":"village_rival","torso":"sweater_argyle","torsoShape":"pear","torsoSeed":93,"hair":"hair_thin_beard","head":{"h":0.94,"seed":95},"torsoW":1.05,"torsoH":0.77,"legs":0.33,"build":"stout"}
+ {"id":"village_rival","torso":"sweater_argyle","torsoShape":"pear","torsoSeed":93,"hair":"hair_thin_beard","head":{"h":0.94,"seed":95},"torsoW":1.05,"torsoH":0.77,"legs":0.33,"build":"stout"},
+ {"id": "young_emperor", "torso": "robe_imperial_black", "torsoShape": "taper", "torsoSeed": 121, "hair": "hair_wavy_dark", "head": {"h": 0.97, "seed": 121}, "torsoW": 0.8, "torsoH": 0.88, "legs": 0.4}
 ]

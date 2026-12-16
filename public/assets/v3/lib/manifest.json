@@ -11876,6 +11876,125 @@
     "head": "village_rival__head",
     "headc": "village_rival__headc"
    }
+  },
+  "mst_droop_grey": {
+   "file": "mst_droop_grey.png",
+   "w": 512,
+   "h": 204,
+   "kind": "extra",
+   "slot": "moustache",
+   "widthFrac": 1.0,
+   "anchor": {
+    "x": 256.0,
+    "y": 102.0
+   }
+  },
+  "mst_wide_black": {
+   "file": "mst_wide_black.png",
+   "w": 512,
+   "h": 198,
+   "kind": "extra",
+   "slot": "moustache",
+   "widthFrac": 1.05,
+   "anchor": {
+    "x": 256.0,
+    "y": 99.0
+   }
+  },
+  "glasses_rect_black": {
+   "file": "glasses_rect_black.png",
+   "w": 512,
+   "h": 160,
+   "kind": "extra",
+   "slot": "glasses",
+   "widthFrac": 1.3,
+   "anchor": {
+    "x": 255.25,
+    "y": 88.3
+   },
+   "holes": [
+    [
+     146.0,
+     88.3
+    ],
+    [
+     364.5,
+     88.3
+    ]
+   ]
+  },
+  "young_emperor__torso": {
+   "file": "young_emperor__torso.png",
+   "w": 376,
+   "h": 590,
+   "kind": "part",
+   "r": 231.1,
+   "x": 0.0025,
+   "y": 2.0385
+  },
+  "young_emperor__head": {
+   "file": "young_emperor__head.png",
+   "w": 470,
+   "h": 451,
+   "kind": "part",
+   "r": 231.1,
+   "x": 0.0025,
+   "y": 0.001,
+   "top": -0.9489
+  },
+  "young_emperor__headc": {
+   "file": "young_emperor__headc.png",
+   "w": 463,
+   "h": 445,
+   "kind": "part",
+   "r": 231.1,
+   "x": 0.0025,
+   "y": 0.0135,
+   "top": -0.9489
+  },
+  "young_emperor": {
+   "file": "young_emperor.png",
+   "w": 506,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "hair",
+   "head": {
+    "cx": 253.0,
+    "cy": 242.4,
+    "r": 231.1
+   },
+   "shoulders": {
+    "y": 659.1,
+    "left": 84.3,
+    "right": 407.8
+   },
+   "hipY": 973.5,
+   "face": {
+    "eyesY": -0.067,
+    "browsY": -0.338,
+    "mouthY": 0.399,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.388,
+   "outlineRatio": 0.085,
+   "composed": {
+    "torso": "robe_imperial_black",
+    "torsoShape": "taper",
+    "hair": "hair_wavy_dark",
+    "head": {
+     "h": 0.97,
+     "seed": 121
+    },
+    "torsoW": 0.8,
+    "torsoH": 0.88
+   },
+   "parts": {
+    "torso": "young_emperor__torso",
+    "head": "young_emperor__head",
+    "headc": "young_emperor__headc"
+   }
   }
  },
  "refSize": {

@@ -1,6 +1,6 @@
 # Asset request: shared v3 library
 
-135 required images. Reply **"assets placed"** when they are saved.
+140 required images. Reply **"assets placed"** when they are saved.
 
 ## Rules (read first)
 1. Generate the style master first, approve it, and attach `assets_src/v4/lib/raw/style_master.png` as the style/character reference to every other generation. Keep the same model, aspect ratio and seed if the tool has one.
@@ -65,6 +65,8 @@ docker compose run --rm remotion python3 scripts/v3/assets_request.py --check as
 - [ ] `assets_src/v4/lib/raw/parts_torsos_9.png`
 - [ ] `assets_src/v4/lib/raw/parts_hair_5.png`
 - [ ] `assets_src/v4/lib/raw/parts_hats_7.png`
+- [ ] `assets_src/v4/lib/raw/parts_torsos_10.png`
+- [ ] `assets_src/v4/lib/raw/parts_hair_6.png`
 - [ ] `assets_src/v4/lib/raw/mst_farmer_red.png`
 - [ ] `assets_src/v4/lib/raw/mst_banker_grey.png`
 - [ ] `assets_src/v4/lib/raw/mst_baker_brown.png`
@@ -80,6 +82,9 @@ docker compose run --rm remotion python3 scripts/v3/assets_request.py --check as
 - [ ] `assets_src/v4/lib/raw/ski_mask_black.png`
 - [ ] `assets_src/v4/lib/raw/mst_short_black.png`
 - [ ] `assets_src/v4/lib/raw/goggles_brass.png`
+- [ ] `assets_src/v4/lib/raw/mst_droop_grey.png`
+- [ ] `assets_src/v4/lib/raw/mst_wide_black.png`
+- [ ] `assets_src/v4/lib/raw/glasses_rect_black.png`
 - [ ] `assets_src/v4/lib/raw/prop_shovel.png`
 - [ ] `assets_src/v4/lib/raw/prop_pickaxe.png`
 - [ ] `assets_src/v4/lib/raw/prop_spoon.png`
@@ -976,6 +981,40 @@ LINES AND COLOUR: bold black outline (about 4 % of the circle's width); thinner 
 BACKGROUND: perfectly flat solid magenta #FF00FF, nothing else; no shadow, no text, no watermark.
 ```
 
+### parts_torsos_10
+- Type: parts
+- Size: 1536x1024
+- Background: magenta #FF00FF
+- torso parts, in this order: robe_imperial_black
+- Save as: `assets_src/v4/lib/raw/parts_torsos_10.png`
+
+```
+2D flat cartoon costume pieces, FRONT VIEW, landscape canvas 1536x1024. One separate TORSOS in a row, evenly spaced, empty background around each, bottoms on one baseline. Keep the bottom-right corner of the canvas empty. Draw ONLY the torso: NO head, NO neck, NO arms, NO legs, NO hands.
+EACH TORSO is one plain straight-sided can, all the same size and shape, about 1.5 times as tall as it is wide, symmetrical: straight vertical sides, rounded shoulders, a rounded bottom, a shallow dip at the top centre where a head will sit. Keep the silhouette plain and straight: the code bends it into a tapered box, a pear, a flared cup or a barrel and makes the two sides uneven, so all the character is in the paint. SLEEVELESS: nothing sticks out past the outline: no sleeves, no cape, no loose cloth, no shoulder pads past the sides.
+CLOTHES ARE PAINT: the costume is painted onto the can as flat colour areas and bold simple patterns; no fabric folds, no wrinkles, no 3D armour plates.
+LINES AND COLOUR: bold black outline, the same weight on all of them (about 1.2 % of the canvas width); thinner lines for pattern edges; completely flat saturated colours: NO shading, NO shine, NO gloss, NO highlight streak, NO shadow underneath (light and gloss are added later by the renderer).
+1 a young emperor's black imperial robe seen as a sleeveless can: a high stiff black collar edged in thin gold, a gold trim band running down the centre front and along the hem, a small round gold clasp at the collar, a wide black sash belt with a plain gold buckle; no emblem, no lettering.
+BACKGROUND: perfectly flat solid magenta #FF00FF, nothing else; no shadow, no ground, no text, no watermark.
+```
+
+### parts_hair_6
+- Type: parts
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- hair parts, in this order: hair_wavy_dark
+- Save as: `assets_src/v4/lib/raw/parts_hair_6.png`
+
+```
+2D flat cartoon hair, FRONT VIEW, square canvas 1024x1024, a 2x2 grid, one hairstyle centred in each used quarter with empty background around it. Keep the bottom-right corner of the canvas empty.
+In every used quarter there is a STAND-IN HEAD: a flat solid cyan #00FFFF circle with NO outline, no face, no shading, exactly the same size in all of them (about 45 % of a quarter's width).
+THE HAIR IS PAINT ON THE HEAD, like paint on a wooden doll: a flat colour area lying ON the cyan circle and never outside it. Where the hair reaches the circle's edge it stops exactly on the edge and follows its curve. Nothing hangs outside the circle at the sides; only a bun, a topknot or two or three small tufts on top may stick out. The hairline (where hair meets the face) is one clean bold shape; the lower half of the circle stays bare cyan for the face. Do NOT outline the circle itself.
+Draw ONLY hair (and any band or wrap named below): no hat, no face, no ears, no neck, no body.
+1 top left: dark brown-black wavy hair with a loose middle parting, soft waves falling over the ears to the nape, two curls over the forehead, covering the top third.
+Leave the top right, bottom left, bottom right quarters completely empty (background only).
+LINES AND COLOUR: bold black outline (about 4 % of the circle's width) along the hairline and around anything that sticks out; thinner lines for strands; completely flat colours: NO shading, NO shine, NO highlight (added later by the renderer).
+BACKGROUND: perfectly flat solid magenta #FF00FF, nothing else; no shadow, no text, no watermark.
+```
+
 ### mst_farmer_red
 - Type: extra
 - Size: 1024x1024
@@ -1142,6 +1181,39 @@ a short neat near-black moustache, slightly arched, ends trimmed short and round
 Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
 Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
 big round brass aviator goggles with riveted rims and a thick dark leather strap running off both sides; the two round lenses are empty holes (background colour shows through) so drawn eyes show inside them
+```
+
+### mst_droop_grey
+- Type: extra
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/lib/raw/mst_droop_grey.png`
+
+```
+Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
+short solid grey moustache with drooping ends (drawn in code)
+```
+
+### mst_wide_black
+- Type: extra
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/lib/raw/mst_wide_black.png`
+
+```
+Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
+short solid wide black moustache (drawn in code)
+```
+
+### glasses_rect_black
+- Type: extra
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/lib/raw/glasses_rect_black.png`
+
+```
+Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
+black browline rectangular glasses, clear lenses (drawn in code)
 ```
 
 ### prop_shovel
