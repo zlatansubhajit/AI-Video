@@ -68,7 +68,10 @@ Record nothing, render nothing, change no code. Send me the video and both thumb
 - Title under 60 characters with the searched phrase first (from `PUBLISH.md`), no payoff. One sentence, one question, `#Shorts` last,
   and the credit line that the script listing prints.
 - A custom 9:16 thumbnail needs a verified account.
-- One Short every day or two. After a week compare "viewed vs swiped away" and the clicks on the related video, and copy the best one's shape.
+- Altered or synthetic content: the same answer as the long video.
+- No title may copy the shape of the long video's title or the other Shorts' (`references/CHANNEL_LOG.md`).
+- One Short every day or two. Add each to the "Shorts cut from them" table of `references/CHANNEL_LOG.md`; after a week fill
+  in "viewed vs swiped away" and the clicks on the related video, and copy the best one's shape.
 
 Why our own cutter: public clipping skills (claude-shorts, clipify) transcribe talking heads, follow faces and burn in captions.
 Here every shot and word already has a name, so a cut is one line of text.

@@ -1,0 +1,12 @@
+{
+  "_": "Phrases that make a script read as machine-written. Read by scripts/v3/story_lint.py and crayon-explainer/scripts/lint_story.mjs. Each entry: a case-insensitive regex and the fix. A match is a WARN, never a FAIL.",
+  "tells": [
+    ["[—–]", "em or en dash: use a comma, or split the sentence"],
+    ["\\b(not just|isn't just|is not just|not only)\\b", "\"not just X, but Y\": say the one thing"],
+    ["\\b(it's|it is|this is|that's) not (about )?\\w+[^.!?]{0,30}[,;] (it's|it is|this is|that's)\\b", "\"it's not X, it's Y\" contrast: say what it is"],
+    ["\\b(here's the (thing|kicker|catch|twist)|let's dive|dive in|buckle up|the truth is|make no mistake|picture this|but here's)\\b", "staged opener: start on the fact itself"],
+    ["\\b(delve|tapestry|testament to|game[- ]?changer|unleash\\w*|realm|seamless\\w*|pivotal|embark\\w*|intricate|in today's world|ever-evolving)\\b", "stock AI word: use the plain one"],
+    ["\\b(crucial|vital|essential) (to|for|role)\\b", "inflated importance: show why it matters instead"],
+    ["\\b(and that changed everything|little did (he|she|they) know|the rest is history)\\b", "cliche closer"]
+  ]
+}

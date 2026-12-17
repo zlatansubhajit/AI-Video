@@ -37,6 +37,21 @@ Start with a pilot of 2 to 3 minutes when the topic or the look is new. The pilo
 `## Narration`, then `### Chapter 1: Title`, then one paragraph per speaker: `**Narrator:** ...`, `**Lenny:** ...`.
 Each name needs an entry in `cast` in `explainer.json`. Any other `## ` heading ends the narration.
 
+## Words
+
+- No AI tells (`scripts/v3/ai_tells.json`): dashes, "not X, but Y", "here's the thing", stock words like "delve". When a
+  model helps, have it critique the draft, not rewrite it.
+- Vary from the last videos (`references/CHANNEL_LOG.md`): not the same analogy shape, open-loop wording or title shape
+  every time. YouTube's review demonetizes channels that look made from one template. The story's `## Originality`
+  line says what only this video has.
+
+## Check
+
+`node crayon-explainer/scripts/lint_story.mjs <base>` prints WARN lines for: a chapter outside 120-200 words, a
+character line over 10 words, more than about 110 narrator words without a line from the street, every AI tell, and
+every number the narration says that no fact-table row holds (a made-up street number gets a row with "analogy" as
+its source). Run it before showing the narration and again before recording.
+
 ## Facts
 
 - A table with claim, source link and result, filled in **before** recording. Open the page; a search snippet is not a source.

@@ -22,7 +22,7 @@ world between beats). The video ends on the reveal, so it loops back to the hook
 | 3. The mocker | the character who doubts or laughs at the hero; one quoted line of 4-12 words | His rival laughs, "I can read you like a book!" |
 | 4. The calm hero | the hero says little and stays calm | "The masked man just shrugs and lets him pick." |
 | 5. Escalation in threes | each beat bigger; the mocker gets cockier every time | swaps, more swaps, a speech about Sicilians |
-| 6. "You see," | at 60-85 % of the runtime, the mechanism told through an everyday analogy | "You see, he'd been eating a little of that poison every day, like a kid building up to spicy food." |
+| 6. The pivot | at 60-85 % of the runtime, the mechanism told through an everyday analogy. Open it with "You see,", "Turns out", "The trick was", "The catch was" or "What nobody knew", never the one the last videos used (CHANNEL_LOG.md) | "You see, he'd been eating a little of that poison every day, like a kid building up to spicy food." |
 | 7. Payoff | shown on screen and landing on the mocker; the biggest reveal last, no moral, the last line loops to the hook | "Both cups were poisoned, and only one man was ready for it." |
 
 ## Language
@@ -35,9 +35,13 @@ world between beats). The video ends on the reveal, so it loops back to the hook
 - **No long abstract runs.** At most about 20 words of invisible psychology in a row before something the set
   can show.
 - No narrator asides, no "let me tell you", no call to subscribe, no outro.
+- No AI tells: dashes, "not X, but Y", "here's the thing", stock words like "delve" or "game-changer". When a model
+  drafts or edits a line, have it critique your draft instead of rewriting it, so the voice stays yours.
 
 ## Packaging
 
+- The titles and the thumbnail idea are chosen with the story (STORY.md `## Packaging`), before the script: the
+  hook's first line delivers the first title's promise.
 - No title card at frame 0 and no end card. "Guess the movie" goes in the pinned comment (PUBLISH.md).
 - The cover is a payoff frame.
 - Never name the film in the title or tags, unless the video itself names it (a parody; SKILL.md phase 10).
@@ -45,6 +49,15 @@ world between beats). The video ends on the reveal, so it loops back to the hook
 ## Checks
 
 `scripts/v3/story_lint.py` fails outside 180-300 words and warns on: a hook outside 9-14 words, a date, more than
-one name, a missing "You see" or one outside 60-85 % of the words, a hook that shares content words with the last
+one name, a missing pivot or one outside 60-85 % of the words, a hook that shares content words with the last
 line (spoiler), a high share of short full-stop fragments, more than one quoted line or a quote over 12 words, an
-outro or call to action, long sentences and uncontracted phrases. A warning is a question, not an order.
+outro or call to action, long sentences and uncontracted phrases. It also warns when the pivot was used in two of the
+last five videos of `references/CHANNEL_LOG.md`, when the hook opens like one of them, and on every AI tell of
+`scripts/v3/ai_tells.json` (dashes, "not X, but Y", staged openers, stock words). A warning is a question, not an order.
+
+## Variety
+
+The formula is the channel's spine; its surface must change from video to video. YouTube's automated review
+demonetizes channels whose videos look made from one template ("mass-produced", "repetitive"), and in November 2026
+it flagged hand-made scripted channels too. Keep the structure, change the words: the pivot phrase, the hook's
+opening, the title's shape (CHANNEL_LOG.md), and give every story an `## Originality` line in STORY.md.

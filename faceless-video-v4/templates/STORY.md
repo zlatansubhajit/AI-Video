@@ -1,15 +1,25 @@
 # Story: <title>
 Slug: <slug>
 Length target: 55-75 s (<n> words, about <s> s)
-Pivot: <the "You see," line, or "omitted (reason)">
+Pivot: <the pivot line ("You see,", "Turns out", "The trick was" ...; not the one the last videos used), or "omitted (reason)">
 
 ## Logline
 <one sentence: who, the trick or problem, the ironic outcome>
 
 ## Research (checked <YYYY-MM-DD>)
 - Trending keywords: <phrase: evidence>
-- Existing videos: <title, views, angle; the angle this story takes instead>
+- Outliers: <title, views, channel subscribers, angle (scripts/v4/yt_research.py)>; the angle this story takes instead
+- Viewer questions: <from the outliers' comments>
+- Closest past video: <slug and its numbers from references/CHANNEL_LOG.md>
 - Sources: <title, URL>
+
+## Packaging
+<!-- approved with the story; the hook's first line delivers title 1's promise. fv-publish starts from these. -->
+- Titles: <1 recommended> / <2> / <3>
+- Thumbnail: <one image>; text <two to four words, not the title>
+
+## Originality
+<two or three lines: what only this video has (the research, the user's own lines, the angle, the drawn cast)>
 
 ## Beats
 <!-- follow references/SCRIPT_FORMULA.md -->

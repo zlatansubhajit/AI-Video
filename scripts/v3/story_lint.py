@@ -4,14 +4,24 @@
   python3 scripts/v3/story_lint.py src/episodes/<slug>/STORY.md
 
 Reads the '## Narration' section. FAIL lines (exit code 1) must be fixed; WARN lines are judgement calls.
+Also compares the hook and pivot with the last videos in faceless-video-v4/references/CHANNEL_LOG.md, and flags
+the AI tells listed in scripts/v3/ai_tells.json.
 """
 import argparse
 import collections
+import json
+import os
 import re
 import sys
 
 from common import PACE_WPS, die, norm_word, read_text, sentences, tokenize
 from script_build import story_narration
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+LOG = os.path.join(HERE, "..", "..", "faceless-video-v4", "references", "CHANNEL_LOG.md")
+# the turn into the mechanism; any of these counts, so the channel need not say "You see," every time
+PIVOT = r"\b(you see|turns out|the trick (?:is|was)|the catch (?:is|was)|the secret (?:is|was)|what nobody knew|here's what)\b"
+RECENT = 5  # log rows compared for repeats
 
 WORDS = (180, 300)  # SCRIPT_FORMULA.md: 200-280 words (55-75 s at ~3.7 words/s); fail only well outside
 HOOK = (9, 14)
@@ -23,9 +33,48 @@ ABSTRACT = r"\b(think|thinks|thought|fear|fears|afraid|believe|believes|suspect|
 STOP = set("""that this with from have they them then than were been will would could should there their what when where which while about into over after before again just only also very more most some such like back down even much many each both other your you and the for but not are was had has his her him she its our out too one two all any can did does how why who now off""".split())
 
 
+def ai_tells(text):
+    """[(matched text, fix)] for every phrase of scripts/v3/ai_tells.json found in the text."""
+    with open(os.path.join(HERE, "ai_tells.json"), encoding="utf-8") as f:
+        tells = json.load(f)["tells"]
+    return [(m.group(0), fix) for pat, fix in tells for m in re.finditer(pat, text, re.I)]
+
+
+def log_rows(path, slug):
+    """The channel log's rows as dicts, oldest first, without this story's own row."""
+    if not os.path.exists(path):
+        return []
+    lines = [l for l in read_text(path).splitlines() if l.startswith("|") and not l.startswith("|---")]
+    if not lines:
+        return []
+    cells = lambda l: [c.strip() for c in l.strip().strip("|").split("|")]  # noqa: E731
+    head = [h.lower() for h in cells(lines[0])]
+    rows = [dict(zip(head, cells(l))) for l in lines[1:]]
+    return [r for r in rows if r.get("video") != slug]
+
+
+def repeats(hook, pivot, rows):
+    """Warnings when the hook opens like, or the pivot matches, the last RECENT videos of the log."""
+    recent, out = rows[-RECENT:], []
+    if pivot:
+        same = sum(1 for r in recent if r.get("pivot", "").lower() == pivot)
+        if same >= 2:
+            out.append(f'pivot "{pivot}" was used in {same} of the last {len(recent)} videos (CHANNEL_LOG.md): turn into the mechanism another way')
+    opener = lambda t: [norm_word(w) for w in tokenize(t)[:3]]  # noqa: E731
+    mine = opener(hook)
+    for r in recent:
+        if mine and opener(r.get("hook", "")) == mine:
+            out.append(f'the hook opens like {r["video"]}\'s ("{" ".join(mine)} ..."): open another way')
+    firsts = sum(1 for r in recent if opener(r.get("hook", ""))[:1] == mine[:1])
+    if mine and firsts >= 3:
+        out.append(f'{firsts} of the last {len(recent)} hooks also start with "{mine[0]}": open on the object, the place or the number')
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("story")
+    ap.add_argument("--log", default=LOG, help="channel log to compare against (default: the Shorts log)")
     args = ap.parse_args()
 
     text = re.sub(r"<!--.*?-->", "", read_text(args.story), flags=re.S)
@@ -76,13 +125,18 @@ def main():
     mean = sum(lengths) / max(1, len(lengths))
     if mean > 15:
         warns.append(f"mean sentence length {mean:.1f} words: aim for 8-16")
-    pivot = re.search(r"\byou see\b", narration, re.I)
+    pivot = re.search(PIVOT, narration, re.I)
     if not pivot and not re.search(r"^Pivot:\s*omitted", text, re.M | re.I):
-        warns.append('no "You see," pivot (add it, or write "Pivot: omitted" with a reason in STORY.md)')
+        warns.append('no pivot ("You see,", "Turns out", "The trick was" ...; or write "Pivot: omitted" with a reason in STORY.md)')
     if pivot:
         at = len(tokenize(narration[: pivot.start()])) / max(1, n)
         if not 0.6 <= at <= 0.85:
-            warns.append(f'"You see" at {at:.0%} of the words: place it at 60-85 %, then an everyday analogy')
+            warns.append(f'"{pivot.group(0)}" at {at:.0%} of the words: place the pivot at 60-85 %, then an everyday analogy')
+    slug = re.search(r"^Slug:\s*(\S+)", text, re.M)
+    pivot_name = pivot.group(1).lower() if pivot else ("omitted" if re.search(r"^Pivot:\s*omitted", text, re.M | re.I) else "")
+    warns += repeats(sents[0] if sents else "", pivot_name if pivot else "", log_rows(args.log, slug.group(1) if slug else None))
+    for hit, fix in ai_tells(narration):
+        warns.append(f'"{hit}": {fix}')
     if lengths and lengths[-1] > 10:
         warns.append(f"the last sentence has {lengths[-1]} words: end on a short ironic line")
 
@@ -105,7 +159,7 @@ def main():
     print(f"words {n} | about {seconds:.0f} s at {PACE_WPS} words/s | {len(paragraphs)} paragraph(s), "
           f"{len(sents)} sentences, mean {mean:.1f} words")
     print(f"hook ({lengths[0] if lengths else 0} words): {sents[0] if sents else ''}")
-    print(f"pivot: {'yes' if pivot else 'no'} | repeated phrase: {repeated[0] if repeated else 'none'}")
+    print(f"pivot: {pivot_name or 'no'} | repeated phrase: {repeated[0] if repeated else 'none'}")
     print(f"possible callouts (numbers): {' '.join(numbers) if numbers else 'none'}")
     for w in warns:
         print("WARN " + w)

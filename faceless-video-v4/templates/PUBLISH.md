@@ -43,6 +43,16 @@ Use the first one. The others are for a retitle if views stall after 24-48 hours
 <a question with a one-word answer, tied to the trend>
 ```
 
+## Upload settings
+
+- Altered or synthetic content: <No: hand-drawn cartoon, nothing a viewer could take as real / Yes: reason>
+- Captions: upload `out/<slug>.srt` (Subtitles, English). Make it with
+  `docker compose run --rm remotion node scripts/v4/words_srt.mjs out/<slug>.srt <slug>`.
+- Translation: <language>: <title> / <first description line> (Subtitles, Add language, Title and description)
+- No title test for Shorts: if views stall after 24-48 hours, swap in title 2.
+- After upload: add the title and upload date to `faceless-video-v4/references/CHANNEL_LOG.md`; seven days later, its
+  numbers from YouTube Studio.
+
 ## Why these words (checked <YYYY-MM-DD>)
 
 | Trend | Evidence | Used in |

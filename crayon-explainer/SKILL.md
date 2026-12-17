@@ -18,7 +18,8 @@ are our own. Their videos stay in a git-ignored folder and are never published o
 | Scripts of this skill | `crayon-explainer/scripts/`, run from the repo root in Git Bash |
 | Look, places, people, shot helpers | `references/LOOK.md`, `src/flat2d/README.md` |
 | Voice, music, effects | `references/SOUND.md` |
-| Writing the story | `references/STORY.md` |
+| Writing the story | `references/STORY.md`, checked by `scripts/lint_story.mjs` |
+| What worked, what not to repeat | `references/CHANNEL_LOG.md` (filled in seven days after each upload) |
 | Shorts cut from the finished video | `references/SHORTS.md` |
 | Studying a reference video | `references/REFERENCE.md` |
 | The engine (shared with faceless-video-v4) | `src/engine/v3`, `scripts/v3`, `scripts/v4` |
@@ -32,7 +33,7 @@ library, and do not run `fv-promote`: reusable flat art goes into `src/flat2d/`.
 - **One heavy job at a time**: recording, rendering, a Docker build or a big download. Two together crashed this PC. Every
   script here goes on where it stopped, so after a crash run the same command again.
 - **Everything runs in Docker**, except ffmpeg and node on the host. The main session writes the code and looks at the
-  pictures itself; a subagent is only for research, such as `fv-publish`.
+  pictures itself; a subagent is only for research, such as `fv-story` (research only) and `fv-publish`.
 - **Keep `src/episodes/<base>/STATE.md` short and current**: what the user decided, what is done, what is next. A new session reads it first.
 - **You cannot hear.** Measure the sound, say that you measured it, and give the user two or three time stamps to listen to.
 - **The engine is shared with the vertical Shorts.** Before changing `src/engine`, run `scripts/check_shorts.sh before`; afterwards run it with `after`. Any difference is a bug.
@@ -43,9 +44,18 @@ library, and do not run `fv-promote`: reusable flat art goes into `src/flat2d/`.
 `<base>` is the video's folder name in `src/episodes`, such as `ai_money_circle`.
 
 ### 1. Story
-Read `references/STORY.md`. First propose the outline in a few lines: the topic (one famous name or event), the one simple idea, the
-story shape, and the chapters. **Stop.** Then write `src/episodes/<base>/STORY.md` from `templates/STORY.md`: narration by chapter, storyboard,
-and a fact table with sources. Show the whole narration in the chat. **Stop.**
+Read `references/STORY.md`.
+1. **Research first.** Launch `fv-story` with "research only", the format "long-form explainer", the topic and the audience. It
+   returns the searched phrases, the outlier videos and what the crowded middle says (`scripts/v4/yt_research.py`), viewer
+   questions from their comments, the closest past video from `references/CHANNEL_LOG.md`, and three working titles with a
+   thumbnail idea. It writes no file.
+2. Propose the outline in a few lines: the topic (one famous name or event), the one simple idea, the angle the outliers miss,
+   the story shape, the chapters, and the **working titles and thumbnail idea** (minute one must deliver title 1's promise).
+   **Stop.**
+3. Write `src/episodes/<base>/STORY.md` from `templates/STORY.md`: research, packaging, originality, narration by chapter,
+   storyboard, and a fact table with sources. Run `node crayon-explainer/scripts/lint_story.mjs <base>` and fix or explain each
+   WARN. Show the whole narration and the lint result in the chat. **Stop.** On approval, add the video's row to
+   `references/CHANNEL_LOG.md`.
 
 ### 2. Look test
 Only for new places or people. `node src/flat2d/art.mjs <base>` fills the video's art folder; add its own drawings as the
@@ -80,14 +90,20 @@ measures it (`check_final.mjs`: frames, sync, loudness, black and frozen spots, 
 Look at a contact sheet of the whole video, then send it. Say what nobody has watched or heard. **Stop.**
 
 ### 8. Publish
-1. Give `fv-publish` the story, the path `src/episodes/<base>/PUBLISH.md`, the audience, and the chapter times from
-   `check_final.mjs`. Its rules are for Shorts, so the brief must say: long-form 16:9, no #Shorts, five titles, chapters,
-   sources as links, "not financial advice", cartoon caricatures not endorsed by anyone, and the music credits from `sound.sh`.
-   Ask it to check every fact that can change (a person's job, a market share) on that day.
-2. Read its text against the video. It once wrote that nobody says an invented line, which was false.
-3. Thumbnail: two or three options as the last shots of the look composition, 1280x720: two or three fat words, faces of at
-   least a third of the height, one object. They must be readable at 168 pixels wide and must not repeat the title.
-4. The user uploads. Remind them to keep the video, voice and music files: they are not in git.
+1. Captions: `node scripts/v4/words_srt.mjs out/<base>.srt <prefix>_ch01 <prefix>_ch02 ...` (every chapter, in order).
+2. Give `fv-publish` the story, the format "long-form explainer", the path `src/episodes/<base>/PUBLISH.md`, the audience,
+   the chapter times from `check_final.mjs`, the music credits from `sound.sh`, the captions file, and whether anything could
+   pass as real. The long-form rules (five titles, chapters, sources, disclaimers, upload settings) live in the agent; it
+   starts from STORY.md's `## Packaging` and checks every fact that can change on that day.
+3. Read its text against the video. It once wrote that nobody says an invented line, which was false.
+4. Thumbnail: two or three options as the last shots of the look composition, 1280x720: two or three fat words, faces of at
+   least a third of the height, one object. They must be readable at 168 pixels wide and must not repeat the title. Upload
+   all three to Studio's "Test & compare".
+5. The user uploads. Remind them to keep the video, voice and music files (they are not in git), to upload the captions and
+   the translation, and to put the title in `references/CHANNEL_LOG.md`.
+6. **Seven days after upload** (the user comes back, or says so in a later session): ask for the numbers from YouTube Studio
+   (views, impressions click-through rate, average percentage viewed, where retention drops and in which chapter) and fill
+   in the row, with one line on what it says. The next outline reads it.
 
 ### 9. Shorts
 Do this when the publish text is approved, without being asked. Read `references/SHORTS.md`. It is a quick step: no new voice, no
@@ -100,6 +116,7 @@ rendering, no code changes.
 ## Before you say it is done
 
 - `render.sh` ended with OK, and you looked at stills of every chapter.
-- Every number in the narration is in the fact table, and "reportedly" stands wherever the source is second-hand.
+- `lint_story.mjs` shows no number warning: every number in the narration is in the fact table (made-up street numbers
+  as "analogy"), and "reportedly" stands wherever the source is second-hand.
 - No real person says an invented line, and the video asks its question without declaring anyone guilty.
 - Every used track is credited. No sound comes from a plan that forbids commercial use.

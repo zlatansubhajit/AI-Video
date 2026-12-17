@@ -1,6 +1,6 @@
 ---
 name: faceless-video-v4
-description: "Produce reference-quality vertical story Shorts (55-75 s): 2D stick-figure cutout characters in a soft-shaded 3D world, a camera that always moves, characters acted part by part on the words, scene lighting, natural narration. Use for any new faceless story video. Starts a git branch per video, finalises story and script with the user, requests image assets and a thumbnail with ready prompts, builds and renders with Remotion + three.js in Docker, then writes the YouTube title, description and hashtags."
+description: "Produce reference-quality vertical story Shorts (55-75 s): 2D stick-figure cutout characters in a soft-shaded 3D world, a camera that always moves, characters acted part by part on the words, scene lighting, natural narration. Use for any new faceless story video, and to log a published Short's numbers. Starts a git branch per video, researches what already works and finalises story, working titles and script with the user, requests image assets and a thumbnail with ready prompts, builds and renders with Remotion + three.js in Docker, then writes the YouTube title, description, tags, captions and upload settings."
 ---
 
 # faceless-video-v4
@@ -24,6 +24,7 @@ Read the reference file for a topic before you do that part of the work (in `fac
 | File | Read it before |
 |---|---|
 | `references/SCRIPT_FORMULA.md` | writing the story (phase 1) |
+| `references/CHANNEL_LOG.md` | phase 1 (what worked, what not to repeat) and after upload (the numbers) |
 | `references/MOTION.md` | **writing the shot list and every Beats table; judging motion** (v4 rules) |
 | `references/STYLE.md` | writing the shot list and judging stills |
 | `references/CAMERA.md` | choosing shots and writing `shots.ts` |
@@ -175,18 +176,25 @@ runs every test, judges and talks to the user.
 
 ## Phase 1: story (STOP)
 
-1. Launch `fv-story`. The brief: the idea in the user's words (one line or a full script), the audience country and
-   language, and the output path `src/episodes/<slug>/STORY.md`. It researches the facts, the existing Shorts and the
-   trending keywords, then writes the story to `references/SCRIPT_FORMULA.md`. A script the user wrote is used as written.
+1. Launch `fv-story`. The brief: the idea in the user's words (one line or a full script), the format "Short", the
+   audience country and language, and the output path `src/episodes/<slug>/STORY.md`. It researches the facts, the
+   outlier Shorts and their comments (`scripts/v4/yt_research.py`), the trending keywords and the channel's own results
+   (`references/CHANNEL_LOG.md`), proposes the working titles and thumbnail idea, then writes the story to
+   `references/SCRIPT_FORMULA.md`. A script the user wrote is used as written.
 2. Read its Obstacles and Important info. Check the narration against SCRIPT_FORMULA.md: 200-280 words (55-75 s), the hook
-   on the strongest act with the reason hidden, a mocker and a calm hero, escalation in threes, "You see," at 60-85 %
-   with an everyday analogy, the payoff landing on the mocker and looping to the hook. Send changes back to the same agent.
+   on the strongest act with the reason hidden and delivering title 1's promise, a mocker and a calm hero, escalation in
+   threes, the pivot at 60-85 % with an everyday analogy, the payoff landing on the mocker and looping to the hook, and an
+   `## Originality` line. Send changes back to the same agent.
 3. `docker compose run --rm remotion python3 scripts/v3/story_lint.py src/episodes/<slug>/STORY.md`. Fix every
-   FAIL; judge each WARN (a hook that shares words with the last line is giving the twist away).
-4. Show the narration, the duration estimate, the characters and the locations, the trending keywords with their evidence,
+   FAIL; judge each WARN (a hook that shares words with the last line is giving the twist away; a pivot or hook opening
+   the channel log says the last videos used makes the channel look templated).
+4. Show the narration, the duration estimate, the characters and the locations, the **working titles and thumbnail
+   idea**, the outliers and the closest past video with its numbers, the trending keywords with their evidence,
    the sources, and every research obstacle. If `engine` in `config.json` is
    empty, also ask which voice engine to use (table in `references/AUDIO_VOICE.md`).
-   **STOP.** Iterate until approved. Store the engine choice in `config.json`. Commit `story: <slug> approved`.
+   **STOP.** Iterate until approved. Store the engine choice in `config.json`. Add the video's row to
+   `references/CHANNEL_LOG.md` (video, branch date, hook, pivot; `-` elsewhere). Commit `story: <slug> approved`
+   with the log.
 
 ## Phase 2: script and shot list (STOP)
 
@@ -494,15 +502,23 @@ until the user approves the draft. The orchestrator is Opus (Orchestrator 7).
 
 ## Phase 10: YouTube title, description and tags
 
-1. Launch `fv-publish`. The brief: the paths of STORY.md and SCRIPT.md, what the video really shows and quotes, whether it
-   names or parodies someone's character, the audience country and language, any credit a sound's licence asks for, and the
-   output path `src/episodes/<slug>/PUBLISH.md`. It researches the trending keywords first; the rules for titles, description
-   and tags live in the agent.
-2. Check the result: every keyword is something the video delivers, no title gives the payoff away, no film or person is named
-   that the video does not name, the tags are one per line and under 500 characters. Send changes back to the same agent.
-3. Show the titles, description and tags, and send the user the PUBLISH.md file with the upload deadline and any research
-   obstacle. **STOP.** On approval, commit `publish: <slug> copy`. If the upload slips by more than a week, run the research
-   again: trends go stale.
+1. Make the captions: `docker compose run --rm remotion node scripts/v4/words_srt.mjs out/<slug>.srt <slug>`
+   (uploaded as closed captions, never burned in).
+2. Launch `fv-publish`. The brief: the paths of STORY.md and SCRIPT.md, the format "Short", what the video really shows
+   and quotes, whether it names or parodies someone's character, whether anything in it could pass as real (for the
+   synthetic-content answer), the audience country and language, any credit a sound's licence asks for, the captions
+   file, and the output path `src/episodes/<slug>/PUBLISH.md`. It starts from STORY.md's `## Packaging` and researches
+   the trending keywords; the rules for titles, description, tags and upload settings live in the agent.
+3. Check the result: every keyword is something the video delivers, no title gives the payoff away, no film or person is named
+   that the video does not name, the title's shape differs from the last three in CHANNEL_LOG.md, the tags are one per line
+   and under 500 characters, and the upload settings are filled in. Send changes back to the same agent.
+4. Show the titles, description, tags and upload settings, and send the user the PUBLISH.md file with the upload deadline
+   and any research obstacle. **STOP.** On approval, put the title in the video's CHANNEL_LOG.md row and commit
+   `publish: <slug> copy` with the log. If the upload slips by more than a week, run the research again: trends go stale.
+5. **Seven days after upload** (the user comes back, or says so in a later session): ask for the numbers from YouTube
+   Studio (views, viewed vs swiped away, average percentage viewed, the second where retention drops) and fill in the
+   row. One line in Note on what that says (the hook lost them at 2 s; the loop got rewatched). `fv-story` reads it for
+   the next video.
 
 ## Phase 11: library and base branch (last)
 
