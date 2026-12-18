@@ -1,7 +1,7 @@
 # Story: Voldemort in Mirzapur
 Slug: voldemort_in_mirzapur
-Length target: 55-75 s (249 words, about 67 s)
-Pivot: "Turns out, kaleen means carpet, this whole district weaves them, and back in Britain the wizards banned flying carpets years ago." (the last five videos used "You see," and "omitted")
+Length target: under 50 s at the user's request (168 words, about 45 s; overrides the 55-75 s band)
+Pivot: "Turns out, kaleen means carpet, and Voldemort's own world banned flying carpets." (the last five videos used "You see," and "omitted")
 
 ## Logline
 The darkest wizard alive apparates into the Tripathi haveli looking for the Elder Wand, and every spell, school and hat he brings loses to a katta, a gym bro and a carpet seller with a cup of tea.
@@ -24,15 +24,15 @@ The user's own Hinglish lines (the lakdi ka chamach, the Sorting Hat yelling for
 ## Beats
 <!-- follow references/SCRIPT_FORMULA.md -->
 1. Hook (paradox): the darkest wizard alive apparates into the wrong haveli in Mirzapur.
-2. Setting: Tripathi haveli courtyard at chai time; he followed one bad map pin hunting the Elder Wand; three calm men stare back.
+2. Setting: Tripathi haveli courtyard at chai time; no nose, no hair, hunting the Elder Wand; three calm men stare back.
 3. Escalation (the mocker's big move): "Avada Kedavra!", the green flash eats 99 % of the budget (spoken), Guddu doesn't blink, cocks the katta, the chamach line.
-4. Escalation: an owl drops a Hogwarts letter stamped with two red crosses (no magic licence in UP; Sorting Hat confiscated by Munna Bhaiya), the user's pop-up check as an in-world object.
+4. Escalation: an owl drops a Hogwarts letter (no 'calls for backup' line) stamped with two red crosses (no magic licence in UP; Sorting Hat confiscated by Munna Bhaiya), the user's pop-up check as an in-world object.
 5. Escalation: Munna already wears the hat sideways; it peeks inside his head, sweats, yells "Gryffindor nahi... MIRZAPUR KI GADDI!"
-6. Mystery: slippers on the stairs; Kaleen Bhaiya sits, sips, stares at the bald head for ten seconds.
-7. Escalation payoff (numbers for callouts): "Shakti chahiye? Pehle kaleen ka dhanda samjho." (spoken numbers: 99 percent, two crosses, ten seconds)
-8. Turn: Turns out, kaleen means carpet, the district weaves them, and the wizards banned flying carpets.
-9. Reveal: the one thing Voldemort can't get at home, this man sells by the truckload (rolled carpets stacked in the courtyard).
-10. Payoff: he spins to apparate home, Guddu throws a dumbbell from the gym, clang.
+6. Mystery: Kaleen Bhaiya sips his tea and stares at the shiny bald head.
+7. Escalation payoff (numbers for callouts): "Shakti chahiye? Pehle kaleen ka dhanda samjho." (spoken numbers: 99 percent, two crosses)
+8. Turn: Turns out, kaleen means carpet, and Voldemort's own world banned flying carpets (one sentence).
+9. Reveal: shown, not said: rolled carpets stacked around the courtyard behind Kaleen Bhaiya.
+10. Payoff: he tries to apparate home, Guddu hurls a dumbbell from the gym, clang.
 11. Ironic last line: he drops right back into the courtyard (loops to the hook's arrival).
 
 ## Characters
@@ -56,14 +56,14 @@ The wizard's real weakness is the business: kaleen means carpet, Mirzapur weaves
 ## Narration
 <!-- 200-280 words of spoken English (SCRIPT_FORMULA.md structure), in paragraphs. This text is what the voice reads: SCRIPT.md must
      match it word for word. -->
-The darkest wizard alive just apparated into the wrong haveli in Mirzapur. Hunting the Elder Wand, he followed one bad map pin into the Tripathi courtyard at chai time. Bald head, no nose, long black robe, and three very calm men staring back at him.
+The darkest wizard alive just apparated into the wrong haveli in Mirzapur. No nose, no hair, hunting the Elder Wand, and three calm men stare right back.
 
-He raises his wand and screams, "Avada Kedavra!" Ninety-nine percent of this cartoon's budget goes into that one green flash, and Guddu Pandit doesn't even blink. He cocks a desi katta and says, "Ye lakdi ka chamach apne paas rakho, yahan sirf bhaukaal chalta hai."
+He raises his wand and screams, "Avada Kedavra!" Ninety-nine percent of this cartoon's budget goes into that green flash, and Guddu doesn't even blink. He cocks a desi katta. "Ye lakdi ka chamach apne paas rakho, yahan sirf bhaukaal chalta hai."
 
-So the Dark Lord calls for backup from school. An owl flaps in with a Hogwarts letter. It's stamped with two big red crosses, no magic licence in UP, and Sorting Hat confiscated by Munna Bhaiya. Munna's already wearing it, sideways, like a cap. The hat takes one peek inside his head, starts sweating, and yells, "Gryffindor nahi... MIRZAPUR KI GADDI!"
+An owl drops a Hogwarts letter with two red crosses. No magic licence in UP, and Sorting Hat confiscated by Munna Bhaiya. Munna's wearing it sideways, like a cap. The hat peeks inside his head, starts sweating, and yells, "Gryffindor nahi... MIRZAPUR KI GADDI!"
 
-Then slippers slap down the stairs. Kaleen Bhaiya sits, sips his tea, and stares at that shiny bald head for ten slow seconds. "Shakti chahiye? Pehle kaleen ka dhanda samjho."
+Then Kaleen Bhaiya sips his tea and stares at that shiny bald head. "Shakti chahiye? Pehle kaleen ka dhanda samjho."
 
-Turns out, kaleen means carpet, this whole district weaves them, and back in Britain the wizards banned flying carpets years ago. So the one thing Voldemort can't get at home is the thing this man sells by the truckload.
+Turns out, kaleen means carpet, and Voldemort's own world banned flying carpets.
 
-The Dark Lord has had enough. He spins to apparate home to Hogwarts, and from the gym, Guddu hurls a dumbbell. Clang. He drops right back into the courtyard.
+He tries to apparate home to Hogwarts, and Guddu hurls a dumbbell from the gym. Clang. He drops right back into the courtyard.
