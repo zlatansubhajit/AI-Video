@@ -182,6 +182,10 @@ export type ObjectDef =
 /** desert world state with anchors (resolved to global frames in resolve.ts): ripples = anchor, bulge {from, to 0..1, dur, start?}, shadow {from, dur, x?} */
 export type DesertStateDef = { ripples?: Anchor; bulge?: { from: Anchor; to: number; dur?: number; start?: number }; shadow?: { from: Anchor; dur?: number; x?: [number, number] } };
 
+/** mom_house events: anchors resolved to global frames in resolve.ts */
+export type HouseStateDef = Partial<Record<(typeof HOUSE_EVENTS)[number], Anchor>>;
+export const HOUSE_EVENTS = ["clockAt", "feetAt", "rattleAt", "slamAt", "jiggleAt", "whistleAt", "calendarAt"] as const;
+
 export type VfxDef = {
   kind: VfxKind;
   at: Anchor;
@@ -247,7 +251,7 @@ export type ShotDef = {
   dof?: number;
   /** focus distance in metres (default: distance to the camera target) */
   focus?: number;
-  state?: Pick<WorldState, "fieldTilled" | "harvest" | "holesHidden" | "alarm" | "screens" | "steam" | "rain" | "soil" | "neighbor" | "gateOpen" | "police" | "shelvesEmpty" | "lampDim" | "tallyFrom" | "headlightAt" | "swatVan" | "cashGlowFrom" | "salonTime" | "doorsOpen" | "ship" | "shipDur" | "period" | "roomDay"> & DesertStateDef;
+  state?: Pick<WorldState, "fieldTilled" | "harvest" | "holesHidden" | "alarm" | "screens" | "steam" | "rain" | "soil" | "neighbor" | "gateOpen" | "police" | "shelvesEmpty" | "lampDim" | "tallyFrom" | "headlightAt" | "swatVan" | "cashGlowFrom" | "salonTime" | "doorsOpen" | "ship" | "shipDur" | "period" | "roomDay" | "doorOpen" | "dawn"> & DesertStateDef & HouseStateDef;
   /** switch the light and/or world state part-way through the shot (alarm goes off, rain starts) */
   then?: { at: Anchor; light?: LightName3; state?: ShotDef["state"];
     /** frames the light and numeric state (gateOpen) take to change, starting at `at` (default 0 = a cut: alarm, lamp) */

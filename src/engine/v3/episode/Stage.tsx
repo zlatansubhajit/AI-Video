@@ -82,7 +82,7 @@ const actorState = (a: ResolvedActor, frame: number, rig: CutoutRig): ActorState
   const pose = (idx: number, at: number): Pose => {
     const s = a.segments[idx];
     const local = Math.max(0, at - s.from);
-    const stride = s.action === "walk" || s.action === "sneak" ? s.action : null;
+    const stride = s.action === "walk" || s.action === "run" || s.action === "sneak" ? s.action : null;
     const m = motionAt(a.start, a.motions, at);
     const dist = stride ? m.travelled / (HD * rig.scale) + (m.moving ? 0 : local * speedOf(stride)) : 0;
     const params = stride && trackAt(a.facing, at) === 0 ? { ...s.params, frontal: true } : s.params;

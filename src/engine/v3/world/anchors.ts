@@ -118,6 +118,16 @@ export const PHULERA = {
   houses: [[-7, 0, 13], [8, 0, 16]] as [number, number, number][],
 };
 
+/** mom_house (indian_mom_6am): bedroom x -2..2, z -3..1.5 (open toward +Z for the camera), ceiling 2.8; hallway z -3..-4.4
+ *  along x -4..4; kitchen x -0.6..2.6, z -4.4..-7. Bedroom door and kitchen door both at x 0.9 (0.95 x 2.1 m), so the
+ *  stove sits on the bedroom door's line of sight. Bed x 0.6..2.0, z -1.6..0.4 (top 0.46). */
+export const HOUSE = {
+  door: { x: 0.9, z: -3, w: 0.95, h: 2.1 }, hallZ: -4.4, kitchenZ: -7, ceil: 2.8, bedY: 0.46,
+  clock: [0.9, 2.45, -2.93] as [number, number, number], calendar: [-0.4, 1.6, -2.93] as [number, number, number],
+  stove: [0.9, 0.86, -6.65] as [number, number, number], balcony: [2.2, 1.6, -11] as [number, number, number],
+  rackX: -0.3, counterY: 0.86,
+};
+
 export const ANCHORS: Record<string, [number, number, number]> = {
   sign: [0, 0, 0],
   porch_chair: [PORCH_AT.x + CHAIR.x, DECK_Y, PORCH_AT.z + CHAIR.z],
@@ -196,4 +206,12 @@ export const ANCHORS: Record<string, [number, number, number]> = {
   chair_vikas: PHULERA.chairVikas,
   streetlight: PHULERA.streetlight,
   tank_top: PHULERA.tankTop,
+  /** mom_house */
+  mirror_spot: [-1.25, 0, -0.45],
+  bench_seat: [1.05, 0, 0.55],
+  treadmill_side: [-0.75, 0, -1.75],
+  doorway: [0.9, 0, -3.05],
+  shoe_rack: [HOUSE.rackX, 0, -3.35],
+  stove: HOUSE.stove,
+  balcony: HOUSE.balcony,
 };

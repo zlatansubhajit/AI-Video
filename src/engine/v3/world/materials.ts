@@ -91,6 +91,20 @@ export type WorldState = {
   bulge?: { from: number | string; to: number; dur?: number; start?: number };
   /** desert: a huge soft shadow sweeps across the play area (x from -22 to 22 unless `x`) from `from` over `dur` */
   shadow?: { from: number | string; dur?: number; x?: [number, number] };
+  /** mom_house (global frames after resolve.ts): the wall clock clicks 5:59 -> 6:00, feet shadows cross the strip
+   *  under the bedroom door, the door rattles on its latch, slams open, the cooker weight jiggles x3, the whistle
+   *  blows, the calendar page lifts */
+  clockAt?: number | string;
+  feetAt?: number | string;
+  rattleAt?: number | string;
+  slamAt?: number | string;
+  jiggleAt?: number | string;
+  whistleAt?: number | string;
+  calendarAt?: number | string;
+  /** mom_house: the bedroom door stands open from the start */
+  doorOpen?: boolean;
+  /** mom_house: 0 pre-dawn .. 1 sunrise outside the windows (fades over then.fade) */
+  dawn?: number;
 };
 
 export type WorldCtx = {
