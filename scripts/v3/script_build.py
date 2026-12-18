@@ -13,7 +13,7 @@ import re
 import sys
 
 from common import (ENGINE, PACE_WPS, ROOT, die, episode_dir, library, norm_word, parse_anchor, read_text, rel,
-                    tokenize, write_json)
+                    VOICE_TAG, tokenize, write_json)
 
 LOCATIONS = ["tower_base", "hotel_salon", "harbour_ny", "farm", "porch", "macro_ground", "town_square", "macro_tabletop", "mars_surface", "hab_interior", "mission_control", "bank_lobby", "fbi_office", "mailroom", "plane_cabin", "cockpit", "bank_lobby_b", "cliff_top", "city_wall", "city_plain", "dark_alley", "village_street", "casino_booth", "casino_doors", "vault", "vault_replica",
 "getaway_van", "desert", "phulera"]
@@ -466,10 +466,17 @@ def build(slug):
             got = " ".join(tokens[max(0, i - 3): i + 4])
             err("Narration", f"the shots do not match STORY.md from word {i} (near '{got}'; story {len(a)} words, script {len(b)})")
         else:
+            # the shots' [voice:..] tags go back in front of their words, so the quotes keep their own voices
+            tagged, k0 = list(tokens), 0
+            for s in shots:
+                for t in VOICE_TAG.finditer(s["narration"]):
+                    i = k0 + len(tokenize(s["narration"][:t.start()]))
+                    tagged[i] = f"{t.group(0).strip()} {tagged[i]}"
+                k0 += len(tokenize(s["narration"]))
             paragraphs, k = [], 0
             for para in re.split(r"\n\s*\n", story):
                 m = len(tokenize(para))
-                paragraphs.append(" ".join(tokens[k:k + m]))
+                paragraphs.append(" ".join(tagged[k:k + m]))
                 k += m
             narration = "\n\n".join(paragraphs)
     else:
