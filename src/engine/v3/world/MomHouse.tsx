@@ -244,9 +244,9 @@ export const buildMomHouse = (mats: Mats): Piece => {
 
   // ---- bed: frame, mattress, a blanket that reads dark (a padded "bench") at night, flowered with pillows and a teddy in the light
   const bed = new THREE.Group();
-  const bx0 = 0.6, bx1 = 2.0, bz0 = -1.6, bz1 = 0.4, by = HOUSE.bedY;
+  const bx0 = 0.6, bx1 = 2.0, bz0 = -1.0, bz1 = 1.0, by = HOUSE.bedY;
   box(bed, wood, bx1 - bx0, 0.3, bz1 - bz0, (bx0 + bx1) / 2, 0.15, (bz0 + bz1) / 2, 1);
-  box(bed, darkWood, bx1 - bx0 + 0.06, 1.0, 0.08, (bx0 + bx1) / 2, 0.5, bz0 - 0.04, 1);
+  box(bed, darkWood, bx1 - bx0 + 0.06, 0.62, 0.08, (bx0 + bx1) / 2, 0.31, bz0 - 0.04, 1); // low divan headboard: keeps the door in view
   box(bed, mats.flat("#e8e2d4"), bx1 - bx0 - 0.04, 0.14, bz1 - bz0 - 0.04, (bx0 + bx1) / 2, 0.37, (bz0 + bz1) / 2);
   const blanketDay = new THREE.MeshStandardMaterial({ map: flowered(), roughness: 0.95 });
   blanketDay.map!.repeat.set(1.5, 2);
@@ -256,7 +256,7 @@ export const buildMomHouse = (mats: Mats): Piece => {
   for (const x of [0.95, 1.65]) {
     const p = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 10), mats.flat("#f6efe0"));
     p.scale.set(1.3, 0.38, 0.75);
-    p.position.set(x, by + 0.06, -1.35);
+    p.position.set(x, by + 0.06, bz0 + 0.25);
     dressing.add(p);
   }
   const teddyMat = mats.flat("#b07a48");
@@ -264,7 +264,7 @@ export const buildMomHouse = (mats: Mats): Piece => {
   const tb = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 10), teddyMat); tb.position.y = 0.1; teddy.add(tb);
   const th = new THREE.Mesh(new THREE.SphereGeometry(0.08, 14, 10), teddyMat); th.position.y = 0.26; teddy.add(th);
   for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 6), teddyMat); e.position.set(s * 0.06, 0.33, 0); teddy.add(e); }
-  teddy.position.set(1.75, by, -0.95);
+  teddy.position.set(1.75, by, bz0 + 0.65);
   teddy.rotation.y = -0.5;
   dressing.add(teddy);
   bed.add(dressing);
@@ -272,12 +272,12 @@ export const buildMomHouse = (mats: Mats): Piece => {
   root.add(bed);
 
   // bedside table and the magenta night lamp
-  box(root, wood, 0.42, 0.52, 0.4, 1.78, 0.26, -2.25, 1);
+  box(root, wood, 0.42, 0.52, 0.4, 1.78, 0.26, -1.4, 1);
   const lampBulb = new THREE.Mesh(new THREE.SphereGeometry(0.07, 14, 10), glowMat("#ff5ac0", 2.2));
-  lampBulb.position.set(1.78, 0.62, -2.25);
+  lampBulb.position.set(1.78, 0.62, -1.4);
   root.add(lampBulb);
   const nightLamp = new THREE.PointLight("#ff4fb8", 3, 3.6, 1.6);
-  nightLamp.position.set(1.7, 0.78, -2.0);
+  nightLamp.position.set(1.7, 0.78, -1.15);
   root.add(nightLamp);
 
   // ---- stool with the phone torch, a rolled yoga mat
@@ -462,15 +462,12 @@ export const buildMomHouse = (mats: Mats): Piece => {
   const flames = Array.from({ length: 12 }, (_, i) => {
     const s = sprite(puff, "#3f74ff", true);
     const a = (i / 12) * TAU;
-    s.position.set(sx + Math.cos(a) * 0.13, cy0 + 0.11, sz + Math.sin(a) * 0.13);
+    s.position.set(sx + Math.cos(a) * 0.14, cy0 + 0.1, sz + Math.sin(a) * 0.14);
     kit.add(s);
     return { s, a };
   });
-  const flameLight = new THREE.PointLight("#5a8aff", 0.5, 0.9, 2);
-  flameLight.position.set(sx, cy0 + 0.14, sz + 0.2);
-  kit.add(flameLight);
   // three stacked tiffins, a covered roti box, the chai cup, a laundry pile, bucket and mop
-  for (const [x, z] of [[2.15, -5.0], [2.35, -5.3], [2.1, -5.55]] as const) for (let k = 0; k < 3; k++) {
+  for (const [x, z] of [[1.55, -6.78], [1.78, -6.62], [1.42, -6.55]] as const) for (let k = 0; k < 3; k++) {
     const t = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.075, 20), steel);
     t.position.set(x, cy0 + 0.04 + k * 0.08, z);
     kit.add(t);
@@ -492,7 +489,7 @@ export const buildMomHouse = (mats: Mats): Piece => {
   rod(kit, steel, [-0.4, 1.7, KIT + 0.05], [1.2, 1.7, KIT + 0.05], 0.012);
   for (let i = 0; i < 6; i++) {
     const x = -0.3 + i * 0.27;
-    const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.11 - (i % 2) * 0.03, 0.11 - (i % 2) * 0.03, 0.01, 24), steel);
+    const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.11 - (i % 2) * 0.03, 0.11 - (i % 2) * 0.03, 0.01, 24), mats.flat("#6e747c", { roughness: 0.5, metalness: 0.3 }));
     plate.rotation.x = Math.PI / 2;
     plate.position.set(x, 1.55, KIT + 0.06);
     kit.add(plate);
@@ -538,7 +535,7 @@ export const buildMomHouse = (mats: Mats): Piece => {
     doorPivot.rotation.y = (ang * Math.PI) / 180;
     const rat = num(st.rattleAt), flare = rat !== undefined && f >= rat && f < rat + 18 ? 1 - (f - rat) / 18 : 0;
     strip.visible = open < 0.25;
-    stripMat.opacity = (0.55 + 0.7 * flare) * (1 - open * 4);
+    stripMat.opacity = (0.8 + 0.7 * flare) * (1 - open * 4);
     stripLight.intensity = 0.6 + 1.6 * flare;
     const fa = num(st.feetAt), fu = fa !== undefined ? (f - fa) / 20 : -1;
     feetMat.opacity = fu >= 0 && fu <= 1 ? 0.55 * Math.sin(fu * Math.PI) : 0;
@@ -546,8 +543,10 @@ export const buildMomHouse = (mats: Mats): Piece => {
       const step = Math.floor(clamp01(fu) * 6);
       m.position.set(D.x - D.w / 2 + 0.1 + clamp01(fu - i * 0.08) * (D.w - 0.2), 0.006, BACK + 0.06 + ((step + i) % 2) * 0.05);
     });
-    shaft.visible = open > 0.05;
-    shaftK.value = 0.32 * open;
+    // the shaft is air in the doorway: seen from across the room, faded out for a camera near the door (it would band a face)
+    const near = clamp01((Math.hypot(ctx.camera.position.x - D.x, ctx.camera.position.z - BACK) - 2.6) / 1.2);
+    shaft.visible = open > 0.05 && near > 0;
+    shaftK.value = 0.3 * open * near;
     const hallOn = open > 0.05 || camZ < BACK;
     hallLight.intensity = hallOn ? 7 * (camZ < BACK ? 1 : open) : 0;
     // kitchen tube light (on since 5), flickering twice on the whistle; off for the bedroom while the door is shut
@@ -580,11 +579,10 @@ export const buildMomHouse = (mats: Mats): Piece => {
     // gas flame flicker
     flames.forEach(({ s, a }, i) => {
       const k = 0.75 + 0.25 * Math.sin(f * 0.9 + i * 2.1) * Math.sin(f * 0.37 + i);
-      s.material.opacity = 0.8 * k;
-      s.scale.setScalar(0.06 + 0.03 * k);
-      s.position.y = cy0 + 0.11 + 0.01 * Math.sin(f * 1.3 + a);
+      s.material.opacity = 0.7 * k;
+      s.scale.setScalar(0.024 + 0.014 * k);
+      s.position.y = cy0 + 0.1 + 0.006 * Math.sin(f * 1.3 + a);
     });
-    flameLight.intensity = 0.4 + 0.15 * Math.sin(f * 0.8);
     // cooker weight jiggle x3 (8 f apart), each with a small puff; the whistle's jet for 30 f
     const jg = num(st.jiggleAt);
     let rock = 0, puffK = 0, puffAge = 0;
