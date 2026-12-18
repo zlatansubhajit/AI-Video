@@ -45,7 +45,7 @@ export type CharacterDef = {
 };
 
 export type ActionName =
-  | "idle" | "walk" | "sneak" | "dig" | "swing_pick" | "spoon_dig" | "hammer" | "shrug" | "megaphone_yell"
+  | "idle" | "walk" | "run" | "sneak" | "dig" | "swing_pick" | "spoon_dig" | "hammer" | "shrug" | "megaphone_yell"
   | "lantern_hold" | "tremble" | "sit_rock" | "ride" | "count_coins" | "plow_push" | "unmask" | "point" | "wave"
   | "cheer" | "peek" | "crouch" | "hands_back" | "carry" | "sip" | "hold" | "topple" | "play_lute" | "sip_tea"
   | "sweep" | "push_gate" | "kneel" | "flop" | "cower";

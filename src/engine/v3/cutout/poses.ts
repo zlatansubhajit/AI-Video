@@ -88,9 +88,10 @@ const frontTo = (p: Pose, c: Ctx, x: number, y: number, bend?: number) => { p.ar
 const backTo = (p: Pose, c: Ctx, x: number, y: number, bend?: number) => { p.arm.back = reach(-c.geom.shoulderX, c.geom.shoulderY, x, y, c.geom.armSeg, bend); };
 
 // walk: 1.4 HD per cycle of two steps (0.7 HD a step): short steps; the swing angle follows from the leg length
-const stride = (action: "walk" | "sneak") => (action === "walk" ? 1.4 : 1.1);
+const stride = (action: Stride) => (action === "walk" ? 1.4 : action === "run" ? 2.6 : 1.1);
 /** natural ground speed in HD per frame (stride length / stride time: feet do not skate) */
-export const speedOf = (action: "walk" | "sneak") => stride(action) / ACTION_EVENTS[action].period;
+export type Stride = "walk" | "run" | "sneak";
+export const speedOf = (action: Stride) => stride(action) / ACTION_EVENTS[action].period;
 
 const ACTIONS: Record<ActionName, (c: Ctx) => Pose> = {
   idle: ({ t, seed }) => {
@@ -134,6 +135,34 @@ const ACTIONS: Record<ActionName, (c: Ctx) => Pose> = {
     // elbows bent: the hands ride by the hips, so the arms never read as a second pair of legs
     p.arm.front = deg(10 - 12 * co, 50);
     p.arm.back = deg(-6 + 12 * co, 50);
+    return p;
+  },
+  /** sprint (E4, indian_mom_6am): 20 degree lean, long strides at about twice the walk cadence, knees high, arms
+   *  pumping with bent elbows; frontal (toward the lens) the knees come up in turn and the body rocks harder */
+  run: (c) => {
+    const p = rest();
+    const u = mod(c.dist / stride("run") + hash(c.seed), 1) * TAU;
+    const co = Math.cos(u), si = Math.sin(u);
+    const swingF = Math.max(0, -si), swingB = Math.max(0, si);
+    p.lean = 20 * D;
+    p.bob = 0.04 * (1 - Math.abs(co));
+    p.squash = -0.025 * Math.cos(2 * u);
+    p.headTilt = -0.02 * Math.sin(2 * u);
+    if (c.params.frontal) {
+      p.leg.front = [40 * swingF * D, 75 * swingF * D];
+      p.leg.back = [40 * swingB * D, 75 * swingB * D];
+      p.rootDx = 0.05 * co;
+      p.rock = 4 * co * D;
+      p.arm.front = deg(20 + 35 * co, 95);
+      p.arm.back = deg(-20 + 35 * co, -95);
+      return p;
+    }
+    const sw = Math.asin(Math.min(0.85, stride("run") / 4 / (2 * c.geom.legSeg)));
+    p.hipX = 0.05;
+    p.leg.front = [sw * co, (8 + 70 * swingF) * D];
+    p.leg.back = [-sw * co, (8 + 70 * swingB) * D];
+    p.arm.front = deg(10 - 45 * co, 95);
+    p.arm.back = deg(-10 + 45 * co, 95);
     return p;
   },
   sneak: (c) => {
