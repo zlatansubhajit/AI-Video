@@ -14,6 +14,9 @@ import expressions from "./expressions.json";
 import { MOUTH_H, MOUTH_W, mouthTexture } from "./mouth";
 import type { MouthShape } from "./visemes";
 
+/** relight: the share of the head radius that rolls away at the outline (the rest of the face faces the lens) */
+export const HEAD_RIM = 0.22;
+
 const Z = { backLimb: 0, frontLeg: 0.002, card: 0.004, face: 0.006, extra: 0.008, prop: 0.01, propBehind: -0.001, frontArm: 0.012, emote: 0.014 };
 const K: Record<string, number> = { eyes: 0.24, brows: 0.36, mouths: 0.5, emotes: 0.45 };
 // short chibi legs: the head is about a third of the standing height, so faces read on a phone
@@ -343,7 +346,9 @@ export class CutoutRig {
     const hatId = def.hat === undefined ? parts.hat : def.hat;
     const headId = hatId && parts.headc ? parts.headc : parts.head;
     const h = asset(this.set, headId);
-    this.headPart = this.partMesh(headId, { ...zonesOf(h, 100, 0), hairSheen: 1 }, 5, (0.95 * h.r!) / h.w);   // the head: a dome
+    // the head: a flat face with a thin rolled rim (HEAD_RIM of the radius), so a lamp above or behind shades only a thin
+    // crescent along the outline; a full dome put the whole jaw in shade and it read as a beard (user, 2026-12-18)
+    this.headPart = this.partMesh(headId, { ...zonesOf(h, 100, 0), hairSheen: 1 }, 5, (HEAD_RIM * h.r!) / h.w);
     this.headPart.mesh.position.set(h.x! * R, -h.y! * R, Z.card + 0.001);
     this.head.add(this.headPart.mesh);
     if (hatId) {
@@ -406,14 +411,16 @@ export class CutoutRig {
       mesh.renderOrder = order;
       mesh.frustumCulled = false;
       if (this.def.relight) {
-        // relight: a feature on the head (eye, mouth, moustache) takes the head dome's normal where it sits, so it
-        // falls into shade with the cheek under it; anything else faces the lens
+        // relight: a feature on the head (eye, mouth, moustache) takes the head's normal where it sits: flat in the
+        // face, rolling away only inside the thin rim (HEAD_RIM), like the head part; anything else faces the lens
         mat.normalMap = flatNormal();
         mesh.onBeforeRender = () => {
           if (mesh.parent !== this.head) return void mat.normalScale.set(0, 0);
           let x = mesh.position.x / (HD / 2), y = mesh.position.y / (HD / 2);
           const l = Math.hypot(x, y);
           if (l > 0.9) { x *= 0.9 / l; y *= 0.9 / l; }
+          const roll = Math.min(1, Math.max(0, (l - (1 - HEAD_RIM)) / HEAD_RIM));
+          x *= roll; y *= roll;
           const z = Math.sqrt(1 - x * x - y * y), c = Math.cos(mesh.rotation.z), sn = Math.sin(mesh.rotation.z);
           // into the sprite's own frame: undo its turn and its mirror
           mat.normalScale.set(((x * c + y * sn) / z) * (Math.sign(mesh.scale.x) || 1), (-x * sn + y * c) / z);

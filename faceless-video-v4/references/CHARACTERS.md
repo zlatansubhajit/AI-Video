@@ -326,11 +326,13 @@ video's phase 11.
 ### Relight (real light on drawn parts)
 
 `relight: true` on the episode (or `CharacterDef.relight`) gives every part a normal map inferred from its own
-silhouette when the art loads (`cutout/textures.ts normalMapOf`: a rounded bevel, the head a dome). The card
+silhouette when the art loads (`cutout/textures.ts normalMapOf`: a rounded bevel). The head is a flat face with a
+thin rolled rim (`HEAD_RIM` 0.22 of the radius, `cutout/Cutout2D.tsx`): a full dome put the whole jaw in shade
+under a lamp above or behind and read as a beard (user, 2026-12-18), so the shade is a thin crescent on the outline. The card
 shader (`look/cardshade.ts` RELIGHT) then shades each part from the sun or moon and from every lamp, lantern
 and spot, where they are: a cool form shadow away from each light (`uRelitFloor` 0.55), cast shadow = form
 shadow, a highlight on the edge that faces each light, and lamp light up to ~1.5 x the albedo. Eyes, mouth and
-moustache take the head dome's normal where they sit. Cards also cast their cut-out shadow from point lights
+moustache take the head's normal where they sit (flat in the face, rolling only inside the rim). Cards also cast their cut-out shadow from point lights
 (`cardDistanceMaterial`). Off by default, so older episodes render as before. Check: `V4LightDemo` vs
 `V4LightDemoBefore` (16:9, 5 s, day sun sweep and a night with a lamp post, a sign light and a lantern).
 
