@@ -3,9 +3,9 @@
 import type { CharacterDef } from "../../engine/v3/cutout/types";
 
 export const CAST: Record<string, CharacterDef> = {
-  dark_lord: { card: "dark_lord" },
+  dark_lord: { card: "dark_wizard" },
   // bare arms and legs in his own skin (a gym vest over shorts); the card is long, so he is scaled to 1.9 m
-  guddu: { card: "guddu", scale: 0.81, limbs: { width: 1.8, color: "#c8966f" } },
+  guddu: { card: "gym_bro_vest", scale: 0.81, limbs: { width: 1.8, color: "#c8966f" } },
   munna: { card: "munna" },
-  kaleen: { card: "kaleen" },
+  kaleen: { card: "village_boss_shawl" },
 };
