@@ -97,7 +97,8 @@ export const buildHaveli = (mats: Mats): Piece => {
   const root = new THREE.Group();
   const r = rng(77);
   const plaster = (tint: string) => mats.textured("tex_plaster_white", tint);
-  const ochre = plaster("#f0b865"), peach = plaster("#f6cfa2"), shade = plaster("#c98f5c"), stoneM = plaster("#d08d63"), stoneD = plaster("#a9663f");
+  // lime-washed cream walls, a faded turquoise room behind the arches, rose sandstone trims: the low sun brings the orange (WORLD.md "the light carries the hue")
+  const cream = plaster("#f6ecc9"), upper = plaster("#f8f1d8"), teal = plaster("#86cfc4"), stoneM = plaster("#dcbd98"), stoneD = plaster("#a5806e");
   const wood = mats.textured("tex_wood_planks", "#8a5230"), woodD = mats.textured("tex_wood_planks", "#5d3220"), woodL = mats.textured("tex_wood_planks", "#b0713f");
   const brass = mats.flat("#d9a441", { roughness: 0.35, metalness: 0.55 }), iron = mats.flat("#3a3840", { roughness: 0.5, metalness: 0.5 });
   const steel = mats.flat("#b9bec8", { roughness: 0.35, metalness: 0.6 }), rubber = mats.flat("#26262e", { roughness: 0.8 });
@@ -116,7 +117,7 @@ export const buildHaveli = (mats: Mats): Piece => {
   // ---- courtyard floor, the street outside, the chalk rangoli where the Dark Lord lands
   const floor = new THREE.PlaneGeometry(14, 16), fuv = floor.attributes.uv as THREE.BufferAttribute;
   for (let i = 0; i < fuv.count; i++) fuv.setXY(i, (fuv.getX(i) * 14) / 3, (fuv.getY(i) * 16) / 3);
-  const ground = new THREE.Mesh(floor, mats.textured("tex_stone_flags", "#f4e4cc"));
+  const ground = new THREE.Mesh(floor, mats.textured("tex_stone_flags", "#f3f0dc"));
   ground.rotation.x = -Math.PI / 2;
   ground.position.z = -0.6;
   ground.receiveShadow = true;
@@ -140,12 +141,12 @@ export const buildHaveli = (mats: Mats): Piece => {
   box(bldg, stoneM, 11.4, fy, 3.2, 0, fy / 2, -4.0, 2.5);
   box(bldg, stoneD, 11.4, 0.06, 0.1, 0, fy - 0.03, -2.38, 2.5);
   box(bldg, stoneM, 3.4, 0.15, 0.34, 0, 0.075, -2.2, 2.5);
-  box(bldg, shade, 11.4, gy, 0.3, 0, gy / 2, zB - 0.15, 2.5);
+  box(bldg, teal, 11.4, gy, 0.3, 0, gy / 2, zB - 0.15, 2.5);
   box(bldg, stoneD, 11.2, 0.7, 0.06, 0, fy + 0.35, zB + 0.03, 2.5);
   const wall = new THREE.Shape([new THREE.Vector2(-5.7, 0), new THREE.Vector2(5.7, 0), new THREE.Vector2(5.7, gy), new THREE.Vector2(-5.7, gy)]);
   const bays = [-3.2, 0, 3.2], AW = 1.25, AS = 2.2, AH = 0.85; // arch half width, spring height above the floor line, rise
   for (const cx of bays) wall.holes.push(new THREE.Path(archPoints(cx, fy, AW, AS, AH)));
-  const arcade = slab(wall, 0.36, 2.5, ochre);
+  const arcade = slab(wall, 0.36, 2.5, cream);
   arcade.position.z = zA - 0.18;
   bldg.add(arcade);
   for (const cx of bays) {
@@ -189,7 +190,7 @@ export const buildHaveli = (mats: Mats): Piece => {
     box(bldg, wood, 0.16, 2.5, 0.16, x, gy + 1.3, railZ, 1.2);
     for (const s of [-1, 1]) rod(bldg, wood, [x, gy + 2.0, railZ], [x + s * 0.5, gy + 2.5, railZ], 0.045, 6);
   }
-  box(bldg, peach, 11.4, 3.0, 0.25, 0, gy + 1.5, -4.2, 2.5);
+  box(bldg, upper, 11.4, 3.0, 0.25, 0, gy + 1.5, -4.2, 2.5);
   const jm = new THREE.MeshStandardMaterial({ map: jaliTex(), roughness: 0.7 });
   for (const x of [-4.5, -2.9, -0.8, 0.8, 2.9, 4.5]) {
     const sh = shadowed(new THREE.Mesh(new THREE.PlaneGeometry(1.05, 1.64), jm));
@@ -200,7 +201,7 @@ export const buildHaveli = (mats: Mats): Piece => {
   }
   const eave = box(bldg, mats.textured("tex_roof_tiles_grey", "#d98a62"), 11.9, 0.1, 2.4, 0, gy + 2.78, zA - 0.35, 2);
   eave.rotation.x = 0.2;
-  box(bldg, ochre, 11.6, 0.9, 0.3, 0, gy + 3.4, -4.1, 2.5);
+  box(bldg, cream, 11.6, 0.9, 0.3, 0, gy + 3.4, -4.1, 2.5);
   for (let x = -5.4; x <= 5.5; x += 0.72) box(bldg, stoneM, 0.4, 0.3, 0.34, x, gy + 3.98, -4.1, 2.5);
   root.add(bldg);
 
@@ -292,7 +293,7 @@ export const buildHaveli = (mats: Mats): Piece => {
   for (const s of [-1, 1]) {
     const side = new THREE.Group();
     const X = s * 5.75;
-    box(side, ochre, 0.3, 5.2, 8.8, X, 2.6, 1.9, 2.5);
+    box(side, cream, 0.3, 5.2, 8.8, X, 2.6, 1.9, 2.5);
     box(side, stoneD, 0.06, 0.8, 8.7, X - s * 0.17, 0.4, 1.9, 2.5);
     box(side, stoneM, 0.2, 0.1, 8.8, X - s * 0.12, 3.5, 1.9, 2.5);
     box(side, stoneM, 0.44, 0.14, 8.9, X, 5.25, 1.9, 2.5);
@@ -306,7 +307,7 @@ export const buildHaveli = (mats: Mats): Piece => {
     }
     root.add(noCast(side));
   }
-  const stairs = new THREE.Group(), step2 = plaster("#c98460");
+  const stairs = new THREE.Group(), step2 = plaster("#c09a86");
   for (let k = 0; k < 14; k++) box(stairs, k % 2 ? stoneM : step2, 1.05, 0.26 * (k + 1) - 0.02, 0.28, -5.05, (0.26 * (k + 1) - 0.02) / 2, 1.35 - k * 0.28, 2);
   for (let k = 0; k < 5; k++) box(stairs, stoneD, 0.12, 0.9, 0.12, -4.5, 0.26 * (3 * k + 1) + 0.45, 1.35 - k * 0.84, 2);
   rod(stairs, woodD, [-4.5, 1.15, 1.4], [-4.5, 1.15 + 3.25, -2.15], 0.06, 8);
@@ -315,7 +316,7 @@ export const buildHaveli = (mats: Mats): Piece => {
   // ---- front wall: gate pillars, iron gate, painted board facing the street and the yard
   const front = new THREE.Group(), gz = H.gateZ;
   for (const s of [-1, 1]) {
-    box(front, ochre, 4.5, 1.9, 0.26, s * 3.65, 0.95, gz, 2.5);
+    box(front, cream, 4.5, 1.9, 0.26, s * 3.65, 0.95, gz, 2.5);
     box(front, stoneM, 4.6, 0.12, 0.4, s * 3.65, 1.95, gz, 2.5);
     box(front, stoneM, 0.42, 2.5, 0.42, s * 1.35, 1.25, gz, 2.5);
     box(front, stoneD, 0.56, 0.12, 0.56, s * 1.35, 2.52, gz, 2.5);
@@ -366,13 +367,13 @@ export const buildHaveli = (mats: Mats): Piece => {
 
   // ---- tulsi planter, brass pots, a bowl of marigolds in the foreground
   const [px, , pz] = H.planter;
-  const pl = new THREE.Group(), cream = plaster("#f7efe0");
+  const pl = new THREE.Group(), lime = plaster("#f7efe0");
   pl.position.set(px, 0, pz);
   box(pl, stoneM, 0.74, 0.12, 0.74, 0, 0.06, 0, 2);
-  box(pl, cream, 0.6, 0.12, 0.6, 0, 0.18, 0, 2);
+  box(pl, lime, 0.6, 0.12, 0.6, 0, 0.18, 0, 2);
   box(pl, plaster("#e2672c"), 0.46, 0.44, 0.46, 0, 0.46, 0, 2);
   box(pl, mats.flat("#f6d27a"), 0.2, 0.26, 0.01, 0, 0.46, 0.235);
-  box(pl, cream, 0.62, 0.1, 0.62, 0, 0.73, 0, 2);
+  box(pl, lime, 0.62, 0.1, 0.62, 0, 0.73, 0, 2);
   const leaf: Inst[] = [], leafC: string[] = [];
   for (let i = 0; i < 150; i++) {
     const a = r() * TAU, h = r(), q = 0.26 * Math.sqrt(r()) * (1.1 - 0.75 * h);
@@ -437,8 +438,8 @@ export const buildHaveli = (mats: Mats): Piece => {
   // ---- brass lanterns in the side bays, the light shaft onto the armchair
   // practical light under the arches, so the veranda is never a dark hole behind the sunlit yard
   for (const x of [-1.1, 1.1]) {
-    const l = new THREE.PointLight("#ffc68c", 1.6, 6, 1.8);
-    l.position.set(x, 2.75, -3.2);
+    const l = new THREE.PointLight("#ffd2a0", 3.4, 7, 1.8);
+    l.position.set(x, 3.25, -1.45); // in front of him: faces lit, not the top of the hair
     root.add(l);
   }
   for (const x of [-3.2, 3.2]) {
