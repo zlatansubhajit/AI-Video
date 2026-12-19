@@ -2,8 +2,8 @@
 <!-- The handoff between sessions. A fresh session reads only this file, then the next phase's section of SKILL.md.
      Keep it under ~40 lines: decisions and open items, not a log. Update it at every STOP and commit. -->
 Branch: video/voldemort_in_mirzapur
-Phase: 4, all assets ingested; QA sheet scratch/qa_voldemort_in_mirzapur.png awaiting approval
-Next: on approval commit "assets: voldemort_in_mirzapur ingested", then phase 5 (voice; first needs voice ids for dark_lord, guddu, hat, kaleen). Do not re-run assets_request.py without --check: it drops the hand-written Thumbnail and Notes sections
+Phase: 5, voice: BLOCKED, no take yet. ElevenLabs free-tier quota ran out (resets 2027-01-13)
+Next: user picks upgrade / own recording / VoiceStudio. On ElevenLabs run synth_voice.py with --speed 1.2 (the read was 3.11 w/s at 1.08; a set speed avoids a second paid pass; about 980 credits), then align_words, build_timeline, beat_times, STOP for a listen. Do not re-run assets_request.py without --check: it drops the hand-written Thumbnail and Notes sections
 Next session model: Sonnet, effort medium (phase 5)
 
 ## Decisions (the user approved these; do not re-ask)
@@ -23,9 +23,12 @@ Next session model: Sonnet, effort medium (phase 5)
 - hatTilt -70 -> -50 and the hat sits higher, so both of Munna's eyes show; dark_lord got nose_slits (STORY cast table) and a calmer head shape
 - No haveli concept image: the set is built in code from the SCRIPT layout (entries marked "(drawn in code)" stay out of the request)
 
+- Assets approved 2026-12-19
+
 ## Open issues
 - Engine needs 1-9 in SCRIPT.md (haveli set, apparate smoke, fizzling beam, talking hat, flying carpet, spin + drop, thrown dumbbell, glint)
-- Character voices for dark_lord, guddu, hat, kaleen need ElevenLabs voice ids in config.json (phase 5)
+- Character voices are my picks in config.json, not heard by the user yet: dark_lord Callum, guddu Viraj (Hindi), hat Danish Khan (Hindi), kaleen Ranbir (Hindi)
+- ElevenLabs free plan: check the commercial licence before publishing on a monetised channel
 - YouTube, suggestqueries and Google Trends hosts are blocked by the network policy: no outlier data
 
 ## Draft review rounds (phase 8; one short section per round)
