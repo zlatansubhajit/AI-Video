@@ -2,15 +2,15 @@
 <!-- The handoff between sessions. A fresh session reads only this file, then the next phase's section of SKILL.md.
      Keep it under ~40 lines: decisions and open items, not a log. Update it at every STOP and commit. -->
 Branch: video/voldemort_in_mirzapur
-Phase: 5, voice: 48.8 s take was too fast; user choosing between A (full script, x1.15, 56.2 s, now on disk) and B (same pace, drops "Munna's wearing it sideways..." and "Turns out... flying carpets.", 49.5 s)
-Next: if B, cut the two sentences from STORY/SCRIPT and the flying-carpet beats of S04-S05 and refit; on approval commit "voice: voldemort_in_mirzapur approved", then phase 6 (build) in a new session. A new recording: replace hogwarts.mp3, check CUTS in fit_voice.py, run it, then align_words, build_timeline, beat_times. Do not re-run synth_voice.py (it overwrites the voice) or assets_request.py without --check
+Phase: 6, build (ready to start)
+Next: phase 6 (build): engine needs 1-9 first (haveli set), then shots.ts from the Beats tables. Never re-run synth_voice.py (it overwrites the voice) or assets_request.py without --check (it drops the Thumbnail and Notes sections)
 Next session model: Opus, effort high (phase 6)
 
 ## Decisions (the user approved these; do not re-ask)
 - Title: Voldemort in Mirzapur (working)
-- Voice: the user's one-file recording with all five voices, fitted by assets_src/v4/voldemort_in_mirzapur/fit_voice.py (TEMPO in the script; 67.8 s -> 56.2 s at x1.15, pitch kept). ElevenLabs not used
+- Voice APPROVED (version A): the user's one-file recording with all five voices, fitted by assets_src/v4/voldemort_in_mirzapur/fit_voice.py (TEMPO in the script; 67.8 s -> 56.2 s at x1.15, pitch kept). ElevenLabs not used
 - Premise and beats as given by the user (Harry Potter HBO series x Mirzapur: The Movie mash-up)
-- Length: under 50 s (user, round 2); story_lint word-count FAIL accepted
+- Length: 56.6 s, 1698 frames (user chose the full script at a calmer pace over the under-50 s limit, 2026-12-19)
 - Script approved 2026-12-19: 5 setups, 4 cuts, one haveli_courtyard set (one-location warning accepted); no banner/checklist overlays (offered, not taken; add only if the user asks); warm skin tones for the Mirzapur cast, chalk-white Voldemort
 - Story approved 2026-12-19 as shown (167 words): 99% budget line spoken; pop-up check = owl letter with two red crosses; comment bait = pinned comment (phase 10); no "only dealer" line
 
