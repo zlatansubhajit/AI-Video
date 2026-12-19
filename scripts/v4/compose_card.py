@@ -36,17 +36,6 @@ SKIN, SHADE, INK = (248, 248, 246), (222, 226, 233), (18, 18, 18)
 INK_W = 11  # head outline px: about the weight of the scaled torso and hat outlines (2.75 % of the head width)
 
 
-def unspark(rgb):
-    """Paint out the generator's translucent sparkle mark (fixed spot near the bottom-right corner) where it lies over a key colour."""
-    h, w = rgb.shape[:2]
-    yy, xx = np.mgrid[:h, :w]
-    disc = (xx - 0.875 * w) ** 2 + (yy - 0.832 * h) ** 2 < (0.04 * w) ** 2
-    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
-    keyish = np.maximum(np.minimum(r, b) - g, np.minimum(g, b) - r) > 40
-    rgb[disc & keyish] = (255, 0, 255)
-    return rgb
-
-
 def components(rgba, min_frac=0.05):
     """bounding slices of the big opaque parts, left to right"""
     lab, n = ndimage.label(rgba[..., 3] > 128)
@@ -68,7 +57,7 @@ def save(rgba, path):
 
 def torsos(sheet, parts, ids):
     rgba = im.load_rgba(sheet)
-    rgba[..., :3] = unspark(rgba[..., :3])
+    rgba[..., :3] = im.unspark(rgba[..., :3])
     rgba = im.key_alpha(rgba)[0]
     # also drop darker magenta (a cast shadow under the row would join the torsos into one piece)
     # hue test, not distance: shadow magenta blended into the outline is dark but still magenta
@@ -103,7 +92,7 @@ def headwear(sheet, parts, ids):
     and the brim (lowest pixel on the centre line). Handles stand-ins drawn with or without a black outline and hair
     in several pieces (side patches, a wisp on top); anything not touching the stand-in (a watermark) is dropped."""
     rgba = im.load_rgba(sheet)
-    rgb = unspark(rgba[..., :3])
+    rgb = im.unspark(rgba[..., :3])
     r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
     mag, cyan, blue = np.minimum(r, b) - g, np.minimum(g, b) - r, b - np.maximum(r, g)
     is_cyan, is_bg = cyan > 100, mag > 100
@@ -558,6 +547,11 @@ def selfcheck():
     assert sharp(np.arctan2(0.75, 1.0)) > soft(np.arctan2(0.75, 1.0))              # sharp keeps more of the corner
     box_ = outline_shape([(0, -1.0), (1.0, -1.0), (1.0, 1.0), (0, 1.0)])
     assert abs(box_(0.0) - 1.0) < 0.01 and abs(box_(UP) - 1.0) < 0.01 and 1.3 < box_(np.pi / 4) < 1.42   # a square
+    sq = np.full((200, 200, 3), (255, 0, 255), np.float32)
+    sq[185:193, 185:193] = (254, 128, 253)                                         # the sparkle of a square 2K image
+    sq[170, 170] = (167, 129, 100)                                                 # the art itself stays
+    sq = im.unspark(sq)
+    assert (sq[185:193, 185:193] == (255, 0, 255)).all() and sq[170, 170, 1] == 129
     print("compose_card: ok")
 
 
