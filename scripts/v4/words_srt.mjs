@@ -19,7 +19,8 @@ export function cues(words, offset = 0) {
     const w = { ...w0, word: w0.word.replace(/["“”]/g, "") };
     if (!w.word) continue;
     const last = cur.at(-1), text = [...cur, w].map((x) => x.word).join(" ");
-    if (last && (text.length > CHARS || w.start_s - last.end_s > GAP || w.end_s - cur[0].start_s > SECONDS)) flush();
+    if (/^["“]/.test(w0.word) && /[,:]$/.test(last?.word ?? "")) flush(); // a spoken line starts its own cue
+    else if (last && (text.length > CHARS || w.start_s - last.end_s > GAP || w.end_s - cur[0].start_s > SECONDS)) flush();
     cur.push(w);
     if (/[.!?…]$/.test(w.word) && cur.length > 1) flush(); // a sentence end closes the cue
   }

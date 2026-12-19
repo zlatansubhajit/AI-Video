@@ -8,4 +8,6 @@ assert.deepEqual(list.map((c) => c.text), ["He drank.", "Wait!", "Then silence"]
 assert.equal(list[0].start, 10);
 assert.ok(list.every((c, i) => i === 0 || c.start >= list[i - 1].end));
 assert.match(srt(list), /^1\n00:00:10,000 --> 00:00:10,600\nHe drank\.\n/);
+const said = cues([w("he", 0, 0.2), w("yells,", 0.3, 0.5), w('"Avada', 0.6, 0.9), w('Kedavra!"', 1, 1.3)]);
+assert.deepEqual(said.map((c) => c.text), ["he yells,", "Avada Kedavra!"]); // a spoken line starts its own cue
 console.log("words_srt OK");
