@@ -19,6 +19,9 @@ docker compose run --rm remotion ffmpeg -hide_banner -i out/voldemort_in_mirzapu
 docker compose run --rm remotion python3 scripts/v4/look_metrics.py out/voldemort_in_mirzapur_final.mp4 --camera --json out/look/voldemort_in_mirzapur.json
 ```
 
+Rendered from commit `d7cfed0`. `main` was merged in afterwards, with newer face shading (a thin rim, not a dome), so a
+render from a later commit looks slightly different from the approved one. To repeat it exactly, check out `d7cfed0`.
+
 ## Final of 2026-12-19 (measured)
 
 | Check | Result | Target |
