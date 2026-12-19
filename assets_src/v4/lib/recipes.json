@@ -63,5 +63,9 @@
  {"id":"villager_jacket_old","torso":"kurta_nehru_jacket","torsoShape":"cup","torsoSeed":109,"hair":"hair_old_grey","head":{"h":0.97,"seed":111},"torsoW":0.88,"torsoH":0.74,"torsoHue":-40,"legs":0.35},
  {"id":"villager_tshirt","torso":"tshirt_maroon","torsoShape":"taper","torsoSeed":113,"hair":"hair_side_part_black","head":{"h":0.99,"seed":115},"torsoW":0.76,"torsoH":0.75,"torsoHue":200,"legs":0.37},
  {"id":"village_rival","torso":"sweater_argyle","torsoShape":"pear","torsoSeed":93,"hair":"hair_thin_beard","head":{"h":0.94,"seed":95},"torsoW":1.05,"torsoH":0.77,"legs":0.33,"build":"stout"},
- {"id": "young_emperor", "torso": "robe_imperial_black", "torsoShape": "taper", "torsoSeed": 121, "hair": "hair_wavy_dark", "head": {"h": 0.97, "seed": 121}, "torsoW": 0.8, "torsoH": 0.88, "legs": 0.4}
+ {"id": "young_emperor", "torso": "robe_imperial_black", "torsoShape": "taper", "torsoSeed": 121, "hair": "hair_wavy_dark", "head": {"h": 0.97, "seed": 121}, "torsoW": 0.8, "torsoH": 0.88, "legs": 0.4},
+ {"id":"gym_bro_tank","torso":"tank_neon_orange","torsoShape":"cup","torsoSeed":611,"hair":"hair_spiky_sweatband","skin":[196,146,110],"head":{"h":0.96,"seed":611,"lump":0.5,"jaw":{"cheek":1.02,"w":1.0,"y":0.86,"chin":0.56,"drop":1.24}},"torsoW":1.18,"torsoH":0.85,"legs":0.38},
+ {"id":"tracksuit_chain","torso":"tracksuit_yellow_chain","torsoShape":"taper","torsoSeed":613,"hair":"hair_slick_black","skin":[178,128,94],"head":{"h":1.04,"seed":613,"jaw":{"cheek":0.99,"w":0.86,"y":0.84,"chin":0.32,"drop":1.32}},"torsoW":0.84,"torsoH":0.88,"legs":0.4},
+ {"id":"mom_salwar","torso":"salwar_maroon_dupatta","torsoShape":"pear","torsoSeed":617,"hair":"hair_low_bun_parted","skin":[186,134,100],"head":{"h":0.97,"seed":617,"lump":0.6,"jaw":{"cheek":1.0,"w":0.86,"y":0.82,"chin":0.4,"drop":1.18}},"torsoW":0.98,"torsoH":0.84,"legs":0.36},
+ {"id":"model_son","torso":"tshirt_maroon","torsoHue":200,"torsoShape":"can","torsoSeed":619,"hair":"hair_side_part_black","skin":[190,140,106],"head":{"h":0.98,"seed":619},"torsoW":0.86,"torsoH":0.8,"legs":0.34}
 ]

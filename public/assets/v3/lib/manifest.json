@@ -11995,6 +11995,401 @@
     "head": "young_emperor__head",
     "headc": "young_emperor__headc"
    }
+  },
+  "prop_chappal_blue": {
+   "file": "prop_chappal_blue.png",
+   "w": 512,
+   "h": 211,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 256.5,
+    "y": 106.0
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 481.0,
+   "lengthHD": 0.53,
+   "noMirror": false
+  },
+  "prop_dumbbell": {
+   "file": "prop_dumbbell.png",
+   "w": 512,
+   "h": 249,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 256.5,
+    "y": 124.5
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 481.0,
+   "lengthHD": 0.7,
+   "noMirror": false
+  },
+  "prop_shoes_white": {
+   "file": "prop_shoes_white.png",
+   "w": 512,
+   "h": 397,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 256.0,
+    "y": 199.0
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 480.0,
+   "lengthHD": 0.6,
+   "noMirror": false
+  },
+  "prop_shoes_blue": {
+   "file": "prop_shoes_blue.png",
+   "w": 512,
+   "h": 397,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 256.0,
+    "y": 199.0
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 480.0,
+   "lengthHD": 0.6,
+   "noMirror": false
+  },
+  "gym_bro_tank__torso": {
+   "file": "gym_bro_tank__torso.png",
+   "w": 438,
+   "h": 638,
+   "kind": "part",
+   "r": 182.7,
+   "x": 0.005,
+   "y": 2.5621
+  },
+  "gym_bro_tank__head": {
+   "file": "gym_bro_tank__head.png",
+   "w": 435,
+   "h": 430,
+   "kind": "part",
+   "r": 182.7,
+   "x": 0.0,
+   "y": 0.0346,
+   "top": -0.96
+  },
+  "gym_bro_tank__headc": {
+   "file": "gym_bro_tank__headc.png",
+   "w": 372,
+   "h": 396,
+   "kind": "part",
+   "r": 182.7,
+   "x": 0.0025,
+   "y": 0.1271,
+   "top": -0.96
+  },
+  "gym_bro_tank": {
+   "file": "gym_bro_tank.png",
+   "w": 466,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "hair",
+   "head": {
+    "cx": 233.0,
+    "cy": 224.4,
+    "r": 182.7
+   },
+   "shoulders": {
+    "y": 617.4,
+    "left": 35.6,
+    "right": 436.8
+   },
+   "hipY": 976.5,
+   "face": {
+    "eyesY": 0.019,
+    "browsY": -0.25,
+    "mouthY": 0.48,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.568,
+   "outlineRatio": 0.025,
+   "composed": {
+    "torso": "tank_neon_orange",
+    "torsoShape": "cup",
+    "hair": "hair_spiky_sweatband",
+    "head": {
+     "h": 0.96,
+     "seed": 611,
+     "lump": 0.5,
+     "jaw": {
+      "cheek": 1.02,
+      "w": 1.0,
+      "y": 0.86,
+      "chin": 0.56,
+      "drop": 1.24
+     }
+    },
+    "torsoW": 1.18,
+    "torsoH": 0.85,
+    "skin": [
+     196,
+     146,
+     110
+    ]
+   },
+   "parts": {
+    "torso": "gym_bro_tank__torso",
+    "head": "gym_bro_tank__head",
+    "headc": "gym_bro_tank__headc"
+   }
+  },
+  "tracksuit_chain__torso": {
+   "file": "tracksuit_chain__torso.png",
+   "w": 347,
+   "h": 523,
+   "kind": "part",
+   "r": 202.2,
+   "x": 0.0025,
+   "y": 2.3329
+  },
+  "tracksuit_chain__head": {
+   "file": "tracksuit_chain__head.png",
+   "w": 424,
+   "h": 544,
+   "kind": "part",
+   "r": 202.2,
+   "x": 0.0025,
+   "y": 0.0504,
+   "top": -1.04
+  },
+  "tracksuit_chain__headc": {
+   "file": "tracksuit_chain__headc.png",
+   "w": 405,
+   "h": 492,
+   "kind": "part",
+   "r": 202.2,
+   "x": 0.0025,
+   "y": 0.1779,
+   "top": -1.04
+  },
+  "tracksuit_chain": {
+   "file": "tracksuit_chain.png",
+   "w": 454,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "hair",
+   "head": {
+    "cx": 227.5,
+    "cy": 278.0,
+    "r": 202.2
+   },
+   "shoulders": {
+    "y": 664.6,
+    "left": 75.8,
+    "right": 376.1
+   },
+   "hipY": 977.9,
+   "face": {
+    "eyesY": -0.104,
+    "browsY": -0.395,
+    "mouthY": 0.395,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.487,
+   "outlineRatio": 0.03,
+   "composed": {
+    "torso": "tracksuit_yellow_chain",
+    "torsoShape": "taper",
+    "hair": "hair_slick_black",
+    "head": {
+     "h": 1.04,
+     "seed": 613,
+     "jaw": {
+      "cheek": 0.99,
+      "w": 0.86,
+      "y": 0.84,
+      "chin": 0.32,
+      "drop": 1.32
+     }
+    },
+    "torsoW": 0.84,
+    "torsoH": 0.88,
+    "skin": [
+     178,
+     128,
+     94
+    ]
+   },
+   "parts": {
+    "torso": "tracksuit_chain__torso",
+    "head": "tracksuit_chain__head",
+    "headc": "tracksuit_chain__headc"
+   }
+  },
+  "mom_salwar__torso": {
+   "file": "mom_salwar__torso.png",
+   "w": 419,
+   "h": 591,
+   "kind": "part",
+   "r": 209.7,
+   "x": 0.0,
+   "y": 2.2202
+  },
+  "mom_salwar__head": {
+   "file": "mom_salwar__head.png",
+   "w": 510,
+   "h": 479,
+   "kind": "part",
+   "r": 209.7,
+   "x": 0.09,
+   "y": 0.0226,
+   "top": -0.97
+  },
+  "mom_salwar__headc": {
+   "file": "mom_salwar__headc.png",
+   "w": 420,
+   "h": 448,
+   "kind": "part",
+   "r": 209.7,
+   "x": 0.0025,
+   "y": 0.0976,
+   "top": -0.97
+  },
+  "mom_salwar": {
+   "file": "mom_salwar.png",
+   "w": 540,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "hair",
+   "head": {
+    "cx": 250.6,
+    "cy": 249.5,
+    "r": 209.7
+   },
+   "shoulders": {
+    "y": 650.8,
+    "left": 79.7,
+    "right": 438.3
+   },
+   "hipY": 976.3,
+   "face": {
+    "eyesY": -0.087,
+    "browsY": -0.359,
+    "mouthY": 0.378,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.256,
+   "outlineRatio": 0.0275,
+   "composed": {
+    "torso": "salwar_maroon_dupatta",
+    "torsoShape": "pear",
+    "hair": "hair_low_bun_parted",
+    "head": {
+     "h": 0.97,
+     "seed": 617,
+     "lump": 0.6,
+     "jaw": {
+      "cheek": 1.0,
+      "w": 0.86,
+      "y": 0.82,
+      "chin": 0.4,
+      "drop": 1.18
+     }
+    },
+    "torsoW": 0.98,
+    "torsoH": 0.84,
+    "skin": [
+     186,
+     134,
+     100
+    ]
+   },
+   "parts": {
+    "torso": "mom_salwar__torso",
+    "head": "mom_salwar__head",
+    "headc": "mom_salwar__headc"
+   }
+  },
+  "model_son__torso": {
+   "file": "model_son__torso.png",
+   "w": 375,
+   "h": 551,
+   "kind": "part",
+   "r": 215.1,
+   "x": 0.0025,
+   "y": 2.004
+  },
+  "model_son__head": {
+   "file": "model_son__head.png",
+   "w": 481,
+   "h": 499,
+   "kind": "part",
+   "r": 215.1,
+   "x": 0.0025,
+   "y": -0.176,
+   "top": -0.98
+  },
+  "model_son__headc": {
+   "file": "model_son__headc.png",
+   "w": 429,
+   "h": 423,
+   "kind": "part",
+   "r": 215.1,
+   "x": -0.0025,
+   "y": 0.0015,
+   "top": -0.98
+  },
+  "model_son": {
+   "file": "model_son.png",
+   "w": 513,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "hair",
+   "head": {
+    "cx": 257.0,
+    "cy": 303.5,
+    "r": 215.1
+   },
+   "shoulders": {
+    "y": 689.4,
+    "left": 87.1,
+    "right": 425.9
+   },
+   "hipY": 978.5,
+   "face": {
+    "eyesY": -0.039,
+    "browsY": -0.314,
+    "mouthY": 0.431,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.066,
+   "outlineRatio": 0.0275,
+   "composed": {
+    "torso": "tshirt_maroon",
+    "torsoShape": "can",
+    "hair": "hair_side_part_black",
+    "head": {
+     "h": 0.98,
+     "seed": 619
+    },
+    "torsoW": 0.86,
+    "torsoH": 0.8,
+    "skin": [
+     190,
+     140,
+     106
+    ]
+   },
+   "parts": {
+    "torso": "model_son__torso",
+    "head": "model_son__head",
+    "headc": "model_son__headc"
+   }
   }
  },
  "refSize": {
