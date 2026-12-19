@@ -28,6 +28,7 @@ Columns: **Viewed** = "viewed vs swiped away", the percentage that stayed. **Avg
 | dune_worm_bluetooth | 2026-12-10 | - | He summoned a sandworm... with Bluetooth 🪱🔊 | This is a 400-foot sandworm. | omitted | - | - | - | - | meme loop |
 | doom_lands_in_phulera | 2026-12-12 | - | Doctor Doom vs Panchayat: Aadhaar Dikhao 😭📋 | Doctor Doom conquered the entire multiverse… and accidentally landed in Phulera. | omitted | - | - | - | - | meme loop, Hinglish |
 | dune_x_cid | 2026-12-16 | - | Dune 3 x CID: Daya vs Giant Sandworm 🪱😂 | Emperor Paul Atreides rode in on a giant sandworm… to claim the universe's Spice. | omitted | - | - | - | - | meme loop, Hinglish |
+| indian_mom_6am | 2026-12-17 | - | Discipline vs Motivation, Explained by Mom at 6 AM 🩴⏰ | The biggest fight between Discipline and Motivation happens at 6 AM sharp. | Turns out | - | - | - | - | meme loop, English, 41 s |
 
 What the log already shows (2026-12-17): five story videos in a row used "You see," as the pivot, four of their
 five titles start with "He", and the last two both read "He did X, Then Y". Vary both in the next story video.
