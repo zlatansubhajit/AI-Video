@@ -1,0 +1,26 @@
+{
+ "hat_sorting": {
+  "cx": 530,
+  "cy": 721.2,
+  "r": 260,
+  "brim": -0.4
+ },
+ "hat_sorting_peek": {
+  "cx": 530,
+  "cy": 721.2,
+  "r": 260,
+  "brim": -0.4
+ },
+ "hat_sorting_talk": {
+  "cx": 530,
+  "cy": 721.2,
+  "r": 260,
+  "brim": -0.4
+ },
+ "hat_sorting_yell": {
+  "cx": 530,
+  "cy": 721.2,
+  "r": 260,
+  "brim": -0.4
+ }
+}

@@ -81,29 +81,35 @@ comedy@w144
 
 ## Assets
 
+### extra nose_slits
+Slot: moustache
+Width: 0.26
+Background: magenta
+Description: (drawn in code) two thin slanted nostril slits, no nose
+
 ### prop prop_wand_pale
 Length: 0.7
 Axis: diagonal
 Background: magenta
-Description: a long thin pale bone-white magic wand, slightly knobbly, a curved hooked handle end and a pointed tip
+Description: (drawn in code) a long thin pale bone-white magic wand, slightly knobbly, a curved hooked handle end and a pointed tip
 
 ### prop prop_katta
 Length: 0.5
 Axis: diagonal
 Background: magenta
-Description: a crude home-made single-shot country pistol: a short dull steel barrel, an exposed hammer, a rough brown wooden grip wrapped with black tape, flat cartoon style
+Description: (drawn in code) a crude home-made single-shot country pistol: a short dull steel barrel, an exposed hammer, a rough brown wooden grip wrapped with black tape, flat cartoon style
 
 ### prop prop_dumbbell
 Length: 0.55
 Axis: center
 Background: magenta
-Description: a heavy black iron gym dumbbell: two round black plates on each end of a short knurled steel bar, side view
+Description: (drawn in code) a heavy black iron gym dumbbell: two round black plates on each end of a short knurled steel bar, side view
 
 ### prop prop_letter_rejected
 Length: 0.5
 Axis: center
 Background: magenta
-Description: an old cream parchment letter held open, a red wax seal at the top, neat green ink handwriting, two big red rubber-stamp crosses across it (upper half and lower half), uneven stamp ink
+Description: (drawn in code) an old cream parchment letter held open, a red wax seal at the top, neat green ink handwriting, two big red rubber-stamp crosses across it (upper half and lower half), uneven stamp ink
 
 ### prop prop_owl
 Length: 0.6
@@ -118,7 +124,7 @@ Background: magenta
 Description: the same small brown owl with the rolled letter in its feet, wings swept down below its body in the downstroke, same size and pose otherwise
 
 ### location haveli_courtyard
-Description: the inner courtyard of an old north-Indian haveli at afternoon chai time: stone-flag floor, two-storey ochre and peach plastered walls, carved sandstone arches over a raised veranda, a wooden first-floor gallery with green jali shutters, stone stairs up one wall, a heavy carved wooden armchair and a brass tea table on the veranda, stacks of rolled handmade carpets in deep red, indigo and saffron, a tulsi planter, marigold strings, a home-gym corner with a dumbbell rack and a pull-up bar, an iron gate with a painted board
+Description: (drawn in code) the inner courtyard of an old north-Indian haveli at afternoon chai time: stone-flag floor, two-storey ochre and peach plastered walls, carved sandstone arches over a raised veranda, a wooden first-floor gallery with green jali shutters, stone stairs up one wall, a heavy carved wooden armchair and a brass tea table on the veranda, stacks of rolled handmade carpets in deep red, indigo and saffron, a tulsi planter, marigold strings, a home-gym corner with a dumbbell rack and a pull-up bar, an iron gate with a painted board
 Second time: none
 Backdrop: none
 

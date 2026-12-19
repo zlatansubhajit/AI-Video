@@ -1,9 +1,9 @@
 # State: voldemort_in_mirzapur
 <!-- The handoff between sessions. A fresh session reads only this file, then the next phase's section of SKILL.md.
      Keep it under ~40 lines: decisions and open items, not a log. Update it at every STOP and commit. -->
-Branch: video/voldemort_in_mirzapur (local; create it from origin/ccr-506022e3-soprwf, where phases 0-2 were done in a cloud session)
-Phase: 3, asset request (ready to start; moved from the cloud session to the user's machine)
-Next: write assets_src/v4/voldemort_in_mirzapur/draw_parts.py (torsos robe_dark_lord, vest_gym_chain, shirt_munna_print, kurta_shawl; hat hat_sorting; props wand, katta, dumbbell, letter if drawn), then assets_request.py --slug (owl x2 + thumbnail only)
+Branch: video/voldemort_in_mirzapur
+Phase: 3, asset request written; waiting for the 2 owl images (user places them, or asks to launch fv-asset-gen)
+Next: assets_request.py --slug voldemort_in_mirzapur --check, then phase 4 (ingest, QA sheet, STOP). Do not re-run assets_request.py without --check: it drops the hand-written Thumbnail and Notes sections
 Next session model: Sonnet, effort medium (phases 3-4)
 
 ## Decisions (the user approved these; do not re-ask)
@@ -15,7 +15,13 @@ Next session model: Sonnet, effort medium (phases 3-4)
 - Story approved 2026-12-19 as shown (167 words): 99% budget line spoken; pop-up check = owl letter with two red crosses; comment bait = pinned comment (phase 10); no "only dealer" line
 
 ## Files that hold the work
-- STORY.md, SCRIPT.md (5 setups, 4 cuts, one haveli_courtyard set), script.json, assets_src/v4/voldemort_in_mirzapur/recipes.json
+- STORY.md, SCRIPT.md (5 setups, 4 cuts, one haveli_courtyard set), script.json
+- assets_src/v4/voldemort_in_mirzapur/: draw_parts.py (4 torsos, 4 hat faces, wand, katta, dumbbell, letter, nose slits), recipes.json, overrides.json (katta grip, slits height), ASSETS_REQUEST.md (2 owls + thumbnail prompt). Already ingested and composed once; faces checked in a flat preview, not in a render
+- Hat faces: recipes munna_hat_peek / _talk / _yell exist only for their __hat part; swap them on munna for Engine need 4 (peek w99, talk/yell w107-w111)
+
+## Phase 3 changes (tell the user once)
+- hatTilt -70 -> -50 and the hat sits higher, so both of Munna's eyes show; dark_lord got nose_slits (STORY cast table) and a calmer head shape
+- No haveli concept image: the set is built in code from the SCRIPT layout (entries marked "(drawn in code)" stay out of the request)
 
 ## Open issues
 - Engine needs 1-9 in SCRIPT.md (haveli set, apparate smoke, fizzling beam, talking hat, flying carpet, spin + drop, thrown dumbbell, glint)
