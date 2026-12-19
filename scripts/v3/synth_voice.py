@@ -147,7 +147,8 @@ def main():
 
     script = read_json(f"{episode_dir(args.slug)}/script.json")
     narration = script["narration"]
-    own = script.get("voice") or {}
+    own = script.get("voice")
+    own = own if isinstance(own, dict) else {}  # a SCRIPT.md "Voice:" header is a plain note; config.json decides
     globals().update({k: v for k, v in own.items() if k in OVERRIDES})
     cfg.setdefault("voice", {}).setdefault(name, {}).update({**{k: v for k, v in own.items() if k not in OVERRIDES and k not in tts_engines.ENGINES}, **own.get(name, {})})
     n_words = len(tokenize(narration))

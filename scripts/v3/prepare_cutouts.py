@@ -292,7 +292,10 @@ def ingest(raw_dir, out_dir, only=None):
             if kind in ("texture", "backdrop"):
                 rec, warn = texture(name, entry, im.load_rgba(raw_path), out_path, raw_path)
             else:
-                rgba, *_ = im.key_alpha(im.load_rgba(raw_path))
+                rgba = im.load_rgba(raw_path)
+                if entry.get("bg", "magenta") == "magenta":       # unspark paints magenta
+                    rgba[..., :3] = im.unspark(rgba[..., :3])
+                rgba, *_ = im.key_alpha(rgba)
                 rgba = im.drop_specks(rgba)
                 fn_kind = {"character": bust, "extra": extra, "prop": prop}[kind]
                 rec, warn = fn_kind(name, entry, rgba, out_path)

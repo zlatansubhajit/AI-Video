@@ -208,5 +208,29 @@
   "cy": 310.0,
   "r": 260,
   "brim": -0.49
+ },
+ "hat_talking_wizard": {
+  "cx": 530,
+  "cy": 721.2,
+  "r": 260,
+  "brim": -0.4
+ },
+ "hat_talking_wizard_peek": {
+  "cx": 530,
+  "cy": 721.2,
+  "r": 260,
+  "brim": -0.4
+ },
+ "hat_talking_wizard_talk": {
+  "cx": 530,
+  "cy": 721.2,
+  "r": 260,
+  "brim": -0.4
+ },
+ "hat_talking_wizard_yell": {
+  "cx": 530,
+  "cy": 721.2,
+  "r": 260,
+  "brim": -0.4
  }
 }

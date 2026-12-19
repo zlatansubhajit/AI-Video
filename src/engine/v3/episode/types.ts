@@ -63,6 +63,8 @@ export type ActorChange = {
   propHand?: "front" | "back";
   propTilt?: number;
   propBehind?: boolean;
+  /** swaps the worn hat's art for another hat part of the same size from here on (a hat with a face: "munna_hat_yell__hat"); null = the card's own */
+  hat?: string | null;
   /** swaps the extras drawn on the head from here on (e.g. the glasses come off); preloaded like the cast's own */
   extras?: string[];
   /** frames an `action` change takes to blend (default 4); a seated <-> standing change eases the hip height over them too */
@@ -112,7 +114,15 @@ export type ObjectDef =
   | { type: "portal"; at: Place; r: number; openAt?: Anchor; closeAt?: Anchor; glowFrom?: Anchor; pitch?: number; yaw?: number; color?: string }
   /** a growing glow ball on an actor's hand from `chargeFrom`; from `from` to `until` a soft additive beam from the hand along `dir`
    *  (world vector), swinging to `toDir` over `turnFrames` from `turnAt`; fades over the last 3 f */
-  | { type: "beam"; actor: string; hand?: "front" | "back"; chargeFrom?: Anchor; from: Anchor; until: Anchor; dir: V3; toDir?: V3; turnAt?: Anchor; turnFrames?: number; color?: string; length?: number; r?: number }
+  | { type: "beam"; actor: string; /** "tip" = the working end of the held prop (a wand) */ hand?: "front" | "back" | "tip"; chargeFrom?: Anchor; from: Anchor; until: Anchor; dir: V3; toDir?: V3; turnAt?: Anchor; turnFrames?: number; color?: string; length?: number; r?: number;
+      /** runs from the hand to this point instead of along `dir` */ aim?: Place;
+      /** from here the beam thins to a thread over 8 f (a spell that fizzles) */ fizzleAt?: Anchor;
+      /** a light of the beam's colour on the hand that floods the set while the beam lives: intensity (about 60) */ lamp?: number }
+  /** a twisting column of black smoke (a wizard apparating): climbs from `from` (or is already there with `full`), and either bursts outward
+   *  at `burstAt` or collapses by `until` (default "end") */
+  | { type: "apparate"; at: Place; from?: Anchor; until?: Anchor; burstAt?: Anchor; full?: boolean; height?: number; r?: number }
+  /** a rolled carpet at `at` that rolls itself open at `openAt`, rises at `riseAt` and hovers at `to`, rippling */
+  | { type: "flying_carpet"; at: Place; to: Place; openAt: Anchor; riseAt: Anchor; length?: number }
   | { type: "gold_rock"; at: Place; scale?: number; peelAt?: Anchor }
   | { type: "coin_rain"; at: Place; from?: Anchor; count?: number; height?: number; /** pile radius, metres */ spread?: number; /** plain red masala boxes instead of coins */ boxes?: boolean; /** launch point (offset from `at`, metres): each item flies out of it on an arc onto the pile, e.g. a mouth */ mouth?: [number, number, number]; /** frames between items (default 1) */ every?: number }
   | { type: "plow"; at: Place; facing?: -1 | 1; /** follows this actor */ with?: string; breakAt?: Anchor; bounce?: boolean }
@@ -131,6 +141,8 @@ export type ObjectDef =
       hideBefore?: boolean;
       /** moving prop: takes turns with a second drawing of the same size every `every` frames (a two-step walk) */
       swap?: { id: string; every: number };
+      /** moving prop: whole turns it spins (tumbles) over the move, + = clockwise */
+      spin?: number;
       /** red dashes left along the travelled path */
       trail?: boolean;
       /** hidden from this anchor on (picked up, eaten) */

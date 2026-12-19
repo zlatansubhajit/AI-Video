@@ -37,6 +37,9 @@ they act, and every action lands on a word.
 | whip to a new subject | 5-8 | 20-60 degrees | in-out, with directional blur |
 | crane / fly-over link between places | 30-45 | 5-20 m | front-loaded |
 
+- The drift orbits the camera target. On a wide, aim at a point near the cast (on the same view line), not at the back wall,
+  or a few degrees of ARC slide the foreground character out of the frame.
+
 **Long holds in a small room** (indian_mom_6am): `HOLD_PUSH` 0.004 halves the camera distance in about 6 s. People near the lens slide
 out of a wide and the camera can pass through a wall. Split a hold over 3 s with a glide on a key word, and drop the push to
 0.0008-0.002 there. Put the target between the people so the orbit swings them inward, not out. A prop held beside a door

@@ -35,7 +35,7 @@ const edgeMask = (fx: number, fy: number) =>
   });
 
 /** a soft-edged ground decal: map tiled every `rep` metres, mask on the second uv set */
-const decal = (map: THREE.Texture | null, color: string, w: number, d: number, rep: number, fx: number, fy: number, x: number, y: number, z: number, opacity = 1, order = 0) => {
+export const decal = (map: THREE.Texture | null, color: string, w: number, d: number, rep: number, fx: number, fy: number, x: number, y: number, z: number, opacity = 1, order = 0) => {
   const g = new THREE.PlaneGeometry(w, d);
   const uv = g.attributes.uv as THREE.BufferAttribute;
   const a = new Float32Array(uv.count * 2);
@@ -337,7 +337,7 @@ const tufts = (mat: THREE.Material, pts: [number, number][], r: R, scale: [numbe
 type TreeOpts = { h: number; r0: number; lean: [number, number]; tips: number; spread: number; blobs: number; cards: number; kind: "neem" | "peepal"; tint: string[]; blobTint: string[]; cardSize: number; seed: number; /** cards darker low and inside, lit on top (no blobs behind them) */ shade?: boolean };
 
 /** a tree pivoting at its foot; the crown group pivots at the fork, so the crown flutters on its own */
-const buildTree = (mats: Mats, o: TreeOpts) => {
+export const buildTree = (mats: Mats, o: TreeOpts) => {
   const r = rng(o.seed);
   const root = new THREE.Group();
   const bk = barkTex();

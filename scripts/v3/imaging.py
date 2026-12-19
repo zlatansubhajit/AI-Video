@@ -41,6 +41,17 @@ def key_alpha(rgba):
     return rgba, "keyed", bg
 
 
+def unspark(rgb):
+    """Paint out the generator's translucent sparkle mark (two known spots near the bottom-right corner, by canvas size) where it lies over a key colour."""
+    h, w = rgb.shape[:2]
+    yy, xx = np.mgrid[:h, :w]
+    disc = np.any([(xx - x * w) ** 2 + (yy - y * h) ** 2 < (0.04 * w) ** 2 for x, y in ((0.875, 0.832), (0.945, 0.945))], axis=0)
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    keyish = np.maximum(np.minimum(r, b) - g, np.minimum(g, b) - r) > 40
+    rgb[disc & keyish] = (255, 0, 255)
+    return rgb
+
+
 def drop_specks(rgba, min_frac=0.002):
     """Zero out connected components smaller than min_frac of the largest."""
     mask = rgba[..., 3] > 25

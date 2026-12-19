@@ -50,6 +50,7 @@ assets_src/**/_jpg_originals/
 # request.json, overrides.json, and the small timing files public/audio/<slug>_{timeline,words,env,align}.json
 # that the episode imports at compile time. The shared library (assets_src/v4/lib, public/assets/v3/lib) is tracked.
 assets_src/v4/*/raw/
+assets_src/v4/*/voice_user/
 !assets_src/v4/lib/raw/
 assets_src/v4/*/thumbnail*
 public/assets/v3/*/

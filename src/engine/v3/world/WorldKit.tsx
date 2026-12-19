@@ -43,14 +43,15 @@ import { buildVault } from "./Vault";
 import { buildGetawayVan } from "./GetawayVan";
 import { buildDesert } from "./Desert";
 import { buildPhulera } from "./Phulera";
+import { buildHaveli } from "./Haveli";
 import { buildFlatStage } from "./FlatStage";
 import { buildInterrogationRoom } from "./InterrogationRoom";
 
-export type LocationId = "casino_booth" | "casino_doors" | "vault" | "vault_replica" | "getaway_van" | "farm" | "porch" | "macro_ground" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "bank_lobby_b" | "fbi_office" | "mailroom" | "plane_cabin" | "cockpit" | "cliff_top" | "city_wall" | "city_plain" | "dark_alley" | "village_street" | "tower_base" | "hotel_salon" | "harbour_ny" | "desert" | "phulera" | "interrogation_room" | "bedroom" | "kitchen" | "hallway";
+export type LocationId = "casino_booth" | "casino_doors" | "vault" | "vault_replica" | "getaway_van" | "farm" | "porch" | "macro_ground" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "bank_lobby_b" | "fbi_office" | "mailroom" | "plane_cabin" | "cockpit" | "cliff_top" | "city_wall" | "city_plain" | "dark_alley" | "village_street" | "tower_base" | "hotel_salon" | "harbour_ny" | "desert" | "phulera" | "interrogation_room" | "bedroom" | "kitchen" | "hallway" | "haveli_courtyard";
 
 /** `flat_<name>` is a drawn 2D place (FlatStage.ts) */
-type SetId = `flat_${string}` | "casino" | "vault" | "vault_replica" | "getaway_van" | "farm" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "bank_lobby_b" | "fbi_office" | "mailroom" | "plane_cabin" | "cockpit" | "cliff_top" | "city" | "dark_alley" | "village_street" | "tower_base" | "hotel_salon" | "harbour_ny" | "desert" | "phulera" | "interrogation_room" | "mom_house";
-const OWN_SETS: SetId[] = ["town_square", "macro_tabletop", "mars_surface", "hab_interior", "mission_control", "bank_lobby", "bank_lobby_b", "fbi_office", "mailroom", "plane_cabin", "cockpit", "cliff_top", "city", "dark_alley", "village_street", "casino", "vault", "vault_replica", "getaway_van", "tower_base", "hotel_salon", "harbour_ny", "desert", "phulera", "interrogation_room", "mom_house"];
+type SetId = `flat_${string}` | "casino" | "vault" | "vault_replica" | "getaway_van" | "farm" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "bank_lobby_b" | "fbi_office" | "mailroom" | "plane_cabin" | "cockpit" | "cliff_top" | "city" | "dark_alley" | "village_street" | "tower_base" | "hotel_salon" | "harbour_ny" | "desert" | "phulera" | "interrogation_room" | "mom_house" | "haveli_courtyard";
+const OWN_SETS: SetId[] = ["town_square", "macro_tabletop", "mars_surface", "hab_interior", "mission_control", "bank_lobby", "bank_lobby_b", "fbi_office", "mailroom", "plane_cabin", "cockpit", "cliff_top", "city", "dark_alley", "village_street", "casino", "vault", "vault_replica", "getaway_van", "tower_base", "hotel_salon", "harbour_ny", "desert", "phulera", "interrogation_room", "mom_house", "haveli_courtyard"];
 SET_MODELS.village_street = VILLAGE_MODELS;
 
 /** library cards a set draws itself (preloaded with the episode textures) */
@@ -222,6 +223,7 @@ const buildSet = (mats: Mats, id: string, opts: LocationOpts): Piece => {
   if (set === "getaway_van") return buildGetawayVan(mats);
   if (set === "desert") return buildDesert(mats);
   if (set === "phulera") return buildPhulera(mats);
+  if (set === "haveli_courtyard") return buildHaveli(mats);
   if (set === "interrogation_room") return buildInterrogationRoom(mats);
   if (set === "mom_house") return buildMomHouse(mats);
   return buildFarm(mats, opts);

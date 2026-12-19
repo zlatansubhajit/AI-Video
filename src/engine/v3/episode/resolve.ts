@@ -66,6 +66,8 @@ export type ResolvedActor = {
   /** extras drawn on the head (undefined = the cast's own) */
   extras: [number, string[] | undefined][];
   hatOff: [number, boolean][];
+  /** hat art swapped in (null = the card's own) */
+  hat: [number, string | null][];
   carry: [number, boolean][];
   visible: [number, boolean][];
   /** lip-sync mouth per global frame (null = not speaking; REST around the lines) */
@@ -194,7 +196,7 @@ const resolveActor = (def: EpisodeV3Def, actor: ActorDef, span: TimelineShot, at
   const out: ResolvedActor = {
     def: actor, id: actor.id, character,
     start: placeOf(actor.at, holes, first, where),
-    segments: [], motions: [], expr: [], facing: [], view: [], look: [], prop: [], mask: [], extras: [], hatOff: [], carry: [], visible: [],
+    segments: [], motions: [], expr: [], facing: [], view: [], look: [], prop: [], mask: [], extras: [], hatOff: [], hat: [], carry: [], visible: [],
     talk: null, spoken: [],
     parts: emptyParts(),
     seed: actor.seed ?? [...actor.id].reduce((s, c) => (s * 31 + c.charCodeAt(0)) % 9973, 7) + index,
@@ -252,6 +254,7 @@ const resolveActor = (def: EpisodeV3Def, actor: ActorDef, span: TimelineShot, at
     if (k.mask !== undefined || initial) out.mask.push([frame, k.mask ?? !!character.mask]);
     if (k.extras !== undefined || initial) out.extras.push([frame, k.extras]);
     if (k.hatOff !== undefined || initial) out.hatOff.push([frame, k.hatOff ?? false]);
+    if (k.hat !== undefined || initial) out.hat.push([frame, k.hat ?? null]);
     if (k.carry !== undefined || initial) out.carry.push([frame, !!k.carry]);
     if (k.visible !== undefined || initial) out.visible.push([frame, k.visible ?? true]);
     // part keys: the initial values hold from the start; later keys arrive at their frame
@@ -440,7 +443,7 @@ export const resolveEpisode = (def: EpisodeV3Def): ResolvedEpisode => {
           r.path = [r.at, ...(o.via ?? []).map((x) => placeOf(x, holes, 0, where)), r.to];
         }
       }
-      if (["spice_heap", "qualis", "harvester", "bunker", "door_fly", "worm_chair", "worm_rise"].includes(o.type)) {
+      if (["spice_heap", "qualis", "harvester", "bunker", "door_fly", "worm_chair", "worm_rise", "apparate", "flying_carpet"].includes(o.type)) {
         // every anchor field (a string, or a list of strings: sniffAt -> sniffAt0, sniffAt1 ...) to a global frame
         const fr: Record<string, number> = { ...r.fr };
         for (const [k, a] of Object.entries(o)) {
@@ -453,11 +456,13 @@ export const resolveEpisode = (def: EpisodeV3Def): ResolvedEpisode => {
           r.to = placeOf(pl.to, holes, 0, where);
           r.path = [r.at, ...(pl.via ?? []).map((x) => placeOf(x, holes, 0, where)), r.to];
         }
+        if (o.type === "apparate") { fr.from ??= span.start; fr.until ??= span.end; }
         r.fr = fr;
       }
       if (o.type === "portal" || o.type === "beam") {
         const fr: Record<string, number> = {};
-        for (const k of ["openAt", "closeAt", "glowFrom", "chargeFrom", "from", "until", "turnAt"] as const) { const a = (o as Record<string, unknown>)[k]; if (typeof a === "string") fr[k] = at(a, span, where); }
+        for (const k of ["openAt", "closeAt", "glowFrom", "chargeFrom", "from", "until", "turnAt", "fizzleAt"] as const) { const a = (o as Record<string, unknown>)[k]; if (typeof a === "string") fr[k] = at(a, span, where); }
+        if (o.type === "beam" && o.aim) r.to = placeOf(o.aim, holes, 0, where);
         r.fr = fr;
       }
       if (o.type === "flame") {

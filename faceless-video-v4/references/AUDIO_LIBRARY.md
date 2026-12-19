@@ -244,3 +244,40 @@ Where the files live (git-ignored: the user's audio stays on disk; this catalog 
 | `snore_light_1` | 3.6 s | earshot `snore/person`: a shorter, lighter snore, peak at 0.9 s (a second sleeper; vary 1-2) | indian_mom_6am_v2 |
 | `snore_light_2` | 3.6 s | earshot `snore/person`: a second light snore | indian_mom_6am_v2 |
 | `bed_creak` | 0.7 s | earshot `bed/creak`: a bed creaks as someone sits up | indian_mom_6am_v2 |
+| `amb_indian_street` | 19.7 s | earshot recipe `amb_street`: a far Indian street, low-passed city traffic with a motorcycle passing; a loopable bed | voldemort_in_mirzapur |
+| `magic_apparate` | 2.3 s | earshot recipe `apparate`: a sharp crack and a heavy puff of air (thunder crack + big explosion + gust + heavy land) | voldemort_in_mirzapur |
+| `magic_beam` | 2.3 s | earshot recipe `beam`: a huge electric spell blast (big explosion + pitched-down zap + laser beam + thunder crack) | voldemort_in_mirzapur |
+| `energy_crackle` | 5.7 s | earshot recipe `crackle`: electricity crackling under a beam (laser beam + vinyl crackle, high-passed); an ambience bed | voldemort_in_mirzapur |
+| `spell_fizzle` | 0.7 s | earshot recipe `fizzle`: a tiny pathetic fizzle puff (falling air + air shine) | voldemort_in_mirzapur |
+| `smoke_whirl` | 3.8 s | earshot recipe `smoke_whirl`: a low dark airy whirl of wind (gale + mountain wind, low-passed) | voldemort_in_mirzapur |
+| `wand_swish` | 0.3 s | earshot `whoosh/fast`: a fast crisp whoosh of a stick cutting the air | voldemort_in_mirzapur |
+| `cloth_sweep` | 0.4 s | earshot `whoosh/cloth`: a flag of cloth flapping once, a robe sweep | voldemort_in_mirzapur |
+| `wind_gust_big` | 1.9 s | earshot recipe `gust`: a wind gust (big whoosh gust + open wind tail) | voldemort_in_mirzapur |
+| `pigeons_takeoff` | 1.2 s | earshot recipe `pigeons`: pigeons flutter, four wing flaps layered | voldemort_in_mirzapur |
+| `owl_flap` | 0.9 s | earshot recipe `owl_flap`: an owl flaps in (one wing flap, pitched down) | voldemort_in_mirzapur |
+| `owl_hoot` | 1.1 s | earshot `owl/hoot`: an owl hooting once | voldemort_in_mirzapur |
+| `parchment_unfold` | 0.5 s | earshot `paper/page`: a page turned, a papery swish and flap | voldemort_in_mirzapur |
+| `paper_snap` | 0.4 s | earshot `paper/card`: a playing-card flick and flat slap, a paper caught in the air | voldemort_in_mirzapur |
+| `step_stone_1` | 0.5 s | earshot `step/stone`: a footstep on stone (vary 1-4) | voldemort_in_mirzapur |
+| `step_stone_2` | 0.5 s | earshot `step/stone`: second stone footstep | voldemort_in_mirzapur |
+| `step_stone_3` | 0.5 s | earshot `step/stone`: third stone footstep | voldemort_in_mirzapur |
+| `step_stone_4` | 0.5 s | earshot `step/stone`: fourth stone footstep | voldemort_in_mirzapur |
+| `water_drop_1` | 0.3 s | earshot `water/drop`: a water drop falling (vary 1-4) | voldemort_in_mirzapur |
+| `water_drop_2` | 0.3 s | earshot `water/drop`: second drop | voldemort_in_mirzapur |
+| `water_drop_3` | 0.3 s | earshot `water/drop`: third drop | voldemort_in_mirzapur |
+| `water_drop_4` | 0.3 s | earshot `water/drop`: fourth drop | voldemort_in_mirzapur |
+| `shiver_jingle` | 0.5 s | earshot recipe `shiver`: a quick nervous rattle (key jingle, pitched up) | voldemort_in_mirzapur |
+| `cloth_pat` | 0.2 s | earshot recipe `hat_pat`: a soft pat on an old felt hat (soft thump + soft land) | voldemort_in_mirzapur |
+| `cup_set_down` | 0.3 s | earshot `cup/set`: a ceramic cup set down | voldemort_in_mirzapur |
+| `glint_ting` | 0.5 s | earshot recipe `ting`: a tiny bright ting (desk bell, +12 semitones) | voldemort_in_mirzapur |
+| `metal_tap` | 0.2 s | earshot recipe `metal_tap`: a steel barrel taps wood (metal hit + soft tap) | voldemort_in_mirzapur |
+| `pistol_cock_standin` | 0.3 s | earshot recipe `cock`: a STAND-IN for a pistol hammer cock, made of two soft clicks, not a real hammer | voldemort_in_mirzapur |
+| `carpet_thump` | 1.5 s | earshot recipe `carpet_thump`: a heavy rolled carpet thumps down (floor drop + soft thump + gust) | voldemort_in_mirzapur |
+| `carpet_unroll` | 1.4 s | earshot recipe `carpet_unroll`: a heavy cloth carpet unrolls (cloth flag + paper rip, low-passed) | voldemort_in_mirzapur |
+| `carpet_rise` | 5.0 s | earshot recipe `carpet_rise`: a soft airy whoosh as the carpet rises (gust + air swell) | voldemort_in_mirzapur |
+| `dumbbell_grab` | 0.6 s | earshot `dumbbell/grab`: a heavy dumbbell picked up | voldemort_in_mirzapur |
+| `swing_throw` | 0.5 s | earshot `swing/heavy`: a low heavy whoosh of a club swung through the air | voldemort_in_mirzapur |
+| `spin_whoop` | 2.7 s | earshot recipe `spin_whoop`: a heavy object tumbling through the air (five heavy swings in a row) | voldemort_in_mirzapur |
+| `clang_bell_comic` | 3.6 s | earshot recipe `clang`: a big bright comic metal clang with a ringing tail (metal hit + bell -7 st + gong + dumbbell place) | voldemort_in_mirzapur |
+| `body_thud` | 1.7 s | earshot recipe `body_thud`: a man drops onto stone with a puff of dust | voldemort_in_mirzapur |
+| `metal_roll_stone` | 1.6 s | earshot recipe `roll_stone`: a dumbbell lands and rolls on stone | voldemort_in_mirzapur |
