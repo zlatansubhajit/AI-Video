@@ -309,6 +309,12 @@ parts of a new character are drawn in code, in the episode's `assets_src/v4/<slu
 Run `python3 assets_src/v4/<slug>/draw_parts.py assets_src/v4/<slug>/parts`, then `compose_card.py make --slug <slug>`.
 Generated parts stay for what is hard to draw (creatures, realistic props).
 
+- a back view for over-the-shoulder frames: `torsoBack` in the recipe (a second torso drawing on the same outline); the key
+  `view: "back"` then shows it. Only for a bald head (the head is the same from both sides). Cards always face the lens, so
+  keep the camera on one side of the action and turn the character, never the camera.
+- a hat with its own face: draw the hat once per face on one silhouette, give each a recipe, and swap with the key
+  `hat: "<id>__hat"`; talk = wide / half-open art from the loudness in `_env.json` (voldemort_in_mirzapur `hatTalk`).
+
 ### The channel mascot
 
 `mascot` (assets_src/v4/light_demo: recipes.json, draw_parts.py): Paul Atreides' hair (`hair_wavy_paul`, built

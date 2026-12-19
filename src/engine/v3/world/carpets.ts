@@ -4,10 +4,10 @@ import { canvasTexture, rng } from "./materials";
 const TAU = Math.PI * 2;
 export type CarpetColors = { field: string; border: string; gold: string; dark: string };
 export const CARPETS: CarpetColors[] = [
-  { field: "#a3222c", border: "#1f2f66", gold: "#e9b44a", dark: "#5c0f1c" },
-  { field: "#24397a", border: "#8e1f2b", gold: "#f0c768", dark: "#141f48" },
-  { field: "#d9822b", border: "#7c1c2c", gold: "#f7dc98", dark: "#8a3f14" },
-  { field: "#1f6b5c", border: "#8f2433", gold: "#ecc15c", dark: "#0f3a34" },
+  { field: "#96323a", border: "#2b3a66", gold: "#e9b44a", dark: "#5c0f1c" },
+  { field: "#33487c", border: "#86303a", gold: "#f0c768", dark: "#141f48" },
+  { field: "#cc8a4c", border: "#742a37", gold: "#f7dc98", dark: "#8a3f14" },
+  { field: "#34695d", border: "#86333f", gold: "#ecc15c", dark: "#0f3a34" },
 ];
 
 /** 512 x 768: fringe, a border of rosettes, a field with a medallion, corner pieces and small flowers */

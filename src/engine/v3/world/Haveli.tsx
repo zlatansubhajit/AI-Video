@@ -98,7 +98,7 @@ export const buildHaveli = (mats: Mats): Piece => {
   const r = rng(77);
   const plaster = (tint: string) => mats.textured("tex_plaster_white", tint);
   // lime-washed cream walls, a faded turquoise room behind the arches, rose sandstone trims: the low sun brings the orange (WORLD.md "the light carries the hue")
-  const cream = plaster("#f6ecc9"), upper = plaster("#f8f1d8"), teal = plaster("#86cfc4"), stoneM = plaster("#dcbd98"), stoneD = plaster("#a5806e");
+  const cream = plaster("#f4ecd2"), upper = plaster("#f8f1d8"), teal = plaster("#86cfc4"), stoneM = plaster("#dcbd98"), stoneD = plaster("#a5806e");
   const wood = mats.textured("tex_wood_planks", "#8a5230"), woodD = mats.textured("tex_wood_planks", "#5d3220"), woodL = mats.textured("tex_wood_planks", "#b0713f");
   const brass = mats.flat("#d9a441", { roughness: 0.35, metalness: 0.55 }), iron = mats.flat("#3a3840", { roughness: 0.5, metalness: 0.5 });
   const steel = mats.flat("#b9bec8", { roughness: 0.35, metalness: 0.6 }), rubber = mats.flat("#26262e", { roughness: 0.8 });

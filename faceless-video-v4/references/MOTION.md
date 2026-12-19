@@ -37,6 +37,8 @@ they act, and every action lands on a word.
 | whip to a new subject | 5-8 | 20-60 degrees | in-out, with directional blur |
 | crane / fly-over link between places | 30-45 | 5-20 m | front-loaded |
 
+- The drift orbits the camera target. On a wide, aim at a point near the cast (on the same view line), not at the back wall,
+  or a few degrees of ARC slide the foreground character out of the frame.
 - Parallax sells depth: put something in the foreground (rock, goblet, grass, shoulder) and arc or slide past it.
 - **Clear sightlines (zero wall-clipping):** Every camera path (`GLIDE`, `ARC`, `crane`) must keep an
   unobstructed line of sight to the speaking/subject character on every frame. Never sweep the camera through

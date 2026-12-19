@@ -31,7 +31,7 @@ export type ResolvedMove = Timing &
     | { type: "DRIFT"; offset: V3 }
     /** reframe inside a setup (MOTION.md): position, target and lens travel together; `arc` bows the path
      *  sideways by that many metres (+ = camera right) for parallax */
-    | { type: "GLIDE"; to: Pose; ease?: "inout" | "out" | "in"; arc?: number }
+    | { type: "GLIDE"; to: Pose; /** linear: keeps pace with a thrown prop on a linear path */ ease?: "inout" | "out" | "in" | "linear"; arc?: number }
     /** slow orbit about the current target, degrees (+ = camera moves right); applied on top of every move */
     | { type: "ARC"; deg: number }
     /** low rumble: 3 sines at 7-13 Hz across the view; `amp` = fraction of frame width (max 0.012); `ramp` grows it 0 -> amp over the move */
@@ -172,7 +172,7 @@ const apply = (s: CameraState, m: ResolvedMove, env: Env) => {
     }
     case "GLIDE": {
       if (t <= 0) break;
-      const k = m.ease === "out" ? easeOutCubic(u) : m.ease === "in" ? u * u * u : smootherstep(u);
+      const k = m.ease === "out" ? easeOutCubic(u) : m.ease === "in" ? u * u * u : m.ease === "linear" ? u : smootherstep(u);
       if (m.to.pos) {
         const a = s.pos.clone(), b = v(m.to.pos);
         const p = a.clone().lerp(b, k);
