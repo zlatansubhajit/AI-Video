@@ -153,25 +153,25 @@ Depth: foreground brass water pot and marigold string on the bottom edge; the Da
 #### Beats
 | at | s | track | beat |
 |---|---|---|---|
-| +0 | | CAM | high wide over the courtyard, gate board passing below the lens, slow arc right |
-| +0 | | ENV | marigolds sway; pigeons on the gallery rail; dust motes in the light shaft |
-| +0 | | VFX | black smoke column swirling at apparate_spot (the S05 landing burst still clearing) |
-| +0 | | dark_lord.body | crouched in the smoke, wand hand low |
-| w5-2 | | dark_lord.body | rises out of the crouch 8f (gesture), overshoot up 2f, settles |
-| w5-1 | | SFX | crack |
-| w5 | | VFX | smoke bursts outward, dust ring across the flags |
-| w5 | | CAM | CRANE_DOWN about 60f, front-loaded, landing on an MCU of his face and bald dome 1f before "No" |
-| w8-2 | | dark_lord.brows | smug: one brow up, chin lifts 6 degrees |
-| w14 | | VFX | small glint rolls over the bald dome on "no hair" |
-| w16-2 | | dark_lord.head | turns left (turn -0.6) 6f, wand up like a dowsing rod |
-| w18-2 | | dark_lord.head | turns right (turn 0.6) 6f |
-| w20-2 | | dark_lord.eyes | skeptical, eyes narrow toward screen right |
-| w20 | | ENV | gust: marigolds lift, pigeons flutter on the rail |
-| w20 | | CAM | GLIDE 30f in-out, arc 1.2 m, orbit behind his left shoulder onto the trio |
-| w22+6 | | guddu.head | slow 10-degree tilt, eyes on the wizard (listener) |
-| w23 | | kaleen.prop | lowers the cup 6f, eyes up over the rim |
-| w24-2 | | munna.brows | one brow up, smirk holds |
-| w24-2 | | dark_lord.eyes | small_surprise: eyes widen at the three of them |
+| +0 | 0.00 | CAM | high wide over the courtyard, gate board passing below the lens, slow arc right |
+| +0 | 0.00 | ENV | marigolds sway; pigeons on the gallery rail; dust motes in the light shaft |
+| +0 | 0.00 | VFX | black smoke column swirling at apparate_spot (the S05 landing burst still clearing) |
+| +0 | 0.00 | dark_lord.body | crouched in the smoke, wand hand low |
+| w5-2 | 1.17 | dark_lord.body | rises out of the crouch 8f (gesture), overshoot up 2f, settles |
+| w5-1 | 1.20 | SFX | crack |
+| w5 | 1.23 | VFX | smoke bursts outward, dust ring across the flags |
+| w5 | 1.23 | CAM | CRANE_DOWN about 60f, front-loaded, landing on an MCU of his face and bald dome 1f before "No" |
+| w8-2 | 1.93 | dark_lord.brows | smug: one brow up, chin lifts 6 degrees |
+| w14 | 4.00 | VFX | small glint rolls over the bald dome on "no hair" |
+| w16-2 | 4.70 | dark_lord.head | turns left (turn -0.6) 6f, wand up like a dowsing rod |
+| w18-2 | 5.07 | dark_lord.head | turns right (turn 0.6) 6f |
+| w20-2 | 5.67 | dark_lord.eyes | skeptical, eyes narrow toward screen right |
+| w20 | 5.73 | ENV | gust: marigolds lift, pigeons flutter on the rail |
+| w20 | 5.73 | CAM | GLIDE 30f in-out, arc 1.2 m, orbit behind his left shoulder onto the trio |
+| w22+6 | 6.27 | guddu.head | slow 10-degree tilt, eyes on the wizard (listener) |
+| w23 | 6.33 | kaleen.prop | lowers the cup 6f, eyes up over the rim |
+| w24-2 | 6.53 | munna.brows | one brow up, smirk holds |
+| w24-2 | 6.53 | dark_lord.eyes | small_surprise: eyes widen at the three of them |
 
 ## Shot S02
 Words: w27-w67
@@ -198,38 +198,38 @@ Depth: in the close-up, the Dark Lord's head and wand fill the upper frame with 
 #### Beats
 | at | s | track | beat |
 |---|---|---|---|
-| +0 | | CAM | low-angle MCU of the Dark Lord, arches above him, slow arc left |
-| +0 | | guddu.body | standing still, katta at his hip, hands low |
-| w28-3 | | dark_lord.hand_f | wand dips 3f, then rises overhead 6f (gesture), overshoot 2f |
-| w28 | | dark_lord.body | leans back 10 degrees |
-| w32-2 | | dark_lord.eyes | angry_yell: brows slam down, steam puff |
-| w32 | | VFX | green glow charging on the wand tip |
-| w33-7 | | CAM | SNAP_IN 6f ease-out to fov 24, ends 1f before "Avada" |
-| w33-2 | | dark_lord.body | snaps forward 30 degrees into the lens (lean + head.tilt, snap 2f), holds with a 4-degree drift |
-| w34-1 | | dark_lord.hand_f | thrusts the wand forward 4f |
-| w34 | | VFX | beam fires: huge green beam, lightning crawling along it, green flash on the flags and walls |
-| w34 | | LIGHT | green wand-tip lamp floods the courtyard (rises 4f) |
-| w34 | | ENV | gust: marigolds blown flat, pigeons burst off the rail |
-| w35 | | CAM | GLIDE 28f in-out, arc 0.8 m, riding the beam out to a wide profile two-shot |
-| w44 | | guddu.eyes | locked open; blink disabled until w52 |
-| w45 | | VFX | beam thins to a thread over 6f |
-| w47-21 | | CAM | GLIDE 20f in-out to over the Dark Lord's shoulder onto Guddu MCU |
-| w47-2 | | dark_lord.eyes | shock: eyes snap wide |
-| w48 | | VFX | tiny green puff on Guddu's vest; the beam is gone |
-| w48 | | LIGHT | green lamp dies 6f, golden again |
-| w48+6 | | munna.mouth | grin_teeth (listener reacts, background) |
-| w51-2 | | guddu.hand_b | draws the katta from his hip to chest height 6f (gesture) |
-| w52-3 | | guddu.hand_f | pulls the hammer back 3f; click lands on "cocks" |
-| w52 | | VFX | small spark at the katta hammer |
-| w52-2 | | dark_lord.eyes | scared, pale tint creeping in |
-| w56-2 | | guddu.brows | smug: one brow up, lids heavy |
-| w58-1 | | guddu.hand_b | taps the wand aside with the barrel 5f; the wand tip dips 30 degrees |
-| w60+6 | | dark_lord.body | shrinks back 8 degrees (listener reacts) |
-| w62 | | guddu.head | tilts 7 degrees on "rakho", holds |
-| w65-9 | | CAM | GLIDE 8f ease-out push to fov 26, ends 1f before "bhaukaal" |
-| w65-2 | | guddu.brows | determined: brows down, head level |
-| w65-2 | | dark_lord.eyes | scared: double-take wobble 8 degrees each way |
-| end-4 | | OUT | hard cut (new subject: the owl) |
+| +0 | 8.20 | CAM | low-angle MCU of the Dark Lord, arches above him, slow arc left |
+| +0 | 8.20 | guddu.body | standing still, katta at his hip, hands low |
+| w28-3 | 8.27 | dark_lord.hand_f | wand dips 3f, then rises overhead 6f (gesture), overshoot 2f |
+| w28 | 8.37 | dark_lord.body | leans back 10 degrees |
+| w32-2 | 9.13 | dark_lord.eyes | angry_yell: brows slam down, steam puff |
+| w32 | 9.20 | VFX | green glow charging on the wand tip |
+| w33-7 | 9.73 | CAM | SNAP_IN 6f ease-out to fov 24, ends 1f before "Avada" |
+| w33-2 | 9.90 | dark_lord.body | snaps forward 30 degrees into the lens (lean + head.tilt, snap 2f), holds with a 4-degree drift |
+| w34-1 | 10.23 | dark_lord.hand_f | thrusts the wand forward 4f |
+| w34 | 10.27 | VFX | beam fires: huge green beam, lightning crawling along it, green flash on the flags and walls |
+| w34 | 10.27 | LIGHT | green wand-tip lamp floods the courtyard (rises 4f) |
+| w34 | 10.27 | ENV | gust: marigolds blown flat, pigeons burst off the rail |
+| w35 | 11.17 | CAM | GLIDE 28f in-out, arc 0.8 m, riding the beam out to a wide profile two-shot |
+| w44 | 13.57 | guddu.eyes | locked open; blink disabled until w52 |
+| w45 | 13.87 | VFX | beam thins to a thread over 6f |
+| w47-21 | 14.03 | CAM | GLIDE 20f in-out to over the Dark Lord's shoulder onto Guddu MCU |
+| w47-2 | 14.67 | dark_lord.eyes | shock: eyes snap wide |
+| w48 | 15.00 | VFX | tiny green puff on Guddu's vest; the beam is gone |
+| w48 | 15.00 | LIGHT | green lamp dies 6f, golden again |
+| w48+6 | 15.20 | munna.mouth | grin_teeth (listener reacts, background) |
+| w51-2 | 15.93 | guddu.hand_b | draws the katta from his hip to chest height 6f (gesture) |
+| w52-3 | 16.00 | guddu.hand_f | pulls the hammer back 3f; click lands on "cocks" |
+| w52 | 16.10 | VFX | small spark at the katta hammer |
+| w52-2 | 16.03 | dark_lord.eyes | scared, pale tint creeping in |
+| w56-2 | 17.13 | guddu.brows | smug: one brow up, lids heavy |
+| w58-1 | 17.53 | guddu.hand_b | taps the wand aside with the barrel 5f; the wand tip dips 30 degrees |
+| w60+6 | 18.13 | dark_lord.body | shrinks back 8 degrees (listener reacts) |
+| w62 | 18.37 | guddu.head | tilts 7 degrees on "rakho", holds |
+| w65-9 | 18.97 | CAM | GLIDE 8f ease-out push to fov 26, ends 1f before "bhaukaal" |
+| w65-2 | 19.20 | guddu.brows | determined: brows down, head level |
+| w65-2 | 19.20 | dark_lord.eyes | scared: double-take wobble 8 degrees each way |
+| end-4 | 19.90 | OUT | hard cut (new subject: the owl) |
 
 ## Shot S03
 Words: w68-w111
@@ -255,35 +255,35 @@ Depth: the gallery rail and jali shutters fill the top third for the owl; the in
 #### Beats
 | at | s | track | beat |
 |---|---|---|---|
-| +0 | | CAM | MS of the Dark Lord looking up; FOLLOW the owl across the gallery, slow arc right |
-| +0 | | SFX | wingbeats |
-| w68-2 | | dark_lord.hand_b | takes the wand into his back hand 6f; front hand free |
-| w68 | | guddu.hand_b | lowers the katta and tucks it at his hip 8f, then walks toward the gym |
-| w69-2 | | dark_lord.head | tilts back 15 degrees, eyes up at the owl |
-| w70-1 | | VFX | the letter tumbles from the owl's feet |
-| w70+8 | | dark_lord.hand_f | reaches up 6f and catches the letter; recoil down 4f |
-| w72-2 | | dark_lord.body | action hold: the letter up at reading height, leans 15 forward; expr curious |
-| w73-23 | | CAM | GLIDE 22f in-out down onto the letter (insert) |
-| w77-2 | | dark_lord.prop | the letter tips toward the lens 6f so both crosses read |
-| w78-2 | | dark_lord.brows | skeptical: one brow up |
-| w79 | | VFX | red flash pulse on cross 1 |
-| w85 | | VFX | red flash pulse on cross 2 |
-| w86-2 | | dark_lord.eyes | shock: eyes snap wide |
-| w88-7 | | CAM | QUICK_PAN 6f whip to Munna on the pillar, blurred |
-| w93-2 | | munna.brows | scheming: sly lids, one brow up |
-| w95-1 | | munna.hand_f | flicks the hat's brim like a cap 5f (gesture), settles back down by w97 |
-| w99-21 | | CAM | GLIDE 20f in-out in on the hat (MCU) |
-| w100-2 | | munna.eyes | roll up toward the hat |
-| w100 | | munna.head | the hat's crease eyes look down into his head; its tip bends over 8f |
-| w103-2 | | munna.head | the hat sweats: drops flick off, it trembles 2f jitter |
-| w104+6 | | guddu.body | arrives at the gym rack, picks up nothing yet (background) |
-| w106 | | munna.head | the hat's brim mouth gapes open |
-| w107 | | munna.head | the hat yells w107-w111, lip-synced (Engine needs 4); Munna's own mouth stays shut |
-| w109-7 | | CAM | SNAP_IN 6f ease-out to fov 22, ends 1f before "MIRZAPUR" |
-| w109 | | ENV | gust: marigolds and Munna's hair blow back |
-| w109 | | VFX | golden flash ring around the hat |
-| w109+6 | | munna.eyes | yell_happy: eyes wide, big laugh (listener reacts to his own hat) |
-| end-4 | | OUT | hard cut (the boss) |
+| +0 | 20.03 | CAM | MS of the Dark Lord looking up; FOLLOW the owl across the gallery, slow arc right |
+| +0 | 20.03 | SFX | wingbeats |
+| w68-2 | 20.03 | dark_lord.hand_b | takes the wand into his back hand 6f; front hand free |
+| w68 | 20.10 | guddu.hand_b | lowers the katta and tucks it at his hip 8f, then walks toward the gym |
+| w69-2 | 20.13 | dark_lord.head | tilts back 15 degrees, eyes up at the owl |
+| w70-1 | 20.40 | VFX | the letter tumbles from the owl's feet |
+| w70+8 | 20.70 | dark_lord.hand_f | reaches up 6f and catches the letter; recoil down 4f |
+| w72-2 | 20.73 | dark_lord.body | action hold: the letter up at reading height, leans 15 forward; expr curious |
+| w73-23 | 20.27 | CAM | GLIDE 22f in-out down onto the letter (insert) |
+| w77-2 | 21.83 | dark_lord.prop | the letter tips toward the lens 6f so both crosses read |
+| w78-2 | 22.50 | dark_lord.brows | skeptical: one brow up |
+| w79 | 22.73 | VFX | red flash pulse on cross 1 |
+| w85 | 24.30 | VFX | red flash pulse on cross 2 |
+| w86-2 | 24.40 | dark_lord.eyes | shock: eyes snap wide |
+| w88-7 | 24.93 | CAM | QUICK_PAN 6f whip to Munna on the pillar, blurred |
+| w93-2 | 26.27 | munna.brows | scheming: sly lids, one brow up |
+| w95-1 | 27.00 | munna.hand_f | flicks the hat's brim like a cap 5f (gesture), settles back down by w97 |
+| w99-21 | 27.17 | CAM | GLIDE 20f in-out in on the hat (MCU) |
+| w100-2 | 28.00 | munna.eyes | roll up toward the hat |
+| w100 | 28.07 | munna.head | the hat's crease eyes look down into his head; its tip bends over 8f |
+| w103-2 | 28.73 | munna.head | the hat sweats: drops flick off, it trembles 2f jitter |
+| w104+6 | 29.20 | guddu.body | arrives at the gym rack, picks up nothing yet (background) |
+| w106 | 29.67 | munna.head | the hat's brim mouth gapes open |
+| w107 | 30.23 | munna.head | the hat yells w107-w111, lip-synced (Engine needs 4); Munna's own mouth stays shut |
+| w109-7 | 31.17 | CAM | SNAP_IN 6f ease-out to fov 22, ends 1f before "MIRZAPUR" |
+| w109 | 31.40 | ENV | gust: marigolds and Munna's hair blow back |
+| w109 | 31.40 | VFX | golden flash ring around the hat |
+| w109+6 | 31.60 | munna.eyes | yell_happy: eyes wide, big laugh (listener reacts to his own hat) |
+| end-4 | 32.40 | OUT | hard cut (the boss) |
 
 ## Shot S04
 Words: w112-w143
@@ -310,29 +310,29 @@ Depth: the armchair's carved arm and the tea cup in the foreground of the over-t
 #### Beats
 | at | s | track | beat |
 |---|---|---|---|
-| +0 | | CAM | MS of Kaleen in the armchair under the arch, light shaft on him, slow arc left |
-| +0 | | kaleen.body | seated still, cup at chest height |
-| w112 | | LIGHT | fade to golden_drama over 30f |
-| w115-8 | | kaleen.hand_f | brings the cup to his lips 8f; sip lands on "sips" |
-| w115+6 | | kaleen.hand_f | lowers the cup 6f |
-| w118-1 | | kaleen.prop | cup set down on the brass table (clink); hand to the armrest |
-| w118-2 | | kaleen.eyes | open slowly from calm_closed to a level stare (hides behind a blink) |
-| w121-25 | | CAM | GLIDE 24f in-out, arc -1.0 m, over Kaleen's shoulder onto the Dark Lord's head |
-| w122 | | VFX | glint sparkle on the bald dome |
-| w123+4 | | dark_lord.body | shrinks back 6 degrees, eyes darting (listener reacts) |
-| w124 | | LIGHT | vignette 0.7 eases in |
-| w125-19 | | CAM | GLIDE 18f in-out to Kaleen head and shoulders |
-| w125 | | kaleen.head | one slow 6-degree tilt on "Shakti", holds |
-| w128-2 | | kaleen.brows | smug: one brow up, lids heavy, closed side smile between phrases |
-| w130 | | kaleen.eyes | one slow blink |
-| w132 | | CAM | REVEAL_OUT 40f, fast start, long settle, to a wide of the carpet-piled veranda and gallery |
-| w136-2 | | kaleen.hand_f | flicks open toward carpets_r 5f (gesture) |
-| w136 | | VFX | the top carpet unrolls off carpets_r, dust puff |
-| w137-2 | | dark_lord.eyes | small_surprise: eyes huge on the carpet |
-| w138 | | VFX | the carpet rises and hovers 0.6 m over the veranda, slow ripple |
-| w141 | | ENV | gust: tassels swing, marigolds lift |
-| w141+6 | | munna.head | tilts 10 degrees, grinning (listener) |
-| end-4 | | OUT | hard cut (the escape attempt) |
+| +0 | 32.53 | CAM | MS of Kaleen in the armchair under the arch, light shaft on him, slow arc left |
+| +0 | 32.53 | kaleen.body | seated still, cup at chest height |
+| w112 | 32.60 | LIGHT | fade to golden_drama over 30f |
+| w115-8 | 33.20 | kaleen.hand_f | brings the cup to his lips 8f; sip lands on "sips" |
+| w115+6 | 33.67 | kaleen.hand_f | lowers the cup 6f |
+| w118-1 | 34.80 | kaleen.prop | cup set down on the brass table (clink); hand to the armrest |
+| w118-2 | 34.77 | kaleen.eyes | open slowly from calm_closed to a level stare (hides behind a blink) |
+| w121-25 | 34.57 | CAM | GLIDE 24f in-out, arc -1.0 m, over Kaleen's shoulder onto the Dark Lord's head |
+| w122 | 35.53 | VFX | glint sparkle on the bald dome |
+| w123+4 | 36.00 | dark_lord.body | shrinks back 6 degrees, eyes darting (listener reacts) |
+| w124 | 36.17 | LIGHT | vignette 0.7 eases in |
+| w125-19 | 36.07 | CAM | GLIDE 18f in-out to Kaleen head and shoulders |
+| w125 | 36.70 | kaleen.head | one slow 6-degree tilt on "Shakti", holds |
+| w128-2 | 37.80 | kaleen.brows | smug: one brow up, lids heavy, closed side smile between phrases |
+| w130 | 38.30 | kaleen.eyes | one slow blink |
+| w132 | 39.17 | CAM | REVEAL_OUT 40f, fast start, long settle, to a wide of the carpet-piled veranda and gallery |
+| w136-2 | 40.20 | kaleen.hand_f | flicks open toward carpets_r 5f (gesture) |
+| w136 | 40.27 | VFX | the top carpet unrolls off carpets_r, dust puff |
+| w137-2 | 40.73 | dark_lord.eyes | small_surprise: eyes huge on the carpet |
+| w138 | 40.93 | VFX | the carpet rises and hovers 0.6 m over the veranda, slow ripple |
+| w141 | 41.87 | ENV | gust: tassels swing, marigolds lift |
+| w141+6 | 42.07 | munna.head | tilts 10 degrees, grinning (listener) |
+| end-4 | 43.23 | OUT | hard cut (the escape attempt) |
 
 ## Shot S05
 Words: w144-w166
@@ -359,29 +359,29 @@ Depth: the wide keeps the tulsi planter and a dropped letter in the foreground, 
 #### Beats
 | at | s | track | beat |
 |---|---|---|---|
-| +0 | | CAM | wide centred on the Dark Lord, gym corner frame right, slow arc right |
-| w144-2 | | dark_lord.hand_f | opens 3f; the letter falls to the flags |
-| w145-2 | | dark_lord.hand_f | takes the wand and raises it overhead 6f (gesture) |
-| w145 | | VFX | black smoke column starts twisting up around him |
-| w145 | | ENV | gust from the column |
-| w146 | | dark_lord.body | spins: facing flips every 3f, rising 0.8 m over w146-w150 |
-| w147-2 | | dark_lord.eyes | effort: squeezed shut, steam puff |
-| w151-6 | | guddu.hand_f | lifts the dumbbell off the rack 6f |
-| w151-2 | | guddu.eyes | determined |
-| w153-7 | | CAM | QUICK_PAN 6f whip to Guddu, blurred |
-| w153-5 | | guddu.body | winds up: leans back 25 degrees, dumbbell behind his head 4f |
-| w153-1 | | guddu.hand_f | hurls 5f ease-out, leaning forward 35 degrees; follow-through and recoil 4f |
-| w153 | | VFX | the dumbbell flies on an arc toward the column, spinning |
-| w153 | | CAM | FOLLOW the dumbbell back across the courtyard |
-| w159-13 | | CAM | GLIDE 12f ease-out onto the Dark Lord (MS), ends 1f before "Clang" |
-| w159-1 | | VFX | the dumbbell hits the dome: orange-white sparks and a flash; the smoke column collapses |
-| w159 | | dark_lord.head | snaps back 30 degrees 2f; expr ko |
-| w159 | | CAM | shake 8f amp 0.04 |
-| w159+6 | | munna.mouth | yell_happy (background listener) |
-| w160 | | guddu.brows | smug: one brow up, dusts off his hands |
-| w160 | | dark_lord.body | falls straight down 10f |
-| w161 | | LIGHT | fade back to golden over 20f |
-| w161 | | CAM | CRANE_UP 40f to the S01 opening framing (high wide over the courtyard) |
-| w162 | | dark_lord.body | lands on apparate_spot, squash, crouched (the S01 opening pose); expr dizzy |
-| w162 | | VFX | black smoke and dust burst at apparate_spot (matches S01 +0) |
-| w162 | | ENV | gust from the landing |
+| +0 | 43.37 | CAM | wide centred on the Dark Lord, gym corner frame right, slow arc right |
+| w144-2 | 43.37 | dark_lord.hand_f | opens 3f; the letter falls to the flags |
+| w145-2 | 43.43 | dark_lord.hand_f | takes the wand and raises it overhead 6f (gesture) |
+| w145 | 43.50 | VFX | black smoke column starts twisting up around him |
+| w145 | 43.50 | ENV | gust from the column |
+| w146 | 43.67 | dark_lord.body | spins: facing flips every 3f, rising 0.8 m over w146-w150 |
+| w147-2 | 43.73 | dark_lord.eyes | effort: squeezed shut, steam puff |
+| w151-6 | 44.67 | guddu.hand_f | lifts the dumbbell off the rack 6f |
+| w151-2 | 44.80 | guddu.eyes | determined |
+| w153-7 | 44.97 | CAM | QUICK_PAN 6f whip to Guddu, blurred |
+| w153-5 | 45.03 | guddu.body | winds up: leans back 25 degrees, dumbbell behind his head 4f |
+| w153-1 | 45.17 | guddu.hand_f | hurls 5f ease-out, leaning forward 35 degrees; follow-through and recoil 4f |
+| w153 | 45.20 | VFX | the dumbbell flies on an arc toward the column, spinning |
+| w153 | 45.20 | CAM | FOLLOW the dumbbell back across the courtyard |
+| w159-13 | 46.43 | CAM | GLIDE 12f ease-out onto the Dark Lord (MS), ends 1f before "Clang" |
+| w159-1 | 46.83 | VFX | the dumbbell hits the dome: orange-white sparks and a flash; the smoke column collapses |
+| w159 | 46.87 | dark_lord.head | snaps back 30 degrees 2f; expr ko |
+| w159 | 46.87 | CAM | shake 8f amp 0.04 |
+| w159+6 | 47.07 | munna.mouth | yell_happy (background listener) |
+| w160 | 47.40 | guddu.brows | smug: one brow up, dusts off his hands |
+| w160 | 47.40 | dark_lord.body | falls straight down 10f |
+| w161 | 47.43 | LIGHT | fade back to golden over 20f |
+| w161 | 47.43 | CAM | CRANE_UP 40f to the S01 opening framing (high wide over the courtyard) |
+| w162 | 47.63 | dark_lord.body | lands on apparate_spot, squash, crouched (the S01 opening pose); expr dizzy |
+| w162 | 47.63 | VFX | black smoke and dust burst at apparate_spot (matches S01 +0) |
+| w162 | 47.63 | ENV | gust from the landing |
