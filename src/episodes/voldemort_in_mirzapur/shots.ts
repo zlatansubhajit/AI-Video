@@ -20,7 +20,8 @@ const WAND = "prop_wand_pale";
 /** word anchor with a frame offset (anchors cannot chain) */
 const wAt = (w: number, off: number) => `w${w}${off < 0 ? off : `+${off}`}`;
 const onset = (w: number) => Math.round(words[w].start_s * 30);
-const drift = (deg: number, push = 0.0022) => [{ type: "ARC" as const, deg }, { type: "HOLD_PUSH" as const, rate: push }];
+/** the slow drift turns about the camera target, so a wide aims at a point near the cast (same view line), not at the back wall */
+const drift = (deg: number, push = 0.0045) => [{ type: "ARC" as const, deg }, { type: "HOLD_PUSH" as const, rate: push }];
 /** the late-afternoon sun comes over the street wall from behind the camera's left shoulder */
 const SUN = { az: -128, el: 36 }, LOW = { az: -116, el: 21 };
 const OPENING = { pos: [0, 6.8, 10.2] as V3, target: [-0.3, 0.9, 0.3] as V3, fov: 44 };
@@ -60,8 +61,8 @@ export const SHOTS: ShotDef[] = [
       ...OPENING,
       moves: [
         { type: "CRANE_DOWN", at: "w4", dur: 76, to: { pos: [-0.2, 1.45, 4.2], target: [-0.26, 1.42, 1.0], fov: 31 } },
-        { type: "GLIDE", ending: "w22", dur: 26, to: { pos: [-0.1, 3.05, 5.7], target: [0.12, 1.28, -2.4], fov: 47 } },
-        ...drift(9),
+        { type: "GLIDE", ending: "w22", dur: 26, to: { pos: [-0.16, 3.08, 5.9], target: [0.04, 1.8, 0.1], fov: 48 } },
+        ...drift(28, 0.0036),
       ],
     },
     cast: [
@@ -95,16 +96,16 @@ export const SHOTS: ShotDef[] = [
   {
     // he screams the curse into the lens; a huge green beam floods the courtyard, then dies an inch from Guddu, who has
     // not blinked; Guddu strolls up, cocks a katta and taps the wand aside
-    id: "S02", location: "haveli_courtyard", light: "golden", key: SUN, gusts: ["w34+2"], shake: [{ at: "w34", amp: 0.035 }],
+    id: "S02", location: "haveli_courtyard", light: "golden", key: SUN, gusts: ["w34+2"], shake: [{ at: "w34", amp: 0.018 }],
     camera: {
-      pos: [-0.16, 0.95, 3.3], target: [-0.27, 1.55, 1.0], fov: 33,
+      pos: [-0.28, 0.95, 3.45], target: [-0.36, 1.55, 1.0], fov: 34,
       moves: [
-        { type: "SNAP_IN", ending: "w33-1", dur: 7, to: { pos: [0.0, 1.05, 2.9], target: [-0.06, 1.5, 1.0], fov: 31 } },
+        { type: "SNAP_IN", ending: "w33-1", dur: 7, to: { pos: [0.14, 1.05, 3.05], target: [0.13, 1.5, 1.0], fov: 32 } },
         { type: "GLIDE", at: "w34+9", dur: 32, arc: 0.6, to: { pos: [0.5, 1.6, 5.8], target: [0.42, 1.3, 0], fov: 45 } },
         { type: "GLIDE", ending: "w47-1", dur: 24, to: { pos: [0.85, 1.62, 1.65], target: [1.25, 1.5, -1.1], fov: 34 } },
-        { type: "GLIDE", ending: "w53", dur: 26, to: { pos: [0.16, 1.5, 5.3], target: [0.12, 1.3, 0.8], fov: 40 } },
+        { type: "GLIDE", ending: "w53", dur: 26, to: { pos: [0.12, 1.5, 5.4], target: [0.1, 1.3, 0.8], fov: 41 } },
         { type: "GLIDE", ending: "w65-1", dur: 9, ease: "out", to: { pos: [0.3, 1.55, 3.7], target: [0.36, 1.5, 0.7], fov: 32 } },
-        ...drift(-12),
+        ...drift(-50, 0.0026),
       ],
     },
     cast: [
@@ -174,7 +175,7 @@ export const SHOTS: ShotDef[] = [
         { type: "GLIDE", ending: "w88", dur: 9, to: { pos: [-0.85, 1.5, 0.9], target: [-1.22, 1.45, -2.1], fov: 38 } },
         { type: "GLIDE", ending: "w99-1", dur: 22, to: { pos: [-1.18, 1.6, 0.45], target: [-1.4, 1.44, -2.1], fov: 38 } },
         { type: "SNAP_IN", ending: "w109-1", dur: 7, to: { pos: [-1.28, 1.58, 0.1], target: [-1.45, 1.47, -2.1], fov: 38 } },
-        ...drift(12),
+        ...drift(48, 0.003),
       ],
     },
     cast: [
@@ -243,9 +244,9 @@ export const SHOTS: ShotDef[] = [
       pos: [0.22, 1.5, -0.7], target: [0.1, 1.38, -3.9], fov: 37,
       moves: [
         { type: "GLIDE", ending: "w119", dur: 30, arc: -0.5, to: { pos: [-0.1, 2.0, 3.4], target: [-0.2, 1.42, -3.9], fov: 19.5 } },
-        { type: "GLIDE", ending: "w125-1", dur: 24, arc: 0.5, to: { pos: [0.14, 1.66, -1.75], target: [0.05, 1.55, -3.9], fov: 34 } },
-        { type: "REVEAL_OUT", at: "w132-2", dur: 46, to: { pos: [0.25, 2.2, 5.3], target: [0.02, 1.72, -2.8], fov: 46 } },
-        ...drift(-9, 0.0012),
+        { type: "GLIDE", ending: "w125-1", dur: 24, arc: 0.5, to: { pos: [0.02, 1.66, -1.6], target: [-0.06, 1.55, -3.9], fov: 35 } },
+        { type: "REVEAL_OUT", at: "w132-2", dur: 46, to: { pos: [0.2, 2.25, 5.6], target: [0.05, 1.86, -0.8], fov: 47 } },
+        ...drift(-22, 0.003),
       ],
     },
     cast: [
@@ -294,9 +295,9 @@ export const SHOTS: ShotDef[] = [
       pos: [0.15, 1.5, 5.0], target: [-0.08, 1.45, 0.9], fov: 42,
       moves: [
         { type: "GLIDE", ending: "w153-1", dur: 9, to: { pos: [1.55, 1.45, 4.3], target: [3.2, 1.35, 1.4], fov: 42 } },
-        { type: "GLIDE", ending: "w159-2", dur: 44, to: { pos: [0.1, 1.75, 4.5], target: [-0.18, 2.0, 1.0], fov: 41 } },
+        { type: "GLIDE", ending: "w159-2", dur: 46, ease: "linear", to: { pos: [0.1, 1.75, 4.5], target: [-0.18, 2.0, 1.0], fov: 41 } },
         { type: "CRANE_UP", at: "w161", dur: 52, to: OPENING },
-        ...drift(8),
+        ...drift(30),
       ],
     },
     cast: [
@@ -337,8 +338,8 @@ export const SHOTS: ShotDef[] = [
       { type: "prop", id: "prop_letter_rejected", at: [0.2, 0, 1.4], flat: true, from: "w146" },
       { type: "apparate", at: A, from: "w145", until: "w159+9", height: 2.9 },
       { type: "apparate", at: A, from: "w162+2", until: "end+40" },
-      { type: "prop", id: "prop_dumbbell", at: [2.85, 1.75, 1.5], via: [[1.3, 2.95, 1.25]], to: CLANG, from: "w153+9", until: "w159", hideBefore: true, gone: "w159", spin: -2, linear: true, length: 0.42 },
-      { type: "prop", id: "prop_dumbbell", at: CLANG, via: [[0.25, 2.7, 1.25], [0.62, 1.4, 1.5]], to: [0.8, 0.12, 1.7], from: "w159", until: "w160+10", hideBefore: true, spin: 1, linear: true, length: 0.42 },
+      { type: "prop", id: "prop_dumbbell", at: [2.85, 1.75, 1.5], via: [[1.3, 2.55, 1.25]], to: CLANG, from: "w153+9", until: "w159", hideBefore: true, gone: "w159", spin: -2, linear: true, length: 0.52 },
+      { type: "prop", id: "prop_dumbbell", at: CLANG, via: [[0.25, 2.7, 1.25], [0.62, 1.4, 1.5]], to: [0.8, 0.12, 1.7], from: "w159", until: "w160+10", hideBefore: true, spin: 1, linear: true, length: 0.52 },
       { type: "flying_carpet", at: [0.62, 1.08, -4.1], to: H.hover, openAt: "0", riseAt: "20", length: 1.85 },
     ],
     vfx: [

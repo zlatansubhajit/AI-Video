@@ -2,9 +2,9 @@
 <!-- The handoff between sessions. A fresh session reads only this file, then the next phase's section of SKILL.md.
      Keep it under ~40 lines: decisions and open items, not a log. Update it at every STOP and commit. -->
 Branch: video/voldemort_in_mirzapur
-Phase: 6-7, build done, picture QA under way in the same session; sound being made by fv-audio
-Next: when the mix is in, copy it into the slim public folder, bundle, check the repainted walls (vivid share 0.18-0.32, L* p50 48-58), render the draft, camspeed.py and look_metrics.py --camera, then phase 8 (draft to the user). Never re-run synth_voice.py or assets_request.py without --check
-Next session model: Opus, effort high (phase 6)
+Phase: 8, draft review round 1: the draft is with the user (out/voldemort_in_mirzapur_draft.mp4)
+Next: the user's notes on the draft -> phase 8 step 2 (find the cause of each before fixing). On approval: phase 9 (final render). Never re-run synth_voice.py, build_audio.py, or assets_request.py without --check
+Next session model: Opus, effort high (phase 8)
 
 ## Decisions (the user approved these; do not re-ask)
 - Title: Voldemort in Mirzapur (working)
@@ -28,8 +28,9 @@ Next session model: Opus, effort high (phase 6)
 ## Build notes (phase 6)
 - Set src/engine/v3/world/Haveli.tsx, named places HAVELI in anchors.ts; objects apparate and flying_carpet (HaveliObjects.ts); beam got aim / fizzleAt / lamp / hand "tip"; actor key hat (art swap); prop spin; compose torsoBack = back view
 - Changed from the script: over Kaleen's shoulder became over the Dark Lord's bald dome onto Kaleen (cards always face the lens); Guddu walks up to him while cocking the katta; S03 owl drop at w71-w73; no red flashes on the crosses (the letter jolts instead)
-- Helpers: scratch/bundle.sh, scratch/stills.sh <name> <scale> <cols> <frames>, scratch/art.sh; containers vmcpu and vmgpu (docker rm -f them at the end)
-- Sweep 2026-12-19: 113 frames, 0 FAIL
+- Helpers: scratch/bundle.sh (type check + bundle), scratch/stills.sh <name> <scale> <cols> <frames>, scratch/draft.sh (render + measure, 85 s), scratch/art.sh. They need two containers: docker compose run -d --name vmcpu remotion sleep infinity, and the same with --profile gpu, name vmgpu, service remotion-gpu. After a remix copy the mix to /tmp/remotion/pub_voldemort_in_mirzapur/audio/ in the container
+- Sweep 2026-12-19: 113 frames, 0 FAIL (before the last camera changes; 44 frames re-checked after them, 0 FAIL)
+- Draft numbers: 1698 frames, -14.3 LUFS, peak -1.4 dB; L* p50 51.8 (band 48-58), vivid 0.338 (band 0.18-0.32, slightly over: the carpets and the green beam), camera moving 41 % (band 55 %, MISS: more drift pushed the two-shot and the dome out of frame), 3.5 moves per 10 s, 4 cuts
 
 ## Open issues
 - Character voices are my picks in config.json, not heard by the user yet: dark_lord Callum, guddu Viraj (Hindi), hat Danish Khan (Hindi), kaleen Ranbir (Hindi)
