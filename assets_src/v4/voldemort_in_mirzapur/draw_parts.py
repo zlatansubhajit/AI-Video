@@ -91,6 +91,19 @@ def robe_dark_lord(pen):
     pen.poly(torn, (20, 25, 27, 255), 3)                                                         # a frayed hem, painted
 
 
+def robe_dark_lord_back(pen):
+    """the same robe from behind: a collar band, a back seam, long folds"""
+    fill(pen, (38, 46, 46, 255))
+    pen.poly(curve([(90, 20), (110, 96), (CX, 122), (290, 96), (310, 20)], n=50), (56, 68, 66, 255), 4)
+    pen.line(curve([(CX, 124), (CX + 4, 420), (CX, 716)], n=40), 4, (20, 26, 27, 255))
+    for s in BOTH:
+        for x0, x1 in ((150, 160), (104, 108), (62, 50)):
+            pen.line(s(curve([(x0, 190), (x0 - 4, 440), (x1, 716)], n=40)), 4, (20, 26, 27, 255))
+        pen.line(s(curve([(128, 170), (124, 340), (130, 560)], n=40)), 4, (64, 78, 76, 255))
+    torn = [(20, 712)] + [(20 + 24 * k, 712 - (34 if k % 2 else 8) - 6 * (k % 3)) for k in range(1, 15)] + [(380, 712), (380, 740), (20, 740)]
+    pen.poly(torn, (20, 25, 27, 255), 3)
+
+
 def vest_gym_chain(pen):
     fill(pen, (200, 150, 112, 255))                                                              # bare shoulders: his skin
     for s in BOTH:
@@ -229,13 +242,13 @@ def prop(name, paint, diagonal=False):
 
 def wand(pen):
     bone, shade = (236, 228, 204, 255), (196, 182, 150, 255)
-    edge = [(-470, 30), (-380, 24), (-340, 34), (-290, 22), (-120, 19), (-90, 25), (-60, 18), (130, 14), (160, 19), (190, 13), (420, 8), (600, 4)]
+    edge = [(-470, 38), (-380, 34), (-340, 50), (-290, 34), (-120, 31), (-90, 40), (-60, 30), (130, 25), (160, 33), (190, 24), (420, 17), (600, 9)]
     top, low = curve([(x, -h) for x, h in edge], n=160), curve([(x, h) for x, h in edge], n=160)
     hook = curve([(-470, -30), (-560, -34), (-610, 20), (-590, 96), (-520, 130), (-470, 104)], n=60)     # the hooked handle
     inner = curve([(-470, 104), (-520, 92), (-548, 60), (-540, 30), (-470, 30)], n=40)
     pen.poly(top[::-1] + hook + inner + low, bone, 11)
     pen.line(curve([(-450, 12), (-200, 8), (200, 4), (520, 1)], n=40), 8, shade)
-    for x, h in ((-380, 24), (-290, 22), (-75, 20), (160, 17)):
+    for x, h in ((-380, 34), (-290, 34), (-75, 34), (160, 31)):
         pen.line(curve([(x - 4, -h), (x + 6, 0), (x - 4, h)], n=16), 7, (120, 104, 84, 255))
 
 
@@ -315,7 +328,7 @@ def nose_slits(pen):
 
 os.makedirs(PARTS, exist_ok=True)
 os.makedirs(RAW, exist_ok=True)
-for fn in (robe_dark_lord, vest_gym_chain, shirt_munna_print, kurta_shawl):
+for fn in (robe_dark_lord, robe_dark_lord_back, vest_gym_chain, shirt_munna_print, kurta_shawl):
     torso(fn.__name__, fn)
 hat_sorting("hat_sorting")
 hat_sorting("hat_sorting_peek", "peek")

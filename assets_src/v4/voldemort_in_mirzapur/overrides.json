@@ -1,5 +1,8 @@
 {
  "prop_katta": {"grip": {"x": 178, "y": 404}, "axisDeg": 45},
+ "prop_letter_rejected": {"lengthHD": 0.8, "grip": {"x": 70, "y": 440}},
+ "prop_wand_pale": {"lengthHD": 0.85},
+ "prop_dumbbell": {"lengthHD": 0.85},
  "nose_slits": {"anchor": {"x": 256, "y": 438}},
  "prop_owl": {"grip": {"x": 255.5, "y": 203.6}, "lengthPx": 482.0},
  "prop_owl_flap": {"grip": {"x": 254.9, "y": 223.0}, "lengthPx": 535.5}
