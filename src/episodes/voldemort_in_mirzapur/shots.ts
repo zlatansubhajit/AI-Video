@@ -102,7 +102,7 @@ export const SHOTS: ShotDef[] = [
         { type: "SNAP_IN", ending: "w33-1", dur: 7, to: { pos: [0.0, 1.05, 2.9], target: [-0.06, 1.5, 1.0], fov: 31 } },
         { type: "GLIDE", at: "w34+9", dur: 32, arc: 0.6, to: { pos: [0.5, 1.6, 5.8], target: [0.42, 1.3, 0], fov: 45 } },
         { type: "GLIDE", ending: "w47-1", dur: 24, to: { pos: [0.85, 1.62, 1.65], target: [1.25, 1.5, -1.1], fov: 34 } },
-        { type: "GLIDE", ending: "w53", dur: 26, to: { pos: [0.12, 1.5, 4.9], target: [0.07, 1.3, 0.8], fov: 38 } },
+        { type: "GLIDE", ending: "w53", dur: 26, to: { pos: [0.16, 1.5, 5.3], target: [0.12, 1.3, 0.8], fov: 40 } },
         { type: "GLIDE", ending: "w65-1", dur: 9, ease: "out", to: { pos: [0.3, 1.55, 3.7], target: [0.36, 1.5, 0.7], fov: 32 } },
         ...drift(-12),
       ],

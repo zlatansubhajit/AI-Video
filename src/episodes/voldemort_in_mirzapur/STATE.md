@@ -2,8 +2,8 @@
 <!-- The handoff between sessions. A fresh session reads only this file, then the next phase's section of SKILL.md.
      Keep it under ~40 lines: decisions and open items, not a log. Update it at every STOP and commit. -->
 Branch: video/voldemort_in_mirzapur
-Phase: 6, build (ready to start)
-Next: phase 6 (build): engine needs 1-9 first (haveli set), then shots.ts from the Beats tables. Never re-run synth_voice.py (it overwrites the voice) or assets_request.py without --check (it drops the Thumbnail and Notes sections)
+Phase: 6-7, build done, picture QA under way in the same session; sound being made by fv-audio
+Next: when the mix is in, copy it into the slim public folder, bundle, check the repainted walls (vivid share 0.18-0.32, L* p50 48-58), render the draft, camspeed.py and look_metrics.py --camera, then phase 8 (draft to the user). Never re-run synth_voice.py or assets_request.py without --check
 Next session model: Opus, effort high (phase 6)
 
 ## Decisions (the user approved these; do not re-ask)
@@ -25,8 +25,13 @@ Next session model: Opus, effort high (phase 6)
 
 - Assets approved 2026-12-19
 
+## Build notes (phase 6)
+- Set src/engine/v3/world/Haveli.tsx, named places HAVELI in anchors.ts; objects apparate and flying_carpet (HaveliObjects.ts); beam got aim / fizzleAt / lamp / hand "tip"; actor key hat (art swap); prop spin; compose torsoBack = back view
+- Changed from the script: over Kaleen's shoulder became over the Dark Lord's bald dome onto Kaleen (cards always face the lens); Guddu walks up to him while cocking the katta; S03 owl drop at w71-w73; no red flashes on the crosses (the letter jolts instead)
+- Helpers: scratch/bundle.sh, scratch/stills.sh <name> <scale> <cols> <frames>, scratch/art.sh; containers vmcpu and vmgpu (docker rm -f them at the end)
+- Sweep 2026-12-19: 113 frames, 0 FAIL
+
 ## Open issues
-- Engine needs 1-9 in SCRIPT.md (haveli set, apparate smoke, fizzling beam, talking hat, flying carpet, spin + drop, thrown dumbbell, glint)
 - Character voices are my picks in config.json, not heard by the user yet: dark_lord Callum, guddu Viraj (Hindi), hat Danish Khan (Hindi), kaleen Ranbir (Hindi)
 - ElevenLabs free plan: check the commercial licence before publishing on a monetised channel
 - YouTube, suggestqueries and Google Trends hosts are blocked by the network policy: no outlier data
