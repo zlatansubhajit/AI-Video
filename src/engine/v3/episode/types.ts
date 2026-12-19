@@ -310,6 +310,8 @@ export type UiDef =
   | { kind: "banner"; at: Anchor; until?: Anchor; text: string }
   /** white card with its top-left at x, y; each row pops in at its anchor with a red cross */
   | { kind: "checklist"; at: Anchor; until?: Anchor; x: number; y: number; rows: { at: Anchor; text: string }[] }
+  /** a character's name with an arrow at `pos` (world metres, just above the head); follows the camera, kept inside the frame */
+  | { kind: "name_tag"; at: Anchor; until?: Anchor; text: string; pos: V3 }
   /** lower-third line: white bold text with a dark outline, at most 3 lines */
   | { kind: "subtitle"; at: Anchor; until?: Anchor; text: string; y?: number }
   /** `color` makes it a rubber stamp (coloured border and text, uneven ink); `tilt` degrees, `slam` = scale 1.6 -> 1 in 4 f with no jitter, `y` = centre as a frame fraction; "\n" breaks lines */

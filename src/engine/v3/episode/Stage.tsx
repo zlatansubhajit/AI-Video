@@ -331,6 +331,39 @@ const buildStage = (ep: ResolvedEpisode, assets: V3Assets, atlas: CrowdAtlasData
   return { world, light, lantern, vfx, current, sets, location, rig, rigs, crowd, crowds, army, armies, objects, things, hands };
 };
 
+/** the camera of `shot` on its local frame `lf`: moves, impact shake and whip pans */
+export const cameraAt = (ep: ResolvedEpisode, shot: ResolvedShot, lf: number, aspect: number, fps: number) => {
+  const s = evalCamera(shot.def.camera, shot.moves, {
+    frame: lf,
+    shotLength: shot.end - shot.start,
+    fps,
+    aspect,
+    actorX: (id, f) => {
+      const a = shot.actors.find((x) => x.id === id);
+      if (a) return motionAt(a.start, a.motions, shot.start + f).pos[0];
+      const o = shot.objects.find((x) => x.def.type === "prop" && x.def.id === id);
+      if (!o) return 0;
+      if (!o.path) return o.at[0];
+      const u = Math.min(1, Math.max(0, (shot.start + f - o.frame!) / Math.max(1, o.out! - o.frame!)));
+      return new PathAt(o.path).at(o.def.type === "prop" && o.def.linear ? u : u * u * (3 - 2 * u)).x;
+    },
+  });
+  // impact shake: flips direction every frame for 6-8 frames, damped, deterministic, and part of camAt so the
+  // motion blur sees it
+  for (const k of shot.shakes) {
+    const n = shot.start + lf - k.frame;
+    if (n < 0 || n >= k.frames) continue;
+    const m = k.amp * (1 - n / k.frames) * (Math.floor(n) % 2 ? -1 : 1);
+    const right = s.target.clone().sub(s.pos).cross(UP).normalize();
+    const off = right.multiplyScalar(m).add(new THREE.Vector3(0, m * 0.6 * (Math.floor(n / 2) % 2 ? -1 : 1), 0));
+    s.pos.add(off);
+    s.target.add(off);
+  }
+  const yaw = whipYawAt(ep, shot.start + lf);
+  if (yaw) s.target.sub(s.pos).applyAxisAngle(UP, (-yaw * Math.PI) / 180).add(s.pos);
+  return s;
+};
+
 export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: CrowdAtlasData | null; frame: number; tier: Tier }> = ({ ep, assets, atlas, frame, tier }) => {
   const { width, height, fps } = useVideoConfig();
   const { camera, scene } = useThree();
@@ -364,37 +397,7 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
   const flat = !!preset.char.flat;
 
   // camera
-  const camAt = (lf: number) => {
-    const s = evalCamera(def.camera, shot.moves, {
-      frame: lf,
-      shotLength: shot.end - shot.start,
-      fps,
-      aspect: width / height,
-      actorX: (id, f) => {
-        const a = shot.actors.find((x) => x.id === id);
-        if (a) return motionAt(a.start, a.motions, shot.start + f).pos[0];
-        const o = shot.objects.find((x) => x.def.type === "prop" && x.def.id === id);
-        if (!o) return 0;
-        if (!o.path) return o.at[0];
-        const u = Math.min(1, Math.max(0, (shot.start + f - o.frame!) / Math.max(1, o.out! - o.frame!)));
-        return new PathAt(o.path).at(o.def.type === "prop" && o.def.linear ? u : u * u * (3 - 2 * u)).x;
-      },
-    });
-    // impact shake: flips direction every frame for 6-8 frames, damped, deterministic, and part of camAt so the
-    // motion blur sees it
-    for (const k of shot.shakes) {
-      const n = shot.start + lf - k.frame;
-      if (n < 0 || n >= k.frames) continue;
-      const m = k.amp * (1 - n / k.frames) * (Math.floor(n) % 2 ? -1 : 1);
-      const right = s.target.clone().sub(s.pos).cross(UP).normalize();
-      const off = right.multiplyScalar(m).add(new THREE.Vector3(0, m * 0.6 * (Math.floor(n / 2) % 2 ? -1 : 1), 0));
-      s.pos.add(off);
-      s.target.add(off);
-    }
-    const yaw = whipYawAt(ep, shot.start + lf);
-    if (yaw) s.target.sub(s.pos).applyAxisAngle(UP, (-yaw * Math.PI) / 180).add(s.pos);
-    return s;
-  };
+  const camAt = (lf: number) => cameraAt(ep, shot, lf, width / height, fps);
   const camState = camAt(local);
   // motion blur: screen travel of the aim point over a 180-degree shutter (half a frame), never across a cut
   const ndc = (lf: number) => {

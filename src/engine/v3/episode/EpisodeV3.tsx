@@ -9,6 +9,7 @@ import { Callouts } from "../overlays/Callouts";
 import { Cctv } from "../overlays/Cctv";
 import { Bars, BarText, Plate } from "../overlays/Plate";
 import { FlatUi } from "../overlays/FlatUi";
+import { NameTags } from "../overlays/NameTags";
 import { UiLayer } from "../overlays/Ui";
 import { VhsOverlay, VhsWrap } from "../overlays/Vhs";
 import { barsAt, clockFrame, makeFx } from "./fx";
@@ -80,6 +81,7 @@ export const EpisodeV3: React.FC<{ def: EpisodeV3Def }> = ({ def }) => {
       </VhsWrap>
       {rewinding ? <VhsOverlay frame={frame} /> : null}
       {fx.ui.length ? <UiLayer items={fx.ui} /> : null}
+      {assets ? <NameTags ep={ep} shot={shot} clock={clock} items={fx.ui} /> : null}
       {assets && def.format ? <FlatUi items={fx.ui} /> : null}
       {veil.alpha > 0 ? <AbsoluteFill style={{ background: veil.color, opacity: veil.alpha }} /> : null}
       {assets && def.captions !== false ? <Captions words={def.words} /> : null}
