@@ -397,6 +397,7 @@ const PAINTERS: Record<string, () => THREE.Texture> = {
   tex_wood_planks: () => planks(11, 9, ["#c99150", "#c08848", "#d29a58", "#bb8444", "#cc9454"], "#5a2a0e"),
   tex_barn_boards_red: () => planks(12, 10, ["#a63e31", "#9c382c", "#ae4536", "#a23b2e"], "#4a1610", true),
   tex_city_wall_stone: () => stone(13, 9, ["#c9b89f", "#bfae95", "#d1c1a8", "#b8a68c"], "#958670"),
+  tex_stone_flags: () => stone(24, 4, ["#cdb594", "#c3a985", "#d7c1a0", "#bda17b", "#cab08b"], "#9c8060"),
   tex_cobblestone: () => cobble(14),
   tex_roof_tiles_grey: () => roof(15, "#6e7680"),
   tex_grass: () => grass(16),

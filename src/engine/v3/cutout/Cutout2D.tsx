@@ -125,6 +125,8 @@ export type RigFrame = {
   masked: boolean;
   /** 0..1 how far the hat has travelled from the head (via the front hand) to the lap; 0 = on the head */
   hatOff?: number;
+  /** hat art drawn instead of the card's own (same size: a hat whose face changes) */
+  hat?: string | null;
   prop?: string | null;
   /** brightness multiplier, e.g. warm lantern light at night */
   boost?: [number, number, number] | null;
@@ -211,6 +213,7 @@ export class CutoutRig {
   private headPart: Sprite | null = null;
   private hatPart: Sprite | null = null;
   private hatHome = new THREE.Vector3();
+  private hatId: string | null = null;
   private ink: CardMaterial;
   private limbs: Record<"backArm" | "frontArm" | "backLeg" | "frontLeg", Limb>;
   /** CharacterDef.limbs: the coloured fill on top of the ink limbs, its width multiplier and the steel fists */
@@ -225,6 +228,8 @@ export class CutoutRig {
   private extras: string[];
   private hand: [number, number] = [0, 0];
   private handB: [number, number] = [0, 0];
+  /** the held prop's working end (a wand's tip) in its pivot's space */
+  private tip: { pivot: THREE.Object3D; at: THREE.Vector3 } | null = null;
   /** QA: metres between the drawn prop's grip and the nearest hand (null: no prop this frame) */
   propGap: number | null = null;
 
@@ -341,6 +346,7 @@ export class CutoutRig {
     const torso = this.partMesh(parts.torso, zonesOf(t, (sh.right - sh.left) / 2 / t.w, 1), 4, 0.6 * (sh.right - sh.left) / 2 / t.w);
     torso.mesh.position.set(t.x! * R, this.geom.headY * HD - t.y! * R, Z.card);
     const hatId = def.hat === undefined ? parts.hat : def.hat;
+    this.hatId = hatId ?? null;
     const headId = hatId && parts.headc ? parts.headc : parts.head;
     const h = asset(this.set, headId);
     this.headPart = this.partMesh(headId, { ...zonesOf(h, 100, 0), hairSheen: 1 }, 5, (0.95 * h.r!) / h.w);   // the head: a dome
@@ -530,6 +536,8 @@ export class CutoutRig {
     pivot.rotation.z = angle - ((a.axisDeg ?? 0) * Math.PI) / 180;
     s.mesh.position.set((a.w / 2 - a.grip!.x) * mpp, (a.grip!.y - a.h / 2) * mpp, 0);
     s.mesh.scale.set(a.w * mpp * (a.noMirror && mirrored ? -1 : 1), a.h * mpp, 1);
+    const ax = ((a.axisDeg ?? 0) * Math.PI) / 180, len = 0.86 * (a.lengthHD ?? 1) * HD;
+    this.tip = { pivot, at: new THREE.Vector3(Math.cos(ax) * len, Math.sin(ax) * len, 0.02) };
   }
 
   update(f: RigFrame) {
@@ -727,6 +735,8 @@ export class CutoutRig {
 
     // hat off: the hat leaves the head for the front hand, then comes down to the lap
     if (this.hatPart) {
+      const art = this.texture(f.hat ?? this.hatId!);
+      if (this.hatPart.mat.map !== art) this.hatPart.mat.map = art;
       const m = this.hatPart.mesh, k = f.hatOff ?? 0;
       if (k <= 0) {
         if (m.parent !== this.head) {
@@ -745,6 +755,7 @@ export class CutoutRig {
       }
     }
     // held prop
+    this.tip = null;
     if (f.prop && !pose.noArms) {
       const a = asset(this.set, f.prop);
       const def = a.axis === "upright_top" ? -Math.PI / 2 : a.axis === "center" ? 0 : -1.05;
@@ -805,6 +816,13 @@ export class CutoutRig {
     this.root.updateMatrixWorld(true);
     const h = which === "back" ? this.handB : this.hand;
     return this.upper.localToWorld(out.set(h[0], h[1], 0.05));
+  }
+
+  /** world position of the held prop's working end (after update), or null with empty hands */
+  tipWorld(out = new THREE.Vector3()) {
+    if (!this.tip) return null;
+    this.root.updateMatrixWorld(true);
+    return this.tip.pivot.localToWorld(out.copy(this.tip.at));
   }
 
   /** QA probe points (after update): head centre, bare head top, card top (hat, plume) and chest, world space */

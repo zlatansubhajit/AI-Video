@@ -15,7 +15,8 @@ A recipe: {"id", "torso", "hair" (painted on: warped to the head), "hat" (an obj
 width, "seed": which lopsided shape, "lump": how lopsided, 1 = default}, "torsoW": torso width in head widths,
 "torsoH": extra vertical stretch (1 = as drawn), "torsoShape": can | taper | pear | cup | barrel, "torsoSeed",
 "torsoHue": degrees to turn the torso's colours (one torso, several outfits), "hatTilt": degrees, "sink": how far the head sinks into the collar (head radii),
-"legs", "build", "extras"}.
+"legs", "build", "extras", "torsoBack": the torso seen from behind (same outline; the back view of a bald character,
+whose head is the same from both sides)}.
 """
 import glob
 import json
@@ -497,6 +498,15 @@ def build(recipes_path, parts, out_dir):
                 part["y"] = round((y + l.shape[0] / 2 - head_top) / rx, 4)
             manifest["assets"][pid] = part
             rec["parts"][name] = pid
+        if rc.get("torsoBack"):                                      # the back view: same canvas as the front torso
+            b = build_one({**rc, "torso": rc["torsoBack"]}, parts, meta)[0]["torso"][0]
+            t = layers["torso"][0]
+            assert b.shape == t.shape, f"{rc['id']}: torsoBack must have the front torso's outline"
+            bx0, by0, bx1, by1 = im.bbox(t[..., 3], 1)
+            pid = f"{rc['id']}__torso_back"
+            im.save_rgba(scaled(b[by0:by1 + 1, bx0:bx1 + 1], s, s), os.path.join(out_dir, pid + ".png"))
+            manifest["assets"][pid] = {**manifest["assets"][rec["parts"]["torso"]], "file": pid + ".png"}
+            rec["parts"]["views"] = {"back": {"torso": pid, "head": rec["parts"]["head"]}}
         manifest["assets"][rc["id"]] = rec
         # the old outline check measures generated heads; a composed head is drawn here at a fixed weight
         warn = None if warn and warn.startswith("outline") else warn

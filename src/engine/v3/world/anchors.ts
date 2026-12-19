@@ -118,6 +118,27 @@ export const PHULERA = {
   houses: [[-7, 0, 13], [8, 0, 16]] as [number, number, number][],
 };
 
+/** haveli courtyard (voldemort_in_mirzapur): courtyard z -2.4..6, veranda floor y 0.3 (z -2.4..-5.3) behind three cusped arches at
+ *  z -2.6, gallery floor y 3.6; the armchair (a seated actor stands at `chair`), the tea table top, two piles of rolled
+ *  carpets, the gym corner, the tulsi planter; `hover` is where the flying carpet floats */
+export const HAVELI = {
+  apparate: [-0.3, 0, 1.0] as [number, number, number],
+  floorY: 0.3,
+  arcadeZ: -2.6,
+  galleryY: 3.6,
+  chair: [0, 0.3, -3.9] as [number, number, number],
+  tableTop: [0.7, 0.86, -3.62] as [number, number, number],
+  pillar: [-1.2, 0, -2.1] as [number, number, number],
+  planter: [2.05, 0, -1.8] as [number, number, number],
+  tulsi: [1.32, 0, -1.1] as [number, number, number],
+  gym: [3.3, 0, 1.4] as [number, number, number],
+  rack: [4.25, 0, 0.35] as [number, number, number],
+  carpetsL: [-1.4, 0.3, -4.5] as [number, number, number],
+  carpetsR: [1.5, 0.3, -4.5] as [number, number, number],
+  hover: [0.45, 2.35, -1.7] as [number, number, number],
+  gateZ: 6.1,
+};
+
 export const ANCHORS: Record<string, [number, number, number]> = {
   sign: [0, 0, 0],
   porch_chair: [PORCH_AT.x + CHAIR.x, DECK_Y, PORCH_AT.z + CHAIR.z],
@@ -196,4 +217,10 @@ export const ANCHORS: Record<string, [number, number, number]> = {
   chair_vikas: PHULERA.chairVikas,
   streetlight: PHULERA.streetlight,
   tank_top: PHULERA.tankTop,
+  /** haveli courtyard */
+  apparate_spot: HAVELI.apparate,
+  kaleen_chair: HAVELI.chair,
+  munna_pillar: HAVELI.pillar,
+  tulsi_spot: HAVELI.tulsi,
+  haveli_gym: HAVELI.gym,
 };

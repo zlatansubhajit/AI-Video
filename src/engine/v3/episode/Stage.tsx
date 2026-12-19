@@ -30,6 +30,7 @@ import { buildBomb } from "../world/Bomb";
 import { buildPortal } from "../world/Portal";
 import { buildCidObject, CID_TYPES } from "../world/CidObjects";
 import { buildBeam } from "../world/Beam";
+import { buildMagicObject, MAGIC_TYPES } from "../world/HaveliObjects";
 import { buildLamp } from "../world/Lamp";
 import { buildDesertObject, DESERT_TEXTURES } from "../world/DesertObjects";
 import { ANCHORS } from "../world/anchors";
@@ -53,6 +54,7 @@ export const episodeTextures = (ep: ResolvedEpisode, set: AssetSet): string[] =>
     if (s.def.location.startsWith("flat_")) ids.push(...flatLayerIds(s.def.location));
     ids.push(...(SET_MODELS[setOf(s.def.location)] ?? []), ...(SET_CARDS[setOf(s.def.location)] ?? []));
     for (const a of s.actors) for (const [, p] of a.prop) if (p && p !== AUTO_PROP) ids.push(p);
+    for (const a of s.actors) for (const [, h] of a.hat) if (h) ids.push(h);
     for (const a of s.actors) for (const [, e] of a.extras) if (e) ids.push(...e);
     for (const o of s.objects) if (o.def.type === "prop") ids.push(o.def.id, ...(o.def.swap ? [o.def.swap.id] : []));
     if (s.army) ids.push(...s.army.cards, ...(s.army.banners ? ["prop_banner"] : []));
@@ -115,6 +117,7 @@ const actorState = (a: ResolvedActor, frame: number, rig: CutoutRig): ActorState
       masked: trackAt(a.mask, frame),
       extras: trackAt(a.extras, frame),
       hatOff: hatOffAt(a.hatOff, frame),
+      hat: trackAt(a.hat, frame),
       prop,
       look: look + (glance.target - look) * glance.k,
       eyeLead: eyeLeadAt(a.parts, frame),
@@ -234,7 +237,7 @@ const buildStage = (ep: ResolvedEpisode, assets: V3Assets, atlas: CrowdAtlasData
   };
 
   /** world position of each actor's hands this frame (beams start there); set by the actor loop */
-  const hands = new Map<string, { front: THREE.Vector3; back: THREE.Vector3 }>();
+  const hands = new Map<string, { front: THREE.Vector3; back: THREE.Vector3; tip: THREE.Vector3 }>();
   const things = new Map<string, ShotThing[]>();
   const objects = (shot: ResolvedShot) => {
     let list = things.get(shot.id);
@@ -277,6 +280,7 @@ const buildStage = (ep: ResolvedEpisode, assets: V3Assets, atlas: CrowdAtlasData
               step.visible = u < 1 && Math.floor((ctx.frame - from) / def.swap!.every) % 2 === 1;
               card.children[0].visible = !step.visible;
             }
+            if (def.spin) for (const c of card.children) c.children[0].rotation.z = ((def.turn ?? 0) * Math.PI) / 180 - 2 * Math.PI * def.spin * u;
             if (!def.flat) card.rotation.y = Math.atan2(ctx.camera.position.x - card.position.x, ctx.camera.position.z - card.position.z);
             dashes?.show(e);
           },
@@ -304,7 +308,9 @@ const buildStage = (ep: ResolvedEpisode, assets: V3Assets, atlas: CrowdAtlasData
       } else if (def.type === "portal") {
         inner = buildPortal(def, o.fr!, shot.end);
       } else if (def.type === "beam") {
-        inner = buildBeam(def, o.fr!, () => (hands.get(def.actor) ? hands.get(def.actor)![def.hand ?? "front"] : null));
+        inner = buildBeam(def, o.fr!, () => (hands.get(def.actor) ? hands.get(def.actor)![def.hand ?? "front"] : null), o.to);
+      } else if ((MAGIC_TYPES as readonly string[]).includes(def.type)) {
+        inner = buildMagicObject(o);
       } else if ((CID_TYPES as readonly string[]).includes(def.type)) {
         inner = buildCidObject(mats, o)!;
       } else if (def.type === "lamp") {
@@ -426,9 +432,10 @@ export const Stage: React.FC<{ ep: ResolvedEpisode; assets: V3Assets; atlas: Cro
     // an actor in flight (moved by `to` high above the ground) casts no contact blob
     rig.update({ ...s.rig, camera: cam, blob: s.pos.y > 0.3 ? 0 : preset.blob, flat, renderHeight: height, boost: null });
     if (beamActors.has(a.id)) {
-      const h = stage.hands.get(a.id) ?? { front: new THREE.Vector3(), back: new THREE.Vector3() };
+      const h = stage.hands.get(a.id) ?? { front: new THREE.Vector3(), back: new THREE.Vector3(), tip: new THREE.Vector3() };
       rig.handWorld(h.front, "front");
       rig.handWorld(h.back, "back");
+      if (!rig.tipWorld(h.tip)) h.tip.copy(h.front);
       stage.hands.set(a.id, h);
     }
     if (QA) qaActors.push({ id: a.id, speaking: a.spoken.some(([lo, hi]) => frame >= lo && frame < hi), fg: !!a.def.fg, pts: rig.qaPoints(), gap: rig.propGap });
