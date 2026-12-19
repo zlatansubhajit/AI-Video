@@ -1,6 +1,6 @@
 # Asset request: shared v3 library
 
-144 required images. Reply **"assets placed"** when they are saved.
+143 required images. Reply **"assets placed"** when they are saved.
 
 ## Rules (read first)
 1. Generate the style master first, approve it, and attach `assets_src/v4/lib/raw/style_master.png` as the style/character reference to every other generation. Keep the same model, aspect ratio and seed if the tool has one.
@@ -12,7 +12,13 @@
 Common failures: if a bust card comes back with arms, legs or a face, move the "NO ..." sentence to the top of the prompt and regenerate.
 
 ## Already available
-- none
+- mst_droop_grey (drawn in code): already available, no action
+- mst_wide_black (drawn in code): already available, no action
+- glasses_rect_black (drawn in code): already available, no action
+- nose_slits (drawn in code): already available, no action
+- prop_katta (drawn in code): already available, no action
+- prop_wand_pale (drawn in code): already available, no action
+- prop_letter_rejected (drawn in code): already available, no action
 
 ## Check
 ```
@@ -82,9 +88,6 @@ docker compose run --rm remotion python3 scripts/v3/assets_request.py --check as
 - [ ] `assets_src/v4/lib/raw/ski_mask_black.png`
 - [ ] `assets_src/v4/lib/raw/mst_short_black.png`
 - [ ] `assets_src/v4/lib/raw/goggles_brass.png`
-- [ ] `assets_src/v4/lib/raw/mst_droop_grey.png`
-- [ ] `assets_src/v4/lib/raw/mst_wide_black.png`
-- [ ] `assets_src/v4/lib/raw/glasses_rect_black.png`
 - [ ] `assets_src/v4/lib/raw/prop_shovel.png`
 - [ ] `assets_src/v4/lib/raw/prop_pickaxe.png`
 - [ ] `assets_src/v4/lib/raw/prop_spoon.png`
@@ -148,6 +151,8 @@ docker compose run --rm remotion python3 scripts/v3/assets_request.py --check as
 - [ ] `assets_src/v4/lib/raw/prop_dumbbell.png`
 - [ ] `assets_src/v4/lib/raw/prop_shoes_white.png`
 - [ ] `assets_src/v4/lib/raw/prop_shoes_blue.png`
+- [ ] `assets_src/v4/lib/raw/prop_owl.png`
+- [ ] `assets_src/v4/lib/raw/prop_owl_flap.png`
 - [ ] `assets_src/v4/lib/raw/tex_cracked_earth.png`
 - [ ] `assets_src/v4/lib/raw/tex_tilled_soil.png`
 - [ ] `assets_src/v4/lib/raw/tex_grass.png`
@@ -1187,39 +1192,6 @@ Same art style as the attached reference. A single isolated element, centred, fl
 big round brass aviator goggles with riveted rims and a thick dark leather strap running off both sides; the two round lenses are empty holes (background colour shows through) so drawn eyes show inside them
 ```
 
-### mst_droop_grey
-- Type: extra
-- Size: 1024x1024
-- Background: magenta #FF00FF
-- Save as: `assets_src/v4/lib/raw/mst_droop_grey.png`
-
-```
-Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
-short solid grey moustache with drooping ends (drawn in code)
-```
-
-### mst_wide_black
-- Type: extra
-- Size: 1024x1024
-- Background: magenta #FF00FF
-- Save as: `assets_src/v4/lib/raw/mst_wide_black.png`
-
-```
-Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
-short solid wide black moustache (drawn in code)
-```
-
-### glasses_rect_black
-- Type: extra
-- Size: 1024x1024
-- Background: magenta #FF00FF
-- Save as: `assets_src/v4/lib/raw/glasses_rect_black.png`
-
-```
-Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.
-black browline rectangular glasses, clear lenses (drawn in code)
-```
-
 ### prop_shovel
 - Type: prop
 - Size: 1024x1024
@@ -1848,6 +1820,26 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 
 ```
 Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. drawn in code: a pair of navy-blue running shoes held together by their laces, white soles and a yellow side stripe; flat colours, near-black ink outline
+```
+
+### prop_owl
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/lib/raw/prop_owl.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a small round brown barn-style owl flying toward the viewer, wings spread wide and level, big round eyes, a rolled letter in its feet, flat cartoon style
+```
+
+### prop_owl_flap
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/lib/raw/prop_owl_flap.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. the same small brown owl with the rolled letter in its feet, wings swept down below its body in the downstroke, same size and pose otherwise
 ```
 
 ### tex_cracked_earth

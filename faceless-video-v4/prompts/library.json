@@ -290,6 +290,13 @@
    "slot": "glasses",
    "widthFrac": 1.3,
    "text": "black browline rectangular glasses, clear lenses (drawn in code)"
+  },
+  {
+   "id": "nose_slits",
+   "bg": "magenta",
+   "slot": "moustache",
+   "widthFrac": 0.26,
+   "text": "Same art style as the attached reference. A single isolated element, centred, flat solid magenta #FF00FF background, no shadow, bold black outline, 1024x1024.\n(drawn in code) two thin slanted nostril slits, no nose"
   }
  ],
  "sheets": [
@@ -1114,6 +1121,46 @@
    "axis": "center",
    "noMirror": false,
    "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. drawn in code: a pair of navy-blue running shoes held together by their laces, white soles and a yellow side stripe; flat colours, near-black ink outline"
+  },
+  {
+   "id": "prop_owl",
+   "bg": "magenta",
+   "lengthHD": 0.6,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a small round brown barn-style owl flying toward the viewer, wings spread wide and level, big round eyes, a rolled letter in its feet, flat cartoon style"
+  },
+  {
+   "id": "prop_owl_flap",
+   "bg": "magenta",
+   "lengthHD": 0.6,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. the same small brown owl with the rolled letter in its feet, wings swept down below its body in the downstroke, same size and pose otherwise"
+  },
+  {
+   "id": "prop_katta",
+   "bg": "magenta",
+   "lengthHD": 0.5,
+   "axis": "diagonal",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. (drawn in code) a crude home-made single-shot country pistol: a short dull steel barrel, an exposed hammer, a rough brown wooden grip wrapped with black tape, flat cartoon style"
+  },
+  {
+   "id": "prop_wand_pale",
+   "bg": "magenta",
+   "lengthHD": 0.7,
+   "axis": "diagonal",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object drawn DIAGONALLY with its grip end at the bottom-left and the working end at the top-right, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. (drawn in code) a long thin pale bone-white magic wand, slightly knobbly, a curved hooked handle end and a pointed tip"
+  },
+  {
+   "id": "prop_letter_rejected",
+   "bg": "magenta",
+   "lengthHD": 0.5,
+   "axis": "center",
+   "noMirror": false,
+   "text": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. (drawn in code) an old cream parchment letter held open, a red wax seal at the top, neat green ink handwriting, two big red rubber-stamp crosses across it (upper half and lower half), uneven stamp ink"
   }
  ],
  "textures": [

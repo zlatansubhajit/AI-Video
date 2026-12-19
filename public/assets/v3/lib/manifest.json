@@ -12390,6 +12390,435 @@
     "head": "model_son__head",
     "headc": "model_son__headc"
    }
+  },
+  "prop_owl": {
+   "file": "prop_owl.png",
+   "w": 512,
+   "h": 309,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 255.5,
+    "y": 203.6
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 482.0,
+   "lengthHD": 0.6,
+   "noMirror": false
+  },
+  "prop_owl_flap": {
+   "file": "prop_owl_flap.png",
+   "w": 512,
+   "h": 332,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 254.9,
+    "y": 223.0
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 535.5,
+   "lengthHD": 0.6,
+   "noMirror": false
+  },
+  "prop_katta": {
+   "file": "prop_katta.png",
+   "w": 431,
+   "h": 512,
+   "kind": "prop",
+   "axis": "diagonal",
+   "grip": {
+    "x": 178,
+    "y": 404
+   },
+   "axisDeg": 45,
+   "lengthPx": 625.6,
+   "lengthHD": 0.85,
+   "noMirror": false
+  },
+  "prop_wand_pale": {
+   "file": "prop_wand_pale.png",
+   "w": 481,
+   "h": 512,
+   "kind": "prop",
+   "axis": "diagonal",
+   "grip": {
+    "x": 69.9,
+    "y": 438.4
+   },
+   "axisDeg": 46.91,
+   "lengthPx": 657.3,
+   "lengthHD": 0.85,
+   "noMirror": false
+  },
+  "prop_letter_rejected": {
+   "file": "prop_letter_rejected.png",
+   "w": 404,
+   "h": 512,
+   "kind": "prop",
+   "axis": "center",
+   "grip": {
+    "x": 70,
+    "y": 440
+   },
+   "axisDeg": 0.0,
+   "lengthPx": 481.0,
+   "lengthHD": 0.8,
+   "noMirror": false
+  },
+  "nose_slits": {
+   "file": "nose_slits.png",
+   "w": 512,
+   "h": 395,
+   "kind": "extra",
+   "slot": "moustache",
+   "widthFrac": 0.26,
+   "anchor": {
+    "x": 256,
+    "y": 438
+   }
+  },
+  "dark_wizard__torso": {
+   "file": "dark_wizard__torso.png",
+   "w": 330,
+   "h": 571,
+   "kind": "part",
+   "r": 213.0,
+   "x": 0.005,
+   "y": 2.2235
+  },
+  "dark_wizard__head": {
+   "file": "dark_wizard__head.png",
+   "w": 425,
+   "h": 502,
+   "kind": "part",
+   "r": 213.0,
+   "x": 0.0025,
+   "y": 0.076,
+   "top": -1.1
+  },
+  "dark_wizard__torso_back": {
+   "file": "dark_wizard__torso_back.png",
+   "w": 330,
+   "h": 571,
+   "kind": "part",
+   "r": 213.0,
+   "x": 0.005,
+   "y": 2.2235
+  },
+  "dark_wizard": {
+   "file": "dark_wizard.png",
+   "w": 458,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "none",
+   "head": {
+    "cx": 229.0,
+    "cy": 251.7,
+    "r": 213.0
+   },
+   "shoulders": {
+    "y": 654.7,
+    "left": 85.2,
+    "right": 380.2
+   },
+   "hipY": 977.4,
+   "face": {
+    "eyesY": -0.11,
+    "browsY": -0.418,
+    "mouthY": 0.418,
+    "featureScale": 1.0
+   },
+   "extras": [
+    "nose_slits"
+   ],
+   "legHD": 1.595,
+   "outlineRatio": 0.0262,
+   "composed": {
+    "torso": "robe_black_layered",
+    "torsoShape": "taper",
+    "head": {
+     "h": 1.1,
+     "seed": 401,
+     "lump": 0.35,
+     "jaw": {
+      "cheek": 0.96,
+      "w": 0.7,
+      "y": 0.82,
+      "chin": 0.3,
+      "drop": 1.12
+     }
+    },
+    "torsoW": 0.76,
+    "torsoH": 1.0,
+    "skin": [
+     236,
+     240,
+     230
+    ]
+   },
+   "parts": {
+    "torso": "dark_wizard__torso",
+    "head": "dark_wizard__head",
+    "views": {
+     "back": {
+      "torso": "dark_wizard__torso_back",
+      "head": "dark_wizard__head"
+     }
+    }
+   }
+  },
+  "gym_bro_vest__torso": {
+   "file": "gym_bro_vest__torso.png",
+   "w": 429,
+   "h": 697,
+   "kind": "part",
+   "r": 164.5,
+   "x": 0.0025,
+   "y": 2.8092
+  },
+  "gym_bro_vest__head": {
+   "file": "gym_bro_vest__head.png",
+   "w": 378,
+   "h": 370,
+   "kind": "part",
+   "r": 164.5,
+   "x": 0.0,
+   "y": -0.0082,
+   "top": -0.95
+  },
+  "gym_bro_vest__headc": {
+   "file": "gym_bro_vest__headc.png",
+   "w": 330,
+   "h": 340,
+   "kind": "part",
+   "r": 164.5,
+   "x": 0.0025,
+   "y": 0.0843,
+   "top": -0.95
+  },
+  "gym_bro_vest": {
+   "file": "gym_bro_vest.png",
+   "w": 454,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "hair",
+   "head": {
+    "cx": 226.2,
+    "cy": 202.0,
+    "r": 164.5
+   },
+   "shoulders": {
+    "y": 591.2,
+    "left": 33.7,
+    "right": 425.2
+   },
+   "hipY": 976.1,
+   "face": {
+    "eyesY": -0.057,
+    "browsY": -0.323,
+    "mouthY": 0.399,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.902,
+   "outlineRatio": 0.0131,
+   "composed": {
+    "torso": "vest_blue_chain",
+    "torsoShape": "cup",
+    "hair": "hair_crop_black",
+    "head": {
+     "h": 0.95,
+     "seed": 403,
+     "jaw": {
+      "cheek": 1.0,
+      "w": 1.0,
+      "y": 0.8,
+      "chin": 0.58,
+      "drop": 1.15,
+      "sharp": 1
+     }
+    },
+    "torsoW": 1.28,
+    "torsoH": 0.95,
+    "skin": [
+     200,
+     150,
+     112
+    ]
+   },
+   "parts": {
+    "torso": "gym_bro_vest__torso",
+    "head": "gym_bro_vest__head",
+    "headc": "gym_bro_vest__headc"
+   }
+  },
+  "village_boss_shawl__torso": {
+   "file": "village_boss_shawl__torso.png",
+   "w": 404,
+   "h": 577,
+   "kind": "part",
+   "r": 198.7,
+   "x": 0.0025,
+   "y": 2.2433
+  },
+  "village_boss_shawl__head": {
+   "file": "village_boss_shawl__head.png",
+   "w": 444,
+   "h": 491,
+   "kind": "part",
+   "r": 198.7,
+   "x": 0.0025,
+   "y": -0.0892,
+   "top": -0.97
+  },
+  "village_boss_shawl__headc": {
+   "file": "village_boss_shawl__headc.png",
+   "w": 395,
+   "h": 420,
+   "kind": "part",
+   "r": 198.7,
+   "x": 0.0,
+   "y": 0.0883,
+   "top": -0.97
+  },
+  "village_boss_shawl": {
+   "file": "village_boss_shawl.png",
+   "w": 475,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "hair",
+   "head": {
+    "cx": 237.5,
+    "cy": 277.1,
+    "r": 198.7
+   },
+   "shoulders": {
+    "y": 662.3,
+    "left": 54.7,
+    "right": 402.5
+   },
+   "hipY": 979.4,
+   "face": {
+    "eyesY": -0.039,
+    "browsY": -0.31,
+    "mouthY": 0.533,
+    "featureScale": 1.0
+   },
+   "extras": [
+    "mst_short_black"
+   ],
+   "legHD": 1.275,
+   "outlineRatio": 0.0275,
+   "composed": {
+    "torso": "kurta_cream_shawl",
+    "torsoShape": "pear",
+    "hair": "hair_side_part_black",
+    "head": {
+     "h": 0.97,
+     "seed": 407,
+     "jaw": {
+      "cheek": 0.98,
+      "w": 0.86,
+      "y": 0.82,
+      "chin": 0.4,
+      "drop": 1.16
+     }
+    },
+    "torsoW": 1.0,
+    "torsoH": 0.85,
+    "skin": [
+     190,
+     140,
+     104
+    ]
+   },
+   "parts": {
+    "torso": "village_boss_shawl__torso",
+    "head": "village_boss_shawl__head",
+    "headc": "village_boss_shawl__headc"
+   }
+  },
+  "floral_shirt_heir__torso": {
+   "file": "floral_shirt_heir__torso.png",
+   "w": 371,
+   "h": 517,
+   "kind": "part",
+   "r": 251.4,
+   "x": 0.0025,
+   "y": 1.7125
+  },
+  "floral_shirt_heir__head": {
+   "file": "floral_shirt_heir__head.png",
+   "w": 579,
+   "h": 552,
+   "kind": "part",
+   "r": 251.4,
+   "x": -0.0125,
+   "y": -0.0925,
+   "top": -1.0
+  },
+  "floral_shirt_heir__headc": {
+   "file": "floral_shirt_heir__headc.png",
+   "w": 504,
+   "h": 504,
+   "kind": "part",
+   "r": 251.4,
+   "x": 0.0025,
+   "y": 0.0025,
+   "top": -1.0
+  },
+  "floral_shirt_heir": {
+   "file": "floral_shirt_heir.png",
+   "w": 616,
+   "h": 1024,
+   "kind": "bust",
+   "build": "adult",
+   "headwear": "hair",
+   "head": {
+    "cx": 311.8,
+    "cy": 319.3,
+    "r": 251.4
+   },
+   "shoulders": {
+    "y": 722.1,
+    "left": 134.5,
+    "right": 476.5
+   },
+   "hipY": 975.8,
+   "face": {
+    "eyesY": -0.06,
+    "browsY": -0.34,
+    "mouthY": 0.42,
+    "featureScale": 1.0
+   },
+   "extras": [],
+   "legHD": 1.204,
+   "outlineRatio": 0.03,
+   "composed": {
+    "torso": "shirt_red_floral",
+    "torsoShape": "taper",
+    "hair": "hair_side_volume_black",
+    "head": {
+     "h": 1.0,
+     "seed": 405
+    },
+    "torsoW": 0.72,
+    "torsoH": 0.8,
+    "skin": [
+     216,
+     172,
+     134
+    ]
+   },
+   "parts": {
+    "torso": "floral_shirt_heir__torso",
+    "head": "floral_shirt_heir__head",
+    "headc": "floral_shirt_heir__headc"
+   }
   }
  },
  "refSize": {
