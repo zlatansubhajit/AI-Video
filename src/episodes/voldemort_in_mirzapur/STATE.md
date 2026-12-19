@@ -2,9 +2,9 @@
 <!-- The handoff between sessions. A fresh session reads only this file, then the next phase's section of SKILL.md.
      Keep it under ~40 lines: decisions and open items, not a log. Update it at every STOP and commit. -->
 Branch: video/voldemort_in_mirzapur
-Phase: 8, draft review round 1: the draft is with the user (out/voldemort_in_mirzapur_draft.mp4)
-Next: the user's notes on the draft -> phase 8 step 2 (find the cause of each before fixing). On approval: phase 9 (final render). Never re-run synth_voice.py, build_audio.py, or assets_request.py without --check
-Next session model: Opus, effort high (phase 8)
+Phase: 10, publish copy shown to the user (PUBLISH.md, not committed until approved). Draft approved and final rendered 2026-12-19: out/voldemort_in_mirzapur_final.mp4 (numbers in RENDER.md)
+Next: the user approves the copy -> title into CHANNEL_LOG.md, commit `publish: voldemort_in_mirzapur copy`, then phase 11 (fv-promote, base branch). Upload before 2026-12-25. Never re-run synth_voice.py, build_audio.py, or assets_request.py without --check
+Next session model: Sonnet, effort medium (phase 11)
 
 ## Decisions (the user approved these; do not re-ask)
 - Title: Voldemort in Mirzapur (working)
@@ -33,8 +33,7 @@ Next session model: Opus, effort high (phase 8)
 - Draft numbers: 1698 frames, -14.3 LUFS, peak -1.4 dB; L* p50 51.8 (band 48-58), vivid 0.338 (band 0.18-0.32, slightly over: the carpets and the green beam), camera moving 41 % (band 55 %, MISS: more drift pushed the two-shot and the dome out of frame), 3.5 moves per 10 s, 4 cuts
 
 ## Open issues
-- Character voices are my picks in config.json, not heard by the user yet: dark_lord Callum, guddu Viraj (Hindi), hat Danish Khan (Hindi), kaleen Ranbir (Hindi)
-- ElevenLabs free plan: check the commercial licence before publishing on a monetised channel
-- YouTube, suggestqueries and Google Trends hosts are blocked by the network policy: no outlier data
+- The voices come from the user's own recording: its tool's commercial licence is not confirmed, and whether a character voice sounds like the real actor decides the synthetic-content answer (both in PUBLISH.md)
 
 ## Draft review rounds (phase 8; one short section per round)
+- Round 1 (2026-12-19): approved with no notes
