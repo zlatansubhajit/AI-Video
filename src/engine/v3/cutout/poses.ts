@@ -88,9 +88,10 @@ const frontTo = (p: Pose, c: Ctx, x: number, y: number, bend?: number) => { p.ar
 const backTo = (p: Pose, c: Ctx, x: number, y: number, bend?: number) => { p.arm.back = reach(-c.geom.shoulderX, c.geom.shoulderY, x, y, c.geom.armSeg, bend); };
 
 // walk: 1.4 HD per cycle of two steps (0.7 HD a step): short steps; the swing angle follows from the leg length
-const stride = (action: "walk" | "sneak") => (action === "walk" ? 1.4 : 1.1);
+const stride = (action: Stride) => (action === "walk" ? 1.4 : action === "run" ? 2.6 : 1.1);
 /** natural ground speed in HD per frame (stride length / stride time: feet do not skate) */
-export const speedOf = (action: "walk" | "sneak") => stride(action) / ACTION_EVENTS[action].period;
+export type Stride = "walk" | "run" | "sneak";
+export const speedOf = (action: Stride) => stride(action) / ACTION_EVENTS[action].period;
 
 const ACTIONS: Record<ActionName, (c: Ctx) => Pose> = {
   idle: ({ t, seed }) => {
@@ -134,6 +135,34 @@ const ACTIONS: Record<ActionName, (c: Ctx) => Pose> = {
     // elbows bent: the hands ride by the hips, so the arms never read as a second pair of legs
     p.arm.front = deg(10 - 12 * co, 50);
     p.arm.back = deg(-6 + 12 * co, 50);
+    return p;
+  },
+  /** sprint (E4, indian_mom_6am): 20 degree lean, long strides at about twice the walk cadence, knees high, arms
+   *  pumping with bent elbows; frontal (toward the lens) the knees come up in turn and the body rocks harder */
+  run: (c) => {
+    const p = rest();
+    const u = mod(c.dist / stride("run") + hash(c.seed), 1) * TAU;
+    const co = Math.cos(u), si = Math.sin(u);
+    const swingF = Math.max(0, -si), swingB = Math.max(0, si);
+    p.lean = 20 * D;
+    p.bob = 0.04 * (1 - Math.abs(co));
+    p.squash = -0.025 * Math.cos(2 * u);
+    p.headTilt = -0.02 * Math.sin(2 * u);
+    if (c.params.frontal) {
+      p.leg.front = [40 * swingF * D, 75 * swingF * D];
+      p.leg.back = [40 * swingB * D, 75 * swingB * D];
+      p.rootDx = 0.05 * co;
+      p.rock = 4 * co * D;
+      p.arm.front = deg(20 + 35 * co, 95);
+      p.arm.back = deg(-20 + 35 * co, -95);
+      return p;
+    }
+    const sw = Math.asin(Math.min(0.85, stride("run") / 4 / (2 * c.geom.legSeg)));
+    p.hipX = 0.05;
+    p.leg.front = [sw * co, (8 + 70 * swingF) * D];
+    p.leg.back = [-sw * co, (8 + 70 * swingB) * D];
+    p.arm.front = deg(10 - 45 * co, 95);
+    p.arm.back = deg(-10 + 45 * co, 95);
     return p;
   },
   sneak: (c) => {
@@ -349,6 +378,29 @@ const ACTIONS: Record<ActionName, (c: Ctx) => Pose> = {
     p.squash = t >= 9 ? -0.15 * Math.exp(-0.5 * (t - 9)) * Math.cos(1.2 * (t - 9)) : 0;
     return p;
   },
+  /** asleep on the back (params.bedH, params.dangle), the head away from the facing side; the chest heaves every 75 frames.
+   *  Hand keys still work: a flex or hands behind the head carry over from a standing pose */
+  sleep: (c) => {
+    const p = rest();
+    p.seatHip = 0;
+    p.rock = 90 * D;
+    p.rootDx = (c.params.bedH ?? 0) + Math.max(0.46, c.geom.shoulderX + 0.06); // HD, up from the mattress once the rig lies down
+    p.leg.front = c.params.dangle ? deg(4, 88) : deg(52, 104);
+    p.leg.back = c.params.dangle ? deg(-2, 80) : deg(0, 4);
+    p.squash = -0.035 * Math.sin((c.t / 75 + hash(c.seed)) * TAU);
+    return p;
+  },
+  /** bolt upright out of `sleep` in the same place: the trunk swings up, the legs stay where they lay (key it with blend 5) */
+  sit_up: (c) => {
+    const p = rest();
+    p.seatHip = 0;
+    p.rootDy = (c.params.bedH ?? 0) + 0.12;
+    p.leg.front = c.params.dangle ? deg(88, 88) : deg(86, 4);
+    p.leg.back = c.params.dangle ? deg(80, 80) : deg(84, 2);
+    backTo(p, c, -0.45, 0.12);
+    frontTo(p, c, 0.5, 0.2);
+    return p;
+  },
   count_coins: (c) => {
     const p = c.params.seated === false ? rest() : ACTIONS.sit_rock(c);
     const u = (c.t / ACTION_EVENTS.count_coins.period) * TAU;
@@ -548,6 +600,7 @@ export const blendPose = (a: Pose, b: Pose, u: number, legSeg?: number): Pose =>
     ...b,
     seatHip,
     rootDx: lerp(a.rootDx, b.rootDx, k), rootDy: lerp(a.rootDy, b.rootDy, k), lean: lerp(a.lean, b.lean, k), bob: lerp(a.bob, b.bob, k),
+    rock: lerp(a.rock, b.rock, k),
     arm: { back: pair(a.arm.back, b.arm.back), front: pair(a.arm.front, b.arm.front) },
     leg,
     headTilt: lerp(a.headTilt, b.headTilt, k),

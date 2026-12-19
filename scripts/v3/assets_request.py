@@ -149,7 +149,7 @@ def slug_entries(slug):
     blocks = re.findall(r"```\n(.*?)```", env, re.S)
     for loc in assets.get("locations", []):
         prompt = blocks[0].strip().replace("<LOCATION DESCRIPTION>", loc["description"]).replace("<SECOND TIME OF DAY>", loc.get("second_time") or "night")
-        out.append(dict(id=f"{loc['id']}_concept", type="concept", size=[2048, 1152], bg=None, prompt=prompt, path=f"{folder}/raw/{loc['id']}_concept.png"))
+        out.append(dict(id=f"{loc['id']}_concept", type="concept", optional=True, size=[2048, 1152], bg=None, prompt=prompt, path=f"{folder}/raw/{loc['id']}_concept.png"))
         if loc.get("backdrop"):
             prompt = blocks[1].strip().replace("<HILLS/FOREST/CITY SKYLINE>", loc["backdrop"])
             out.append(dict(id=f"{loc['id']}_backdrop", type="backdrop", optional=True, size=[4096, 1024], bg="magenta", prompt=prompt, path=f"{folder}/raw/{loc['id']}_backdrop.png"))

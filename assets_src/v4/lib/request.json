@@ -1948,6 +1948,62 @@
    "path": "assets_src/v4/lib/raw/prop_register.png"
   },
   {
+   "id": "prop_chappal_blue",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. drawn in code: one blue-and-white Hawai rubber chappal seen from above, a white sole with a blue rim, a blue V strap; flat colours, near-black ink outline",
+   "lengthHD": 0.53,
+   "axis": "center",
+   "noMirror": false,
+   "path": "assets_src/v4/lib/raw/prop_chappal_blue.png"
+  },
+  {
+   "id": "prop_dumbbell",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. drawn in code: a black iron hex dumbbell, a knurled grey steel handle between two six-sided heads; flat colours, near-black ink outline",
+   "lengthHD": 0.7,
+   "axis": "center",
+   "noMirror": false,
+   "path": "assets_src/v4/lib/raw/prop_dumbbell.png"
+  },
+  {
+   "id": "prop_shoes_white",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. drawn in code: a pair of white running shoes held together by their laces, orange soles and an orange side stripe; flat colours, near-black ink outline",
+   "lengthHD": 0.6,
+   "axis": "center",
+   "noMirror": false,
+   "path": "assets_src/v4/lib/raw/prop_shoes_white.png"
+  },
+  {
+   "id": "prop_shoes_blue",
+   "type": "prop",
+   "size": [
+    1024,
+    1024
+   ],
+   "bg": "magenta",
+   "prompt": "Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. drawn in code: a pair of navy-blue running shoes held together by their laces, white soles and a yellow side stripe; flat colours, near-black ink outline",
+   "lengthHD": 0.6,
+   "axis": "center",
+   "noMirror": false,
+   "path": "assets_src/v4/lib/raw/prop_shoes_blue.png"
+  },
+  {
    "id": "tex_cracked_earth",
    "type": "texture",
    "size": [

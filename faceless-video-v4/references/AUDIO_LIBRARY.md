@@ -36,6 +36,8 @@ Where the files live (git-ignored: the user's audio stays on disk; this catalog 
 | `tension/rise_to_loop.wav` | tension | 10.0 s | ElevenLabs SFX endpoint: rising tension (peak near 6.5 s) | a loop join, a build | doom_lands_in_phulera |
 | `tension/sitar_detective_tension.wav` | tension | 20.0 s | ElevenLabs sound-generation: tense comic Indian detective theme, plucked sitar riff, tabla, staccato strings; original, loops | an investigation, police arriving, an interrogation (low-pass for quiet) | dune_x_cid |
 | `triumph/tabla_brass_fanfare.wav` | triumph | 14.0 s | ElevenLabs sound-generation: comic Indian action fanfare, brass, dhol and tabla; loops | a mock-heroic break-in or victory | dune_x_cid |
+| `intrigue/z_mom_night_intrigue_pluck.wav` | intrigue | 20.0 s | ElevenLabs sound-generation: quiet curious night intrigue, soft plucked strings, low warm pad, faint pulse, loopable | a quiet night opening, someone sneaking, a mystery before the joke | indian_mom_6am |
+| `drama/z_mom_gym_epic_anthem.wav` | drama | 20.0 s | ElevenLabs sound-generation: over-the-top epic motivational gym anthem, hard start, pounding drums, heavy brass, electric guitar riff | a mock-heroic flex, a training montage, a hype that is about to fail | indian_mom_6am |
 
 ## SFX
 
@@ -217,3 +219,28 @@ Where the files live (git-ignored: the user's audio stays on disk; this catalog 
 | `sub_boom` | 0.55 s | earshot `cut_hit/air`: a short deep sub hit with a kick | dune_x_cid |
 | `tyre_skid` | 2.1 s | earshot `tyres/screech`: car tyres skidding | dune_x_cid |
 | `whistle_fall` | 2.0 s | ElevenLabs sound-generation: a falling whistle, something dropping from the sky | dune_x_cid |
+| `cooker_rattle` | 1.5 s | ElevenLabs sound-generation: an Indian steel pressure cooker, the weight valve rattling with a puff of steam | indian_mom_6am |
+| `cooker_whistle` | 2.5 s | ElevenLabs sound-generation: a loud shrill pressure cooker whistle | indian_mom_6am |
+| `gas_hiss` | 8.0 s | ElevenLabs sound-generation: a quiet gas stove flame hissing, loopable kitchen bed | indian_mom_6am |
+| `gulp` | 0.8 s | ElevenLabs sound-generation: one small nervous comic swallow | indian_mom_6am |
+| `shoe_grab` | 0.8 s | ElevenLabs sound-generation: two sports shoes grabbed off a wooden rack, a short sole squeak | indian_mom_6am |
+| `dumbbell_clink_1` | 0.5 s | earshot `dumbbell/grab`: a dumbbell clink (vary 1-3) | indian_mom_6am |
+| `dumbbell_clink_2` | 0.5 s | earshot `dumbbell/grab`: a dumbbell clink | indian_mom_6am |
+| `dumbbell_clink_3` | 0.5 s | earshot `dumbbell/grab`: a dumbbell clink | indian_mom_6am |
+| `dumbbell_thud_1` | 1.0 s | earshot `dumbbell/place`: a dumbbell set down on a wooden floor | indian_mom_6am |
+| `calendar_rustle` | 0.5 s | earshot `paper/page`: a wall calendar page rustle | indian_mom_6am |
+| `door_slam_open` | 0.5 s | earshot `slam/door`: a door slammed open against the wall | indian_mom_6am |
+| `gasp_a` | 0.7 s | earshot `gasp/breath`: a sharp gasp | indian_mom_6am |
+| `gasp_b` | 0.85 s | earshot `gasp/breath`: a second, longer gasp | indian_mom_6am |
+| `laundry_settle` | 0.8 s | earshot `cloth/rustle`: cloth settling onto a surface | indian_mom_6am |
+| `yawn` | 3.0 s | earshot `yawn/person`: a long yawn (cut to about 1.9 s in the mix) | indian_mom_6am |
+| `dupatta_rustle` | 0.65 s | earshot `swipe/cloth`: a scarf or dupatta rustle | indian_mom_6am |
+| `run_steps` | 3.2 s | earshot `step/tile`: ten running steps on a tile floor | indian_mom_6am |
+| `main_door` | 0.85 s | earshot `door/slam`: a front door banging open | indian_mom_6am |
+| `rooster` | 1.7 s | earshot `rooster/crow`: a rooster crow (low-pass it for far off) | indian_mom_6am |
+| `floor_creak_1` | 0.6 s | earshot `step/floorboard`: a soft floorboard creak (low-pass for a hallway) | indian_mom_6am |
+| `snore_deep_1` | 5.0 s | earshot `snore/person`: a man's slow deep snore, peak at 1.2 s (use `off` 0.7 and cut to 1.7 s to drop it into a pause; vary 1-2) | indian_mom_6am_v2 |
+| `snore_deep_2` | 5.1 s | earshot `snore/person`: a second deep snore | indian_mom_6am_v2 |
+| `snore_light_1` | 3.6 s | earshot `snore/person`: a shorter, lighter snore, peak at 0.9 s (a second sleeper; vary 1-2) | indian_mom_6am_v2 |
+| `snore_light_2` | 3.6 s | earshot `snore/person`: a second light snore | indian_mom_6am_v2 |
+| `bed_creak` | 0.7 s | earshot `bed/creak`: a bed creaks as someone sits up | indian_mom_6am_v2 |

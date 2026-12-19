@@ -14,6 +14,9 @@ import expressions from "./expressions.json";
 import { MOUTH_H, MOUTH_W, mouthTexture } from "./mouth";
 import type { MouthShape } from "./visemes";
 
+/** relight: the share of the head radius that rolls away at the outline (the rest of the face faces the lens) */
+export const HEAD_RIM = 0.22;
+
 const Z = { backLimb: 0, frontLeg: 0.002, card: 0.004, face: 0.006, extra: 0.008, prop: 0.01, propBehind: -0.001, frontArm: 0.012, emote: 0.014 };
 const K: Record<string, number> = { eyes: 0.24, brows: 0.36, mouths: 0.5, emotes: 0.45 };
 // short chibi legs: the head is about a third of the standing height, so faces read on a phone
@@ -349,7 +352,9 @@ export class CutoutRig {
     this.hatId = hatId ?? null;
     const headId = hatId && parts.headc ? parts.headc : parts.head;
     const h = asset(this.set, headId);
-    this.headPart = this.partMesh(headId, { ...zonesOf(h, 100, 0), hairSheen: 1 }, 5, (0.95 * h.r!) / h.w);   // the head: a dome
+    // the head: a flat face with a thin rolled rim (HEAD_RIM of the radius), so a lamp above or behind shades only a thin
+    // crescent along the outline; a full dome put the whole jaw in shade and it read as a beard (user, 2026-12-18)
+    this.headPart = this.partMesh(headId, { ...zonesOf(h, 100, 0), hairSheen: 1 }, 5, (HEAD_RIM * h.r!) / h.w);
     this.headPart.mesh.position.set(h.x! * R, -h.y! * R, Z.card + 0.001);
     this.head.add(this.headPart.mesh);
     if (hatId) {
@@ -412,14 +417,16 @@ export class CutoutRig {
       mesh.renderOrder = order;
       mesh.frustumCulled = false;
       if (this.def.relight) {
-        // relight: a feature on the head (eye, mouth, moustache) takes the head dome's normal where it sits, so it
-        // falls into shade with the cheek under it; anything else faces the lens
+        // relight: a feature on the head (eye, mouth, moustache) takes the head's normal where it sits: flat in the
+        // face, rolling away only inside the thin rim (HEAD_RIM), like the head part; anything else faces the lens
         mat.normalMap = flatNormal();
         mesh.onBeforeRender = () => {
           if (mesh.parent !== this.head) return void mat.normalScale.set(0, 0);
           let x = mesh.position.x / (HD / 2), y = mesh.position.y / (HD / 2);
           const l = Math.hypot(x, y);
           if (l > 0.9) { x *= 0.9 / l; y *= 0.9 / l; }
+          const roll = Math.min(1, Math.max(0, (l - (1 - HEAD_RIM)) / HEAD_RIM));
+          x *= roll; y *= roll;
           const z = Math.sqrt(1 - x * x - y * y), c = Math.cos(mesh.rotation.z), sn = Math.sin(mesh.rotation.z);
           // into the sprite's own frame: undo its turn and its mirror
           mat.normalScale.set(((x * c + y * sn) / z) * (Math.sign(mesh.scale.x) || 1), (-x * sn + y * c) / z);
@@ -716,7 +723,7 @@ export class CutoutRig {
         else if (x.slot === "beard") this.extraSprite(id, shift * 0.5, -0.95 + dy, Z.extra);
         else this.extraSprite(id, shift, -(face.mouthY - 0.17) + dy, Z.extra, (x.widthFrac ?? 1) * (this.def.mstScale ?? 1));
       }
-      this.emotes(fs);
+      this.emotes(fs, mirrored);
     }
 
     // head mask: on the head, following the lifting hand, then crumpled in the hand
@@ -786,7 +793,7 @@ export class CutoutRig {
     if (f.flat) this.root.traverse(blendEdges);
   }
 
-  private emotes(fs: FaceState) {
+  private emotes(fs: FaceState, mirrored: boolean) {
     const t = fs.emoteT;
     const e = fs.emote;
     if (!e) return;
@@ -806,6 +813,15 @@ export class CutoutRig {
       this.feature("emR", e, 0.36, -0.42, true, pulse, Z.emote);
       const u = (t % 12) / 12;
       this.feature("emD", "tear_drop", (Math.floor(t / 12) % 2 ? 1 : -1) * (0.55 + 0.25 * u), -0.55 - 0.7 * u, false, 0.8, Z.emote);
+    } else if (e === "zzz") {
+      // snores rise straight up in the world and read upright, whichever way the head lies
+      const rot = -(this.rocker.rotation.z + this.upper.rotation.z + this.head.rotation.z), c = Math.cos(rot), s = Math.sin(rot);
+      for (const i of [0, 1]) {
+        const u = ((t + i * 38) % 75) / 75, slot = "em" + i;
+        const x = 0.25 * Math.sin(u * 5), y = 1.15 + 1.1 * u;
+        this.feature(slot, e, x * c - y * s, x * s + y * c, mirrored, 1.5 * Math.sin(Math.PI * Math.min(1, u * 1.02)), Z.emote);
+        this.sprites.get(slot + ":" + e)!.mesh.rotation.z = rot;
+      }
     } else {
       this.feature("em", e, 0.95, 1.05, false, Math.min(1, (t + 2) / 4), Z.emote);
     }

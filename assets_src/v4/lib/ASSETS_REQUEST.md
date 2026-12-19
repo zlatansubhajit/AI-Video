@@ -1,6 +1,6 @@
 # Asset request: shared v3 library
 
-140 required images. Reply **"assets placed"** when they are saved.
+144 required images. Reply **"assets placed"** when they are saved.
 
 ## Rules (read first)
 1. Generate the style master first, approve it, and attach `assets_src/v4/lib/raw/style_master.png` as the style/character reference to every other generation. Keep the same model, aspect ratio and seed if the tool has one.
@@ -144,6 +144,10 @@ docker compose run --rm remotion python3 scripts/v3/assets_request.py --check as
 - [ ] `assets_src/v4/lib/raw/prop_lauki.png`
 - [ ] `assets_src/v4/lib/raw/prop_notebook.png`
 - [ ] `assets_src/v4/lib/raw/prop_register.png`
+- [ ] `assets_src/v4/lib/raw/prop_chappal_blue.png`
+- [ ] `assets_src/v4/lib/raw/prop_dumbbell.png`
+- [ ] `assets_src/v4/lib/raw/prop_shoes_white.png`
+- [ ] `assets_src/v4/lib/raw/prop_shoes_blue.png`
 - [ ] `assets_src/v4/lib/raw/tex_cracked_earth.png`
 - [ ] `assets_src/v4/lib/raw/tex_tilled_soil.png`
 - [ ] `assets_src/v4/lib/raw/tex_grass.png`
@@ -1804,6 +1808,46 @@ Same art style as the reference (2D flat vector, bold black outline, flat colour
 
 ```
 Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. a huge dusty government register seen from the front, closed: thick, cloth-bound in faded red with a cracked spine, yellowed page edges, a white paper label on the cover with ruled lines, grey dust on the top edge
+```
+
+### prop_chappal_blue
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/lib/raw/prop_chappal_blue.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. drawn in code: one blue-and-white Hawai rubber chappal seen from above, a white sole with a blue rim, a blue V strap; flat colours, near-black ink outline
+```
+
+### prop_dumbbell
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/lib/raw/prop_dumbbell.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. drawn in code: a black iron hex dumbbell, a knurled grey steel handle between two six-sided heads; flat colours, near-black ink outline
+```
+
+### prop_shoes_white
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/lib/raw/prop_shoes_white.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. drawn in code: a pair of white running shoes held together by their laces, orange soles and an orange side stripe; flat colours, near-black ink outline
+```
+
+### prop_shoes_blue
+- Type: prop
+- Size: 1024x1024
+- Background: magenta #FF00FF
+- Save as: `assets_src/v4/lib/raw/prop_shoes_blue.png`
+
+```
+Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. Same art style as the reference (2D flat vector, bold black outline, flat colours, one soft shade). One isolated object seen straight on, centred, flat solid magenta #FF00FF background, no shadow, no text, 1024x1024. drawn in code: a pair of navy-blue running shoes held together by their laces, white soles and a yellow side stripe; flat colours, near-black ink outline
 ```
 
 ### tex_cracked_earth

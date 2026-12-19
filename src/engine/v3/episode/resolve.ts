@@ -13,6 +13,7 @@ import type { CrowdMember, CrowdActionName } from "../cutout/CrowdAtlas";
 import type { ArmyLayout } from "../cutout/Army";
 import { DEFAULT_DUR, ResolvedMove, V3 } from "../camera/moves";
 import type { ActorDef, Anchor, CameraMove, EpisodeV3Def, ObjectDef, Place, ShotDef, TimelineShot } from "./types";
+import { HOUSE_EVENTS } from "./types";
 
 const ANCHOR_RE = /^(?:w(\d+)([+-]\d+)?|\+(\d+)|end([+-]\d+)?|(\d+))$/;
 
@@ -47,7 +48,7 @@ export type ActorSegment = {
   blend?: number;
 };
 
-export type Motion = { from: number; to: number; a: V3; b: V3; stride: "walk" | "sneak" | null };
+export type Motion = { from: number; to: number; a: V3; b: V3; stride: "walk" | "run" | "sneak" | null };
 
 export type ResolvedActor = {
   def: ActorDef;
@@ -103,9 +104,10 @@ export type ResolvedShot = {
 
 /** desert state anchors (ripples, bulge, shadow) become global frames, in the shot state and in then.state */
 const desertState = (st: ShotDef["state"], span: TimelineShot, at: (a: Anchor, span: TimelineShot, where: string) => number, where: string): ShotDef["state"] => {
-  if (!st || (st.ripples === undefined && !st.bulge && !st.shadow)) return st;
+  if (!st || (st.ripples === undefined && !st.bulge && !st.shadow && !HOUSE_EVENTS.some((k) => typeof st[k] === "string"))) return st;
   const { ripples, bulge, shadow, ...rest } = st;
   const out: Record<string, unknown> = { ...rest };
+  for (const k of HOUSE_EVENTS) if (typeof st[k] === "string") out[k] = at(st[k] as string, span, where);
   if (ripples !== undefined) out.ripples = at(ripples, span, where);
   if (bulge) out.bulge = { from: at(bulge.from, span, where), to: bulge.to, dur: bulge.dur ?? 60, start: bulge.start };
   if (shadow) out.shadow = { from: at(shadow.from, span, where), dur: shadow.dur ?? 45, x: shadow.x };
@@ -184,7 +186,7 @@ export const ACTION_PROPS: Partial<Record<ActionName, string>> = {
   megaphone_yell: "prop_megaphone", lantern_hold: "prop_lantern", sneak: "prop_lantern", count_coins: "prop_coin",
   unmask: "prop_paintbrush_yellow", sweep: "prop_broom",
 };
-const isStride = (a: ActionName): a is "walk" | "sneak" => a === "walk" || a === "sneak";
+const isStride = (a: ActionName): a is "walk" | "run" | "sneak" => a === "walk" || a === "run" || a === "sneak";
 
 const resolveActor = (def: EpisodeV3Def, actor: ActorDef, span: TimelineShot, at: At, holes: Hole[], index: number): ResolvedActor => {
   const where = `shot ${span.id}, ${actor.id}`;

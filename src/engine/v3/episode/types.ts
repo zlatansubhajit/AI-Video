@@ -194,6 +194,10 @@ export type ObjectDef =
 /** desert world state with anchors (resolved to global frames in resolve.ts): ripples = anchor, bulge {from, to 0..1, dur, start?}, shadow {from, dur, x?} */
 export type DesertStateDef = { ripples?: Anchor; bulge?: { from: Anchor; to: number; dur?: number; start?: number }; shadow?: { from: Anchor; dur?: number; x?: [number, number] } };
 
+/** mom_house events: anchors resolved to global frames in resolve.ts */
+export type HouseStateDef = Partial<Record<(typeof HOUSE_EVENTS)[number], Anchor>>;
+export const HOUSE_EVENTS = ["clockAt", "feetAt", "rattleAt", "slamAt", "jiggleAt", "whistleAt", "calendarAt", "dreamUntil"] as const;
+
 export type VfxDef = {
   kind: VfxKind;
   at: Anchor;
@@ -259,7 +263,7 @@ export type ShotDef = {
   dof?: number;
   /** focus distance in metres (default: distance to the camera target) */
   focus?: number;
-  state?: Pick<WorldState, "fieldTilled" | "harvest" | "holesHidden" | "alarm" | "screens" | "steam" | "rain" | "soil" | "neighbor" | "gateOpen" | "police" | "shelvesEmpty" | "lampDim" | "tallyFrom" | "headlightAt" | "swatVan" | "cashGlowFrom" | "salonTime" | "doorsOpen" | "ship" | "shipDur" | "period" | "roomDay"> & DesertStateDef;
+  state?: Pick<WorldState, "fieldTilled" | "harvest" | "holesHidden" | "alarm" | "screens" | "steam" | "rain" | "soil" | "neighbor" | "gateOpen" | "police" | "shelvesEmpty" | "lampDim" | "tallyFrom" | "headlightAt" | "swatVan" | "cashGlowFrom" | "salonTime" | "doorsOpen" | "ship" | "shipDur" | "period" | "roomDay" | "doorOpen" | "dawn"> & DesertStateDef & HouseStateDef;
   /** switch the light and/or world state part-way through the shot (alarm goes off, rain starts) */
   then?: { at: Anchor; light?: LightName3; state?: ShotDef["state"];
     /** frames the light and numeric state (gateOpen) take to change, starting at `at` (default 0 = a cut: alarm, lamp) */
@@ -318,6 +322,8 @@ export type UiDef =
   | { kind: "banner"; at: Anchor; until?: Anchor; text: string }
   /** white card with its top-left at x, y; each row pops in at its anchor with a red cross */
   | { kind: "checklist"; at: Anchor; until?: Anchor; x: number; y: number; rows: { at: Anchor; text: string }[] }
+  /** a character's name with an arrow at `pos` (world metres, just above the head); follows the camera, kept inside the frame */
+  | { kind: "name_tag"; at: Anchor; until?: Anchor; text: string; pos: V3 }
   /** lower-third line: white bold text with a dark outline, at most 3 lines */
   | { kind: "subtitle"; at: Anchor; until?: Anchor; text: string; y?: number }
   /** `color` makes it a rubber stamp (coloured border and text, uneven ink); `tilt` degrees, `slam` = scale 1.6 -> 1 in 4 f with no jitter, `y` = centre as a frame fraction; "\n" breaks lines */

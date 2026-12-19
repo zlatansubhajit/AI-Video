@@ -27,6 +27,7 @@ import { buildMarsSurface } from "./MarsSurface";
 import { buildMissionControl } from "./MissionControl";
 import { buildBankLobby } from "./BankLobby";
 import { buildFbiOffice } from "./FbiOffice";
+import { buildMomHouse } from "./MomHouse";
 import { buildTowerBase } from "./TowerBase";
 import { buildHotelSalon } from "./HotelSalon";
 import { buildHarbourNY } from "./HarbourNY";
@@ -46,11 +47,11 @@ import { buildHaveli } from "./Haveli";
 import { buildFlatStage } from "./FlatStage";
 import { buildInterrogationRoom } from "./InterrogationRoom";
 
-export type LocationId = "casino_booth" | "casino_doors" | "vault" | "vault_replica" | "getaway_van" | "farm" | "porch" | "macro_ground" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "bank_lobby_b" | "fbi_office" | "mailroom" | "plane_cabin" | "cockpit" | "cliff_top" | "city_wall" | "city_plain" | "dark_alley" | "village_street" | "tower_base" | "hotel_salon" | "harbour_ny" | "desert" | "phulera" | "interrogation_room" | "haveli_courtyard";
+export type LocationId = "casino_booth" | "casino_doors" | "vault" | "vault_replica" | "getaway_van" | "farm" | "porch" | "macro_ground" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "bank_lobby_b" | "fbi_office" | "mailroom" | "plane_cabin" | "cockpit" | "cliff_top" | "city_wall" | "city_plain" | "dark_alley" | "village_street" | "tower_base" | "hotel_salon" | "harbour_ny" | "desert" | "phulera" | "interrogation_room" | "bedroom" | "kitchen" | "hallway" | "haveli_courtyard";
 
 /** `flat_<name>` is a drawn 2D place (FlatStage.ts) */
-type SetId = `flat_${string}` | "casino" | "vault" | "vault_replica" | "getaway_van" | "farm" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "bank_lobby_b" | "fbi_office" | "mailroom" | "plane_cabin" | "cockpit" | "cliff_top" | "city" | "dark_alley" | "village_street" | "tower_base" | "hotel_salon" | "harbour_ny" | "desert" | "phulera" | "interrogation_room" | "haveli_courtyard";
-const OWN_SETS: SetId[] = ["town_square", "macro_tabletop", "mars_surface", "hab_interior", "mission_control", "bank_lobby", "bank_lobby_b", "fbi_office", "mailroom", "plane_cabin", "cockpit", "cliff_top", "city", "dark_alley", "village_street", "casino", "vault", "vault_replica", "getaway_van", "tower_base", "hotel_salon", "harbour_ny", "desert", "phulera", "interrogation_room", "haveli_courtyard"];
+type SetId = `flat_${string}` | "casino" | "vault" | "vault_replica" | "getaway_van" | "farm" | "town_square" | "macro_tabletop" | "mars_surface" | "hab_interior" | "mission_control" | "bank_lobby" | "bank_lobby_b" | "fbi_office" | "mailroom" | "plane_cabin" | "cockpit" | "cliff_top" | "city" | "dark_alley" | "village_street" | "tower_base" | "hotel_salon" | "harbour_ny" | "desert" | "phulera" | "interrogation_room" | "mom_house" | "haveli_courtyard";
+const OWN_SETS: SetId[] = ["town_square", "macro_tabletop", "mars_surface", "hab_interior", "mission_control", "bank_lobby", "bank_lobby_b", "fbi_office", "mailroom", "plane_cabin", "cockpit", "cliff_top", "city", "dark_alley", "village_street", "casino", "vault", "vault_replica", "getaway_van", "tower_base", "hotel_salon", "harbour_ny", "desert", "phulera", "interrogation_room", "mom_house", "haveli_courtyard"];
 SET_MODELS.village_street = VILLAGE_MODELS;
 
 /** library cards a set draws itself (preloaded with the episode textures) */
@@ -63,7 +64,7 @@ export type LocationOpts = {
 };
 
 /** locations that share one 3D set */
-export const setOf = (id: string): SetId => (id.startsWith("flat_") ? (id as SetId) : id === "city_wall" || id === "city_plain" ? "city" : id === "casino_booth" || id === "casino_doors" ? "casino" : OWN_SETS.includes(id as SetId) ? (id as SetId) : "farm");
+export const setOf = (id: string): SetId => (id.startsWith("flat_") ? (id as SetId) : id === "city_wall" || id === "city_plain" ? "city" : id === "casino_booth" || id === "casino_doors" ? "casino" : id === "bedroom" || id === "kitchen" || id === "hallway" ? "mom_house" : OWN_SETS.includes(id as SetId) ? (id as SetId) : "farm");
 
 const FARM_LAWNS: Lawn[] = [
   { x: 7.6, z: -8.2, rx: 7, rz: 5.6 },
@@ -224,5 +225,6 @@ const buildSet = (mats: Mats, id: string, opts: LocationOpts): Piece => {
   if (set === "phulera") return buildPhulera(mats);
   if (set === "haveli_courtyard") return buildHaveli(mats);
   if (set === "interrogation_room") return buildInterrogationRoom(mats);
+  if (set === "mom_house") return buildMomHouse(mats);
   return buildFarm(mats, opts);
 };

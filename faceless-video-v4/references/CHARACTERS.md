@@ -125,7 +125,7 @@ export const CAST: Record<string, CharacterDef> = {
 | `seed` | changes idle motion and blink timing |
 
 **Actions:** idle, walk, sneak, dig, swing_pick, spoon_dig, hammer, shrug, megaphone_yell, lantern_hold,
-tremble, sit_rock, count_coins, plow_push, unmask, point, wave, cheer, peek, crouch, hands_back, carry, sip (glass at the mouth; seated unless `seated: false`), hold (prop held still in front of the chest; `seated: true` to sit), topple (seated, tips over backward in 9 frames and stays down, feet up; `seated: false` from standing).
+tremble, sit_rock, count_coins, plow_push, unmask, point, wave, cheer, peek, crouch, hands_back, carry, sleep (on the back, breathing; `params.bedH` = mattress height in HD, a bed 0.97, a floor mattress 0.2; `params.dangle` hangs the feet over the edge; hand keys still work, so a pose can carry over from a dream), sit_up (bolt upright out of sleep: same place and the same `params` in the key, `blend: 5`), sip (glass at the mouth; seated unless `seated: false`), hold (prop held still in front of the chest; `seated: true` to sit), topple (seated, tips over backward in 9 frames and stays down, feet up; `seated: false` from standing).
 
 Automatic props: dig → shovel, swing_pick → pickaxe, spoon_dig → spoon, hammer → hammer, megaphone_yell →
 megaphone, lantern_hold and sneak → lantern, count_coins → coin, unmask → yellow paintbrush.
@@ -245,6 +245,7 @@ The eyes and the mouth are two separate channels (LOOK_TARGETS.md "Faces").
 | scheming | sly | one raised | wide closed smile | |
 | dizzy | spirals | worried | wavy | |
 | ko | crosses | none | tongue out | knocked out or dead |
+| asleep | closed lines | flat | smile | sleeping: a zzz rises, upright whichever way the head lies; key `mouth_o_small` for 24 frames on each snore |
 
 Automatic on top of the table (expressions.json `lean`, `browLift`, `shake`, `tint`):
 - **Body lean** (eased over 6 frames, added to keyed `lean`): shock -9, scared -7, yell_happy -5,
@@ -332,11 +333,13 @@ video's phase 11.
 ### Relight (real light on drawn parts)
 
 `relight: true` on the episode (or `CharacterDef.relight`) gives every part a normal map inferred from its own
-silhouette when the art loads (`cutout/textures.ts normalMapOf`: a rounded bevel, the head a dome). The card
+silhouette when the art loads (`cutout/textures.ts normalMapOf`: a rounded bevel). The head is a flat face with a
+thin rolled rim (`HEAD_RIM` 0.22 of the radius, `cutout/Cutout2D.tsx`): a full dome put the whole jaw in shade
+under a lamp above or behind and read as a beard (user, 2026-12-18), so the shade is a thin crescent on the outline. The card
 shader (`look/cardshade.ts` RELIGHT) then shades each part from the sun or moon and from every lamp, lantern
 and spot, where they are: a cool form shadow away from each light (`uRelitFloor` 0.55), cast shadow = form
 shadow, a highlight on the edge that faces each light, and lamp light up to ~1.5 x the albedo. Eyes, mouth and
-moustache take the head dome's normal where they sit. Cards also cast their cut-out shadow from point lights
+moustache take the head's normal where they sit (flat in the face, rolling only inside the rim). Cards also cast their cut-out shadow from point lights
 (`cardDistanceMaterial`). Off by default, so older episodes render as before. Check: `V4LightDemo` vs
 `V4LightDemoBefore` (16:9, 5 s, day sun sweep and a night with a lamp post, a sign light and a lantern).
 

@@ -48,6 +48,9 @@ outline, faint on the white face (`cutout/materials.ts`, strength per light pres
 - A vertical frame is narrow: its width is about `distance x 0.34` at fov 34. Stage groups in depth, not side by
   side.
 - Keep faces above the caption band (above about 65 % of the height).
+- Name tags: when characters stand for ideas (Motivation, Discipline), name each one as the narration first says it:
+  `ui: [{ kind: "name_tag", text, at, until, pos }]`, `pos` = the world point just above the head. White text with an arrow; it
+  follows the camera. Name a twist character on the twist word, not before.
 - Mild depth of field only in close-ups, medium close-ups and macro shots; no motion blur.
 
 ## Do not

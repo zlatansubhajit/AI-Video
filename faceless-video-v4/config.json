@@ -1,6 +1,6 @@
 {
  "BASE_BRANCH": "main",
- "engine": "elevenlabs",
+ "engine": "voicestudio",
  "fps": 30,
  "pace": 3.7,
  "voice": {
@@ -9,7 +9,9 @@
    "model_id": "eleven_multilingual_v2",
    "speed": 1.08,
    "quote_model": null,
-   "voices": {"device": "XrExE9yKIg1WjnnlVkGX"}
+   "voices": {
+    "device": "XrExE9yKIg1WjnnlVkGX"
+   }
   },
   "chatterbox": {
    "reference": null,
@@ -22,6 +24,16 @@
   "kokoro": {
    "voice": "am_michael",
    "speed": 1.08
+  },
+  "voicestudio": {
+   "model": "kittentts",
+   "speed": 1.35,
+   "voice": "expr-voice-4-m",
+   "voices": {
+    "mom": "expr-voice-4-f",
+    "motivation": "expr-voice-2-m",
+    "talent": "expr-voice-5-m"
+   }
   }
  }
 }
