@@ -239,3 +239,8 @@ Where the files live (git-ignored: the user's audio stays on disk; this catalog 
 | `main_door` | 0.85 s | earshot `door/slam`: a front door banging open | indian_mom_6am |
 | `rooster` | 1.7 s | earshot `rooster/crow`: a rooster crow (low-pass it for far off) | indian_mom_6am |
 | `floor_creak_1` | 0.6 s | earshot `step/floorboard`: a soft floorboard creak (low-pass for a hallway) | indian_mom_6am |
+| `snore_deep_1` | 5.0 s | earshot `snore/person`: a man's slow deep snore, peak at 1.2 s (use `off` 0.7 and cut to 1.7 s to drop it into a pause; vary 1-2) | indian_mom_6am_v2 |
+| `snore_deep_2` | 5.1 s | earshot `snore/person`: a second deep snore | indian_mom_6am_v2 |
+| `snore_light_1` | 3.6 s | earshot `snore/person`: a shorter, lighter snore, peak at 0.9 s (a second sleeper; vary 1-2) | indian_mom_6am_v2 |
+| `snore_light_2` | 3.6 s | earshot `snore/person`: a second light snore | indian_mom_6am_v2 |
+| `bed_creak` | 0.7 s | earshot `bed/creak`: a bed creaks as someone sits up | indian_mom_6am_v2 |
