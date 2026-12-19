@@ -14,7 +14,7 @@
   "mood": {
     "neutral": "flat", "smug": "smirk", "determined": "frown", "grin_teeth": "smile", "happy_closed": "smile", "wink": "smile", "calm_closed": "flat",
     "skeptical": "smirk", "curious": "flat", "small_surprise": "gasp", "shock": "gasp", "scared": "gasp", "angry_yell": "snarl", "sad_cry": "frown",
-    "tired": "frown", "effort": "snarl", "yell_happy": "smile", "scheming": "smirk", "dizzy": "frown", "ko": "frown"
+    "tired": "frown", "effort": "snarl", "yell_happy": "smile", "scheming": "smirk", "dizzy": "frown", "ko": "frown", "asleep": "flat"
   },
   "browLift": { "shock": 0.12, "scared": 0.07, "small_surprise": 0.05, "yell_happy": 0.06 },
   "shake": ["scared", "angry_yell", "effort"],
@@ -40,6 +40,7 @@
     "yell_happy": { "eyeL": "eye_wide_dot", "eyeR": null, "browL": "brow_high_arc", "browR": null, "mouth": "mouth_laugh", "emote": null },
     "scheming": { "eyeL": "eye_sly", "eyeR": null, "browL": "brow_flat", "browR": "brow_skeptical", "mouth": "mouth_closed_smile_wide", "emote": null },
     "dizzy": { "eyeL": "eye_spiral", "eyeR": null, "browL": "brow_worried", "browR": null, "mouth": "mouth_wavy", "emote": null },
-    "ko": { "eyeL": "eye_x", "eyeR": null, "browL": "brow_none", "browR": null, "mouth": "mouth_tongue_out", "emote": null }
+    "ko": { "eyeL": "eye_x", "eyeR": null, "browL": "brow_none", "browR": null, "mouth": "mouth_tongue_out", "emote": null },
+    "asleep": { "eyeL": "eye_closed_line", "eyeR": null, "browL": "brow_flat", "browR": null, "mouth": "mouth_smile", "emote": "zzz" }
   }
 }

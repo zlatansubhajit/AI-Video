@@ -378,6 +378,29 @@ const ACTIONS: Record<ActionName, (c: Ctx) => Pose> = {
     p.squash = t >= 9 ? -0.15 * Math.exp(-0.5 * (t - 9)) * Math.cos(1.2 * (t - 9)) : 0;
     return p;
   },
+  /** asleep on the back (params.bedH, params.dangle), the head away from the facing side; the chest heaves every 75 frames.
+   *  Hand keys still work: a flex or hands behind the head carry over from a standing pose */
+  sleep: (c) => {
+    const p = rest();
+    p.seatHip = 0;
+    p.rock = 90 * D;
+    p.rootDx = (c.params.bedH ?? 0) + Math.max(0.46, c.geom.shoulderX + 0.06); // HD, up from the mattress once the rig lies down
+    p.leg.front = c.params.dangle ? deg(4, 88) : deg(52, 104);
+    p.leg.back = c.params.dangle ? deg(-2, 80) : deg(0, 4);
+    p.squash = -0.035 * Math.sin((c.t / 75 + hash(c.seed)) * TAU);
+    return p;
+  },
+  /** bolt upright out of `sleep` in the same place: the trunk swings up, the legs stay where they lay (key it with blend 5) */
+  sit_up: (c) => {
+    const p = rest();
+    p.seatHip = 0;
+    p.rootDy = (c.params.bedH ?? 0) + 0.12;
+    p.leg.front = c.params.dangle ? deg(88, 88) : deg(86, 4);
+    p.leg.back = c.params.dangle ? deg(80, 80) : deg(84, 2);
+    backTo(p, c, -0.45, 0.12);
+    frontTo(p, c, 0.5, 0.2);
+    return p;
+  },
   count_coins: (c) => {
     const p = c.params.seated === false ? rest() : ACTIONS.sit_rock(c);
     const u = (c.t / ACTION_EVENTS.count_coins.period) * TAU;
@@ -577,6 +600,7 @@ export const blendPose = (a: Pose, b: Pose, u: number, legSeg?: number): Pose =>
     ...b,
     seatHip,
     rootDx: lerp(a.rootDx, b.rootDx, k), rootDy: lerp(a.rootDy, b.rootDy, k), lean: lerp(a.lean, b.lean, k), bob: lerp(a.bob, b.bob, k),
+    rock: lerp(a.rock, b.rock, k),
     arm: { back: pair(a.arm.back, b.arm.back), front: pair(a.arm.front, b.arm.front) },
     leg,
     headTilt: lerp(a.headTilt, b.headTilt, k),

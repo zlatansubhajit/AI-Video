@@ -5,7 +5,7 @@
 // rack, family photo, tube light, main door at x -4) and straight across, the kitchen (stove with the pressure
 // cooker on a blue flame under the window, tiffins, rotis, chai, a utensil rack; the neighbour's balcony across the
 // lane). World state (resolve.ts turns anchors into global frames): clockAt, feetAt, rattleAt, slamAt, doorOpen,
-// jiggleAt, whistleAt, calendarAt, dawn. Background motion on the global frame: the clock's second hand, the ceiling
+// jiggleAt, whistleAt, calendarAt, dawn, dreamUntil (a real neon-lit gym until then, "the dream gym" below). Background motion on the global frame: the clock's second hand, the ceiling
 // fan, the gas flame, the cooker and chai steam, the curtain and the laundry in gusts. Painted surfaces, no world ink.
 import * as THREE from "three";
 import { Mats, Piece, WorldCtx, box, canvasTexture, rng, rod, shadowed } from "./materials";
@@ -113,6 +113,31 @@ const tuesdayPage = () =>
     g.font = "bold 92px Arial Black, Arial";
     g.fillText("17", 128, 142);
   });
+
+/** black gym rubber with coloured flecks */
+const rubber = () =>
+  tiled(canvasTexture(256, 256, (g) => {
+    const r = rng(41);
+    g.fillStyle = "#2b2c36"; g.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 500; i++) { g.fillStyle = ["#4a4d5e", "#3b3d4b", "#7a3a6a", "#2f6a78"][Math.floor(r() * 4)]; g.fillRect(r() * 254, r() * 254, 2, 2); }
+    g.fillStyle = "#17181f"; g.fillRect(0, 0, 256, 3); g.fillRect(0, 0, 3, 256);
+  }));
+
+/** neon lettering on a clear background */
+const neonSign = (text: string) =>
+  canvasTexture(640, 160, (g) => {
+    g.font = "bold 92px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.shadowColor = "#ff3fa8"; g.strokeStyle = "#ff5ab8"; g.lineWidth = 9; g.lineJoin = "round";
+    for (const b of [34, 16]) { g.shadowBlur = b; g.strokeText(text, 320, 82, 600); }
+    g.shadowBlur = 0; g.strokeStyle = "#fff0fa"; g.lineWidth = 3; g.strokeText(text, 320, 82, 600);
+  });
+
+/** the striped cotton of a floor mattress */
+const ticking = () =>
+  tiled(canvasTexture(128, 128, (g) => {
+    g.fillStyle = "#f2ead8"; g.fillRect(0, 0, 128, 128);
+    g.fillStyle = "#3f68a8"; for (let x = 8; x < 128; x += 32) { g.fillRect(x, 0, 9, 128); g.fillRect(x + 14, 0, 3, 128); }
+  }));
 
 const photoFrame = () =>
   canvasTexture(160, 128, (g) => {
@@ -272,25 +297,27 @@ export const buildMomHouse = (mats: Mats): Piece => {
   root.add(bed);
 
   // bedside table and the magenta night lamp
-  box(root, wood, 0.42, 0.52, 0.4, 1.78, 0.26, -1.4, 1);
+  const bits = new THREE.Group(); // small bedroom things the dream gym hides
+  root.add(bits);
+  box(bits, wood, 0.42, 0.52, 0.4, 1.78, 0.26, -1.4, 1);
   const lampBulb = new THREE.Mesh(new THREE.SphereGeometry(0.07, 14, 10), glowMat("#ff5ac0", 2.2));
   lampBulb.position.set(1.78, 0.62, -1.4);
-  root.add(lampBulb);
+  bits.add(lampBulb);
   const nightLamp = new THREE.PointLight("#ff4fb8", 3, 3.6, 1.6);
   nightLamp.position.set(1.7, 0.78, -1.15);
   root.add(nightLamp);
 
   // ---- stool with the phone torch, a rolled yoga mat
-  box(root, wood, 0.34, 0.04, 0.34, -0.6, 0.45, 0.4);
-  for (const [x, z] of [[-0.74, 0.26], [-0.46, 0.26], [-0.74, 0.54], [-0.46, 0.54]]) rod(root, darkWood, [x, 0, z], [x, 0.44, z], 0.02);
-  const phone = box(root, mats.flat("#15161a", { roughness: 0.3 }), 0.08, 0.15, 0.012, -0.6, 0.545, 0.4);
+  box(bits, wood, 0.34, 0.04, 0.34, -0.6, 0.45, 0.4);
+  for (const [x, z] of [[-0.74, 0.26], [-0.46, 0.26], [-0.74, 0.54], [-0.46, 0.54]]) rod(bits, darkWood, [x, 0, z], [x, 0.44, z], 0.02);
+  const phone = box(bits, mats.flat("#15161a", { roughness: 0.3 }), 0.08, 0.15, 0.012, -0.6, 0.545, 0.4);
   phone.rotation.set(-0.5, -0.7, 0);
   const torchDot = new THREE.Mesh(new THREE.SphereGeometry(0.014, 8, 6), glowMat("#ffffff", 3));
   torchDot.position.set(-0.62, 0.58, 0.37);
-  root.add(torchDot);
+  bits.add(torchDot);
   const torchFrom = new THREE.Vector3(-0.62, 0.58, 0.37), torchTo = new THREE.Vector3(-1.3, 1.25, -0.5);
   const torchCone = lightShaft(torchFrom, torchTo, 0.02, 0.42, "#dfe8ff", 0.22, 32);
-  root.add(torchCone);
+  bits.add(torchCone);
   const torch = new THREE.SpotLight("#e8eeff", 7, 4.5, 0.5, 0.8, 1.4);
   torch.position.copy(torchFrom);
   torch.target.position.copy(torchTo);
@@ -298,7 +325,7 @@ export const buildMomHouse = (mats: Mats): Piece => {
   const mat = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.62, 16), mats.flat("#5aa07a"));
   mat.rotation.z = Math.PI / 2;
   mat.position.set(-0.15, 0.07, 0.95);
-  root.add(shadowed(mat));
+  bits.add(shadowed(mat));
 
   // ---- treadmill buried in laundry
   const tm = new THREE.Group();
@@ -328,6 +355,69 @@ export const buildMomHouse = (mats: Mats): Piece => {
     cloth("#c43a4a", 0.1, 0.22, tx + 0.34, 1.04, -2.6, -Math.PI / 2), // socks
     cloth("#3b3b3b", 0.1, 0.24, tx + 0.34, 1.04, -2.75, -Math.PI / 2),
   ];
+
+  // ---- the dream gym (state dreamUntil): rubber floor, a padded bench where the bed is, LED tubes, a neon sign, a
+  // dumbbell rack, bumper plates, a lit treadmill console and two ceiling spots. Low on the right: the door stays in view
+  const gym = new THREE.Group();
+  root.add(gym);
+  const black = mats.flat("#1d1e26", { roughness: 0.5 }), iron = mats.flat("#8b909c", { roughness: 0.35, metalness: 0.5 });
+  const rubberMat = new THREE.MeshStandardMaterial({ map: rubber(), roughness: 0.85 });
+  box(gym, rubberMat, 3.98, 0.012, FRONT - BACK - 0.4, 0, 0.006, (FRONT + BACK) / 2 + 0.2, 1);
+  box(gym, black, 1.25, 0.09, 0.34, 0.95, 0.42, 1.12);
+  box(gym, mats.flat("#e0245e"), 1.27, 0.022, 0.36, 0.95, 0.385, 1.12);
+  for (const x of [0.55, 1.4]) { box(gym, iron, 0.05, 0.37, 0.05, x, 0.19, 1.12); box(gym, iron, 0.06, 0.04, 0.46, x, 0.03, 1.12); }
+  const led = (w: number, h: number, d: number, x: number, y: number, z: number, color: string) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), glowMat(color, 1.8));
+    m.position.set(x, y, z);
+    gym.add(m);
+  };
+  led(0.03, 0.03, 7, -1.97, 2.62, 0.7, "#35d6ff");
+  led(0.03, 0.03, 7, 1.97, 2.62, 0.7, "#ff3fa8");
+  for (const [x, c] of [[-1.96, "#35d6ff"], [1.96, "#ff3fa8"]] as const) led(0.03, 2.6, 0.03, x, 1.32, BACK + 0.1, c);
+  for (const x of [dx0 - 0.11, dx1 + 0.11]) led(0.035, D.h + 0.16, 0.035, x, (D.h + 0.16) / 2, BACK + 0.15, "#ff3fa8"); // round the door
+  led(D.w + 0.25, 0.035, 0.035, D.x, D.h + 0.16, BACK + 0.15, "#ff3fa8");
+  for (const z of [-0.97, -0.23]) led(0.02, 1.8, 0.02, -1.95, 1.08, z, "#dff4ff"); // the gym mirror's light bars
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 0.425), new THREE.MeshBasicMaterial({ map: neonSign("NO DAYS OFF"), transparent: true, depthWrite: false, toneMapped: false }));
+  sign.position.set(-0.75, 2.28, BACK + 0.09);
+  gym.add(sign);
+  const hex = new THREE.CylinderGeometry(0.075, 0.075, 0.1, 6);
+  hex.rotateZ(Math.PI / 2);
+  for (const [k, y] of [0.32, 0.66].entries()) {
+    box(gym, iron, 0.36, 0.03, 1.7, 1.78, y - 0.09, -1.15);
+    for (let i = 0; i < 6; i++) {
+      const z = -1.9 + i * 0.3;
+      rod(gym, iron, [1.66, y, z], [1.9, y, z], 0.018);
+      for (const x of [1.66, 1.9]) { const m = shadowed(new THREE.Mesh(hex, k ? black : mats.flat("#3a3d4a"))); m.position.set(x, y, z); gym.add(m); }
+    }
+  }
+  for (const z of [-1.98, -0.32]) box(gym, iron, 0.36, 0.6, 0.04, 1.78, 0.3, z);
+  for (const [i, c] of ["#d8263a", "#2f6fe0", "#f2b51d"].entries()) { // bumper plates leaning on the back wall
+    const plate = new THREE.Group();
+    const tyre = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.23, 0.05, 32), mats.flat(c, { roughness: 0.5 })));
+    const hubCap = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.056, 20), iron));
+    plate.add(tyre, hubCap);
+    plate.rotation.x = Math.PI / 2 - 0.22;
+    plate.position.set(-0.62 + i * 0.36, 0.23, BACK + 0.2 + i * 0.03);
+    gym.add(plate);
+  }
+  const consoleGlow = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.11), glowMat("#35d6ff", 1.3));
+  consoleGlow.position.set(tx, 1.31, -2.615);
+  gym.add(consoleGlow);
+  const spotFrom = new THREE.Vector3(-0.75, CEIL - 0.04, 0.35), spotTo = new THREE.Vector3(-1.0, 0.9, -0.5);
+  gym.add(lightShaft(spotFrom, new THREE.Vector3(-1.0, 0, -0.65), 0.05, 0.62, "#dfe8ff", 0.16, 32));
+  gym.add(lightShaft(new THREE.Vector3(0.95, CEIL - 0.04, 0.9), new THREE.Vector3(0.8, 0, 1.05), 0.05, 0.62, "#ff9ad0", 0.13, 32));
+  // the truth it hides: a cotton mattress on the floor beside the bed, a pillow under each head
+  const nap = new THREE.Group();
+  root.add(nap);
+  const tickMat = new THREE.MeshStandardMaterial({ map: ticking(), roughness: 0.95 });
+  box(nap, tickMat, 2.2, 0.1, 0.74, -0.12, 0.05, 1.58, 0.5);
+  for (const [x, y, z] of [[0.68, 0.13, 1.5], [1.52, by + 0.06, 0.2]]) {
+    const p = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 10), mats.flat("#f6efe0"));
+    p.scale.set(1.35, 0.42, 0.95);
+    p.position.set(x, y, z);
+    nap.add(p);
+  }
+  shadowed(nap);
 
   // ---- back wall: the clock above the door, the calendar
   const [cx, cy, cz] = HOUSE.clock;
@@ -557,10 +647,22 @@ export const buildMomHouse = (mats: Mats): Piece => {
     // bedroom practicals: stronger as the "gym spots" at night
     nightLamp.intensity = night ? 3 : 0.8;
     torch.intensity = night ? 7 : 1.5;
+    // the dream gym, or the real room behind it (dreamUntil set): the bed is a bed in any light
+    const du = num(st.dreamUntil), dream = du !== undefined && f < du;
+    gym.visible = dream;
+    nap.visible = du !== undefined && !dream;
+    for (const o of [bed, bits, curtainPivot, ...laundry]) o.visible = !dream;
+    wallBed.color.set(dream ? "#8a8ebc" : "#ffffff");
+    torch.position.copy(dream ? spotFrom : torchFrom);
+    torch.target.position.copy(dream ? spotTo : torchTo);
+    if (dream) { torch.intensity = 16; nightLamp.intensity = 5; }
+    nightLamp.color.set(dream ? "#ffa6d6" : "#ff4fb8");
+    nightLamp.position.set(...((dream ? [1.3, 1.55, 1.9] : [1.7, 0.78, -1.15]) as [number, number, number]));
     (torchCone.material as THREE.ShaderMaterial).uniforms.uK.value = night ? 0.22 : 0.04;
     // bed: a dark padded "bench" at night, a flowered bed with pillows and a teddy in the light
-    blanket.material = night ? blanketNight : blanketDay;
-    dressing.visible = !night;
+    const bench = night && du === undefined;
+    blanket.material = bench ? blanketNight : blanketDay;
+    dressing.visible = !bench;
     // clock: 5:59 with the second hand ticking each second; at clockAt the minute hand clicks to 12 (2 f, 1 deg bounce)
     const ck = num(st.clockAt);
     const t = ck !== undefined ? f - ck : -1;

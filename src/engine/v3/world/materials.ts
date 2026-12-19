@@ -101,6 +101,9 @@ export type WorldState = {
   jiggleAt?: number | string;
   whistleAt?: number | string;
   calendarAt?: number | string;
+  /** mom_house: the bedroom is the gym they dream of before this frame; from it on, the real room with a floor
+   *  mattress for a second sleeper ("+0" = the real room throughout). Unset: the dark bedroom posing as a gym */
+  dreamUntil?: number | string;
   /** mom_house: the bedroom door stands open from the start */
   doorOpen?: boolean;
   /** mom_house: 0 pre-dawn .. 1 sunrise outside the windows (fades over then.fade) */

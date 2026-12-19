@@ -125,7 +125,7 @@ export const CAST: Record<string, CharacterDef> = {
 | `seed` | changes idle motion and blink timing |
 
 **Actions:** idle, walk, sneak, dig, swing_pick, spoon_dig, hammer, shrug, megaphone_yell, lantern_hold,
-tremble, sit_rock, count_coins, plow_push, unmask, point, wave, cheer, peek, crouch, hands_back, carry, sip (glass at the mouth; seated unless `seated: false`), hold (prop held still in front of the chest; `seated: true` to sit), topple (seated, tips over backward in 9 frames and stays down, feet up; `seated: false` from standing).
+tremble, sit_rock, count_coins, plow_push, unmask, point, wave, cheer, peek, crouch, hands_back, carry, sleep (on the back, breathing; `params.bedH` = mattress height in HD, a bed 0.97, a floor mattress 0.2; `params.dangle` hangs the feet over the edge; hand keys still work, so a pose can carry over from a dream), sit_up (bolt upright out of sleep: same place and the same `params` in the key, `blend: 5`), sip (glass at the mouth; seated unless `seated: false`), hold (prop held still in front of the chest; `seated: true` to sit), topple (seated, tips over backward in 9 frames and stays down, feet up; `seated: false` from standing).
 
 Automatic props: dig → shovel, swing_pick → pickaxe, spoon_dig → spoon, hammer → hammer, megaphone_yell →
 megaphone, lantern_hold and sneak → lantern, count_coins → coin, unmask → yellow paintbrush.
@@ -245,6 +245,7 @@ The eyes and the mouth are two separate channels (LOOK_TARGETS.md "Faces").
 | scheming | sly | one raised | wide closed smile | |
 | dizzy | spirals | worried | wavy | |
 | ko | crosses | none | tongue out | knocked out or dead |
+| asleep | closed lines | flat | smile | sleeping: a zzz rises, upright whichever way the head lies; key `mouth_o_small` for 24 frames on each snore |
 
 Automatic on top of the table (expressions.json `lean`, `browLift`, `shake`, `tint`):
 - **Body lean** (eased over 6 frames, added to keyed `lean`): shock -9, scared -7, yell_happy -5,

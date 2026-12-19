@@ -184,7 +184,7 @@ export type DesertStateDef = { ripples?: Anchor; bulge?: { from: Anchor; to: num
 
 /** mom_house events: anchors resolved to global frames in resolve.ts */
 export type HouseStateDef = Partial<Record<(typeof HOUSE_EVENTS)[number], Anchor>>;
-export const HOUSE_EVENTS = ["clockAt", "feetAt", "rattleAt", "slamAt", "jiggleAt", "whistleAt", "calendarAt"] as const;
+export const HOUSE_EVENTS = ["clockAt", "feetAt", "rattleAt", "slamAt", "jiggleAt", "whistleAt", "calendarAt", "dreamUntil"] as const;
 
 export type VfxDef = {
   kind: VfxKind;

@@ -715,7 +715,7 @@ export class CutoutRig {
         else if (x.slot === "beard") this.extraSprite(id, shift * 0.5, -0.95 + dy, Z.extra);
         else this.extraSprite(id, shift, -(face.mouthY - 0.17) + dy, Z.extra, (x.widthFrac ?? 1) * (this.def.mstScale ?? 1));
       }
-      this.emotes(fs);
+      this.emotes(fs, mirrored);
     }
 
     // head mask: on the head, following the lifting hand, then crumpled in the hand
@@ -782,7 +782,7 @@ export class CutoutRig {
     if (f.flat) this.root.traverse(blendEdges);
   }
 
-  private emotes(fs: FaceState) {
+  private emotes(fs: FaceState, mirrored: boolean) {
     const t = fs.emoteT;
     const e = fs.emote;
     if (!e) return;
@@ -802,6 +802,15 @@ export class CutoutRig {
       this.feature("emR", e, 0.36, -0.42, true, pulse, Z.emote);
       const u = (t % 12) / 12;
       this.feature("emD", "tear_drop", (Math.floor(t / 12) % 2 ? 1 : -1) * (0.55 + 0.25 * u), -0.55 - 0.7 * u, false, 0.8, Z.emote);
+    } else if (e === "zzz") {
+      // snores rise straight up in the world and read upright, whichever way the head lies
+      const rot = -(this.rocker.rotation.z + this.upper.rotation.z + this.head.rotation.z), c = Math.cos(rot), s = Math.sin(rot);
+      for (const i of [0, 1]) {
+        const u = ((t + i * 38) % 75) / 75, slot = "em" + i;
+        const x = 0.25 * Math.sin(u * 5), y = 1.15 + 1.1 * u;
+        this.feature(slot, e, x * c - y * s, x * s + y * c, mirrored, 1.5 * Math.sin(Math.PI * Math.min(1, u * 1.02)), Z.emote);
+        this.sprites.get(slot + ":" + e)!.mesh.rotation.z = rot;
+      }
     } else {
       this.feature("em", e, 0.95, 1.05, false, Math.min(1, (t + 2) / 4), Z.emote);
     }

@@ -48,7 +48,7 @@ export type ActionName =
   | "idle" | "walk" | "run" | "sneak" | "dig" | "swing_pick" | "spoon_dig" | "hammer" | "shrug" | "megaphone_yell"
   | "lantern_hold" | "tremble" | "sit_rock" | "ride" | "count_coins" | "plow_push" | "unmask" | "point" | "wave"
   | "cheer" | "peek" | "crouch" | "hands_back" | "carry" | "sip" | "hold" | "topple" | "play_lute" | "sip_tea"
-  | "sweep" | "push_gate" | "kneel" | "flop" | "cower";
+  | "sweep" | "push_gate" | "kneel" | "flop" | "cower" | "sleep" | "sit_up";
 
 export type PoseParams = {
   /** point: arm angle in degrees (90 = level) */
@@ -69,6 +69,10 @@ export type PoseParams = {
   tremble?: boolean;
   /** topple, kneel, flop: already down (for shots after the fall) */
   down?: boolean;
+  /** sleep / sit_up: height of the surface he lies on above the actor's place, HD (a bed about 0.97, a floor mattress 0.2) */
+  bedH?: number;
+  /** sleep / sit_up: the knees hang over the edge of the bed, shins down (default: legs along the mattress, one knee up) */
+  dangle?: boolean;
   /** kneel: hands clasped up in front of the chest (begging) instead of on the thighs */
   plead?: boolean;
   /** upward hop in HD for 4 frames starting at this local frame */
