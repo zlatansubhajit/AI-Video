@@ -524,6 +524,10 @@ until the user approves the draft. The orchestrator is Opus (Orchestrator 7).
 
 Only after the final render and the publish copy are approved.
 
+0. **Has the base moved?** When `git rev-list --count HEAD..<BASE_BRANCH>` is not 0, note the render's commit in RENDER.md, then
+   `git merge <BASE_BRANCH>` into the video branch and settle the conflicts there (usually both sides added something: keep both).
+   Type check and compare a few stills with the final before promoting, or the new library art clashes with the base's.
+
 1. **Promote.** Launch `fv-promote` with the slug and the Co-Authored-By line. It moves every reusable prop, texture, part
    sheet, recipe, music and SFX file into the library, updates `prompts/library.json` and `references/AUDIO_LIBRARY.md`, and
    makes one `v4-engine:` commit and one `build:` commit. Check that the `v4-engine:` commit holds no episode file
@@ -531,8 +535,10 @@ Only after the final render and the publish copy are approved.
 2. **Base branch** (`fv-git`). Engine, library, script and skill changes go to `<BASE_BRANCH>`; episode files never
    do. Work in a worktree, so the video checkout keeps its branch: `git worktree add ../<repo>-base <BASE_BRANCH>`.
    - Cherry-pick the pure `v4-engine:` commits.
-   - When a commit mixes episode files with shared ones, check out only the shared paths from the video branch
+   - When a commit mixes episode files with shared ones, or after the merge of step 0 (cherry-picks would meet
+     the same conflicts again), check out only the shared paths from the video branch
      (`git checkout video/<slug> -- <paths>`) and commit them as one `v4-engine:` commit.
+   - `registry.ts` stays behind: its new line imports the episode. Type check the worktree before removing it.
    - Push only when the user asks.
 3. Tell the user: the branch name, what the library gained, and the base-branch SHAs.
 
