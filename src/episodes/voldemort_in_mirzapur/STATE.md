@@ -2,8 +2,8 @@
 <!-- The handoff between sessions. A fresh session reads only this file, then the next phase's section of SKILL.md.
      Keep it under ~40 lines: decisions and open items, not a log. Update it at every STOP and commit. -->
 Branch: video/voldemort_in_mirzapur
-Phase: 11, promotion and base branch. Copy approved 2026-12-19 (PUBLISH.md). Final: out/voldemort_in_mirzapur_final.mp4 (numbers in RENDER.md)
-Next: fv-promote, then the v4-engine commits to main in a worktree (no push unless asked). The user uploads before 2026-12-25; seven days later their YouTube Studio numbers go into CHANNEL_LOG.md. Never re-run synth_voice.py, build_audio.py, or assets_request.py without --check
+Phase: done except the upload. Copy approved, library and main updated 2026-12-19 (main 7331d9e, not pushed). Final: out/voldemort_in_mirzapur_final.mp4 (numbers in RENDER.md)
+Next: the user uploads before 2026-12-25, then the upload date and, seven days later, the YouTube Studio numbers go into CHANNEL_LOG.md. Offered and open: a re-render with the newer flat faces (comparison: out/voldemort_faces_compare.jpg). Never re-run synth_voice.py, build_audio.py, or assets_request.py without --check
 Next session model: Sonnet, effort medium (phase 11)
 
 ## Decisions (the user approved these; do not re-ask)
