@@ -2,9 +2,9 @@
 <!-- The handoff between sessions. A fresh session reads only this file, then the next phase's section of SKILL.md.
      Keep it under ~40 lines: decisions and open items, not a log. Update it at every STOP and commit. -->
 Branch: video/voldemort_in_mirzapur
-Phase: 3, asset request written; waiting for the 2 owl images (user places them, or asks to launch fv-asset-gen)
-Next: assets_request.py --slug voldemort_in_mirzapur --check, then phase 4 (ingest, QA sheet, STOP). Do not re-run assets_request.py without --check: it drops the hand-written Thumbnail and Notes sections
-Next session model: Sonnet, effort medium (phases 3-4)
+Phase: 4, all assets ingested; QA sheet scratch/qa_voldemort_in_mirzapur.png awaiting approval
+Next: on approval commit "assets: voldemort_in_mirzapur ingested", then phase 5 (voice; first needs voice ids for dark_lord, guddu, hat, kaleen). Do not re-run assets_request.py without --check: it drops the hand-written Thumbnail and Notes sections
+Next session model: Sonnet, effort medium (phase 5)
 
 ## Decisions (the user approved these; do not re-ask)
 - Title: Voldemort in Mirzapur (working)
@@ -16,7 +16,7 @@ Next session model: Sonnet, effort medium (phases 3-4)
 
 ## Files that hold the work
 - STORY.md, SCRIPT.md (5 setups, 4 cuts, one haveli_courtyard set), script.json
-- assets_src/v4/voldemort_in_mirzapur/: draw_parts.py (4 torsos, 4 hat faces, wand, katta, dumbbell, letter, nose slits), recipes.json, overrides.json (katta grip, slits height), ASSETS_REQUEST.md (2 owls + thumbnail prompt). Already ingested and composed once; faces checked in a flat preview, not in a render
+- assets_src/v4/voldemort_in_mirzapur/: draw_parts.py (4 torsos, 4 hat faces, wand, katta, dumbbell, letter, nose slits), recipes.json, overrides.json (katta grip, slits height, the two owls matched on eyes and size), ASSETS_REQUEST.md (2 owls + thumbnail prompt). Already ingested and composed once; faces checked in a flat preview, not in a render
 - Hat faces: recipes munna_hat_peek / _talk / _yell exist only for their __hat part; swap them on munna for Engine need 4 (peek w99, talk/yell w107-w111)
 
 ## Phase 3 changes (tell the user once)

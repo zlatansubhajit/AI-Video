@@ -1,4 +1,6 @@
 {
  "prop_katta": {"grip": {"x": 178, "y": 404}, "axisDeg": 45},
- "nose_slits": {"anchor": {"x": 256, "y": 438}}
+ "nose_slits": {"anchor": {"x": 256, "y": 438}},
+ "prop_owl": {"grip": {"x": 255.5, "y": 203.6}, "lengthPx": 482.0},
+ "prop_owl_flap": {"grip": {"x": 254.9, "y": 223.0}, "lengthPx": 535.5}
 }
