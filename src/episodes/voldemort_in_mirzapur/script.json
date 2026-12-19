@@ -111,91 +111,91 @@
     },
     {
      "at": "w5-2",
-     "s": "1.17",
+     "s": "1.37",
      "track": "dark_lord.body",
      "beat": "rises out of the crouch 8f (gesture), overshoot up 2f, settles"
     },
     {
      "at": "w5-1",
-     "s": "1.20",
+     "s": "1.40",
      "track": "SFX",
      "beat": "crack"
     },
     {
      "at": "w5",
-     "s": "1.23",
+     "s": "1.43",
      "track": "VFX",
      "beat": "smoke bursts outward, dust ring across the flags"
     },
     {
      "at": "w5",
-     "s": "1.23",
+     "s": "1.43",
      "track": "CAM",
      "beat": "CRANE_DOWN about 60f, front-loaded, landing on an MCU of his face and bald dome 1f before \"No\""
     },
     {
      "at": "w8-2",
-     "s": "1.93",
+     "s": "2.27",
      "track": "dark_lord.brows",
      "beat": "smug: one brow up, chin lifts 6 degrees"
     },
     {
      "at": "w14",
-     "s": "4.00",
+     "s": "4.63",
      "track": "VFX",
      "beat": "small glint rolls over the bald dome on \"no hair\""
     },
     {
      "at": "w16-2",
-     "s": "4.70",
+     "s": "5.40",
      "track": "dark_lord.head",
      "beat": "turns left (turn -0.6) 6f, wand up like a dowsing rod"
     },
     {
      "at": "w18-2",
-     "s": "5.07",
+     "s": "5.83",
      "track": "dark_lord.head",
      "beat": "turns right (turn 0.6) 6f"
     },
     {
      "at": "w20-2",
-     "s": "5.67",
+     "s": "6.53",
      "track": "dark_lord.eyes",
      "beat": "skeptical, eyes narrow toward screen right"
     },
     {
      "at": "w20",
-     "s": "5.73",
+     "s": "6.60",
      "track": "ENV",
      "beat": "gust: marigolds lift, pigeons flutter on the rail"
     },
     {
      "at": "w20",
-     "s": "5.73",
+     "s": "6.60",
      "track": "CAM",
      "beat": "GLIDE 30f in-out, arc 1.2 m, orbit behind his left shoulder onto the trio"
     },
     {
      "at": "w22+6",
-     "s": "6.27",
+     "s": "7.20",
      "track": "guddu.head",
      "beat": "slow 10-degree tilt, eyes on the wizard (listener)"
     },
     {
      "at": "w23",
-     "s": "6.33",
+     "s": "7.30",
      "track": "kaleen.prop",
      "beat": "lowers the cup 6f, eyes up over the rim"
     },
     {
      "at": "w24-2",
-     "s": "6.53",
+     "s": "7.57",
      "track": "munna.brows",
      "beat": "one brow up, smirk holds"
     },
     {
      "at": "w24-2",
-     "s": "6.53",
+     "s": "7.57",
      "track": "dark_lord.eyes",
      "beat": "small_surprise: eyes widen at the three of them"
     }
@@ -270,193 +270,193 @@
    "beats": [
     {
      "at": "+0",
-     "s": "8.20",
+     "s": "9.47",
      "track": "CAM",
      "beat": "low-angle MCU of the Dark Lord, arches above him, slow arc left"
     },
     {
      "at": "+0",
-     "s": "8.20",
+     "s": "9.47",
      "track": "guddu.body",
      "beat": "standing still, katta at his hip, hands low"
     },
     {
      "at": "w28-3",
-     "s": "8.27",
+     "s": "9.53",
      "track": "dark_lord.hand_f",
      "beat": "wand dips 3f, then rises overhead 6f (gesture), overshoot 2f"
     },
     {
      "at": "w28",
-     "s": "8.37",
+     "s": "9.63",
      "track": "dark_lord.body",
      "beat": "leans back 10 degrees"
     },
     {
      "at": "w32-2",
-     "s": "9.13",
+     "s": "10.53",
      "track": "dark_lord.eyes",
      "beat": "angry_yell: brows slam down, steam puff"
     },
     {
      "at": "w32",
-     "s": "9.20",
+     "s": "10.60",
      "track": "VFX",
      "beat": "green glow charging on the wand tip"
     },
     {
      "at": "w33-7",
-     "s": "9.73",
+     "s": "11.27",
      "track": "CAM",
      "beat": "SNAP_IN 6f ease-out to fov 24, ends 1f before \"Avada\""
     },
     {
      "at": "w33-2",
-     "s": "9.90",
+     "s": "11.43",
      "track": "dark_lord.body",
      "beat": "snaps forward 30 degrees into the lens (lean + head.tilt, snap 2f), holds with a 4-degree drift"
     },
     {
      "at": "w34-1",
-     "s": "10.23",
+     "s": "11.80",
      "track": "dark_lord.hand_f",
      "beat": "thrusts the wand forward 4f"
     },
     {
      "at": "w34",
-     "s": "10.27",
+     "s": "11.83",
      "track": "VFX",
      "beat": "beam fires: huge green beam, lightning crawling along it, green flash on the flags and walls"
     },
     {
      "at": "w34",
-     "s": "10.27",
+     "s": "11.83",
      "track": "LIGHT",
      "beat": "green wand-tip lamp floods the courtyard (rises 4f)"
     },
     {
      "at": "w34",
-     "s": "10.27",
+     "s": "11.83",
      "track": "ENV",
      "beat": "gust: marigolds blown flat, pigeons burst off the rail"
     },
     {
      "at": "w35",
-     "s": "11.17",
+     "s": "12.87",
      "track": "CAM",
      "beat": "GLIDE 28f in-out, arc 0.8 m, riding the beam out to a wide profile two-shot"
     },
     {
      "at": "w44",
-     "s": "13.57",
+     "s": "15.63",
      "track": "guddu.eyes",
      "beat": "locked open; blink disabled until w52"
     },
     {
      "at": "w45",
-     "s": "13.87",
+     "s": "15.97",
      "track": "VFX",
      "beat": "beam thins to a thread over 6f"
     },
     {
      "at": "w47-21",
-     "s": "14.03",
+     "s": "16.27",
      "track": "CAM",
      "beat": "GLIDE 20f in-out to over the Dark Lord's shoulder onto Guddu MCU"
     },
     {
      "at": "w47-2",
-     "s": "14.67",
+     "s": "16.90",
      "track": "dark_lord.eyes",
      "beat": "shock: eyes snap wide"
     },
     {
      "at": "w48",
-     "s": "15.00",
+     "s": "17.27",
      "track": "VFX",
      "beat": "tiny green puff on Guddu's vest; the beam is gone"
     },
     {
      "at": "w48",
-     "s": "15.00",
+     "s": "17.27",
      "track": "LIGHT",
      "beat": "green lamp dies 6f, golden again"
     },
     {
      "at": "w48+6",
-     "s": "15.20",
+     "s": "17.47",
      "track": "munna.mouth",
      "beat": "grin_teeth (listener reacts, background)"
     },
     {
      "at": "w51-2",
-     "s": "15.93",
+     "s": "18.37",
      "track": "guddu.hand_b",
      "beat": "draws the katta from his hip to chest height 6f (gesture)"
     },
     {
      "at": "w52-3",
-     "s": "16.00",
+     "s": "18.43",
      "track": "guddu.hand_f",
      "beat": "pulls the hammer back 3f; click lands on \"cocks\""
     },
     {
      "at": "w52",
-     "s": "16.10",
+     "s": "18.53",
      "track": "VFX",
      "beat": "small spark at the katta hammer"
     },
     {
      "at": "w52-2",
-     "s": "16.03",
+     "s": "18.47",
      "track": "dark_lord.eyes",
      "beat": "scared, pale tint creeping in"
     },
     {
      "at": "w56-2",
-     "s": "17.13",
+     "s": "19.77",
      "track": "guddu.brows",
      "beat": "smug: one brow up, lids heavy"
     },
     {
      "at": "w58-1",
-     "s": "17.53",
+     "s": "20.20",
      "track": "guddu.hand_b",
      "beat": "taps the wand aside with the barrel 5f; the wand tip dips 30 degrees"
     },
     {
      "at": "w60+6",
-     "s": "18.13",
+     "s": "20.87",
      "track": "dark_lord.body",
      "beat": "shrinks back 8 degrees (listener reacts)"
     },
     {
      "at": "w62",
-     "s": "18.37",
+     "s": "21.17",
      "track": "guddu.head",
      "beat": "tilts 7 degrees on \"rakho\", holds"
     },
     {
      "at": "w65-9",
-     "s": "18.97",
+     "s": "21.90",
      "track": "CAM",
      "beat": "GLIDE 8f ease-out push to fov 26, ends 1f before \"bhaukaal\""
     },
     {
      "at": "w65-2",
-     "s": "19.20",
+     "s": "22.13",
      "track": "guddu.brows",
      "beat": "determined: brows down, head level"
     },
     {
      "at": "w65-2",
-     "s": "19.20",
+     "s": "22.13",
      "track": "dark_lord.eyes",
      "beat": "scared: double-take wobble 8 degrees each way"
     },
     {
      "at": "end-4",
-     "s": "19.90",
+     "s": "22.97",
      "track": "OUT",
      "beat": "hard cut (new subject: the owl)"
     }
@@ -520,175 +520,175 @@
    "beats": [
     {
      "at": "+0",
-     "s": "20.03",
+     "s": "23.10",
      "track": "CAM",
      "beat": "MS of the Dark Lord looking up; FOLLOW the owl across the gallery, slow arc right"
     },
     {
      "at": "+0",
-     "s": "20.03",
+     "s": "23.10",
      "track": "SFX",
      "beat": "wingbeats"
     },
     {
      "at": "w68-2",
-     "s": "20.03",
+     "s": "23.10",
      "track": "dark_lord.hand_b",
      "beat": "takes the wand into his back hand 6f; front hand free"
     },
     {
      "at": "w68",
-     "s": "20.10",
+     "s": "23.17",
      "track": "guddu.hand_b",
      "beat": "lowers the katta and tucks it at his hip 8f, then walks toward the gym"
     },
     {
      "at": "w69-2",
-     "s": "20.13",
+     "s": "23.20",
      "track": "dark_lord.head",
      "beat": "tilts back 15 degrees, eyes up at the owl"
     },
     {
      "at": "w70-1",
-     "s": "20.40",
+     "s": "23.50",
      "track": "VFX",
      "beat": "the letter tumbles from the owl's feet"
     },
     {
      "at": "w70+8",
-     "s": "20.70",
+     "s": "23.80",
      "track": "dark_lord.hand_f",
      "beat": "reaches up 6f and catches the letter; recoil down 4f"
     },
     {
      "at": "w72-2",
-     "s": "20.73",
+     "s": "23.87",
      "track": "dark_lord.body",
      "beat": "action hold: the letter up at reading height, leans 15 forward; expr curious"
     },
     {
      "at": "w73-23",
-     "s": "20.27",
+     "s": "23.47",
      "track": "CAM",
      "beat": "GLIDE 22f in-out down onto the letter (insert)"
     },
     {
      "at": "w77-2",
-     "s": "21.83",
+     "s": "25.17",
      "track": "dark_lord.prop",
      "beat": "the letter tips toward the lens 6f so both crosses read"
     },
     {
      "at": "w78-2",
-     "s": "22.50",
+     "s": "25.93",
      "track": "dark_lord.brows",
      "beat": "skeptical: one brow up"
     },
     {
      "at": "w79",
-     "s": "22.73",
+     "s": "26.17",
      "track": "VFX",
      "beat": "red flash pulse on cross 1"
     },
     {
      "at": "w85",
-     "s": "24.30",
+     "s": "27.97",
      "track": "VFX",
      "beat": "red flash pulse on cross 2"
     },
     {
      "at": "w86-2",
-     "s": "24.40",
+     "s": "28.10",
      "track": "dark_lord.eyes",
      "beat": "shock: eyes snap wide"
     },
     {
      "at": "w88-7",
-     "s": "24.93",
+     "s": "28.77",
      "track": "CAM",
      "beat": "QUICK_PAN 6f whip to Munna on the pillar, blurred"
     },
     {
      "at": "w93-2",
-     "s": "26.27",
+     "s": "30.30",
      "track": "munna.brows",
      "beat": "scheming: sly lids, one brow up"
     },
     {
      "at": "w95-1",
-     "s": "27.00",
+     "s": "31.10",
      "track": "munna.hand_f",
      "beat": "flicks the hat's brim like a cap 5f (gesture), settles back down by w97"
     },
     {
      "at": "w99-21",
-     "s": "27.17",
+     "s": "31.40",
      "track": "CAM",
      "beat": "GLIDE 20f in-out in on the hat (MCU)"
     },
     {
      "at": "w100-2",
-     "s": "28.00",
+     "s": "32.27",
      "track": "munna.eyes",
      "beat": "roll up toward the hat"
     },
     {
      "at": "w100",
-     "s": "28.07",
+     "s": "32.33",
      "track": "munna.head",
      "beat": "the hat's crease eyes look down into his head; its tip bends over 8f"
     },
     {
      "at": "w103-2",
-     "s": "28.73",
+     "s": "33.10",
      "track": "munna.head",
      "beat": "the hat sweats: drops flick off, it trembles 2f jitter"
     },
     {
      "at": "w104+6",
-     "s": "29.20",
+     "s": "33.60",
      "track": "guddu.body",
      "beat": "arrives at the gym rack, picks up nothing yet (background)"
     },
     {
      "at": "w106",
-     "s": "29.67",
+     "s": "34.20",
      "track": "munna.head",
      "beat": "the hat's brim mouth gapes open"
     },
     {
      "at": "w107",
-     "s": "30.23",
+     "s": "34.80",
      "track": "munna.head",
      "beat": "the hat yells w107-w111, lip-synced (Engine needs 4); Munna's own mouth stays shut"
     },
     {
      "at": "w109-7",
-     "s": "31.17",
+     "s": "35.93",
      "track": "CAM",
      "beat": "SNAP_IN 6f ease-out to fov 22, ends 1f before \"MIRZAPUR\""
     },
     {
      "at": "w109",
-     "s": "31.40",
+     "s": "36.17",
      "track": "ENV",
      "beat": "gust: marigolds and Munna's hair blow back"
     },
     {
      "at": "w109",
-     "s": "31.40",
+     "s": "36.17",
      "track": "VFX",
      "beat": "golden flash ring around the hat"
     },
     {
      "at": "w109+6",
-     "s": "31.60",
+     "s": "36.37",
      "track": "munna.eyes",
      "beat": "yell_happy: eyes wide, big laugh (listener reacts to his own hat)"
     },
     {
      "at": "end-4",
-     "s": "32.40",
+     "s": "37.37",
      "track": "OUT",
      "beat": "hard cut (the boss)"
     }
@@ -754,139 +754,139 @@
    "beats": [
     {
      "at": "+0",
-     "s": "32.53",
+     "s": "37.50",
      "track": "CAM",
      "beat": "MS of Kaleen in the armchair under the arch, light shaft on him, slow arc left"
     },
     {
      "at": "+0",
-     "s": "32.53",
+     "s": "37.50",
      "track": "kaleen.body",
      "beat": "seated still, cup at chest height"
     },
     {
      "at": "w112",
-     "s": "32.60",
+     "s": "37.57",
      "track": "LIGHT",
      "beat": "fade to golden_drama over 30f"
     },
     {
      "at": "w115-8",
-     "s": "33.20",
+     "s": "38.27",
      "track": "kaleen.hand_f",
      "beat": "brings the cup to his lips 8f; sip lands on \"sips\""
     },
     {
      "at": "w115+6",
-     "s": "33.67",
+     "s": "38.73",
      "track": "kaleen.hand_f",
      "beat": "lowers the cup 6f"
     },
     {
      "at": "w118-1",
-     "s": "34.80",
+     "s": "40.10",
      "track": "kaleen.prop",
      "beat": "cup set down on the brass table (clink); hand to the armrest"
     },
     {
      "at": "w118-2",
-     "s": "34.77",
+     "s": "40.07",
      "track": "kaleen.eyes",
      "beat": "open slowly from calm_closed to a level stare (hides behind a blink)"
     },
     {
      "at": "w121-25",
-     "s": "34.57",
+     "s": "39.93",
      "track": "CAM",
      "beat": "GLIDE 24f in-out, arc -1.0 m, over Kaleen's shoulder onto the Dark Lord's head"
     },
     {
      "at": "w122",
-     "s": "35.53",
+     "s": "40.93",
      "track": "VFX",
      "beat": "glint sparkle on the bald dome"
     },
     {
      "at": "w123+4",
-     "s": "36.00",
+     "s": "41.47",
      "track": "dark_lord.body",
      "beat": "shrinks back 6 degrees, eyes darting (listener reacts)"
     },
     {
      "at": "w124",
-     "s": "36.17",
+     "s": "41.67",
      "track": "LIGHT",
      "beat": "vignette 0.7 eases in"
     },
     {
      "at": "w125-19",
-     "s": "36.07",
+     "s": "41.63",
      "track": "CAM",
      "beat": "GLIDE 18f in-out to Kaleen head and shoulders"
     },
     {
      "at": "w125",
-     "s": "36.70",
+     "s": "42.27",
      "track": "kaleen.head",
      "beat": "one slow 6-degree tilt on \"Shakti\", holds"
     },
     {
      "at": "w128-2",
-     "s": "37.80",
+     "s": "43.53",
      "track": "kaleen.brows",
      "beat": "smug: one brow up, lids heavy, closed side smile between phrases"
     },
     {
      "at": "w130",
-     "s": "38.30",
+     "s": "44.13",
      "track": "kaleen.eyes",
      "beat": "one slow blink"
     },
     {
      "at": "w132",
-     "s": "39.17",
+     "s": "45.13",
      "track": "CAM",
      "beat": "REVEAL_OUT 40f, fast start, long settle, to a wide of the carpet-piled veranda and gallery"
     },
     {
      "at": "w136-2",
-     "s": "40.20",
+     "s": "46.30",
      "track": "kaleen.hand_f",
      "beat": "flicks open toward carpets_r 5f (gesture)"
     },
     {
      "at": "w136",
-     "s": "40.27",
+     "s": "46.37",
      "track": "VFX",
      "beat": "the top carpet unrolls off carpets_r, dust puff"
     },
     {
      "at": "w137-2",
-     "s": "40.73",
+     "s": "46.93",
      "track": "dark_lord.eyes",
      "beat": "small_surprise: eyes huge on the carpet"
     },
     {
      "at": "w138",
-     "s": "40.93",
+     "s": "47.13",
      "track": "VFX",
      "beat": "the carpet rises and hovers 0.6 m over the veranda, slow ripple"
     },
     {
      "at": "w141",
-     "s": "41.87",
+     "s": "48.23",
      "track": "ENV",
      "beat": "gust: tassels swing, marigolds lift"
     },
     {
      "at": "w141+6",
-     "s": "42.07",
+     "s": "48.43",
      "track": "munna.head",
      "beat": "tilts 10 degrees, grinning (listener)"
     },
     {
      "at": "end-4",
-     "s": "43.23",
+     "s": "49.83",
      "track": "OUT",
      "beat": "hard cut (the escape attempt)"
     }
@@ -955,157 +955,157 @@
    "beats": [
     {
      "at": "+0",
-     "s": "43.37",
+     "s": "49.97",
      "track": "CAM",
      "beat": "wide centred on the Dark Lord, gym corner frame right, slow arc right"
     },
     {
      "at": "w144-2",
-     "s": "43.37",
+     "s": "49.97",
      "track": "dark_lord.hand_f",
      "beat": "opens 3f; the letter falls to the flags"
     },
     {
      "at": "w145-2",
-     "s": "43.43",
+     "s": "50.03",
      "track": "dark_lord.hand_f",
      "beat": "takes the wand and raises it overhead 6f (gesture)"
     },
     {
      "at": "w145",
-     "s": "43.50",
+     "s": "50.10",
      "track": "VFX",
      "beat": "black smoke column starts twisting up around him"
     },
     {
      "at": "w145",
-     "s": "43.50",
+     "s": "50.10",
      "track": "ENV",
      "beat": "gust from the column"
     },
     {
      "at": "w146",
-     "s": "43.67",
+     "s": "50.30",
      "track": "dark_lord.body",
      "beat": "spins: facing flips every 3f, rising 0.8 m over w146-w150"
     },
     {
      "at": "w147-2",
-     "s": "43.73",
+     "s": "50.40",
      "track": "dark_lord.eyes",
      "beat": "effort: squeezed shut, steam puff"
     },
     {
      "at": "w151-6",
-     "s": "44.67",
+     "s": "51.50",
      "track": "guddu.hand_f",
      "beat": "lifts the dumbbell off the rack 6f"
     },
     {
      "at": "w151-2",
-     "s": "44.80",
+     "s": "51.63",
      "track": "guddu.eyes",
      "beat": "determined"
     },
     {
      "at": "w153-7",
-     "s": "44.97",
+     "s": "51.83",
      "track": "CAM",
      "beat": "QUICK_PAN 6f whip to Guddu, blurred"
     },
     {
      "at": "w153-5",
-     "s": "45.03",
+     "s": "51.90",
      "track": "guddu.body",
      "beat": "winds up: leans back 25 degrees, dumbbell behind his head 4f"
     },
     {
      "at": "w153-1",
-     "s": "45.17",
+     "s": "52.03",
      "track": "guddu.hand_f",
      "beat": "hurls 5f ease-out, leaning forward 35 degrees; follow-through and recoil 4f"
     },
     {
      "at": "w153",
-     "s": "45.20",
+     "s": "52.07",
      "track": "VFX",
      "beat": "the dumbbell flies on an arc toward the column, spinning"
     },
     {
      "at": "w153",
-     "s": "45.20",
+     "s": "52.07",
      "track": "CAM",
      "beat": "FOLLOW the dumbbell back across the courtyard"
     },
     {
      "at": "w159-13",
-     "s": "46.43",
+     "s": "53.53",
      "track": "CAM",
      "beat": "GLIDE 12f ease-out onto the Dark Lord (MS), ends 1f before \"Clang\""
     },
     {
      "at": "w159-1",
-     "s": "46.83",
+     "s": "53.93",
      "track": "VFX",
      "beat": "the dumbbell hits the dome: orange-white sparks and a flash; the smoke column collapses"
     },
     {
      "at": "w159",
-     "s": "46.87",
+     "s": "53.97",
      "track": "dark_lord.head",
      "beat": "snaps back 30 degrees 2f; expr ko"
     },
     {
      "at": "w159",
-     "s": "46.87",
+     "s": "53.97",
      "track": "CAM",
      "beat": "shake 8f amp 0.04"
     },
     {
      "at": "w159+6",
-     "s": "47.07",
+     "s": "54.17",
      "track": "munna.mouth",
      "beat": "yell_happy (background listener)"
     },
     {
      "at": "w160",
-     "s": "47.40",
+     "s": "54.60",
      "track": "guddu.brows",
      "beat": "smug: one brow up, dusts off his hands"
     },
     {
      "at": "w160",
-     "s": "47.40",
+     "s": "54.60",
      "track": "dark_lord.body",
      "beat": "falls straight down 10f"
     },
     {
      "at": "w161",
-     "s": "47.43",
+     "s": "54.67",
      "track": "LIGHT",
      "beat": "fade back to golden over 20f"
     },
     {
      "at": "w161",
-     "s": "47.43",
+     "s": "54.67",
      "track": "CAM",
      "beat": "CRANE_UP 40f to the S01 opening framing (high wide over the courtyard)"
     },
     {
      "at": "w162",
-     "s": "47.63",
+     "s": "54.87",
      "track": "dark_lord.body",
      "beat": "lands on apparate_spot, squash, crouched (the S01 opening pose); expr dizzy"
     },
     {
      "at": "w162",
-     "s": "47.63",
+     "s": "54.87",
      "track": "VFX",
      "beat": "black smoke and dust burst at apparate_spot (matches S01 +0)"
     },
     {
      "at": "w162",
-     "s": "47.63",
+     "s": "54.87",
      "track": "ENV",
      "beat": "gust from the landing"
     }

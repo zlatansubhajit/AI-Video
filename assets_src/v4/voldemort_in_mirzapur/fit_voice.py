@@ -1,6 +1,6 @@
 """The user's one-file recording -> <slug>_voice.wav + <slug>_align.json: cut into the nine speaker blocks, each block
 word-timed by whisper with its own script line as the prompt (so the Roman-script Hindi is recognised) and levelled,
-pauses capped, then sped up evenly (pitch kept) to TARGET seconds. Run align_words.py and build_timeline.py after it.
+pauses capped, then sped up evenly by TEMPO (pitch kept). Run align_words.py and build_timeline.py after it.
 Run: docker compose run --rm tts python assets_src/v4/voldemort_in_mirzapur/fit_voice.py"""
 import os
 import re
@@ -17,7 +17,7 @@ from scipy.signal import resample_poly  # noqa: E402
 from voice_lib import SR, atempo, decode, envelope, mono_lufs, silences, speech_bounds, write_wav16  # noqa: E402
 import difflib  # noqa: E402
 
-SLUG, TARGET = "voldemort_in_mirzapur", 48.8
+SLUG, TEMPO = "voldemort_in_mirzapur", 1.15   # 1.325 (48.8 s) was too fast for the user
 CUTS = [13.4, 15.25, 23.26, 27.54, 41.8, 45.07, 50.75, 54.6]   # roughly where the speaker changes, s; snapped to the quietest spot
 OFF = {"Avada": -15.0, "Gryffindor": -15.5}                    # the two shouts sit a little above the rest (LUFS)
 
@@ -66,8 +66,8 @@ a, b = max(0.0, a - 0.1), b + 0.1
 y, chars = y[int(a * SR):int(b * SR)], [[c, s - a, e - a] for c, s, e in chars]
 sv.PAUSE_MAX, sv.PAUSE_TO = 0.22, 0.20
 y, chars, n = sv.shorten_pauses(y, chars)
-tempo, before = len(y) / SR / TARGET, len(y)
-y = atempo(y, tempo)
+before = len(y)
+y = atempo(y, TEMPO)
 k = len(y) / before
 y = y * 10 ** ((sv.TARGET_LUFS - mono_lufs(y)) / 20)
 knee = sv.PEAK * 0.7
@@ -75,5 +75,5 @@ over = np.abs(y) > knee
 y[over] = np.sign(y[over]) * (knee + (sv.PEAK - knee) * np.tanh((np.abs(y[over]) - knee) / (sv.PEAK - knee)))
 write_wav16(audio_path(SLUG, "voice.wav"), y)
 write_json(audio_path(SLUG, "align.json"), {"engine": "user", "voice": "hogwarts.mp3", "characters": [[c, s * k, e * k] for c, s, e in chars]})
-print(f"{len(y) / SR:.2f} s, {n} pauses capped ({before / SR:.1f} s before the tempo), x{tempo:.3f}, {mono_lufs(y):.1f} LUFS, peak {np.abs(y).max():.2f}, "
+print(f"{len(y) / SR:.2f} s, {n} pauses capped ({before / SR:.1f} s before the tempo), x{TEMPO}, {mono_lufs(y):.1f} LUFS, peak {np.abs(y).max():.2f}, "
       f"{over.mean() * 100:.2f} % soft-limited, {sv.pace(y, len(tokenize(narration))):.2f} words/s")

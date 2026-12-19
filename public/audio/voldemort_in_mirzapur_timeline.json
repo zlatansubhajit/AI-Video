@@ -1,38 +1,38 @@
 {
- "total_frames": 1476,
+ "total_frames": 1698,
  "shots": [
   {
    "id": "S01",
    "start": 0,
-   "end": 246,
+   "end": 284,
    "firstWord": 0,
    "lastWord": 26
   },
   {
    "id": "S02",
-   "start": 246,
-   "end": 601,
+   "start": 284,
+   "end": 693,
    "firstWord": 27,
    "lastWord": 67
   },
   {
    "id": "S03",
-   "start": 601,
-   "end": 976,
+   "start": 693,
+   "end": 1125,
    "firstWord": 68,
    "lastWord": 111
   },
   {
    "id": "S04",
-   "start": 976,
-   "end": 1301,
+   "start": 1125,
+   "end": 1499,
    "firstWord": 112,
    "lastWord": 143
   },
   {
    "id": "S05",
-   "start": 1301,
-   "end": 1476,
+   "start": 1499,
+   "end": 1698,
    "firstWord": 144,
    "lastWord": 166
   }
