@@ -67,13 +67,13 @@ Attach `assets_src/v4/lib/raw/style_master.png`, `public/assets/v3/voldemort_in_
 ```
 Same art style, line weight and colours as the attached reference images: 2D flat vector cartoon, bold uniform black outlines, flat saturated colours with one soft shade, no texture noise. Vertical 9:16 YouTube Shorts thumbnail, 1080x1920.
 
-SCENE: the inner courtyard of an old ochre north-Indian haveli in golden afternoon light, carved sandstone arches and stacks of rolled red and indigo carpets behind, marigold strings blown flat by a blast.
+SCENE: the inner courtyard of an old north-Indian haveli in warm afternoon light: cream lime-washed cusped arches, turquoise walls behind them, patterned red and indigo carpets hanging from a wooden balcony, orange marigold strings blown sideways by the blast, a rangoli on the stone floor.
 
-CENTRE: the man in the cream kurta and maroon shawl from the reference, black side-parted hair, short black moustache, thin black stick arms and legs, black dot hands, seated in a heavy carved wooden armchair, calmly sipping a small glass of chai without looking up, bored half-closed eyes.
+CENTRE FRONT: the man in the cream kurta and maroon shawl from the reference, black side-parted hair, thick black moustache, thin black stick arms and legs, black dot hands, seated in a heavy red carved armchair, calmly sipping a small white cup of chai, bored half-closed eyes, not looking up.
 
-THE ABSURD PART: right behind him, several times taller than him, the bald chalk-white wizard from the reference in his black robe, two slits for a nose, mouth wide open in a scream, thrusting a thin pale wand; the giant green lightning beam from the wand shrinks to a thread and dies in a tiny green puff just above the chai glass.
+THE ABSURD PART: right behind him, several times taller than him, the bald chalk-white wizard from the reference in his black robe, two slits for a nose, mouth wide open in a scream, thrusting a thin pale wand; the giant green lightning beam from the wand shrinks to a thread and dies in a tiny green puff just above the chai cup.
 
-FOREGROUND: one oversized black iron dumbbell flying in from the lower right corner toward the wizard.
+FOREGROUND: one small white chai saucer on a brass table, perfectly still, a thin curl of steam rising from the cup.
 
 Composition: the wizard's face and the seated man's face in the upper two thirds, big and readable at small size; acid green against warm orange fighting for attention; leave a clear empty band across the top 15 % for title text. No letters, no numbers, no logos, no watermark.
 ```
@@ -85,6 +85,6 @@ Composition: the wizard's face and the seated man's face in the upper two thirds
 
 ### Text overlay (pick one, 2-5 words, caps)
 
-- WRONG HAVELI
+- WRONG HAVELI, BHAI (first choice, as in PUBLISH.md)
 - MAGIC IN MIRZAPUR?!
 - SHAKTI CHAHIYE?
