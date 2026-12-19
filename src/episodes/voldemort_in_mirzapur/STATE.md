@@ -2,12 +2,12 @@
 <!-- The handoff between sessions. A fresh session reads only this file, then the next phase's section of SKILL.md.
      Keep it under ~40 lines: decisions and open items, not a log. Update it at every STOP and commit. -->
 Branch: video/voldemort_in_mirzapur
-Phase: 10, publish copy shown to the user (PUBLISH.md, not committed until approved). Draft approved and final rendered 2026-12-19: out/voldemort_in_mirzapur_final.mp4 (numbers in RENDER.md)
-Next: the user approves the copy -> title into CHANNEL_LOG.md, commit `publish: voldemort_in_mirzapur copy`, then phase 11 (fv-promote, base branch). Upload before 2026-12-25. Never re-run synth_voice.py, build_audio.py, or assets_request.py without --check
+Phase: 11, promotion and base branch. Copy approved 2026-12-19 (PUBLISH.md). Final: out/voldemort_in_mirzapur_final.mp4 (numbers in RENDER.md)
+Next: fv-promote, then the v4-engine commits to main in a worktree (no push unless asked). The user uploads before 2026-12-25; seven days later their YouTube Studio numbers go into CHANNEL_LOG.md. Never re-run synth_voice.py, build_audio.py, or assets_request.py without --check
 Next session model: Sonnet, effort medium (phase 11)
 
 ## Decisions (the user approved these; do not re-ask)
-- Title: Voldemort in Mirzapur (working)
+- Title: Voldemort in Mirzapur Picked the Wrong Haveli ⚡😭
 - Voice APPROVED (version A): the user's one-file recording with all five voices, fitted by assets_src/v4/voldemort_in_mirzapur/fit_voice.py (TEMPO in the script; 67.8 s -> 56.2 s at x1.15, pitch kept). ElevenLabs not used
 - Premise and beats as given by the user (Harry Potter HBO series x Mirzapur: The Movie mash-up)
 - Length: 56.6 s, 1698 frames (user chose the full script at a calmer pace over the under-50 s limit, 2026-12-19)
