@@ -71,6 +71,8 @@ the narrator (MOTION.md), so tag it in the narration, right before the quote:
   "eleven_v3"` quotes go to v3, which acts the style as an inline audio tag (`[shouting]`); narration stays on the
   main model. v3 changes the timbre: compare a take before switching a whole episode.
 - Tags are never spoken and never counted as words (`common.VOICE_TAG`). Self-check: `scripts/v3/test_voice_tags.py`.
+- ElevenLabs clips are kept in `.tts_cache/elevenlabs/` (by voice, text and settings), so a rerun costs nothing. For a fresh take of
+  the same line, change its settings or delete its file.
 - Phase 5 deadpan check: listen to each quote on its own before `voice: approved`.
 
 Music: put licensed loops in `public/audio/music/` and name one in SCRIPT.md (`Music: file.mp3`). With

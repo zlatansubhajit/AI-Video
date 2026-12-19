@@ -93,10 +93,18 @@ class ElevenLabs:
             "model_id": model,
             "voice_settings": {"stability": stability, "similarity_boost": 0.75, "style": style, "use_speaker_boost": True, "speed": round(min(1.2, max(0.7, self.speed * STYLE_SPEED.get(how, 1.0))), 3)},
         }
-        r = self.requests.post(url, params={"output_format": "mp3_44100_128"}, json=body, headers={"xi-api-key": self.key}, timeout=300)
-        if r.status_code != 200:
-            die(f"ElevenLabs answered {r.status_code}: {r.text[:400]}")
-        data = r.json()
+        # every paid answer is kept: a rerun, or a run cut off by the quota, never buys the same clip twice
+        clip = os.path.join(ROOT, ".tts_cache", "elevenlabs", hashlib.sha1(json.dumps([voice, body], sort_keys=True).encode()).hexdigest() + ".json")
+        if not os.path.exists(clip):
+            r = self.requests.post(url, params={"output_format": "mp3_44100_128"}, json=body, headers={"xi-api-key": self.key}, timeout=300)
+            if r.status_code != 200:
+                die(f"ElevenLabs answered {r.status_code} (finished clips are kept): {r.text[:400]}")
+            os.makedirs(os.path.dirname(clip), exist_ok=True)
+            with open(clip + ".part", "wb") as f:
+                f.write(r.content)
+            os.replace(clip + ".part", clip)
+        with open(clip, encoding="utf-8") as f:
+            data = json.load(f)
         with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as f:
             f.write(base64.b64decode(data["audio_base64"]))
             tmp = f.name
