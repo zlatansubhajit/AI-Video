@@ -183,7 +183,7 @@ def check(md_path):
     paths = re.findall(r"^- \[[ x]\] `([^`]+)`( \(optional\))?", md, re.M)
     if not paths:
         request = read_json(os.path.join(os.path.dirname(md_path), "request.json"), default={})
-        if request.get("entries") == []:
+        if "entries" in request and all("(drawn in code)" in e["prompt"] for e in request["entries"]):
             print("OK: no new files were requested.")
             return 0
         die(f"{rel(md_path)}: no checklist entries found")
@@ -257,6 +257,10 @@ def main():
                    "## Already available, no action\n\n" + "".join(f"- {r}\n" for r in reuse))
         return
     write_json(os.path.join(out_dir, "request.json"), {"entries": entries, "reuse": reuse})
+    # drawn by the episode's draw_parts.py: ingest reads them from request.json, nobody has to generate them
+    drawn = [e for e in entries if "(drawn in code)" in e["prompt"]]
+    reuse = reuse + [f"{e['id']} (drawn in code)" for e in drawn]
+    entries = [e for e in entries if e not in drawn]
     write_text(os.path.join(out_dir, "ASSETS_REQUEST.md"), render_md(title, entries, reuse, cmd))
     req = sum(1 for e in entries if not e.get("optional"))
     print(f"Wrote assets_src/v4/{folder}/ASSETS_REQUEST.md ({req} required, {len(entries) - req} optional).")
