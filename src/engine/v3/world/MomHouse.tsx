@@ -218,13 +218,15 @@ export const buildMomHouse = (mats: Mats): Piece => {
   // ---- walls: bedroom side walls (window on the left), the shared bedroom/hallway wall with the door, hallway ends,
   // the hallway/kitchen wall with the kitchen doorway, kitchen walls (window over the stove counter, right of it)
   const dx0 = D.x - D.w / 2, dx1 = D.x + D.w / 2;
+  // the opening is 1 cm wider than the frame's inside, so the wall's cut edge hides in the frame (on the same plane the two flicker)
+  const doorway: [number, number, number, number] = [dx0 - 0.01, dx1 + 0.01, 0, D.h + 0.01];
   wallZ(shell, wallBed, BACK, FRONT, -2.06, [[-2.65, -1.75, 0.9, 2.0]]);
   wallZ(shell, wallBed, BACK, FRONT, 2.06, []);
-  wallX(shell, wallBed, -2, 2, BACK + 0.06, [[dx0, dx1, 0, D.h]], 0.01);
-  wallX(shell, wallHall, -4, 4, BACK - 0.06, [[dx0, dx1, 0, D.h]], 0.11);
+  wallX(shell, wallBed, -2, 2, BACK + 0.06, [doorway], 0.01);
+  wallX(shell, wallHall, -4, 4, BACK - 0.06, [doorway], 0.11);
   wallZ(shell, wallHall, HALL, BACK, -4.05, []);
   wallZ(shell, wallHall, HALL, BACK, 4.05, []);
-  wallX(shell, wallHall, -4, 4, HALL, [[dx0, dx1, 0, D.h]]);
+  wallX(shell, wallHall, -4, 4, HALL, [doorway]);
   wallX(shell, wallKit, -0.6, 2.6, KIT - 0.06, [[1.45, 2.35, 1.15, 2.05]]);
   wallZ(shell, wallKit, KIT, HALL, -0.66, []);
   wallZ(shell, wallKit, KIT, HALL, 2.66, []);
@@ -235,7 +237,7 @@ export const buildMomHouse = (mats: Mats): Piece => {
   // skirting and door frames
   for (const [w, x, z] of [[4, 0, BACK + 0.08], [8, 0, BACK - 0.13]] as const) box(shell, skirting, w, 0.09, 0.02, x, 0.045, z);
   for (const z of [BACK, HALL]) {
-    for (const x of [dx0 - 0.04, dx1 + 0.04]) box(shell, darkWood, 0.08, D.h + 0.08, 0.26, x, (D.h + 0.08) / 2, z, 1);
+    for (const x of [dx0 - 0.04, dx1 + 0.04]) box(shell, darkWood, 0.08, D.h, 0.26, x, D.h / 2, z, 1);
     box(shell, darkWood, D.w + 0.16, 0.08, 0.26, D.x, D.h + 0.04, z, 1);
   }
   shadowed(shell, false, true);
@@ -507,7 +509,7 @@ export const buildMomHouse = (mats: Mats): Piece => {
   shadowed(rack);
   root.add(rack);
   const photo = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.34), new THREE.MeshStandardMaterial({ map: photoFrame(), roughness: 0.7 }));
-  photo.position.set(-1.6, 1.6, BACK - 0.125);
+  photo.position.set(-1.6, 1.6, BACK - 0.128);
   photo.rotation.y = Math.PI;
   root.add(photo);
   box(root, darkWood, 0.5, 0.42, 0.02, -1.6, 1.6, BACK - 0.115);
